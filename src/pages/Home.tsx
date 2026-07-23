@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import latestNewsImg1 from "../assets/images/lat_ew-1.png";
@@ -75,6 +75,89 @@ import partnerLogo6 from "../assets/images/Logo-6.svg";
 import robotImg from "../assets/images/rob.png";
 import userImg from "../assets/images/user.png";
 import futureBg from "../assets/images/Future Powered.png";
+
+type CounterProps = {
+  end: number;
+  duration?: number;
+  suffix?: string;
+  padStart?: number;
+  className?: string;
+};
+
+const Counter = ({
+  end,
+  duration = 2000,
+  suffix = "",
+  padStart = 0,
+  className = "",
+}: CounterProps) => {
+  const [count, setCount] = useState(0);
+  const counterRef = useRef<HTMLSpanElement>(null);
+  const hasStarted = useRef(false);
+
+  useEffect(() => {
+    const counterElement = counterRef.current;
+
+    if (!counterElement) return;
+
+    let animationFrame: number;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasStarted.current) {
+          hasStarted.current = true;
+
+          const startTime = performance.now();
+
+          const animateCounter = (currentTime: number) => {
+            const elapsedTime = currentTime - startTime;
+
+            const progress = Math.min(elapsedTime / duration, 1);
+
+            // Smooth ending animation
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+            const currentCount = Math.floor(easedProgress * end);
+
+            setCount(currentCount);
+
+            if (progress < 1) {
+              animationFrame = requestAnimationFrame(animateCounter);
+            } else {
+              setCount(end);
+            }
+          };
+
+          animationFrame = requestAnimationFrame(animateCounter);
+
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.35,
+      },
+    );
+
+    observer.observe(counterElement);
+
+    return () => {
+      observer.disconnect();
+
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+      }
+    };
+  }, [end, duration]);
+
+  const formattedCount = String(count).padStart(padStart, "0");
+
+  return (
+    <span ref={counterRef} className={className}>
+      {formattedCount}
+      {suffix}
+    </span>
+  );
+};
 
 const Home = () => {
   const logoupdate = [
@@ -405,10 +488,13 @@ const Home = () => {
                   style={{ backgroundImage: `url(${futureBg})` }}
                 ></div>
                 <div className=" relative z-10 flex flex-col gap-[12px] bg-white/50 p-4 rounded-lg backdrop-blur-[8px] ">
-                  <span className=" font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] ">
-                    {" "}
-                    08+{" "}
-                  </span>
+                  <Counter
+                    end={8}
+                    padStart={2}
+                    suffix="+"
+                    duration={2000}
+                    className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9]"
+                  />
                   <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] ">
                     {" "}
                     Years Of Experience{" "}
@@ -431,9 +517,12 @@ const Home = () => {
                     <img src={userImg} alt="user" className=" w-full h-full " />
                   </div>
                   <div className=" flex flex-col gap-[4px] items-end ">
-                    <span className=" font-instrument font-medium text-[44px] leading-[110%] text-right text-[#217EB9] ">
-                      98%
-                    </span>
+                    <Counter
+                      end={98}
+                      suffix="%"
+                      duration={2000}
+                      className="font-instrument font-medium text-[44px] leading-[110%] text-right text-[#217EB9]"
+                    />
                     <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] ">
                       {" "}
                       Client Satisfaction{" "}
@@ -442,10 +531,12 @@ const Home = () => {
                 </div>
                 {/* Projects */}
                 <div className=" p-[36px] rounded-lg bg-white/50 flex flex-col gap-[12px] ">
-                  <span className=" font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] ">
-                    {" "}
-                    200+{" "}
-                  </span>
+                  <Counter
+  end={200}
+  suffix="+"
+  duration={2500}
+  className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9]"
+/>
                   <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] ">
                     {" "}
                     Projects Delivered{" "}
@@ -479,43 +570,50 @@ const Home = () => {
       </section>
       {/************* Banner  Section end here  ************/}
 
-      {/*************  MRQ Logo Section start from here  ************/}
-      <section className=" bg-white relative py-[64px] overflow-hidden ">
-        <div className=" flex flex-nowrap w-fit gap-[48px] ">
-          {/* First Slider */}{" "}
-          <div className=" flex gap-[40px] animate-marquee ">
-            {logoupdate.map((logo, index) => (
-              <div
-                key={`logo-first-${index}`}
-                className=" w-[254px] h-[108px] flex-shrink-0 transition-all duration-300 "
-              >
-                <img
-                  src={logo}
-                  alt="logo"
-                  className=" w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0 "
-                />
-              </div>
-            ))}
-          </div>
-          {/* Second Duplicate Slider */}
-          <div className=" flex gap-[40px] animate-marquee ">
-            {logoupdate.map((logo, index) => (
-              <div
-                key={`logo-second-${index}`}
-                className=" w-[254px] h-[108px] flex-shrink-0 transition-all duration-300 "
-              >
-                <img
-                  src={logo}
-                  alt="logo"
-                  className=" w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0 "
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/************* MRQ Logo Section start from here ************/}
+<section className="logo-marquee-section relative bg-white py-[64px] overflow-hidden">
 
-      {/*************  MRQ Logo Section end here  ************/}
+  <div className="logo-marquee-track">
+
+    {/* First logo group */}
+    <div className="logo-marquee-group">
+      {logoupdate.map((logo, index) => (
+        <div
+          key={`logo-first-${index}`}
+          className="w-[254px] h-[108px] flex-shrink-0"
+        >
+          <img
+            src={logo}
+            alt={`Client logo ${index + 1}`}
+            className="w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0"
+          />
+        </div>
+      ))}
+    </div>
+
+    {/* Duplicate logo group for infinite scrolling */}
+    <div
+      className="logo-marquee-group"
+      aria-hidden="true"
+    >
+      {logoupdate.map((logo, index) => (
+        <div
+          key={`logo-second-${index}`}
+          className="w-[254px] h-[108px] flex-shrink-0"
+        >
+          <img
+            src={logo}
+            alt=""
+            className="w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0"
+          />
+        </div>
+      ))}
+    </div>
+
+  </div>
+
+</section>
+{/************* MRQ Logo Section end here ************/}
 
       {/*************  Partnering section start from here ************/}
       <section className=" relative py-[120px] overflow-hidden ">
@@ -592,7 +690,7 @@ const Home = () => {
                     {" "}
                     specialists in design, development, marketing & AI{" "}
                   </h6>
-                  h6
+                  
                 </div>
                 <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 ">
                   {" "}
