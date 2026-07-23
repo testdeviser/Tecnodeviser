@@ -125,8 +125,6 @@ const Home = () => {
     <div>
       {/* Slider animation styles are included here, so no separate CSS is required. */}
       <style>{`
-
-        
         .logo-marquee {
   width: 100%;
 }
