@@ -200,7 +200,26 @@ const Home = () => {
 
       <Header />
       {/**** ai_tech-section start heree *************/}
-  
+    <section className=" relative bg-cover bg-no-repeat " style={{ backgroundImage:`url(${ellipseBg})` }} >
+    <div className=" max-w-[1480px] mx-auto relative pt-[365px] pb-[304px] " >
+      <img src={logoAll} alt="" className=" absolute inset-0 w-full h-full " />
+    <div className=" max-w-[637px] mx-auto flex flex-col items-center gap-3 " >
+      <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111] " > AI-Powered Technologies We Use </h2>
+      <p className=" text-center font-dm font-normal text-[18px] leading-[29px] text-[#111]/70 " > We use top frameworks, cloud platforms, and AI tools to create scalable, high-performance digital products for your business. </p>
+    </div>
+    </div>
+    {/* Logo marquee */}
+    <div className=" relative flex items-center gap-[72px] pb-[60px] overflow-hidden before:content-[''] before:absolute before:left-0 before:top-0 before:w-[419px] before:h-[64px] before:bg-no-repeat before:bg-cover before:bg-[image:var(--before-bg)] before:z-[10] after:content-[''] after:absolute after:right-0 after:top-0 after:w-[419px] after:h-[64px] after:bg-no-repeat after:bg-cover after:bg-[image:var(--after-bg)] after:z-[10] " style={{ "--before-bg": `url(${leftFade})`, "--after-bg": `url(${rightFade})` } as React.CSSProperties} >
+      <div className=" flex items-center gap-[72px] relative animate-scroll-left " >
+          {[...logos,...logos].map((item,index)=>( <div key={index} className=" flex items-center gap-3 w-max whitespace-nowrap " >
+           <img src={item.img} alt={item.name} className=" w-16 h-16 object-cover rounded-full " />
+          <span className=" font-dm font-normal text-[18px] leading-[29px] text-[#111] " > {item.name} </span>
+      </div>
+      ))}
+    </div>
+  </div>
+</section>
+
       {/**** ai_tech-section start here *************/}
 
       
