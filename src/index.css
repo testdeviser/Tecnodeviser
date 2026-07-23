@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+
+@import "tailwindcss";
+
+
+:root {
+    --font-dm: "DM Sans", sans-serif;
+    --font-instrument: "Instrument Sans", sans-serif;
+}
+
+
+body {
+    font-family: var(--font-instrument);
+}
+p,footer a{
+  font-family: var(--font-dm); 
+}
+
