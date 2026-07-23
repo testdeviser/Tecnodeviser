@@ -9,6 +9,32 @@ import clientImg from "../assets/images/Img_all-clint.png";
 import clientProfile from "../assets/images/cl_img-rev.png";
 import star from "../assets/images/rv_str.svg";
 import secGoalBg from "../assets/images/ef_mar-secGoal.png";
+import logo1 from "../assets/images/logo_img-1.png";
+import logo2 from "../assets/images/logo_img-2.png";
+import logo3 from "../assets/images/logo_img-3.png";
+import logo4 from "../assets/images/logo_img-4.png";
+import logo5 from "../assets/images/logo_img-5.png";
+import logo6 from "../assets/images/logo_img-6.png";
+import logo7 from "../assets/images/logo_img-7.png";
+import logo8 from "../assets/images/logo_img-8.png";
+import logo9 from "../assets/images/logo_img-9.png";
+import ellipseBg from "../assets/images/Ellipse_sec-1.png";
+import logoAll from "../assets/images/Logos_image-all.png";
+import leftFade from "../assets/images/logo_left-fade.png";
+import rightFade from "../assets/images/logo_right-fade.png";
+
+
+const logos = [
+  { img: logo1, name: "JavaScript" },
+  { img: logo2, name: "PHP" },
+  { img: logo3, name: "Zapier" },
+  { img: logo4, name: "Webflow" },
+  { img: logo5, name: "Photoshop" },
+  { img: logo6, name: "MongoDB" },
+  { img: logo7, name: "Bootstrap" },
+  { img: logo8, name: "Tailwind CSS" },
+  { img: logo9, name: "Wix" },
+];
 
 const Home = () => {
   const latestNews = [
@@ -99,6 +125,11 @@ const Home = () => {
     <div>
       {/* Slider animation styles are included here, so no separate CSS is required. */}
       <style>{`
+
+        
+
+
+
         .review-slider-column {
           position: relative;
           height: 100%;
@@ -142,19 +173,37 @@ const Home = () => {
             transform: translate3d(0, 0, 0);
           }
         }
+          
+            @keyframes scroll-left {
 
+        0% {
+            transform: translate3d(0,0,0);
+        }
+
+        100% {
+            transform: translate3d(-50%,0,0);
+        }
+
+    }
         .review-slider-column:hover .review-slider-track {
           animation-play-state: paused;
         }
+          
 
         @media (prefers-reduced-motion: reduce) {
           .review-slider-track {
             animation: none;
           }
         }
+          
       `}</style>
 
       <Header />
+      {/**** ai_tech-section start heree *************/}
+  
+      {/**** ai_tech-section start here *************/}
+
+      
 
       {/**** Businesses Grow start here *************/}
       <section className="py-[120px]">
