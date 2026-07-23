@@ -177,6 +177,124 @@ const Home = () => {
     </div>
   );
 
+  const projectCategories = [
+  { label: "All Projects", value: "all" },
+  { label: "E-commerce Platform", value: "ecommerce" },
+  { label: "Patient Care App", value: "patient-care" },
+  { label: "Learning Platform", value: "learning" },
+  { label: "Real Estate App", value: "real-estate" },
+  { label: "Operations Hub", value: "operations" },
+  { label: "UI/UX & Graphics", value: "uiux" },
+];
+
+const projects = [
+  {
+    id: "pinnacle-retail",
+    title: "Pinnacle Retail",
+    sub: "E-commerce Platform",
+    category: "ecommerce",
+    img: projectImg1,
+    description:
+      "Discover our innovative digital solutions for measurable results and lasting business impact.",
+    tags: ["UI/UX Design", "Content Creations", "Branding"],
+    link: "#",
+  },
+  {
+    id: "care-connect",
+    title: "CareConnect",
+    sub: "Patient Care App",
+    category: "patient-care",
+    img: projectImg2,
+    description:
+      "A modern patient care application designed to improve communication, appointments and healthcare management.",
+    tags: ["Mobile App", "Healthcare", "UI/UX Design"],
+    link: "#",
+  },
+  {
+    id: "learn-sphere",
+    title: "LearnSphere",
+    sub: "Learning Platform",
+    category: "learning",
+    img: projectImg3,
+    description:
+      "An interactive learning platform that delivers courses, progress tracking and engaging educational experiences.",
+    tags: ["Development", "Education", "Dashboard"],
+    link: "#",
+  },
+  {
+    id: "estate-flow",
+    title: "EstateFlow",
+    sub: "Real Estate App",
+    category: "real-estate",
+    img: projectImg4,
+    description:
+      "A real estate solution that helps customers discover properties and connect with trusted property professionals.",
+    tags: ["Real Estate", "Mobile App", "Branding"],
+    link: "#",
+  },
+  {
+    id: "operations-hub",
+    title: "Operations Hub",
+    sub: "Business Dashboard",
+    category: "operations",
+    img: projectImg2,
+    description:
+      "A centralized operations dashboard built to simplify workflows, reporting and everyday business management.",
+    tags: ["Dashboard", "Automation", "Development"],
+    link: "#",
+  },
+  {
+    id: "brand-nova",
+    title: "BrandNova",
+    sub: "UI/UX & Graphics",
+    category: "uiux",
+    img: projectImg3,
+    description:
+      "A complete UI/UX and visual branding project designed to create a consistent and memorable digital identity.",
+    tags: ["UI/UX Design", "Graphics", "Branding"],
+    link: "#",
+  },
+];
+
+const [activeCategory, setActiveCategory] = useState("all");
+
+const [activeProjectId, setActiveProjectId] = useState(
+  projects[0].id,
+);
+
+const filteredProjects =
+  activeCategory === "all"
+    ? projects
+    : projects.filter(
+        (project) => project.category === activeCategory,
+      );
+
+const activeProject =
+  filteredProjects.find(
+    (project) => project.id === activeProjectId,
+  ) ||
+  filteredProjects[0] ||
+  projects[0];
+
+const handleCategoryChange = (category: string) => {
+  const nextProjects =
+    category === "all"
+      ? projects
+      : projects.filter(
+          (project) => project.category === category,
+        );
+
+  setActiveCategory(category);
+
+  if (nextProjects.length > 0) {
+    setActiveProjectId(nextProjects[0].id);
+  }
+};
+
+const handleProjectChange = (projectId: string) => {
+  setActiveProjectId(projectId);
+};
+
   return (
     <div>
       <Header />
@@ -290,154 +408,194 @@ const Home = () => {
       </section>
       {/*************  Innovative AI end here   ************/}
       {/******** Building AI-Powered section start from here ************/}
-      <section
-        className="relative py-[120px] bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${portfolioBg})` }}
-      >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[12px]" />
-        <div className="relative max-w-[1720px] mx-auto px-5">
-          <div className="flex flex-col gap-[52px]">
-            {/* TOP SECTION */}
-            <div className="flex items-center gap-[30px]">
-              <div className="w-[calc(100%_-_584px)]">
-                <h2 className=" max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white ">
-                  {" "}
-                  Building AI-Powered Solutions That Drive Innovation{" "}
-                </h2>
-              </div>
-              <div className=" w-[554px] pl-4 relative border-l-2 border-[#217EB9] ">
-                <p className=" font-dm text-[18px] leading-[29px] text-white ">
-                  {" "}
-                  Explore our portfolio of innovative digital solutions crafted
-                  to deliver measurable results and lasting business
-                  impact.{" "}
-                </p>
-              </div>
+
+<section
+  className="relative py-[120px] bg-cover bg-center bg-no-repeat"
+  style={{
+    backgroundImage: `url(${portfolioBg})`,
+  }}
+>
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-black/40 backdrop-blur-[12px]" />
+
+  <div className="relative max-w-[1720px] mx-auto px-5">
+    <div className="flex flex-col gap-[52px]">
+
+      {/* TOP SECTION */}
+      <div className="flex flex-wrap lg:flex-nowrap items-center gap-[30px]">
+        <div className="w-full lg:w-[calc(100%-584px)]">
+          <h2 className="max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white">
+            Building AI-Powered Solutions That Drive Innovation
+          </h2>
+        </div>
+
+        <div className="w-full lg:w-[554px] pl-4 relative border-l-2 border-[#217EB9]">
+          <p className="font-dm text-[18px] leading-[29px] text-white">
+            Explore our portfolio of innovative digital solutions
+            crafted to deliver measurable results and lasting business
+            impact.
+          </p>
+        </div>
+      </div>
+
+      {/* PROJECT GRID */}
+      <div className="grid grid-cols-1 xl:grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start">
+
+        {/* LEFT CATEGORY TABS */}
+        <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6">
+          {projectCategories.map((category) => {
+            const isActive =
+              activeCategory === category.value;
+
+            return (
+              <button
+                type="button"
+                key={category.value}
+                onClick={() =>
+                  handleCategoryChange(category.value)
+                }
+                className={`
+                  w-full
+                  px-5
+                  py-2
+                  text-left
+                  rounded
+                  border-l-2
+                  font-dm
+                  text-[20px]
+                  leading-[32px]
+                  text-white
+                  transition-all
+                  duration-300
+                  ${
+                    isActive
+                      ? "bg-[#217EB9]/50 border-[#217EB9]"
+                      : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]"
+                  }
+                `}
+              >
+                {category.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* MAIN PROJECT CARD */}
+        <article
+          key={activeProject.id}
+          className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px]"
+        >
+          {/* IMAGE */}
+          <div className="relative overflow-hidden bg-black">
+            <img
+              src={activeProject.img}
+              alt={activeProject.title}
+              className="w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105"
+            />
+
+            <a
+              href={activeProject.link}
+              className="absolute right-[40px] bottom-[40px] w-[118px] h-[118px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300"
+            >
+              View
+            </a>
+          </div>
+
+          {/* CONTENT */}
+          <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px]">
+            <div className="max-w-[390px] flex flex-col gap-2">
+              <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white">
+                {activeProject.title}
+              </h2>
+
+              <p className="font-dm text-[18px] leading-[29px] text-white/80">
+                {activeProject.description}
+              </p>
             </div>
-            {/* PROJECT GRID */}
-            <div className=" grid grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start ">
-              {/* LEFT TABS */}
-              <div className=" p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 ">
-                {[
-                  "All Projects",
-                  "E-commerce Platform",
-                  "Patient Care App",
-                  "Learning Platform",
-                  "Real Estate App",
-                  "Operations Hub",
-                  "UI/UX & Graphics",
-                ].map((item, index) => (
-                  <button
-                    key={item}
-                    className={` w-full px-5 py-2 text-left rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all ${index === 0 ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]"} `}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-              {/* MAIN PROJECT CARD */}
-              <article className=" overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px] ">
-                {/* IMAGE */}
-                <div className="relative overflow-hidden bg-black">
-                  <img
-                    src={projectImg1}
-                    alt="project"
-                    className=" w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105 "
-                  />
-                  <a
-                    href="#"
-                    className=" absolute right-[40px] bottom-[40px] w-[118px] h-[118px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all "
-                  >
-                    {" "}
-                    View{" "}
-                  </a>
-                </div>
-                {/* CONTENT */}
-                <div className=" flex justify-between gap-6 p-[32px_30px_24px] ">
-                  <div className=" max-w-[320px] flex flex-col gap-2 ">
-                    <h2 className=" font-instrument font-semibold text-[32px] leading-[45px] text-white ">
-                      {" "}
-                      Pinnacle Retail{" "}
-                    </h2>
-                    <p className=" font-dm text-[18px] leading-[29px] text-white/80 ">
-                      {" "}
-                      Discover our innovative digital solutions for measurable
-                      results and lasting business impact.{" "}
-                    </p>
-                  </div>
-                  <div className=" flex flex-wrap justify-end items-center gap-4 ">
-                    {["UI/UX Design", "Content Creations", "Branding"].map(
-                      (tag) => (
-                        <span
-                          key={tag}
-                          className=" px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px] "
-                        >
-                          {" "}
-                          {tag}{" "}
-                        </span>
-                      ),
-                    )}
-                  </div>
-                </div>
-              </article>
-              {/* RIGHT SIDEBAR */}
-              <div className=" flex flex-col gap-4 ">
-                {[
-                  {
-                    title: "Pinnacle Retail",
-                    sub: "Agency Website",
-                    img: projectImg1,
-                  },
-                  {
-                    title: "FitTrack",
-                    sub: "SaaS Dashboard",
-                    img: projectImg2,
-                  },
-                  {
-                    title: "Glow Skincare",
-                    sub: "Shopify Store",
-                    img: projectImg3,
-                  },
-                  {
-                    title: "Nexora App",
-                    sub: "Mobile Application",
-                    img: projectImg4,
-                  },
-                ].map((item) => (
-                  <button
-                    key={item.title}
-                    className=" grid grid-cols-[151px_1fr] gap-4 items-center p-3 rounded-lg bg-white/[0.08] border border-white/10 hover:border-[#217EB9] transition-all text-left "
-                  >
-                    <img
-                      src={item.img}
-                      className=" w-[151px] h-[117px] object-cover rounded "
-                    />
-                    <span className=" flex flex-col gap-2 ">
-                      <h3 className=" font-instrument font-semibold text-[24px] leading-[29px] text-white ">
-                        {" "}
-                        {item.title}{" "}
-                      </h3>
-                      <span className=" font-dm text-[16px] text-white ">
-                        {" "}
-                        {item.sub}{" "}
-                      </span>
-                    </span>
-                  </button>
-                ))}
-                <a
-                  href="#"
-                  className=" w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] "
+
+            <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4">
+              {activeProject.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px]"
                 >
-                  {" "}
-                  View All Projects{" "}
-                </a>
-              </div>
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
+        </article>
+
+        {/* RIGHT PROJECT TABS */}
+        <div className="flex flex-col gap-4">
+          {filteredProjects.slice(0, 4).map((project) => {
+            const isActive =
+              activeProject.id === project.id;
+
+            return (
+              <button
+                type="button"
+                key={project.id}
+                onClick={() =>
+                  handleProjectChange(project.id)
+                }
+                className={`
+                  grid
+                  grid-cols-[151px_1fr]
+                  gap-4
+                  items-center
+                  p-3
+                  rounded-lg
+                  bg-white/[0.08]
+                  border
+                  transition-all
+                  duration-300
+                  text-left
+                  ${
+                    isActive
+                      ? "border-[#217EB9] bg-[#217EB9]/20"
+                      : "border-white/10 hover:border-[#217EB9]"
+                  }
+                `}
+              >
+                <img
+                  src={project.img}
+                  alt={project.title}
+                  className="w-[151px] h-[117px] object-cover rounded"
+                />
+
+                <span className="flex flex-col gap-2">
+                  <span className="font-instrument font-semibold text-[24px] leading-[29px] text-white">
+                    {project.title}
+                  </span>
+
+                  <span className="font-dm text-[16px] text-white">
+                    {project.sub}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+
+          {filteredProjects.length === 0 && (
+            <p className="text-white font-dm">
+              No projects found in this category.
+            </p>
+          )}
+
+          <a
+            href="#"
+            className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px]"
+          >
+            View All Projects
+          </a>
         </div>
-      </section>
-      {/******** Building AI-Powered section end here ************/}
+      </div>
+    </div>
+  </div>
+</section>
+
+{/******** Building AI-Powered section end here ************/}
       {/******** latest ai start here ************/}
       <section className="relative py-[120px]">
         {" "}
