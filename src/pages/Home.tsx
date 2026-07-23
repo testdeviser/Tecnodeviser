@@ -22,7 +22,43 @@ import ellipseBg from "../assets/images/Ellipse_sec-1.png";
 import logoAll from "../assets/images/Logos_image-all.png";
 import leftFade from "../assets/images/logo_left-fade.png";
 import rightFade from "../assets/images/logo_right-fade.png";
+import goalBg from "../assets/images/goal_bg-sec.jpg";
+import goalIcon1 from "../assets/images/Icon_goal-1.svg";
+import goalIcon2 from "../assets/images/Icon_goal-2.svg";
+import goalIcon3 from "../assets/images/Icon_goal-3.svg";
+import goalIcon4 from "../assets/images/Icon_goal-4.svg";
+import aiImg1 from "../assets/images/ai_img-1.svg";
+import aiImg2 from "../assets/images/ai_img-2.svg";
+import aiImg3 from "../assets/images/ai_img-3.svg";
+import aiImg4 from "../assets/images/ai_img-4.svg";
+import aiImg5 from "../assets/images/ai_img-5.svg";
+import aiImg6 from "../assets/images/ai_img-6.svg";
+import aiImg7 from "../assets/images/ai_img-7.svg";
+import aiImg8 from "../assets/images/ai_img-8.svg";
+import aiImg9 from "../assets/images/ai_img-9.svg";
+import aiImg10 from "../assets/images/ai_img-10.svg";
+import portfolioBg from "../assets/images/Portfolio-Option.png";
+import projectImg1 from "../assets/images/img-1.png";
+import projectImg2 from "../assets/images/img-2.png";
+import projectImg3 from "../assets/images/img-3.png";
+import projectImg4 from "../assets/images/img-4.png";
 
+
+
+
+
+const aiSolutions = [
+  { img: aiImg1, title: "Healthcare" },
+  { img: aiImg2, title: "Education" },
+  { img: aiImg3, title: "Real Estate" },
+  { img: aiImg4, title: "Fintech" },
+  { img: aiImg5, title: "Travel" },
+  { img: aiImg6, title: "Retail" },
+  { img: aiImg7, title: "Manufacturing" },
+  { img: aiImg8, title: "Logistics" },
+  { img: aiImg9, title: "Automotive" },
+  { img: aiImg10, title: "Hospitality" },
+];
 
 const logos = [
   { img: logo1, name: "JavaScript" },
@@ -36,6 +72,28 @@ const logos = [
   { img: logo9, name: "Wix" },
 ];
 
+const goals = [
+  {
+    icon: goalIcon1,
+    title: "Smarter Design Decisions",
+    text: "We use AI heatmaps and behavioural data to validate UX choices before a single line of code is written, reducing costly rework. This ensures every design decision is backed by real user insight from day one.",
+  },
+  {
+    icon: goalIcon2,
+    title: "Continuous Optimisation",
+    text: "Machine learning models monitor your campaigns and digital properties around the clock, flagging opportunities and risks before you do. This ensures smarter decisions and continuous growth.",
+  },
+  {
+    icon: goalIcon3,
+    title: "Rapid Campaign Starts",
+    text: "AI-assisted content creation, scheduling automation, and audience targeting reduce time-to-live on campaigns from weeks to days. This means faster iteration cycles and more responsive marketing that adapts.",
+  },
+  {
+    icon: goalIcon4,
+    title: "Performance Insights",
+    text: "AI dashboards show what's effective across social, search, and web, enabling data-driven actions. Real-time reporting surfaces trends and anomalies instantly, so your team can pivot with confidence.",
+  },
+];
 const Home = () => {
   const latestNews = [
     {
@@ -123,225 +181,244 @@ const Home = () => {
 
   return (
     <div>
-      {/* Slider animation styles are included here, so no separate CSS is required. */}
-<<<<<<< HEAD
-
-=======
-      <style>{`
-        .logo-marquee {
-  width: 100%;
-}
- 
-.logo-marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: logoMarqueeLeft 28s linear infinite;
-}
- 
-.logo-marquee-group {
-  display: flex;
-  align-items: center;
-  gap: 72px;
-  padding-right: 72px;
-  flex-shrink: 0;
-}
- 
-@keyframes logoMarqueeLeft {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
- 
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
- 
-/* Pause marquee when hovering */
-.logo-marquee:hover .logo-marquee-track {
-  animation-play-state: paused;
-}
- 
-/* Mobile adjustments */
-@media (max-width: 767px) {
-  .logo-marquee-group {
-    gap: 35px;
-    padding-right: 35px;
-  }
- 
-  .logo-marquee-track {
-    animation-duration: 20s;
-  }
-}
- 
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .logo-marquee-track {
-    animation: none;
-  }
-}
-
-
-        .review-slider-column {
-          position: relative;
-          height: 100%;
-          min-width: 0;
-          overflow: hidden;
-        }
-
-        .review-slider-track {
-          display: flex;
-          flex-direction: column;
-          width: 100%;
-          will-change: transform;
-        }
-
-        /* First column: top to bottom */
-        .review-slider-down {
-          animation: reviewSliderDown 24s linear infinite;
-        }
-
-        /* Second column: bottom to top */
-        .review-slider-up {
-          animation: reviewSliderUp 24s linear infinite;
-        }
-
-        @keyframes reviewSliderUp {
-          from {
-            transform: translate3d(0, 0, 0);
-          }
-
-          to {
-            transform: translate3d(0, -50%, 0);
-          }
-        }
-
-        @keyframes reviewSliderDown {
-          from {
-            transform: translate3d(0, -50%, 0);
-          }
-
-          to {
-            transform: translate3d(0, 0, 0);
-          }
-        }
-          
-            @keyframes scroll-left {
-
-        0% {
-            transform: translate3d(0,0,0);
-        }
-
-        100% {
-            transform: translate3d(-50%,0,0);
-        }
-
-    }
-        .review-slider-column:hover .review-slider-track {
-          animation-play-state: paused;
-        }
-          
-
-        @media (prefers-reduced-motion: reduce) {
-          .review-slider-track {
-            animation: none;
-          }
-        }
-          
-      `}</style>
->>>>>>> b5bdefe103ec974902e7761e82d121ef48294302
-
       <Header />
-      {/**** ai_tech-section start here ************/}
-<section
-  className="relative bg-cover bg-no-repeat"
-  style={{
-    backgroundImage: `url(${ellipseBg})`,
-  }}
->
-  <div className="max-w-[1480px] mx-auto relative pt-[365px] pb-[304px] px-5">
-    <img
-      src={logoAll}
-      alt=""
-      className="absolute inset-0 w-full h-full object-contain pointer-events-none"
-    />
-
-    <div className="relative z-[2] max-w-[637px] mx-auto flex flex-col items-center gap-3">
-      <h2 className="text-center font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111]">
-        AI-Powered Technologies We Use
-      </h2>
-
-      <p className="text-center font-dm font-normal text-[18px] leading-[29px] text-[#111]/70">
-        We use top frameworks, cloud platforms, and AI tools to create
-        scalable, high-performance digital products for your business.
-      </p>
-    </div>
-  </div>
-
-  {/* Logo marquee */}
-  <div className="logo-marquee relative overflow-hidden pb-[60px]">
-    {/* Left fade */}
-    <div
-      className="absolute left-0 top-0 w-[419px] max-w-[25%] h-full bg-no-repeat bg-cover bg-left z-[10] pointer-events-none"
-      style={{
-        backgroundImage: `url(${leftFade})`,
-      }}
-    />
-
-    {/* Right fade */}
-    <div
-      className="absolute right-0 top-0 w-[419px] max-w-[25%] h-full bg-no-repeat bg-cover bg-right z-[10] pointer-events-none"
-      style={{
-        backgroundImage: `url(${rightFade})`,
-      }}
-    />
-
-    <div className="logo-marquee-track">
-      {/* First logo group */}
-      <div className="logo-marquee-group">
-        {logos.map((item, index) => (
-          <div
-            key={`first-${item.name}-${index}`}
-            className="flex items-center gap-3 shrink-0 whitespace-nowrap"
-          >
-            <img
-              src={item.img}
-              alt={item.name}
-              className="w-16 h-16 object-cover rounded-full"
-            />
-
-            <span className="font-dm font-normal text-[18px] leading-[29px] text-[#111]">
-              {item.name}
-            </span>
+      {/******** Building AI-Powered section start from here ************/}
+     <section className="relative py-[120px] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${portfolioBg})` }} >
+      {/* Overlay */}
+     <div className="absolute inset-0 bg-black/40 backdrop-blur-[12px]" />
+        <div className="relative max-w-[1720px] mx-auto px-5">
+          <div className="flex flex-col gap-[52px]">
+          {/* TOP SECTION */}
+          <div className="flex items-center gap-[30px]">
+            <div className="w-[calc(100%_-_584px)]">
+          <h2 className=" max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white " > Building AI-Powered Solutions That Drive Innovation </h2>
           </div>
-        ))}
-      </div>
-
-      {/* Duplicate group for infinite scrolling */}
-      <div className="logo-marquee-group" aria-hidden="true">
-        {logos.map((item, index) => (
-          <div
-            key={`second-${item.name}-${index}`}
-            className="flex items-center gap-3 shrink-0 whitespace-nowrap"
-          >
-            <img
-              src={item.img}
-              alt=""
-              className="w-16 h-16 object-cover rounded-full"
-            />
-
-            <span className="font-dm font-normal text-[18px] leading-[29px] text-[#111]">
-              {item.name}
-            </span>
+          <div className=" w-[554px] pl-4 relative border-l-2 border-[#217EB9] " >
+           <p className=" font-dm text-[18px] leading-[29px] text-white " > Explore our portfolio of innovative digital solutions crafted to deliver measurable results and lasting business impact. </p>
           </div>
-        ))}
+        </div>
+       {/* PROJECT GRID */}
+        <div className=" grid grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start " >
+        {/* LEFT TABS */}
+          <div className=" p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 " >
+            { [ "All Projects", "E-commerce Platform", "Patient Care App", "Learning Platform", "Real Estate App", "Operations Hub", "UI/UX & Graphics" ].map((item,index)=>( 
+              <button key={item} className={` w-full px-5 py-2 text-left rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all ${ index===0 ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]" } `} >
+                {item}
+              </button>
+            ))
+          }
+        </div>
+        {/* MAIN PROJECT CARD */}
+        <article className=" overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px] " >
+        {/* IMAGE */}
+        <div className="relative overflow-hidden bg-black">
+          <img src={projectImg1} alt="project" className=" w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105 " />
+            <a href="#" className=" absolute right-[40px] bottom-[40px] w-[118px] h-[118px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all " > View </a>
+            </div>
+          {/* CONTENT */}
+            <div className=" flex justify-between gap-6 p-[32px_30px_24px] " >
+              <div className=" max-w-[320px] flex flex-col gap-2 " >
+                <h2 className=" font-instrument font-semibold text-[32px] leading-[45px] text-white " > Pinnacle Retail </h2>
+                <p className=" font-dm text-[18px] leading-[29px] text-white/80 " > Discover our innovative digital solutions for measurable results and lasting business impact. </p>
+            </div>
+            <div className=" flex flex-wrap justify-end items-center gap-4 " >
+            { [ "UI/UX Design", "Content Creations", "Branding" ].map(tag=>( <span key={tag} className=" px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px] " > {tag} </span> )) }
+            </div>
+          </div>      
+          </article>
+        {/* RIGHT SIDEBAR */}
+        <div className=" flex flex-col gap-4 " >
+          { [ { title:"Pinnacle Retail", sub:"Agency Website", img:projectImg1 }, { title:"FitTrack", sub:"SaaS Dashboard", img:projectImg2 }, { title:"Glow Skincare", sub:"Shopify Store", img:projectImg3 }, { title:"Nexora App", sub:"Mobile Application", img:projectImg4 } ].map(item=>(
+                <button key={item.title} className=" grid grid-cols-[151px_1fr] gap-4 items-center p-3 rounded-lg bg-white/[0.08] border border-white/10 hover:border-[#217EB9] transition-all text-left " >
+                <img src={item.img} className=" w-[151px] h-[117px] object-cover rounded " />
+                <span className=" flex flex-col gap-2 " >
+                  <h3 className=" font-instrument font-semibold text-[24px] leading-[29px] text-white " > {item.title} </h3>
+                <span className=" font-dm text-[16px] text-white " > {item.sub} </span>
+                </span>
+              </button>
+            ))
+          }
+          <a href="#" className=" w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] " > View All Projects </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
-{/**** ai_tech-section end here ************/}
+      {/******** Building AI-Powered section end here ************/}
+      {/******** latest ai start here ************/}
+      <section className="relative py-[120px]">
+        {" "}
+        <div className="max-w-[1720px] mx-auto px-5">
+          {" "}
+          <div className=" flex flex-col gap-[52px] ">
+            {/* Heading */}
+            <div className="">
+              <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111] ">
+                {" "}
+                AI Solutions for Every Industry{" "}
+              </h2>
+            </div>
+            {/* Boxes */}
+            <div className=" flex flex-wrap gap-10 ">
+              {aiSolutions.map((item, index) => (
+                <div
+                  key={index}
+                  className=" w-full sm:w-[calc(50%_-_20px)] lg:w-[calc(20%_-_32px)] flex flex-col items-center px-[63.4px] pt-6 pb-4 gap-4 bg-[rgba(33,126,185,0.04)] rounded-xl "
+                >
+                  <img
+                    src={item.img}
+                    alt="ai-icon"
+                    className=" w-[64px] h-[64px] object-cover "
+                  />
+                  <p className=" font-instrument font-medium text-[24px] leading-[34px] text-center text-[#111111] ">
+                    {" "}
+                    {item.title}{" "}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      {/******** latest ai  End here ************/}
 
-      
+      {/******** our_goal-section start here  ************/}
+      <section
+        className=" relative bg-cover bg-center bg-no-repeat py-[120px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:backdrop-blur-[12px] before:bg-[rgba(17,17,17,0.4)] "
+        style={{ backgroundImage: `url(${goalBg})` }}
+      >
+        <div className="max-w-[1720px] mx-auto px-5 relative">
+          <div className=" relative flex flex-col gap-[52px] ">
+            {/* TOP CONTENT */}
+            <div className=" flex flex-wrap items-center gap-[60px] lg:gap-[282px] ">
+              <div className=" w-full lg:w-[calc(100%_-_1022px)] ">
+                <h2 className=" font-instrument font-bold text-[52px] leading-[62px] capitalize text-white ">
+                  {" "}
+                  Your Goal is Our Interest. AI is Our Advantage.{" "}
+                </h2>
+              </div>
+              <div className=" w-full lg:w-[740px] flex flex-col gap-5 ">
+                <p className=" font-dm font-normal text-[18px] leading-[29px] text-white pl-[14px] border-l-2 border-[#217EB9] ">
+                  {" "}
+                  We embed AI into the way we work — not as a buzzword, but as a
+                  real accelerator for faster timelines, sharper insights, and
+                  better outcomes for your business.{" "}
+                </p>
+              </div>
+            </div>
+            {/* BOXES */}{" "}
+            <div className=" flex flex-wrap gap-10 ">
+              {" "}
+              {goals.map((item, index) => (
+                <div
+                  key={index}
+                  className=" w-full sm:w-[calc(50%_-_20px)] lg:w-[calc(25%_-_30px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 "
+                >
+                  <div className="inline-flex">
+                    {" "}
+                    <img
+                      src={item.icon}
+                      alt="icon"
+                      className=" w-[72px] h-[72px] "
+                    />{" "}
+                  </div>
+                  <div className=" flex flex-col gap-2 ">
+                    <h4 className=" font-instrument font-semibold text-[24px] leading-[34px] text-white ">
+                      {" "}
+                      {item.title}{" "}
+                    </h4>
+                    <p className=" font-dm font-normal text-[18px] leading-[27px] text-white opacity-70 ">
+                      {" "}
+                      {item.text}{" "}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/******** Our_goal-section end here ************/}
+
+      {/**** ai_tech-section start here ************/}
+      <section
+        className="relative bg-cover bg-no-repeat pb-[60px] "
+        style={{ backgroundImage: `url(${ellipseBg})` }}
+      >
+        <div className="max-w-[1480px] mx-auto relative pt-[365px] pb-[304px] px-5">
+          <img
+            src={logoAll}
+            alt=""
+            className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+          />
+          <div className="relative z-[2] max-w-[637px] mx-auto flex flex-col items-center gap-3">
+            <h2 className="text-center font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111]">
+              {" "}
+              AI-Powered Technologies We Use{" "}
+            </h2>
+            <p className="text-center font-dm font-normal text-[18px] leading-[29px] text-[#111]/70">
+              {" "}
+              We use top frameworks, cloud platforms, and AI tools to create
+              scalable, high-performance digital products for your
+              business.{" "}
+            </p>
+          </div>
+        </div>
+
+        {/* Logo marquee */}
+        <div className="logo-marquee relative overflow-hidden ">
+          {/* Left fade */}
+          <div
+            className="absolute left-0 top-0 w-[419px] max-w-[25%] h-full bg-no-repeat bg-cover bg-left z-[10] pointer-events-none"
+            style={{ backgroundImage: `url(${leftFade})` }}
+          />
+          {/* Right fade */}
+          <div
+            className="absolute right-0 top-0 w-[419px] max-w-[25%] h-full bg-no-repeat bg-cover bg-right z-[10] pointer-events-none"
+            style={{ backgroundImage: `url(${rightFade})` }}
+          />
+          <div className="logo-marquee-track">
+            {/* First logo group */}
+            <div className="logo-marquee-group">
+              {logos.map((item, index) => (
+                <div
+                  key={`first-${item.name}-${index}`}
+                  className="flex items-center gap-3 shrink-0 whitespace-nowrap"
+                >
+                  <img
+                    src={item.img}
+                    alt={item.name}
+                    className="w-16 h-16 object-cover rounded-full"
+                  />
+                  <span className="font-dm font-normal text-[18px] leading-[29px] text-[#111]">
+                    {item.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+            {/* Duplicate group for infinite scrolling */}
+            <div className="logo-marquee-group" aria-hidden="true">
+              {logos.map((item, index) => (
+                <div
+                  key={`second-${item.name}-${index}`}
+                  className="flex items-center gap-3 shrink-0 whitespace-nowrap"
+                >
+                  <img
+                    src={item.img}
+                    alt=""
+                    className="w-16 h-16 object-cover rounded-full"
+                  />
+                  <span className="font-dm font-normal text-[18px] leading-[29px] text-[#111]">
+                    {item.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      {/**** ai_tech-section end here ************/}
 
       {/**** Businesses Grow start here *************/}
       <section className="py-[120px]">
@@ -468,6 +545,7 @@ const Home = () => {
                     xmlns="http://www.w3.org/2000/svg"
                     aria-hidden="true"
                   >
+                    {" "}
                     <rect
                       x="4"
                       y="5"
@@ -476,13 +554,13 @@ const Home = () => {
                       rx="3"
                       stroke="currentColor"
                       strokeWidth="2"
-                    />
+                    />{" "}
                     <path
                       d="M4 11H28M10 8H10.01M14 8H14.01"
                       stroke="currentColor"
                       strokeWidth="2"
                       strokeLinecap="round"
-                    />
+                    />{" "}
                   </svg>
 
                   <p>Websites</p>
