@@ -42,10 +42,8 @@ import projectImg1 from "../assets/images/img-1.png";
 import projectImg2 from "../assets/images/img-2.png";
 import projectImg3 from "../assets/images/img-3.png";
 import projectImg4 from "../assets/images/img-4.png";
-
-
-
-
+import ellipseBs from "../assets/images/Ellipse_sec-1.png";
+import stepLine from "../assets/images/step_line-img.png";
 
 const aiSolutions = [
   { img: aiImg1, title: "Healthcare" },
@@ -182,68 +180,263 @@ const Home = () => {
   return (
     <div>
       <Header />
+
+      {/*************  Innovative AI start here   ************/}
+      <section
+        className=" overflow-hidden relative py-[120px] bg-cover bg-no-repeat bg-center bg-[url('/images/Ellipse_sec-1.png')] "
+        style={{ backgroundImage: `url(${ellipseBs})` }}
+      >
+        <div className=" max-w-[1720px] mx-auto px-5 ">
+          <div className=" flex flex-col gap-[44px] ">
+            {/* TOP TITLE */}
+            <div className=" max-w-[656px] mx-auto w-full ">
+              <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] text-[#111111] ">
+                {" "}
+                How We Build Innovative AI Solutions{" "}
+              </h2>
+            </div>
+            {/* STEPS */}
+            <div
+              className=" relative flex flex-wrap gap-[91px] before:content-[''] before:absolute before:top-[22.5px] before:right-full before:w-screen before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:z-[1] after:content-[''] after:absolute after:top-[22.5px] after:left-full after:w-screen after:h-[1px] after:bg-[url('/images/step_line-img.png')] after:z-[1] "
+              style={{ "--line-bg": `url(${stepLine})` } as React.CSSProperties}
+            >
+              {/* STEP 1 */}
+              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:bg-no-repeat ">
+                <div className=" inline-flex relative z-[2] ">
+                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-center capitalize text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                    {" "}
+                    Step-01{" "}
+                  </span>
+                </div>
+                <div className=" flex flex-col items-center gap-2 ">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                    {" "}
+                    Discover & Define{" "}
+                  </h6>
+                  <p className=" font-dm font-normal text-[18px] leading-[27px] text-center text-[#111111] ">
+                    {" "}
+                    We deep-dive into your goals, audience, and competitive
+                    landscape, and market trends. AI analysis surfaces hidden
+                    opportunities others miss.{" "}
+                  </p>
+                </div>
+              </div>
+              {/* STEP 2 */}
+              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:bg-no-repeat ">
+                <div className="inline-flex relative z-[2]">
+                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-center text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                    {" "}
+                    Step-02{" "}
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-2">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                    {" "}
+                    Strategy & Design{" "}
+                  </h6>
+                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] ">
+                    {" "}
+                    Our team crafts the architecture, UX wireframes, and content
+                    strategy — with AI-assisted prototyping to validate before
+                    full build.{" "}
+                  </p>
+                </div>
+              </div>
+              {/* STEP 3 */}
+              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:bg-no-repeat ">
+                <div className="inline-flex relative z-[2]">
+                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                    {" "}
+                    Step-03{" "}
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-2">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                    {" "}
+                    Build & Integrate{" "}
+                  </h6>
+                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] ">
+                    {" "}
+                    We ship in focused sprints with demos at every milestone.
+                    AI-powered workflows ensure nothing slips—quality stays
+                    high, deadlines stay real.{" "}
+                  </p>
+                </div>
+              </div>
+              {/* STEP 4 */}
+              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 ">
+                <div className="inline-flex relative z-[2]">
+                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                    {" "}
+                    Step-04{" "}
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-2">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                    {" "}
+                    Launch & Scale{" "}
+                  </h6>
+                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] ">
+                    {" "}
+                    Go live with confidence. Post-launch, we monitor, optimise,
+                    and iterate using real data to keep your digital presence
+                    growing.{" "}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/*************  Innovative AI end here   ************/}
       {/******** Building AI-Powered section start from here ************/}
-     <section className="relative py-[120px] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${portfolioBg})` }} >
-      {/* Overlay */}
-     <div className="absolute inset-0 bg-black/40 backdrop-blur-[12px]" />
+      <section
+        className="relative py-[120px] bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${portfolioBg})` }}
+      >
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-[12px]" />
         <div className="relative max-w-[1720px] mx-auto px-5">
           <div className="flex flex-col gap-[52px]">
-          {/* TOP SECTION */}
-          <div className="flex items-center gap-[30px]">
-            <div className="w-[calc(100%_-_584px)]">
-          <h2 className=" max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white " > Building AI-Powered Solutions That Drive Innovation </h2>
+            {/* TOP SECTION */}
+            <div className="flex items-center gap-[30px]">
+              <div className="w-[calc(100%_-_584px)]">
+                <h2 className=" max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white ">
+                  {" "}
+                  Building AI-Powered Solutions That Drive Innovation{" "}
+                </h2>
+              </div>
+              <div className=" w-[554px] pl-4 relative border-l-2 border-[#217EB9] ">
+                <p className=" font-dm text-[18px] leading-[29px] text-white ">
+                  {" "}
+                  Explore our portfolio of innovative digital solutions crafted
+                  to deliver measurable results and lasting business
+                  impact.{" "}
+                </p>
+              </div>
+            </div>
+            {/* PROJECT GRID */}
+            <div className=" grid grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start ">
+              {/* LEFT TABS */}
+              <div className=" p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 ">
+                {[
+                  "All Projects",
+                  "E-commerce Platform",
+                  "Patient Care App",
+                  "Learning Platform",
+                  "Real Estate App",
+                  "Operations Hub",
+                  "UI/UX & Graphics",
+                ].map((item, index) => (
+                  <button
+                    key={item}
+                    className={` w-full px-5 py-2 text-left rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all ${index === 0 ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]"} `}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+              {/* MAIN PROJECT CARD */}
+              <article className=" overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px] ">
+                {/* IMAGE */}
+                <div className="relative overflow-hidden bg-black">
+                  <img
+                    src={projectImg1}
+                    alt="project"
+                    className=" w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105 "
+                  />
+                  <a
+                    href="#"
+                    className=" absolute right-[40px] bottom-[40px] w-[118px] h-[118px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all "
+                  >
+                    {" "}
+                    View{" "}
+                  </a>
+                </div>
+                {/* CONTENT */}
+                <div className=" flex justify-between gap-6 p-[32px_30px_24px] ">
+                  <div className=" max-w-[320px] flex flex-col gap-2 ">
+                    <h2 className=" font-instrument font-semibold text-[32px] leading-[45px] text-white ">
+                      {" "}
+                      Pinnacle Retail{" "}
+                    </h2>
+                    <p className=" font-dm text-[18px] leading-[29px] text-white/80 ">
+                      {" "}
+                      Discover our innovative digital solutions for measurable
+                      results and lasting business impact.{" "}
+                    </p>
+                  </div>
+                  <div className=" flex flex-wrap justify-end items-center gap-4 ">
+                    {["UI/UX Design", "Content Creations", "Branding"].map(
+                      (tag) => (
+                        <span
+                          key={tag}
+                          className=" px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px] "
+                        >
+                          {" "}
+                          {tag}{" "}
+                        </span>
+                      ),
+                    )}
+                  </div>
+                </div>
+              </article>
+              {/* RIGHT SIDEBAR */}
+              <div className=" flex flex-col gap-4 ">
+                {[
+                  {
+                    title: "Pinnacle Retail",
+                    sub: "Agency Website",
+                    img: projectImg1,
+                  },
+                  {
+                    title: "FitTrack",
+                    sub: "SaaS Dashboard",
+                    img: projectImg2,
+                  },
+                  {
+                    title: "Glow Skincare",
+                    sub: "Shopify Store",
+                    img: projectImg3,
+                  },
+                  {
+                    title: "Nexora App",
+                    sub: "Mobile Application",
+                    img: projectImg4,
+                  },
+                ].map((item) => (
+                  <button
+                    key={item.title}
+                    className=" grid grid-cols-[151px_1fr] gap-4 items-center p-3 rounded-lg bg-white/[0.08] border border-white/10 hover:border-[#217EB9] transition-all text-left "
+                  >
+                    <img
+                      src={item.img}
+                      className=" w-[151px] h-[117px] object-cover rounded "
+                    />
+                    <span className=" flex flex-col gap-2 ">
+                      <h3 className=" font-instrument font-semibold text-[24px] leading-[29px] text-white ">
+                        {" "}
+                        {item.title}{" "}
+                      </h3>
+                      <span className=" font-dm text-[16px] text-white ">
+                        {" "}
+                        {item.sub}{" "}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+                <a
+                  href="#"
+                  className=" w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] "
+                >
+                  {" "}
+                  View All Projects{" "}
+                </a>
+              </div>
+            </div>
           </div>
-          <div className=" w-[554px] pl-4 relative border-l-2 border-[#217EB9] " >
-           <p className=" font-dm text-[18px] leading-[29px] text-white " > Explore our portfolio of innovative digital solutions crafted to deliver measurable results and lasting business impact. </p>
-          </div>
         </div>
-       {/* PROJECT GRID */}
-        <div className=" grid grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start " >
-        {/* LEFT TABS */}
-          <div className=" p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 " >
-            { [ "All Projects", "E-commerce Platform", "Patient Care App", "Learning Platform", "Real Estate App", "Operations Hub", "UI/UX & Graphics" ].map((item,index)=>( 
-              <button key={item} className={` w-full px-5 py-2 text-left rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all ${ index===0 ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]" } `} >
-                {item}
-              </button>
-            ))
-          }
-        </div>
-        {/* MAIN PROJECT CARD */}
-        <article className=" overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px] " >
-        {/* IMAGE */}
-        <div className="relative overflow-hidden bg-black">
-          <img src={projectImg1} alt="project" className=" w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105 " />
-            <a href="#" className=" absolute right-[40px] bottom-[40px] w-[118px] h-[118px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all " > View </a>
-            </div>
-          {/* CONTENT */}
-            <div className=" flex justify-between gap-6 p-[32px_30px_24px] " >
-              <div className=" max-w-[320px] flex flex-col gap-2 " >
-                <h2 className=" font-instrument font-semibold text-[32px] leading-[45px] text-white " > Pinnacle Retail </h2>
-                <p className=" font-dm text-[18px] leading-[29px] text-white/80 " > Discover our innovative digital solutions for measurable results and lasting business impact. </p>
-            </div>
-            <div className=" flex flex-wrap justify-end items-center gap-4 " >
-            { [ "UI/UX Design", "Content Creations", "Branding" ].map(tag=>( <span key={tag} className=" px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px] " > {tag} </span> )) }
-            </div>
-          </div>      
-          </article>
-        {/* RIGHT SIDEBAR */}
-        <div className=" flex flex-col gap-4 " >
-          { [ { title:"Pinnacle Retail", sub:"Agency Website", img:projectImg1 }, { title:"FitTrack", sub:"SaaS Dashboard", img:projectImg2 }, { title:"Glow Skincare", sub:"Shopify Store", img:projectImg3 }, { title:"Nexora App", sub:"Mobile Application", img:projectImg4 } ].map(item=>(
-                <button key={item.title} className=" grid grid-cols-[151px_1fr] gap-4 items-center p-3 rounded-lg bg-white/[0.08] border border-white/10 hover:border-[#217EB9] transition-all text-left " >
-                <img src={item.img} className=" w-[151px] h-[117px] object-cover rounded " />
-                <span className=" flex flex-col gap-2 " >
-                  <h3 className=" font-instrument font-semibold text-[24px] leading-[29px] text-white " > {item.title} </h3>
-                <span className=" font-dm text-[16px] text-white " > {item.sub} </span>
-                </span>
-              </button>
-            ))
-          }
-          <a href="#" className=" w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] " > View All Projects </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
       {/******** Building AI-Powered section end here ************/}
       {/******** latest ai start here ************/}
       <section className="relative py-[120px]">
