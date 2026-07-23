@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import latestNewsImg1 from "../assets/images/lat_ew-1.png";
