@@ -981,7 +981,7 @@ const Home = () => {
 
                 {/* CONTENT */}
                 <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px]">
-                  <div className="max-w-[390px] flex flex-col gap-2">
+                  <div className="max-w-[320px] flex flex-col gap-2">
                     <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white">
                       {activeProject.title}
                     </h2>
