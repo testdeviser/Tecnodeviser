@@ -45,55 +45,138 @@ import projectImg3 from "../assets/images/img-3.png";
 import projectImg4 from "../assets/images/img-4.png";
 import ellipseBs from "../assets/images/Ellipse_sec-1.png";
 import stepLine from "../assets/images/step_line-img.png";
+import servicesBg from "../assets/images/Services.png";
+import image1 from "../assets/images/image-1.png";
+import image2 from "../assets/images/image-2.png";
+import image3 from "../assets/images/image-3.png";
+import image4 from "../assets/images/image-4.png";
+import image5 from "../assets/images/image-5.png";
+import image6 from "../assets/images/image-6.png";
+import image7 from "../assets/images/image-7.png";
+import image8 from "../assets/images/image-8.png";
+import arrow from "../assets/images/arrow.svg";
+import imgMask1 from "../assets/images/Img.png";
+import imgMask2 from "../assets/images/Img-2.png";
+import imgMask3 from "../assets/images/Img-3.png";
+import imgMask4 from "../assets/images/Img-4.png";
+import imgMask5 from "../assets/images/Img-5.png";
+import imgMask6 from "../assets/images/Img-6.png";
+import imgMask7 from "../assets/images/Img-7.png";
+import imgMask8 from "../assets/images/Img-8.png";
+import robImg from "../assets/images/rob-img-new.png";
+import quoteImg from "../assets/images/q-img.svg";
+import groupImg from "../assets/images/group.png";
+import partnerLogo1 from "../assets/images/Logo-1.svg";
+import partnerLogo2 from "../assets/images/Logo-2.svg";
+import partnerLogo3 from "../assets/images/Logo-3.svg";
+import partnerLogo4 from "../assets/images/Logo-4.svg";
+import partnerLogo5 from "../assets/images/Logo-5.svg";
+import partnerLogo6 from "../assets/images/Logo-6.svg";
+import robotImg from "../assets/images/rob.png";
+import userImg from "../assets/images/user.png";
+import futureBg from "../assets/images/Future Powered.png";
 
-const aiSolutions = [
-  { img: aiImg1, title: "Healthcare" },
-  { img: aiImg2, title: "Education" },
-  { img: aiImg3, title: "Real Estate" },
-  { img: aiImg4, title: "Fintech" },
-  { img: aiImg5, title: "Travel" },
-  { img: aiImg6, title: "Retail" },
-  { img: aiImg7, title: "Manufacturing" },
-  { img: aiImg8, title: "Logistics" },
-  { img: aiImg9, title: "Automotive" },
-  { img: aiImg10, title: "Hospitality" },
-];
-
-const logos = [
-  { img: logo1, name: "JavaScript" },
-  { img: logo2, name: "PHP" },
-  { img: logo3, name: "Zapier" },
-  { img: logo4, name: "Webflow" },
-  { img: logo5, name: "Photoshop" },
-  { img: logo6, name: "MongoDB" },
-  { img: logo7, name: "Bootstrap" },
-  { img: logo8, name: "Tailwind CSS" },
-  { img: logo9, name: "Wix" },
-];
-
-const goals = [
-  {
-    icon: goalIcon1,
-    title: "Smarter Design Decisions",
-    text: "We use AI heatmaps and behavioural data to validate UX choices before a single line of code is written, reducing costly rework. This ensures every design decision is backed by real user insight from day one.",
-  },
-  {
-    icon: goalIcon2,
-    title: "Continuous Optimisation",
-    text: "Machine learning models monitor your campaigns and digital properties around the clock, flagging opportunities and risks before you do. This ensures smarter decisions and continuous growth.",
-  },
-  {
-    icon: goalIcon3,
-    title: "Rapid Campaign Starts",
-    text: "AI-assisted content creation, scheduling automation, and audience targeting reduce time-to-live on campaigns from weeks to days. This means faster iteration cycles and more responsive marketing that adapts.",
-  },
-  {
-    icon: goalIcon4,
-    title: "Performance Insights",
-    text: "AI dashboards show what's effective across social, search, and web, enabling data-driven actions. Real-time reporting surfaces trends and anomalies instantly, so your team can pivot with confidence.",
-  },
-];
 const Home = () => {
+  const logoupdate = [
+    partnerLogo1,
+    partnerLogo2,
+    partnerLogo3,
+    partnerLogo4,
+    partnerLogo5,
+    partnerLogo6,
+  ];
+
+  const services = [
+    {
+      img: image1,
+      title: "Future-Ready Website Design & Development",
+      mask: imgMask1,
+    },
+    {
+      img: image2,
+      title: "UI/UX & Graphics",
+      mask: imgMask2,
+    },
+    {
+      img: image3,
+      title: "SEO & Digital Growth",
+      mask: imgMask3,
+    },
+    {
+      img: image4,
+      title: "AI Social Media Marketing",
+      mask: imgMask4,
+    },
+    {
+      img: image5,
+      title: "Pay-Per-Click (PPC) Advertising",
+      mask: imgMask5,
+    },
+    {
+      img: image6,
+      title: "Web Hosting & Maintenance",
+      mask: imgMask6,
+    },
+    {
+      img: image7,
+      title: "Social Media Management",
+      mask: imgMask7,
+    },
+    {
+      img: image8,
+      title: "Data Analysis & Business Consulting",
+      mask: imgMask8,
+    },
+  ];
+
+  const aiSolutions = [
+    { img: aiImg1, title: "Healthcare" },
+    { img: aiImg2, title: "Education" },
+    { img: aiImg3, title: "Real Estate" },
+    { img: aiImg4, title: "Fintech" },
+    { img: aiImg5, title: "Travel" },
+    { img: aiImg6, title: "Retail" },
+    { img: aiImg7, title: "Manufacturing" },
+    { img: aiImg8, title: "Logistics" },
+    { img: aiImg9, title: "Automotive" },
+    { img: aiImg10, title: "Hospitality" },
+  ];
+
+  const logos = [
+    { img: logo1, name: "JavaScript" },
+    { img: logo2, name: "PHP" },
+    { img: logo3, name: "Zapier" },
+    { img: logo4, name: "Webflow" },
+    { img: logo5, name: "Photoshop" },
+    { img: logo6, name: "MongoDB" },
+    { img: logo7, name: "Bootstrap" },
+    { img: logo8, name: "Tailwind CSS" },
+    { img: logo9, name: "Wix" },
+  ];
+
+  const goals = [
+    {
+      icon: goalIcon1,
+      title: "Smarter Design Decisions",
+      text: "We use AI heatmaps and behavioural data to validate UX choices before a single line of code is written, reducing costly rework. This ensures every design decision is backed by real user insight from day one.",
+    },
+    {
+      icon: goalIcon2,
+      title: "Continuous Optimisation",
+      text: "Machine learning models monitor your campaigns and digital properties around the clock, flagging opportunities and risks before you do. This ensures smarter decisions and continuous growth.",
+    },
+    {
+      icon: goalIcon3,
+      title: "Rapid Campaign Starts",
+      text: "AI-assisted content creation, scheduling automation, and audience targeting reduce time-to-live on campaigns from weeks to days. This means faster iteration cycles and more responsive marketing that adapts.",
+    },
+    {
+      icon: goalIcon4,
+      title: "Performance Insights",
+      text: "AI dashboards show what's effective across social, search, and web, enabling data-driven actions. Real-time reporting surfaces trends and anomalies instantly, so your team can pivot with confidence.",
+    },
+  ];
+
   const latestNews = [
     {
       image: latestNewsImg1,
@@ -179,126 +262,429 @@ const Home = () => {
   );
 
   const projectCategories = [
-  { label: "All Projects", value: "all" },
-  { label: "E-commerce Platform", value: "ecommerce" },
-  { label: "Patient Care App", value: "patient-care" },
-  { label: "Learning Platform", value: "learning" },
-  { label: "Real Estate App", value: "real-estate" },
-  { label: "Operations Hub", value: "operations" },
-  { label: "UI/UX & Graphics", value: "uiux" },
-];
+    { label: "All Projects", value: "all" },
+    { label: "E-commerce Platform", value: "ecommerce" },
+    { label: "Patient Care App", value: "patient-care" },
+    { label: "Learning Platform", value: "learning" },
+    { label: "Real Estate App", value: "real-estate" },
+    { label: "Operations Hub", value: "operations" },
+    { label: "UI/UX & Graphics", value: "uiux" },
+  ];
 
-const projects = [
-  {
-    id: "pinnacle-retail",
-    title: "Pinnacle Retail",
-    sub: "E-commerce Platform",
-    category: "ecommerce",
-    img: projectImg1,
-    description:
-      "Discover our innovative digital solutions for measurable results and lasting business impact.",
-    tags: ["UI/UX Design", "Content Creations", "Branding"],
-    link: "#",
-  },
-  {
-    id: "care-connect",
-    title: "CareConnect",
-    sub: "Patient Care App",
-    category: "patient-care",
-    img: projectImg2,
-    description:
-      "A modern patient care application designed to improve communication, appointments and healthcare management.",
-    tags: ["Mobile App", "Healthcare", "UI/UX Design"],
-    link: "#",
-  },
-  {
-    id: "learn-sphere",
-    title: "LearnSphere",
-    sub: "Learning Platform",
-    category: "learning",
-    img: projectImg3,
-    description:
-      "An interactive learning platform that delivers courses, progress tracking and engaging educational experiences.",
-    tags: ["Development", "Education", "Dashboard"],
-    link: "#",
-  },
-  {
-    id: "estate-flow",
-    title: "EstateFlow",
-    sub: "Real Estate App",
-    category: "real-estate",
-    img: projectImg4,
-    description:
-      "A real estate solution that helps customers discover properties and connect with trusted property professionals.",
-    tags: ["Real Estate", "Mobile App", "Branding"],
-    link: "#",
-  },
-  {
-    id: "operations-hub",
-    title: "Operations Hub",
-    sub: "Business Dashboard",
-    category: "operations",
-    img: projectImg2,
-    description:
-      "A centralized operations dashboard built to simplify workflows, reporting and everyday business management.",
-    tags: ["Dashboard", "Automation", "Development"],
-    link: "#",
-  },
-  {
-    id: "brand-nova",
-    title: "BrandNova",
-    sub: "UI/UX & Graphics",
-    category: "uiux",
-    img: projectImg3,
-    description:
-      "A complete UI/UX and visual branding project designed to create a consistent and memorable digital identity.",
-    tags: ["UI/UX Design", "Graphics", "Branding"],
-    link: "#",
-  },
-];
+  const projects = [
+    {
+      id: "pinnacle-retail",
+      title: "Pinnacle Retail",
+      sub: "E-commerce Platform",
+      category: "ecommerce",
+      img: projectImg1,
+      description:
+        "Discover our innovative digital solutions for measurable results and lasting business impact.",
+      tags: ["UI/UX Design", "Content Creations", "Branding"],
+      link: "#",
+    },
+    {
+      id: "care-connect",
+      title: "CareConnect",
+      sub: "Patient Care App",
+      category: "patient-care",
+      img: projectImg2,
+      description:
+        "A modern patient care application designed to improve communication, appointments and healthcare management.",
+      tags: ["Mobile App", "Healthcare", "UI/UX Design"],
+      link: "#",
+    },
+    {
+      id: "learn-sphere",
+      title: "LearnSphere",
+      sub: "Learning Platform",
+      category: "learning",
+      img: projectImg3,
+      description:
+        "An interactive learning platform that delivers courses, progress tracking and engaging educational experiences.",
+      tags: ["Development", "Education", "Dashboard"],
+      link: "#",
+    },
+    {
+      id: "estate-flow",
+      title: "EstateFlow",
+      sub: "Real Estate App",
+      category: "real-estate",
+      img: projectImg4,
+      description:
+        "A real estate solution that helps customers discover properties and connect with trusted property professionals.",
+      tags: ["Real Estate", "Mobile App", "Branding"],
+      link: "#",
+    },
+    {
+      id: "operations-hub",
+      title: "Operations Hub",
+      sub: "Business Dashboard",
+      category: "operations",
+      img: projectImg2,
+      description:
+        "A centralized operations dashboard built to simplify workflows, reporting and everyday business management.",
+      tags: ["Dashboard", "Automation", "Development"],
+      link: "#",
+    },
+    {
+      id: "brand-nova",
+      title: "BrandNova",
+      sub: "UI/UX & Graphics",
+      category: "uiux",
+      img: projectImg3,
+      description:
+        "A complete UI/UX and visual branding project designed to create a consistent and memorable digital identity.",
+      tags: ["UI/UX Design", "Graphics", "Branding"],
+      link: "#",
+    },
+  ];
 
-const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState("all");
 
-const [activeProjectId, setActiveProjectId] = useState(
-  projects[0].id,
-);
+  const [activeProjectId, setActiveProjectId] = useState(projects[0].id);
 
-const filteredProjects =
-  activeCategory === "all"
-    ? projects
-    : projects.filter(
-        (project) => project.category === activeCategory,
-      );
-
-const activeProject =
-  filteredProjects.find(
-    (project) => project.id === activeProjectId,
-  ) ||
-  filteredProjects[0] ||
-  projects[0];
-
-const handleCategoryChange = (category: string) => {
-  const nextProjects =
-    category === "all"
+  const filteredProjects =
+    activeCategory === "all"
       ? projects
-      : projects.filter(
-          (project) => project.category === category,
-        );
+      : projects.filter((project) => project.category === activeCategory);
 
-  setActiveCategory(category);
+  const activeProject =
+    filteredProjects.find((project) => project.id === activeProjectId) ||
+    filteredProjects[0] ||
+    projects[0];
 
-  if (nextProjects.length > 0) {
-    setActiveProjectId(nextProjects[0].id);
-  }
-};
+  const handleCategoryChange = (category: string) => {
+    const nextProjects =
+      category === "all"
+        ? projects
+        : projects.filter((project) => project.category === category);
 
-const handleProjectChange = (projectId: string) => {
-  setActiveProjectId(projectId);
-};
+    setActiveCategory(category);
+
+    if (nextProjects.length > 0) {
+      setActiveProjectId(nextProjects[0].id);
+    }
+  };
+
+  const handleProjectChange = (projectId: string) => {
+    setActiveProjectId(projectId);
+  };
 
   return (
     <div>
       <Header />
+      {/************* Banner  Section start from here  ************/}
+      <section className=" relative pt-[52px] pb-[100px] overflow-hidden ">
+        {/* Glow Background */}
+        <div className=" absolute top-[-130px] left-1/2 -translate-x-1/2 w-full h-[980px] bg-[#217EB9]/10 blur-[150px] z-0 " />
+        {/* Robot Image */}
+        <div className=" w-[620px] h-[600px] absolute left-1/2 bottom-0 -translate-x-1/2 p-[24px_24px_0_24px] bg-[#217EB9]/10 rounded-t-full z-0 ">
+          <img
+            src={robotImg}
+            alt="robot"
+            className=" w-full h-full object-cover "
+          />
+        </div>
+        <div className=" max-w-[1720px] mx-auto px-5 ">
+          <div className=" flex flex-col gap-[33px] relative z-10 ">
+            {/* TOP SECTION */}{" "}
+            <div className=" flex items-center gap-[30px] flex-wrap ">
+              {/* LEFT */}{" "}
+              <div className=" w-[calc(100%-652px)] ">
+                <h1 className=" max-w-[815px] font-instrument font-bold text-[72px] leading-[120%] text-[#111111] ">
+                  {" "}
+                  Building the Future with AI-Powered Digital Solutions{" "}
+                </h1>
+              </div>
+              {/* RIGHT */}
+              <div className=" w-[622px] py-[51px] pl-[44px] relative ">
+                {/* Future Powered Background */}
+                <div
+                  className=" absolute top-1/2 left-0 w-full h-full -translate-y-1/2 bg-contain bg-no-repeat bg-center z-0 "
+                  style={{ backgroundImage: `url(${futureBg})` }}
+                ></div>
+                <div className=" relative z-10 flex flex-col gap-[12px] bg-white/50 p-4 rounded-lg backdrop-blur-[8px] ">
+                  <span className=" font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] ">
+                    {" "}
+                    08+{" "}
+                  </span>
+                  <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] ">
+                    {" "}
+                    Years Of Experience{" "}
+                  </h6>
+                  <p className=" font-dm text-[16px] leading-[160%] text-[#111]/80 max-w-[406px] ">
+                    {" "}
+                    Trusted by businesses worldwide to deliver innovative,
+                    scalable solutions that drive lasting value.{" "}
+                  </p>
+                </div>
+              </div>
+            </div>
+            {/* BOTTOM SECTION */}
+            <div className=" flex items-end justify-between gap-[30px] flex-wrap ">
+              {/* LEFT */}
+              <div className=" flex flex-col gap-[42px] ">
+                {/* Satisfaction */}
+                <div className=" p-[32px] bg-[#217EB9]/5 flex items-center gap-[20px] justify-between rounded-xl ">
+                  <div className=" w-[195px] ">
+                    <img src={userImg} alt="user" className=" w-full h-full " />
+                  </div>
+                  <div className=" flex flex-col gap-[4px] items-end ">
+                    <span className=" font-instrument font-medium text-[44px] leading-[110%] text-right text-[#217EB9] ">
+                      98%
+                    </span>
+                    <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] ">
+                      {" "}
+                      Client Satisfaction{" "}
+                    </h6>
+                  </div>
+                </div>
+                {/* Projects */}
+                <div className=" p-[36px] rounded-lg bg-white/50 flex flex-col gap-[12px] ">
+                  <span className=" font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] ">
+                    {" "}
+                    200+{" "}
+                  </span>
+                  <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] ">
+                    {" "}
+                    Projects Delivered{" "}
+                  </h6>
+                  <p className=" font-dm text-[16px] leading-[160%] text-[#111]/80 max-w-[430px] ">
+                    {" "}
+                    Delivering innovative digital solutions that drive growth,
+                    efficiency, and measurable results.{" "}
+                  </p>
+                </div>
+              </div>
+              {/* RIGHT */}
+              <div className=" w-[410px] flex flex-col gap-[36px] items-end ">
+                <p className=" font-dm text-[20px] leading-[160%] text-right text-[#111]/80 ">
+                  {" "}
+                  TechnoDeviser builds AI-enhanced websites, mobile apps,
+                  enterprise portals, and social media strategies turning your
+                  goals into measurable digital growth.{" "}
+                </p>
+                <a
+                  href="#"
+                  className=" px-6 py-3 rounded-full bg-[#217EB9] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] "
+                >
+                  {" "}
+                  Start Your Project{" "}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/************* Banner  Section end here  ************/}
+
+      {/*************  MRQ Logo Section start from here  ************/}
+      <section className=" bg-white relative py-[64px] overflow-hidden ">
+        <div className=" flex flex-nowrap w-fit gap-[48px] ">
+          {/* First Slider */}{" "}
+          <div className=" flex gap-[40px] animate-marquee ">
+            {logoupdate.map((logo, index) => (
+              <div
+                key={`logo-first-${index}`}
+                className=" w-[254px] h-[108px] flex-shrink-0 transition-all duration-300 "
+              >
+                <img
+                  src={logo}
+                  alt="logo"
+                  className=" w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0 "
+                />
+              </div>
+            ))}
+          </div>
+          {/* Second Duplicate Slider */}
+          <div className=" flex gap-[40px] animate-marquee ">
+            {logoupdate.map((logo, index) => (
+              <div
+                key={`logo-second-${index}`}
+                className=" w-[254px] h-[108px] flex-shrink-0 transition-all duration-300 "
+              >
+                <img
+                  src={logo}
+                  alt="logo"
+                  className=" w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0 "
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/*************  MRQ Logo Section end here  ************/}
+
+      {/*************  Partnering section start from here ************/}
+      <section className=" relative py-[120px] overflow-hidden ">
+        {/* Left Blur */}{" "}
+        <div className=" absolute w-[1179px] h-[1179px] top-[-287px] left-[-650px] bg-[#0080BE] opacity-10 blur-[300px] " />
+        {/* Right Blur */}
+        <div className=" absolute w-[998px] h-[998px] bottom-[-499px] right-[-499px] bg-[#0080BE] opacity-10 blur-[300px] " />
+        <div className=" max-w-[1720px] mx-auto px-5 ">
+          <div className=" relative flex flex-wrap gap-[50px] items-center ">
+            {/* LEFT SECTION */}
+            <div className=" w-[calc(50%_-_25px)] pl-[260px] relative ">
+              {/* Floating Quote */}
+              <div className=" absolute left-0 top-[92px] max-w-[530px] ">
+                <div className=" w-[260px] h-[248px] ">
+                  <img src={robImg} alt="img" className=" w-full h-full " />
+                </div>
+                <div className=" bg-[#0080BE]/80 backdrop-blur-lg rounded-2xl p-6 flex flex-col gap-4 ">
+                  <img
+                    src={quoteImg}
+                    alt="quote"
+                    className=" w-[44px] h-[44px] "
+                  />
+                  <p className=" font-dm italic text-[18px] leading-[29px] text-white/80 ">
+                    {" "}
+                    "TechnoDeviser enhanced our digital presence. Social media
+                    grew by 300% in six months, and lead quality improved with
+                    AI campaigns."{" "}
+                  </p>
+                  <div className=" flex flex-col gap-1 ">
+                    <span className=" font-dm font-semibold text-[18px] leading-[23px] text-white ">
+                      {" "}
+                      Ahmed Al-Farsi{" "}
+                    </span>
+                    <p className=" font-dm font-light text-[16px] leading-[25px] text-white ">
+                      {" "}
+                      Operations Manager, Al Farsi Logistics{" "}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              {/* Main Image */}
+              <div>
+                {" "}
+                <img src={groupImg} alt="group" className=" rounded-2xl " />
+              </div>
+            </div>
+            {/* RIGHT SECTION */}
+            <div className=" w-[calc(50%_-_25px)] ">
+              <h2 className=" font-instrument font-bold text-[52px] leading-[62px] text-[#111] ">
+                {" "}
+                Partnering in Your Success, Every Step of the Way.{" "}
+              </h2>
+              <div className=" my-5 mb-[30px] ">
+                <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 ">
+                  {" "}
+                  <strong>
+                    {" "}
+                    Founded in 2016, TechnoDeviser is an AI-powered digital
+                    agency with a simple belief:{" "}
+                  </strong>{" "}
+                  your success is our success. We combine deep technical
+                  expertise with genuine business understanding — always working
+                  as a partner, never just a vendor.{" "}
+                </p>
+                {/* Counter Box */}
+                <div className=" flex items-center gap-4 my-6 p-4 max-w-[493px] rounded-tl-lg rounded-bl-lg border-l border-[#217EB9] bg-gradient-to-r from-[#0080BE]/10 to-transparent ">
+                  <div>
+                    <span className=" font-instrument font-bold text-[42px] leading-[50px] text-[#111] ">
+                      {" "}
+                      50+{" "}
+                    </span>
+                  </div>
+                  <h6 className=" font-dm font-normal text-[20px] leading-[30px] text-[#111] ">
+                    {" "}
+                    specialists in design, development, marketing & AI{" "}
+                  </h6>
+                  h6
+                </div>
+                <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 ">
+                  {" "}
+                  For over 8 years, we've helped businesses in various sectors
+                  build digital products that people love. Our team works in
+                  integrated squads, ensuring every project has the right expert
+                  at the right stage.{" "}
+                </p>
+              </div>
+              <a
+                href="#"
+                className=" inline-flex px-8 py-4 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] "
+              >
+                {" "}
+                More About Us{" "}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/*************  Partnering section end here ************/}
+
+      {/*************  AI-Driven section start from here  ************/}
+      <section
+        className=" relative py-[120px] bg-cover bg-center bg-no-repeat "
+        style={{ backgroundImage: `url(${servicesBg})` }}
+      >
+        <div className=" absolute inset-0 bg-black/40 " />
+        <div className=" relative max-w-[1720px] mx-auto px-5 ">
+          <div className=" flex flex-col gap-[52px] ">
+            {/* TOP */}
+            <div className=" flex items-center gap-[30px] ">
+              <div className=" w-[calc(100%_-_584px)] ">
+                <h2 className=" max-w-[734px] font-instrument font-bold text-[52px] leading-[62px] text-white ">
+                  {" "}
+                  AI-Driven Services Built Around Your Business{" "}
+                </h2>
+              </div>
+              <div className=" w-[554px] pl-4 border-l-2 border-[#217EB9] ">
+                <p className=" font-dm text-[18px] leading-[29px] text-white ">
+                  {" "}
+                  Every service we offer is enhanced with AI-powered tools — so
+                  you get faster delivery, smarter campaigns, and outcomes that
+                  scale with your growth.{" "}
+                </p>
+              </div>
+            </div>
+            {/* BOXES */}
+            <div className=" flex flex-wrap gap-x-[40px] items-center ">
+              {services.map((item, index) => (
+                <a
+                  key={index}
+                  href="#"
+                  className=" relative w-[calc(25%_-_30px)] rounded-xl overflow-hidden group "
+                  style={{
+                    WebkitMaskImage: `url(${item.mask})`,
+                    maskImage: `url(${item.mask})`,
+                    WebkitMaskRepeat: "no-repeat",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskSize: "100% 100%",
+                    maskSize: "100% 100%",
+                  }}
+                >
+                  <img
+                    src={item.img}
+                    className=" w-full aspect-[390/485] object-cover transition-all duration-500 group-hover:scale-110 "
+                  />
+                  {/* Overlay */}
+                  <div className=" absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-[#111] transition-all duration-500 group-hover:bg-gradient-to-b group-hover:from-transparent group-hover:via-[#0080be]/70 group-hover:to-[#111] " />
+                  <div className=" absolute bottom-[44px] left-1/2 -translate-x-1/2 w-[calc(100%_-_48px)] z-10 flex flex-col gap-5 ">
+                    <div className=" w-[52px] h-[52px] rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center border border-transparent transition-all duration-300 group-hover:bg-[#217EB9] group-hover:border-white ">
+                      <img src={arrow} className="w-5 h-5" />
+                    </div>
+                    <div className=" flex flex-col gap-1 ">
+                      <h3 className=" font-instrument font-semibold text-[28px] leading-[36px] text-white ">
+                        {" "}
+                        {item.title}{" "}
+                      </h3>
+                      <p className=" font-dm text-[18px] leading-[29px] text-white opacity-0 hidden transition-all duration-300 group-hover:block group-hover:opacity-100 ">
+                        {" "}
+                        We simplify journeys into intuitive experiences using AI
+                        and usability testing for effortless interfaces.{" "}
+                      </p>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      {/************* AI-Driven section End here  ************/}
 
       {/*************  Innovative AI start here   ************/}
       <section
@@ -409,53 +795,46 @@ const handleProjectChange = (projectId: string) => {
       </section>
       {/*************  Innovative AI end here   ************/}
       {/******** Building AI-Powered section start from here ************/}
+      <section
+        className="relative py-[120px] bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${portfolioBg})`,
+        }}
+      >
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-[12px]" />
 
-<section
-  className="relative py-[120px] bg-cover bg-center bg-no-repeat"
-  style={{
-    backgroundImage: `url(${portfolioBg})`,
-  }}
->
-  {/* Overlay */}
-  <div className="absolute inset-0 bg-black/40 backdrop-blur-[12px]" />
+        <div className="relative max-w-[1720px] mx-auto px-5">
+          <div className="flex flex-col gap-[52px]">
+            {/* TOP SECTION */}
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-[30px]">
+              <div className="w-full lg:w-[calc(100%-584px)]">
+                <h2 className="max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white">
+                  Building AI-Powered Solutions That Drive Innovation
+                </h2>
+              </div>
 
-  <div className="relative max-w-[1720px] mx-auto px-5">
-    <div className="flex flex-col gap-[52px]">
+              <div className="w-full lg:w-[554px] pl-4 relative border-l-2 border-[#217EB9]">
+                <p className="font-dm text-[18px] leading-[29px] text-white">
+                  Explore our portfolio of innovative digital solutions crafted
+                  to deliver measurable results and lasting business impact.
+                </p>
+              </div>
+            </div>
 
-      {/* TOP SECTION */}
-      <div className="flex flex-wrap lg:flex-nowrap items-center gap-[30px]">
-        <div className="w-full lg:w-[calc(100%-584px)]">
-          <h2 className="max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white">
-            Building AI-Powered Solutions That Drive Innovation
-          </h2>
-        </div>
+            {/* PROJECT GRID */}
+            <div className="grid grid-cols-1 xl:grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start">
+              {/* LEFT CATEGORY TABS */}
+              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6">
+                {projectCategories.map((category) => {
+                  const isActive = activeCategory === category.value;
 
-        <div className="w-full lg:w-[554px] pl-4 relative border-l-2 border-[#217EB9]">
-          <p className="font-dm text-[18px] leading-[29px] text-white">
-            Explore our portfolio of innovative digital solutions
-            crafted to deliver measurable results and lasting business
-            impact.
-          </p>
-        </div>
-      </div>
-
-      {/* PROJECT GRID */}
-      <div className="grid grid-cols-1 xl:grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start">
-
-        {/* LEFT CATEGORY TABS */}
-        <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6">
-          {projectCategories.map((category) => {
-            const isActive =
-              activeCategory === category.value;
-
-            return (
-              <button
-                type="button"
-                key={category.value}
-                onClick={() =>
-                  handleCategoryChange(category.value)
-                }
-                className={`
+                  return (
+                    <button
+                      type="button"
+                      key={category.value}
+                      onClick={() => handleCategoryChange(category.value)}
+                      className={`
                   w-full
                   px-5
                   py-2
@@ -474,73 +853,70 @@ const handleProjectChange = (projectId: string) => {
                       : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]"
                   }
                 `}
+                    >
+                      {category.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* MAIN PROJECT CARD */}
+              <article
+                key={activeProject.id}
+                className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px]"
               >
-                {category.label}
-              </button>
-            );
-          })}
-        </div>
+                {/* IMAGE */}
+                <div className="relative overflow-hidden bg-black">
+                  <img
+                    src={activeProject.img}
+                    alt={activeProject.title}
+                    className="w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105"
+                  />
 
-        {/* MAIN PROJECT CARD */}
-        <article
-          key={activeProject.id}
-          className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px]"
-        >
-          {/* IMAGE */}
-          <div className="relative overflow-hidden bg-black">
-            <img
-              src={activeProject.img}
-              alt={activeProject.title}
-              className="w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105"
-            />
+                  <a
+                    href={activeProject.link}
+                    className="absolute right-[40px] bottom-[40px] w-[118px] h-[118px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300"
+                  >
+                    View
+                  </a>
+                </div>
 
-            <a
-              href={activeProject.link}
-              className="absolute right-[40px] bottom-[40px] w-[118px] h-[118px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300"
-            >
-              View
-            </a>
-          </div>
+                {/* CONTENT */}
+                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px]">
+                  <div className="max-w-[390px] flex flex-col gap-2">
+                    <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white">
+                      {activeProject.title}
+                    </h2>
 
-          {/* CONTENT */}
-          <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px]">
-            <div className="max-w-[390px] flex flex-col gap-2">
-              <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white">
-                {activeProject.title}
-              </h2>
+                    <p className="font-dm text-[18px] leading-[29px] text-white/80">
+                      {activeProject.description}
+                    </p>
+                  </div>
 
-              <p className="font-dm text-[18px] leading-[29px] text-white/80">
-                {activeProject.description}
-              </p>
-            </div>
+                  <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4">
+                    {activeProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
 
-            <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4">
-              {activeProject.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </article>
+              {/* RIGHT PROJECT TABS */}
+              <div className="flex flex-col gap-4">
+                {filteredProjects.slice(0, 4).map((project) => {
+                  const isActive = activeProject.id === project.id;
 
-        {/* RIGHT PROJECT TABS */}
-        <div className="flex flex-col gap-4">
-          {filteredProjects.slice(0, 4).map((project) => {
-            const isActive =
-              activeProject.id === project.id;
-
-            return (
-              <button
-                type="button"
-                key={project.id}
-                onClick={() =>
-                  handleProjectChange(project.id)
-                }
-                className={`
+                  return (
+                    <button
+                      type="button"
+                      key={project.id}
+                      onClick={() => handleProjectChange(project.id)}
+                      className={`
                   grid
                   grid-cols-[151px_1fr]
                   gap-4
@@ -558,45 +934,45 @@ const handleProjectChange = (projectId: string) => {
                       : "border-white/10 hover:border-[#217EB9]"
                   }
                 `}
-              >
-                <img
-                  src={project.img}
-                  alt={project.title}
-                  className="w-[151px] h-[117px] object-cover rounded"
-                />
+                    >
+                      <img
+                        src={project.img}
+                        alt={project.title}
+                        className="w-[151px] h-[117px] object-cover rounded"
+                      />
 
-                <span className="flex flex-col gap-2">
-                  <span className="font-instrument font-semibold text-[24px] leading-[29px] text-white">
-                    {project.title}
-                  </span>
+                      <span className="flex flex-col gap-2">
+                        <span className="font-instrument font-semibold text-[24px] leading-[29px] text-white">
+                          {project.title}
+                        </span>
 
-                  <span className="font-dm text-[16px] text-white">
-                    {project.sub}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
+                        <span className="font-dm text-[16px] text-white">
+                          {project.sub}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
 
-          {filteredProjects.length === 0 && (
-            <p className="text-white font-dm">
-              No projects found in this category.
-            </p>
-          )}
+                {filteredProjects.length === 0 && (
+                  <p className="text-white font-dm">
+                    No projects found in this category.
+                  </p>
+                )}
 
-          <a
-            href="#"
-            className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px]"
-          >
-            View All Projects
-          </a>
+                <a
+                  href="#"
+                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px]"
+                >
+                  View All Projects
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
 
-{/******** Building AI-Powered section end here ************/}
+      {/******** Building AI-Powered section end here ************/}
       {/******** latest ai start here ************/}
       <section className="relative py-[120px]">
         {" "}
@@ -810,7 +1186,7 @@ const handleProjectChange = (projectId: string) => {
 
                   <a
                     href="#"
-                    className="font-instrument font-medium text-[20px] leading-[30px] text-[#217EB9] px-8 py-3 bg-white rounded-full w-fit"
+                    className="font-instrument font-medium text-[20px] leading-[30px] text-[#217EB9] px-8 py-3 bg-white rounded-full w-fit "
                   >
                     View All
                   </a>
@@ -947,7 +1323,7 @@ const handleProjectChange = (projectId: string) => {
 
                   <button
                     type="submit"
-                    className="w-fit px-8 py-3 rounded-full text-white font-medium bg-gradient-to-r from-[#3578F1] to-[#00BFD0]"
+                    className="w-fit px-8 py-3 rounded-full text-white font-medium bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] "
                   >
                     Submit
                   </button>
@@ -1018,7 +1394,7 @@ const handleProjectChange = (projectId: string) => {
             <div className="flex justify-center w-full">
               <a
                 href="#"
-                className="font-instrument font-medium text-[20px] leading-[30px] text-white text-center px-8 py-3 rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0]"
+                className="font-instrument font-medium text-[20px] leading-[30px] text-white text-center px-8 py-3 rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] "
               >
                 View All News
               </a>
