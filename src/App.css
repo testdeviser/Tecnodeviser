@@ -1,0 +1,122 @@
+.logo-marquee {
+  width: 100%;
+}
+ 
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: logoMarqueeLeft 28s linear infinite;
+}
+ 
+.logo-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+  padding-right: 72px;
+  flex-shrink: 0;
+}
+ 
+@keyframes logoMarqueeLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+ 
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+ 
+/* Pause marquee when hovering */
+.logo-marquee:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+
+
+
+        .review-slider-column {
+          position: relative;
+          height: 100%;
+          min-width: 0;
+          overflow: hidden;
+        }
+
+        .review-slider-track {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          will-change: transform;
+        }
+
+        /* First column: top to bottom */
+        .review-slider-down {
+          animation: reviewSliderDown 24s linear infinite;
+        }
+
+        /* Second column: bottom to top */
+        .review-slider-up {
+          animation: reviewSliderUp 24s linear infinite;
+        }
+
+        @keyframes reviewSliderUp {
+          from {
+            transform: translate3d(0, 0, 0);
+          }
+
+          to {
+            transform: translate3d(0, -50%, 0);
+          }
+        }
+
+        @keyframes reviewSliderDown {
+          from {
+            transform: translate3d(0, -50%, 0);
+          }
+
+          to {
+            transform: translate3d(0, 0, 0);
+          }
+        }
+          
+            @keyframes scroll-left {
+
+        0% {
+            transform: translate3d(0,0,0);
+        }
+
+        100% {
+            transform: translate3d(-50%,0,0);
+        }
+
+    }
+        .review-slider-column:hover .review-slider-track {
+          animation-play-state: paused;
+        }
+          
+
+        @media (prefers-reduced-motion: reduce) {
+          .review-slider-track {
+            animation: none;
+          }
+        }
+          
+ 
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .logo-marquee-group {
+    gap: 35px;
+    padding-right: 35px;
+  }
+ 
+  .logo-marquee-track {
+    animation-duration: 20s;
+  }
+}
+ 
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    animation: none;
+  }
+}

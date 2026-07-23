@@ -127,7 +127,58 @@ const Home = () => {
       <style>{`
 
         
-
+        .logo-marquee {
+  width: 100%;
+}
+ 
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: logoMarqueeLeft 28s linear infinite;
+}
+ 
+.logo-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+  padding-right: 72px;
+  flex-shrink: 0;
+}
+ 
+@keyframes logoMarqueeLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+ 
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+ 
+/* Pause marquee when hovering */
+.logo-marquee:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+ 
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .logo-marquee-group {
+    gap: 35px;
+    padding-right: 35px;
+  }
+ 
+  .logo-marquee-track {
+    animation-duration: 20s;
+  }
+}
+ 
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    animation: none;
+  }
+}
 
 
         .review-slider-column {
