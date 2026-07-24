@@ -629,7 +629,7 @@ const Home = () => {
                 <div className=" w-[260px] h-[248px] max-xl:w-[150px] max-xl:h-full max-md:hidden">
                   <img src={robImg} alt="img" className=" w-full h-full " />
                 </div>
-                <div className=" bg-[#0080BE]/80 backdrop-blur-lg rounded-2xl p-6 flex flex-col gap-4 max-lg:p-[20px]  ">
+                <div className=" bg-[#0080BE]/80 backdrop-blur-lg rounded-2xl p-6 flex flex-col gap-4 max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] ">
                   <img
                     src={quoteImg}
                     alt="quote"
@@ -661,7 +661,7 @@ const Home = () => {
             </div>
             {/* RIGHT SECTION */}
             <div className=" w-[calc(50%_-_25px)] max-xl:w-[calc(50%_-_15px)] max-md:w-full">
-              <h2 className=" font-instrument font-bold text-[52px] leading-[62px] text-[#111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-lg:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
+              <h2 className=" font-instrument font-bold text-[52px] leading-[62px] text-[#111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                 {" "}
                 Partnering in Your Success, Every Step of the Way.{" "}
               </h2>
@@ -714,22 +714,22 @@ const Home = () => {
 
       {/*************  AI-Driven section start from here  ************/}
       <section
-        className=" relative py-[120px] bg-cover bg-center bg-no-repeat "
+        className=" relative py-[120px] bg-cover bg-center bg-no-repeat  block_section-main max-xl:py-[100px] max-lg:py-[90px]  max-md:py-[70px] max-md:py-[70px] max-sm:py-[50px] max-sm::py-[50px]"
         style={{ backgroundImage: `url(${servicesBg})` }}
       >
         <div className=" absolute inset-0 bg-black/40 " />
-        <div className=" relative max-w-[1720px] mx-auto px-5 ">
-          <div className=" flex flex-col gap-[52px] ">
+        <div className=" relative max-w-[1720px] mx-auto px-5  max-sm:[px-15px]">
+          <div className=" flex flex-col gap-[52px] max-xl:gap-[30px]">
             {/* TOP */}
-            <div className=" flex items-center gap-[30px] ">
-              <div className=" w-[calc(100%_-_584px)] ">
-                <h2 className=" max-w-[734px] font-instrument font-bold text-[52px] leading-[62px] text-white ">
+            <div className=" flex items-center gap-[30px] max-sm:gap-[15px] flex-wrap">
+              <div className=" w-[calc(100%_-_584px)] max-lg:w-[calc(50%_-_15px)] max-sm:w-full ">
+                <h2 className=" max-w-[734px] font-instrument font-bold text-[52px] leading-[62px] text-white  max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                   {" "}
                   AI-Driven Services Built Around Your Business{" "}
                 </h2>
               </div>
-              <div className=" w-[554px] pl-4 border-l-2 border-[#217EB9] ">
-                <p className=" font-dm text-[18px] leading-[29px] text-white ">
+              <div className=" w-[554px] pl-4 border-l-2 border-[#217EB9] max-lg:w-[calc(50%_-_15px)] max-sm:w-full ">
+                <p className=" font-dm text-[18px] leading-[29px] text-white  max-sm:text-[16px] max-sm:leading-[24px]">
                   {" "}
                   Every service we offer is enhanced with AI-powered tools — so
                   you get faster delivery, smarter campaigns, and outcomes that
@@ -738,37 +738,30 @@ const Home = () => {
               </div>
             </div>
             {/* BOXES */}
-            <div className=" flex flex-wrap gap-x-[40px] items-center ">
+            <div className=" flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] max-lg:gap-x-[20px] max-sm:gap-[15px]">
               {services.map((item, index) => (
                 <a
                   key={index}
                   href="#"
-                  className=" relative w-[calc(25%_-_30px)] rounded-xl overflow-hidden group "
-                  style={{
-                    WebkitMaskImage: `url(${item.mask})`,
-                    maskImage: `url(${item.mask})`,
-                    WebkitMaskRepeat: "no-repeat",
-                    maskRepeat: "no-repeat",
-                    WebkitMaskSize: "100% 100%",
-                    maskSize: "100% 100%",
-                  }}
+                  className=" relative w-[calc(25%_-_30px)] rounded-xl overflow-hidden group max-xl:w-[calc(25%_-_22.5px)] max-lg:w-[calc(33.33%_-_13.33px)] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full max-sm:rounded-[10px]"
+                  style={{ WebkitMaskImage: window.innerWidth <= 767 ? "none" : `url(${item.mask})`, maskImage: window.innerWidth <= 767 ? "none" : `url(${item.mask})`, WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "100% 100%", maskSize: "100% 100%", }}
                 >
                   <img
                     src={item.img}
                     className=" w-full aspect-[390/485] object-cover transition-all duration-500 group-hover:scale-110 "
                   />
                   {/* Overlay */}
-                  <div className=" absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-[#111] transition-all duration-500 group-hover:bg-gradient-to-b group-hover:from-transparent group-hover:via-[#0080be]/70 group-hover:to-[#111] " />
-                  <div className=" absolute bottom-[44px] left-1/2 -translate-x-1/2 w-[calc(100%_-_48px)] z-10 flex flex-col gap-5 ">
-                    <div className=" w-[52px] h-[52px] rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center border border-transparent transition-all duration-300 group-hover:bg-[#217EB9] group-hover:border-white ">
-                      <img src={arrow} className="w-5 h-5" />
+                  <div className=" absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-[#111] transition-all duration-500 group-hover:bg-gradient-to-b group-hover:from-transparent group-hover:via-[#0080be]/70 group-hover:to-[#111]" />
+                  <div className=" absolute bottom-[44px] left-1/2 -translate-x-1/2 w-[calc(100%_-_48px)] z-10 flex flex-col gap-5  max-xl:gap-[20px]  max-lg:w-[calc(100%_-_48px)] max-sm:gap-[15px] max-sm:w-[calc(100%_-_30px)]">
+                    <div className=" w-[52px] h-[52px] rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center border border-transparent transition-all duration-300 group-hover:bg-[#217EB9] group-hover:border-white max-xl:w-[40px] max-xl:h-[40px] max-sm:w-[30px] max-sm:h-[30px]">
+                      <img src={arrow} className="w-5 h-5 max-xl:w-4 max-xl:w-4 max-sm:w-3 max-sm:w-3"/>
                     </div>
                     <div className=" flex flex-col gap-1 ">
-                      <h3 className=" font-instrument font-semibold text-[28px] leading-[36px] text-white ">
+                      <h3 className=" font-instrument font-semibold text-[28px] leading-[36px] text-white  max-xl:text-[22px] max-xl:leading-[30px] max-lg:text-[18px] max-lg:leading-[26px]">
                         {" "}
                         {item.title}{" "}
                       </h3>
-                      <p className=" font-dm text-[18px] leading-[29px] text-white opacity-0 hidden transition-all duration-300 group-hover:block group-hover:opacity-100 ">
+                      <p className=" font-dm text-[18px] leading-[29px] text-white opacity-0 hidden transition-all duration-300 group-hover:block group-hover:opacity-100  max-sm:text-[16px] max-sm:leading-[24px]">
                         {" "}
                         We simplify journeys into intuitive experiences using AI
                         and usability testing for effortless interfaces.{" "}
@@ -1071,31 +1064,31 @@ const Home = () => {
 
       {/******** Building AI-Powered section end here ************/}
       {/******** latest ai start here ************/}
-      <section className="relative py-[120px]">
+      <section className="relative py-[120px] block_section-main max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
         {" "}
-        <div className="max-w-[1720px] mx-auto px-5">
+        <div className="max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
           {" "}
-          <div className=" flex flex-col gap-[52px] ">
+          <div className=" flex flex-col gap-[52px] max-xl:gap-[30px] ">
             {/* Heading */}
             <div className="">
-              <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111] ">
+              <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111]  max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[32px] ">
                 {" "}
                 AI Solutions for Every Industry{" "}
               </h2>
             </div>
             {/* Boxes */}
-            <div className=" flex flex-wrap gap-10 ">
+            <div className=" flex flex-wrap gap-10 max-xl:gap-[30px] max-lg:gap-[20px] justify-center max-sm:gap-[15px]">
               {aiSolutions.map((item, index) => (
                 <div
                   key={index}
-                  className=" w-full sm:w-[calc(50%_-_20px)] lg:w-[calc(20%_-_32px)] flex flex-col items-center px-[63.4px] pt-6 pb-4 gap-4 bg-[rgba(33,126,185,0.04)] rounded-xl "
+                  className=" w-[calc(20%_-_32px)] flex flex-col items-center px-[63.4px] pt-6 pb-4 gap-4 bg-[rgba(33,126,185,0.04)] rounded-xl max-xl:w-[calc(20%_-_24px)] max-xl:p-[30px] max-lg:p-[20px] max-lg:w-[calc(20%_-_16px)] max-lg:gap-[15px] max-md:w-[calc(33.33%_-_13.33px)] max-sm:w-[calc(50%_-_7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px]"
                 >
                   <img
                     src={item.img}
                     alt="ai-icon"
-                    className=" w-[64px] h-[64px] object-cover "
+                    className=" w-[64px] h-[64px] object-cover max-lg:w-[40px] max-lg:h-[40px] max-sm:w-[35px] max-sm:h-[35px]"
                   />
-                  <p className=" font-instrument font-medium text-[24px] leading-[34px] text-center text-[#111111] ">
+                  <p className=" font-instrument font-medium text-[24px] leading-[34px] text-center text-[#111111] max-xl:text-[20px] max-xl:leading-[28px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
                     {" "}
                     {item.title}{" "}
                   </p>
