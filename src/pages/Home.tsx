@@ -458,30 +458,30 @@ const Home = () => {
     <div>
       <Header />
       {/************* Banner  Section start from here  ************/}
-      <section className=" relative pt-[52px] pb-[100px] overflow-hidden ">
+      <section className=" relative pt-[52px] pb-[100px] overflow-hidden  max-xl:pb-[90px] max-lg:pb-[70px] max-sm:pb-[50px]  max-sm:pt-[50px] ">
         {/* Glow Background */}
         <div className=" absolute top-[-130px] left-1/2 -translate-x-1/2 w-full h-[980px] bg-[#217EB9]/10 blur-[150px] z-0 " />
         {/* Robot Image */}
-        <div className=" w-[620px] h-[600px] absolute left-1/2 bottom-0 -translate-x-1/2 p-[24px_24px_0_24px] bg-[#217EB9]/10 rounded-t-full z-0 ">
+        <div className=" w-[620px] h-[600px] max-xxl:w-[550px] max-xxl:h-[530px] max-xl:w-[500px] max-xl:h-[480px] absolute left-1/2 bottom-0 -translate-x-1/2 p-[24px_24px_0_24px] bg-[#217EB9]/10 rounded-t-full z-0 max-xl:opacity-20 max-md:w-[450px] max-md:h-[430px]">
           <img
             src={robotImg}
             alt="robot"
             className=" w-full h-full object-cover "
           />
         </div>
-        <div className=" max-w-[1720px] mx-auto px-5 ">
-          <div className=" flex flex-col gap-[33px] relative z-10 ">
+        <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px] ">
+          <div className=" flex flex-col gap-[33px] relative z-10 max-lg:gap-[30px] max-md:gap-[20px] max-sm:gap-[15px]">
             {/* TOP SECTION */}{" "}
-            <div className=" flex items-center gap-[30px] flex-wrap ">
+            <div className=" flex items-center gap-[30px] flex-wrap max-sm:gap-[15px]" >
               {/* LEFT */}{" "}
-              <div className=" w-[calc(100%-652px)] ">
-                <h1 className=" max-w-[815px] font-instrument font-bold text-[72px] leading-[120%] text-[#111111] ">
+              <div className=" w-[calc(100%-652px)] max-lg:w-[calc(50%-15px)] max-sm:w-full">
+                <h1 className=" max-w-[815px] font-instrument font-bold text-[72px] leading-[120%] text-[#111111] max-xxl:text-[60px] max-xl:text-[48px] max-lg:text-[40px] max-md:text-[36px] max-sm:text-[32px] ">
                   {" "}
                   Building the Future with AI-Powered Digital Solutions{" "}
                 </h1>
               </div>
               {/* RIGHT */}
-              <div className=" w-[622px] py-[51px] pl-[44px] relative ">
+              <div className=" w-[622px] py-[51px] pl-[44px] relative max-lg:w-[calc(50%-15px)] max-lg:py-[30px] max-lg:pl-[30px] max-md:pl-[20px] max-sm:w-full max-sm:p-0">
                 {/* Future Powered Background */}
                 <div
                   className=" absolute top-1/2 left-0 w-full h-full -translate-y-1/2 bg-contain bg-no-repeat bg-center z-0 "
@@ -493,9 +493,9 @@ const Home = () => {
                     padStart={2}
                     suffix="+"
                     duration={2000}
-                    className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9]"
+                    className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]"
                   />
-                  <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] ">
+                  <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] max-lg:text-[20px] max-md:text-[18px] max-sm:text-[16px]">
                     {" "}
                     Years Of Experience{" "}
                   </h6>
@@ -508,40 +508,40 @@ const Home = () => {
               </div>
             </div>
             {/* BOTTOM SECTION */}
-            <div className=" flex items-end justify-between gap-[30px] flex-wrap ">
+            <div className=" flex items-end justify-between gap-[30px] flex-wrap max-md:gap-[20px] max-sm:gap-[15px]">
               {/* LEFT */}
-              <div className=" flex flex-col gap-[42px] ">
+              <div className=" flex flex-col gap-[42px] max-xl:gap-[30px] max-md:w-[calc(50%_-_10px)] max-md:gap-[20px] max-sm:w-full max-sm:gap-[15px]">
                 {/* Satisfaction */}
-                <div className=" p-[32px] bg-[#217EB9]/5 flex items-center gap-[20px] justify-between rounded-xl ">
-                  <div className=" w-[195px] ">
+                <div className="flex-wrap p-[32px] bg-[#217EB9]/5 flex items-center gap-[20px] justify-between rounded-xl max-lg:p-[20px] max-lg:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
+                  <div className=" w-[195px] max-md:w-[140px]">
                     <img src={userImg} alt="user" className=" w-full h-full " />
                   </div>
-                  <div className=" flex flex-col gap-[4px] items-end ">
+                  <div className=" flex flex-col gap-[4px] items-end max-md:w-[calc(100%_-_155px)] ">
                     <Counter
                       end={98}
                       suffix="%"
                       duration={2000}
-                      className="font-instrument font-medium text-[44px] leading-[110%] text-right text-[#217EB9]"
+                      className="font-instrument font-medium text-[44px] leading-[110%] text-right text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]"
                     />
-                    <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] ">
+                    <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] max-lg:text-[20px] max-md:text-[18px] max-sm:text-[16px]">
                       {" "}
                       Client Satisfaction{" "}
                     </h6>
                   </div>
                 </div>
                 {/* Projects */}
-                <div className=" p-[36px] rounded-lg bg-white/50 flex flex-col gap-[12px] ">
+                <div className=" p-[36px] rounded-lg bg-white/50 flex flex-col gap-[12px]  max-lg:p-[20px]  max-sm:rounded-[10px] max-sm:p-[15px] max-sm:gap-[10px]">
                   <Counter
   end={200}
   suffix="+"
   duration={2500}
-  className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9]"
+  className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]"
 />
-                  <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] ">
+                  <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] max-lg:text-[20px] max-md:text-[18px] max-sm:text-[16px] ">
                     {" "}
                     Projects Delivered{" "}
                   </h6>
-                  <p className=" font-dm text-[16px] leading-[160%] text-[#111]/80 max-w-[430px] ">
+                  <p className=" font-dm text-[16px] leading-[160%] text-[#111]/80 max-w-[430px]  max-sm:max-w-full">
                     {" "}
                     Delivering innovative digital solutions that drive growth,
                     efficiency, and measurable results.{" "}
@@ -549,8 +549,8 @@ const Home = () => {
                 </div>
               </div>
               {/* RIGHT */}
-              <div className=" w-[410px] flex flex-col gap-[36px] items-end ">
-                <p className=" font-dm text-[20px] leading-[160%] text-right text-[#111]/80 ">
+              <div className=" w-[410px] flex flex-col gap-[36px] items-end max-lg:gap[30px] max-md:w-[calc(50%_-_10px)] max-md:gap-[20px] max-sm:gap-[15px] max-sm:w-full max-sm:items-start">
+                <p className=" font-dm text-[20px] leading-[160%] text-right text-[#111]/80 max-lg:text-[18px] max-sm:text-[16px] max-sm:text-left">
                   {" "}
                   TechnoDeviser builds AI-enhanced websites, mobile apps,
                   enterprise portals, and social media strategies turning your
@@ -558,8 +558,7 @@ const Home = () => {
                 </p>
                 <a
                   href="#"
-                  className=" px-6 py-3 rounded-full bg-[#217EB9] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] "
-                >
+                  className=" px-6 py-3 rounded-full bg-[#217EB9] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]" >
                   {" "}
                   Start Your Project{" "}
                 </a>
@@ -571,16 +570,16 @@ const Home = () => {
       {/************* Banner  Section end here  ************/}
 
       {/************* MRQ Logo Section start from here ************/}
-<section className="logo-marquee-section relative bg-white py-[64px] overflow-hidden">
+<section className="logo-marquee-section relative bg-white py-[64px] overflow-hidden max-xxl:py-[40px] max-xl:py-[30px] max-md:py-[20px]">
 
   <div className="logo-marquee-track">
 
     {/* First logo group */}
-    <div className="logo-marquee-group">
+    <div className="logo-marquee-group max-xxl:gap-[30px]">
       {logoupdate.map((logo, index) => (
         <div
           key={`logo-first-${index}`}
-          className="w-[254px] h-[108px] flex-shrink-0"
+          className="w-[254px] h-[108px] flex-shrink-0 max-md:w-[180px] max-md:h-[80px]" 
         >
           <img
             src={logo}
@@ -593,13 +592,13 @@ const Home = () => {
 
     {/* Duplicate logo group for infinite scrolling */}
     <div
-      className="logo-marquee-group"
+      className="logo-marquee-group  max-xxl:gap-[30px]"
       aria-hidden="true"
     >
       {logoupdate.map((logo, index) => (
         <div
           key={`logo-second-${index}`}
-          className="w-[254px] h-[108px] flex-shrink-0"
+          className="w-[254px] h-[108px] flex-shrink-0 max-md:w-[180px] max-md:h-[80px]"
         >
           <img
             src={logo}
@@ -616,25 +615,25 @@ const Home = () => {
 {/************* MRQ Logo Section end here ************/}
 
       {/*************  Partnering section start from here ************/}
-      <section className=" relative py-[120px] overflow-hidden ">
+      <section className=" relative py-[120px] overflow-hidden  max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
         {/* Left Blur */}{" "}
         <div className=" absolute w-[1179px] h-[1179px] top-[-287px] left-[-650px] bg-[#0080BE] opacity-10 blur-[300px] " />
         {/* Right Blur */}
         <div className=" absolute w-[998px] h-[998px] bottom-[-499px] right-[-499px] bg-[#0080BE] opacity-10 blur-[300px] " />
-        <div className=" max-w-[1720px] mx-auto px-5 ">
-          <div className=" relative flex flex-wrap gap-[50px] items-center ">
+        <div className=" max-w-[1720px] mx-auto px-5 max-sm:px-[15px] ">
+          <div className=" relative flex flex-wrap gap-[50px] items-center max-xl:gap-[30px] max-md:gap-[30px] max-sm:gap-[20px]">
             {/* LEFT SECTION */}
-            <div className=" w-[calc(50%_-_25px)] pl-[260px] relative ">
+            <div className=" w-[calc(50%_-_25px)] pl-[260px] relative  max-xl:pl-[150px] max-xl:w-[calc(50%_-_15px)] max-md:w-full max-md:gap-[20px] max-md:flex max-md:flex-wrap max-md: flex-col max-md:pl-[0px] max-sm:gap-[15px]">
               {/* Floating Quote */}
-              <div className=" absolute left-0 top-[92px] max-w-[530px] ">
-                <div className=" w-[260px] h-[248px] ">
+              <div className=" absolute left-0 top-[92px] max-w-[530px] max-xl:max-w-[460px] max-md:relative max-md:top-[0px] max-md:max-w-full max-sm:rounded-[10px]">
+                <div className=" w-[260px] h-[248px] max-xl:w-[150px] max-xl:h-full max-md:hidden">
                   <img src={robImg} alt="img" className=" w-full h-full " />
                 </div>
-                <div className=" bg-[#0080BE]/80 backdrop-blur-lg rounded-2xl p-6 flex flex-col gap-4 ">
+                <div className=" bg-[#0080BE]/80 backdrop-blur-lg rounded-2xl p-6 flex flex-col gap-4 max-lg:p-[20px]  ">
                   <img
                     src={quoteImg}
                     alt="quote"
-                    className=" w-[44px] h-[44px] "
+                    className=" w-[44px] h-[44px] max-sm:rounded-[10px] "
                   />
                   <p className=" font-dm italic text-[18px] leading-[29px] text-white/80 ">
                     {" "}
@@ -657,17 +656,17 @@ const Home = () => {
               {/* Main Image */}
               <div>
                 {" "}
-                <img src={groupImg} alt="group" className=" rounded-2xl " />
+                <img src={groupImg} alt="group" className=" rounded-2xl  max-sm:rounded-[10px]" />
               </div>
             </div>
             {/* RIGHT SECTION */}
-            <div className=" w-[calc(50%_-_25px)] ">
-              <h2 className=" font-instrument font-bold text-[52px] leading-[62px] text-[#111] ">
+            <div className=" w-[calc(50%_-_25px)] max-xl:w-[calc(50%_-_15px)] max-md:w-full">
+              <h2 className=" font-instrument font-bold text-[52px] leading-[62px] text-[#111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-lg:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                 {" "}
                 Partnering in Your Success, Every Step of the Way.{" "}
               </h2>
-              <div className=" my-5 mb-[30px] ">
-                <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 ">
+              <div className=" my-5 mb-[30px] max-xl:mb-[20px] max-md:mb-[15px]">
+                <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80  max-sm:text-[16px] max-sm:leading-[24px]">
                   {" "}
                   <strong>
                     {" "}
@@ -679,20 +678,20 @@ const Home = () => {
                   as a partner, never just a vendor.{" "}
                 </p>
                 {/* Counter Box */}
-                <div className=" flex items-center gap-4 my-6 p-4 max-w-[493px] rounded-tl-lg rounded-bl-lg border-l border-[#217EB9] bg-gradient-to-r from-[#0080BE]/10 to-transparent ">
+                <div className=" flex items-center gap-4 my-6 p-4 max-w-[493px] rounded-tl-lg rounded-bl-lg border-l border-[#217EB9] bg-gradient-to-r from-[#0080BE]/10 to-transparent  max-lg:my-[20px] max-md:max-w-full max-md:my-[15px]">
                   <div>
-                    <span className=" font-instrument font-bold text-[42px] leading-[50px] text-[#111] ">
+                    <span className=" font-instrument font-bold text-[42px] leading-[50px] text-[#111] max-xl:text-[40px] max-xl:leading-[48px]  max-lg:text-[34px] max-lg:leading-[42px] max-md:text-[28px] max-md:leading-[34px]">
                       {" "}
                       50+{" "}
                     </span>
                   </div>
-                  <h6 className=" font-dm font-normal text-[20px] leading-[30px] text-[#111] ">
+                  <h6 className=" font-dm font-normal text-[20px] leading-[30px] text-[#111] max-lg:text-[18px] max-sm:text-[16px] max-sm:leading-[24px]">
                     {" "}
                     specialists in design, development, marketing & AI{" "}
                   </h6>
                   
                 </div>
-                <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 ">
+                <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-sm:text-[16px] max-sm:leading-[24px] ">
                   {" "}
                   For over 8 years, we've helped businesses in various sectors
                   build digital products that people love. Our team works in
@@ -702,7 +701,7 @@ const Home = () => {
               </div>
               <a
                 href="#"
-                className=" inline-flex px-8 py-4 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] "
+                className=" inline-flex px-8 py-4 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px]"
               >
                 {" "}
                 More About Us{" "}
