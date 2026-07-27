@@ -102,6 +102,6 @@ p,footer a{ font-family: var(--font-dm); }
   .review-slider-track { animation: none; }
   }
 
-/* 
+
 header, section, footer,section.overflow-hidden.relative.py-\[120px\].bg-cover.bg-no-repeat.bg-center.bg-\[url\(\'\/images\/Ellipse_sec-1\.png\'\)\] { display: none; }
-section.relative.pt-\[52px\].pb-\[100px\].overflow-hidden,section.logo-marquee-section.relative.bg-white.py-\[64px\].overflow-hidden,section.relative.py-\[120px\].overflow-hidden,.block_section-main { display: block; } */
+section.relative.pt-\[52px\].pb-\[100px\].overflow-hidden,section.logo-marquee-section.relative.bg-white.py-\[64px\].overflow-hidden,section.relative.py-\[120px\].overflow-hidden,.block_section-main { display: block !important; } 

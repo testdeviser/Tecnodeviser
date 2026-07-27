@@ -38,7 +38,7 @@ import aiImg7 from "../assets/images/ai_img-7.svg";
 import aiImg8 from "../assets/images/ai_img-8.svg";
 import aiImg9 from "../assets/images/ai_img-9.svg";
 import aiImg10 from "../assets/images/ai_img-10.svg";
-import portfolioBg from "../assets/images/Portfolio-Option.png";
+import PortfolioOption from "../assets/images/Portfolio-Option.png";
 import projectImg1 from "../assets/images/img-1.png";
 import projectImg2 from "../assets/images/img-2.png";
 import projectImg3 from "../assets/images/img-3.png";
@@ -531,12 +531,7 @@ const Home = () => {
                 </div>
                 {/* Projects */}
                 <div className=" p-[36px] rounded-lg bg-white/50 flex flex-col gap-[12px]  max-lg:p-[20px]  max-sm:rounded-[10px] max-sm:p-[15px] max-sm:gap-[10px]">
-                  <Counter
-  end={200}
-  suffix="+"
-  duration={2500}
-  className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]"
-/>
+                  <Counter end={200} suffix="+" duration={2500} className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]" />
                   <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] max-lg:text-[20px] max-md:text-[18px] max-sm:text-[16px] ">
                     {" "}
                     Projects Delivered{" "}
@@ -633,9 +628,9 @@ const Home = () => {
                   <img
                     src={quoteImg}
                     alt="quote"
-                    className=" w-[44px] h-[44px] max-sm:rounded-[10px] "
+                    className=" w-[44px] h-[44px] max-sm:rounded-[10px] max-sm:w-[35px] max-sm:w-[35px]"
                   />
-                  <p className=" font-dm italic text-[18px] leading-[29px] text-white/80 ">
+                  <p className=" font-dm italic text-[18px] leading-[29px] text-white/80  max-sm:leading-[26px]">
                     {" "}
                     "TechnoDeviser enhanced our digital presence. Social media
                     grew by 300% in six months, and lead quality improved with
@@ -646,7 +641,7 @@ const Home = () => {
                       {" "}
                       Ahmed Al-Farsi{" "}
                     </span>
-                    <p className=" font-dm font-light text-[16px] leading-[25px] text-white ">
+                    <p className=" font-dm font-light text-[16px] leading-[25px] text-white  max-sm:leading-[24px]">
                       {" "}
                       Operations Manager, Al Farsi Logistics{" "}
                     </p>
@@ -701,7 +696,7 @@ const Home = () => {
               </div>
               <a
                 href="#"
-                className=" inline-flex px-8 py-4 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px]"
+                className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px]"
               >
                 {" "}
                 More About Us{" "}
@@ -714,12 +709,12 @@ const Home = () => {
 
       {/*************  AI-Driven section start from here  ************/}
       <section
-        className=" relative py-[120px] bg-cover bg-center bg-no-repeat  block_section-main max-xl:py-[100px] max-lg:py-[90px]  max-md:py-[70px] max-md:py-[70px] max-sm:py-[50px] max-sm::py-[50px]"
+        className=" relative py-[120px] bg-cover bg-center bg-no-repeat block_section-main max-xl:py-[100px] max-lg:py-[90px]  max-md:py-[70px] max-md:py-[70px] max-sm:py-[50px] max-sm::py-[50px]"
         style={{ backgroundImage: `url(${servicesBg})` }}
       >
         <div className=" absolute inset-0 bg-black/40 " />
-        <div className=" relative max-w-[1720px] mx-auto px-5  max-sm:[px-15px]">
-          <div className=" flex flex-col gap-[52px] max-xl:gap-[30px]">
+        <div className=" relative max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
+          <div className=" flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* TOP */}
             <div className=" flex items-center gap-[30px] max-sm:gap-[15px] flex-wrap">
               <div className=" w-[calc(100%_-_584px)] max-lg:w-[calc(50%_-_15px)] max-sm:w-full ">
@@ -729,7 +724,7 @@ const Home = () => {
                 </h2>
               </div>
               <div className=" w-[554px] pl-4 border-l-2 border-[#217EB9] max-lg:w-[calc(50%_-_15px)] max-sm:w-full ">
-                <p className=" font-dm text-[18px] leading-[29px] text-white  max-sm:text-[16px] max-sm:leading-[24px]">
+                <p className=" font-dm text-[18px] leading-[29px] text-white  max-sm:text-[16px] max-sm:leading-[24px] max-md:leading-[26px]">
                   {" "}
                   Every service we offer is enhanced with AI-powered tools — so
                   you get faster delivery, smarter campaigns, and outcomes that
@@ -738,7 +733,7 @@ const Home = () => {
               </div>
             </div>
             {/* BOXES */}
-            <div className=" flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] max-lg:gap-x-[20px] max-sm:gap-[15px]">
+            <div className=" flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] max-lg:gap-x-[20px] max-sm:gap-[15px] justify-center">
               {services.map((item, index) => (
                 <a
                   key={index}
@@ -761,7 +756,7 @@ const Home = () => {
                         {" "}
                         {item.title}{" "}
                       </h3>
-                      <p className=" font-dm text-[18px] leading-[29px] text-white opacity-0 hidden transition-all duration-300 group-hover:block group-hover:opacity-100  max-sm:text-[16px] max-sm:leading-[24px]">
+                      <p className=" font-dm text-[18px] leading-[29px] text-white opacity-0 hidden transition-all duration-300 group-hover:block group-hover:opacity-100  max-xl:text-[16px] max-xl:leading-[24px]">
                         {" "}
                         We simplify journeys into intuitive experiences using AI
                         and usability testing for effortless interfaces.{" "}
@@ -778,37 +773,34 @@ const Home = () => {
 
       {/*************  Innovative AI start here   ************/}
       <section
-        className=" overflow-hidden relative py-[120px] bg-cover bg-no-repeat bg-center bg-[url('/images/Ellipse_sec-1.png')] "
+        className=" overflow-hidden relative py-[120px] bg-cover bg-no-repeat bg-center bg-[url('/images/Ellipse_sec-1.png')] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] "
         style={{ backgroundImage: `url(${ellipseBs})` }}
       >
-        <div className=" max-w-[1720px] mx-auto px-5 ">
-          <div className=" flex flex-col gap-[44px] ">
+        <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px]">
+          <div className=" flex flex-col gap-[44px]  max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* TOP TITLE */}
             <div className=" max-w-[656px] mx-auto w-full ">
-              <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] text-[#111111] ">
+              <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                 {" "}
                 How We Build Innovative AI Solutions{" "}
               </h2>
             </div>
             {/* STEPS */}
-            <div
-              className=" relative flex flex-wrap gap-[91px] before:content-[''] before:absolute before:top-[22.5px] before:right-full before:w-screen before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:z-[1] after:content-[''] after:absolute after:top-[22.5px] after:left-full after:w-screen after:h-[1px] after:bg-[url('/images/step_line-img.png')] after:z-[1] "
-              style={{ "--line-bg": `url(${stepLine})` } as React.CSSProperties}
-            >
+          <div className="relative  flex flex-wrap gap-[91px] max-xl:gap-[30px] max-sm:gap-y-[20px] before:content-['']  max-md:before:content-none max-md:after:content-none before:absolute before:top-[22.5px] before:right-full before:w-screen before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat before:bg-[length:100%_100%] before:bg-center before:z-[1] after:content-[''] after:absolute after:top-[22.5px] after:left-full after:w-screen after:h-[1px] after:bg-[image:var(--line-bg)] after:bg-no-repeat after:bg-[length:100%_100%] after:bg-center after:z-[1] max-sm:gap-[15px]" style={ { "--line-bg": `url(${stepLine})`, } as React.CSSProperties } >
               {/* STEP 1 */}
-              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:bg-no-repeat ">
+              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-md:w-[calc(50%-15px)] max-sm:w-[calc(50%-7.5px)] max-xl:w-[calc(25%-22.5px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] max-xl:before:w-[calc(100%+30px)]; before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat max-sm:gap-[15px]">
                 <div className=" inline-flex relative z-[2] ">
-                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-center capitalize text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-center capitalize text-[#217EB9] max-sm:text-[16px] max-sm:leading-[20px] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px] max-sm:px-[20px] max-sm:py-[5px]">
                     {" "}
                     Step-01{" "}
                   </span>
                 </div>
                 <div className=" flex flex-col items-center gap-2 ">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     {" "}
                     Discover & Define{" "}
                   </h6>
-                  <p className=" font-dm font-normal text-[18px] leading-[27px] text-center text-[#111111] ">
+                  <p className=" font-dm font-normal text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
                     {" "}
                     We deep-dive into your goals, audience, and competitive
                     landscape, and market trends. AI analysis surfaces hidden
@@ -817,19 +809,19 @@ const Home = () => {
                 </div>
               </div>
               {/* STEP 2 */}
-              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:bg-no-repeat ">
+              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-xl:w-[calc(25%-22.5px)] max-sm:w-[calc(50%-7.5px)] max-sm:gap-[15px] max-md:w-[calc(50%-15px)] max-xl:before:w-[calc(100%+30px)] max-md:before:content-none flex flex-col items-center gap-6 max-xl:gap-[20px]  before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat ">
                 <div className="inline-flex relative z-[2]">
-                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-center text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                  <span className=" font-instrument font-medium text-[22px] max-sm:px-[20px] max-sm:py-[5px] leading-[26px]  max-sm:text-[16px] max-sm:leading-[20px] text-center text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px]">
                     {" "}
                     Step-02{" "}
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] max-sm:text-[18px] max-sm:leading-[26px] text-center text-[#111111]  max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px]">
                     {" "}
                     Strategy & Design{" "}
                   </h6>
-                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] ">
+                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
                     {" "}
                     Our team crafts the architecture, UX wireframes, and content
                     strategy — with AI-assisted prototyping to validate before
@@ -838,19 +830,19 @@ const Home = () => {
                 </div>
               </div>
               {/* STEP 3 */}
-              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:bg-no-repeat ">
+              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-xl:before:w-[calc(100%+30px)] max-sm:w-[calc(50%-7.5px)] max-sm:gap-[15px]  max-md:w-[calc(50%-15px)] max-xl:w-[calc(25%-22.5px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat ">
                 <div className="inline-flex relative z-[2]">
-                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                  <span className=" font-instrument font-medium text-[22px] max-sm:px-[20px] max-sm:py-[5px]  max-sm:text-[16px] max-sm:leading-[20px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px]">
                     {" "}
                     Step-03{" "}
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] max-sm:text-[18px] max-sm:leading-[26px] text-center text-[#111111]  max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px]">
                     {" "}
                     Build & Integrate{" "}
                   </h6>
-                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] ">
+                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
                     {" "}
                     We ship in focused sprints with demos at every milestone.
                     AI-powered workflows ensure nothing slips—quality stays
@@ -859,19 +851,19 @@ const Home = () => {
                 </div>
               </div>
               {/* STEP 4 */}
-              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 ">
+              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-xl:w-[calc(25%-22.5px)] max-sm:gap-[15px] max-sm:w-[calc(50%-7.5px)] max-md:w-[calc(50%-15px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none  before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat">
                 <div className="inline-flex relative z-[2]">
-                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                  <span className=" font-instrument font-medium text-[22px] max-sm:px-[20px] max-sm:py-[5px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px] max-sm:text-[16px] max-sm:leading-[20px]">
                     {" "}
                     Step-04{" "}
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                  <h6 className=" font-instrument font-semibold text-[24px] max-sm:text-[18px] max-sm:leading-[26px] leading-[31px] text-center text-[#111111]  max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px]">
                     {" "}
                     Launch & Scale{" "}
                   </h6>
-                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] ">
+                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
                     {" "}
                     Go live with confidence. Post-launch, we monitor, optimise,
                     and iterate using real data to keep your digital presence
@@ -885,27 +877,19 @@ const Home = () => {
       </section>
       {/*************  Innovative AI end here   ************/}
       {/******** Building AI-Powered section start from here ************/}
-      <section
-        className="relative py-[120px] bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${portfolioBg})`,
-        }}
-      >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[12px]" />
-
-        <div className="relative max-w-[1720px] mx-auto px-5">
-          <div className="flex flex-col gap-[52px]">
+      <section className="relative py-[120px] bg-cover bg-center bg-no-repeat block_section-main max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]" style={{ backgroundImage: `url(${PortfolioOption})`, }} >
+        <div className="relative max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
+          <div className="flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* TOP SECTION */}
-            <div className="flex flex-wrap lg:flex-nowrap items-center gap-[30px]">
-              <div className="w-full lg:w-[calc(100%-584px)]">
-                <h2 className="max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-[30px] max-sm:gap-[15px]">
+              <div className="w-[calc(100%-584px)] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <h2 className="max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[32px]">
                   Building AI-Powered Solutions That Drive Innovation
                 </h2>
               </div>
 
-              <div className="w-full lg:w-[554px] pl-4 relative border-l-2 border-[#217EB9]">
-                <p className="font-dm text-[18px] leading-[29px] text-white">
+              <div className="w-[554px] pl-4 relative border-l-2 border-[#217EB9] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <p className="font-dm text-[18px] leading-[29px] text-white max-lg:leading-[26px] max-sm:text-[16px]  max-sm:leading-[24px]">
                   Explore our portfolio of innovative digital solutions crafted
                   to deliver measurable results and lasting business impact.
                 </p>
@@ -913,37 +897,14 @@ const Home = () => {
             </div>
 
             {/* PROJECT GRID */}
-            <div className="grid grid-cols-1 xl:grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start">
+            <div className="grid grid-cols-1 grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start max-xl:gap-[30px] max-xl:grid-cols-[250px_minmax(0,1fr)_300px] max-lg:grid-cols-[220px_minmax(0,1fr)_270px] max-lg:gap-[20px] max-md:grid-cols-1">
               {/* LEFT CATEGORY TABS */}
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6">
+              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 max-xl:gap-[15px]  max-lg:gap-[10px] max-sm:p-[15px] max-sm:rounded-[10px]">
                 {projectCategories.map((category) => {
                   const isActive = activeCategory === category.value;
 
                   return (
-                    <button
-                      type="button"
-                      key={category.value}
-                      onClick={() => handleCategoryChange(category.value)}
-                      className={`
-                  w-full
-                  px-5
-                  py-2
-                  text-left
-                  rounded
-                  border-l-2
-                  font-dm
-                  text-[20px]
-                  leading-[32px]
-                  text-white
-                  transition-all
-                  duration-300
-                  ${
-                    isActive
-                      ? "bg-[#217EB9]/50 border-[#217EB9]"
-                      : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]"
-                  }
-                `}
-                    >
+                    <button type="button" key={category.value} onClick={() => handleCategoryChange(category.value)} className={` w-full px-5 py-2 max-xl:px-4 text-left rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all duration-300 max-xl:text-[18px] max-xl:leading-[26px] max-lg:text-[16px] max-lg:leading-[24px] ${ isActive ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]" } `} >
                       {category.label}
                     </button>
                   );
@@ -953,7 +914,7 @@ const Home = () => {
               {/* MAIN PROJECT CARD */}
               <article
                 key={activeProject.id}
-                className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px]"
+                className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px] max-sm:rounded-[10px]"
               >
                 {/* IMAGE */}
                 <div className="relative overflow-hidden bg-black">
@@ -965,29 +926,29 @@ const Home = () => {
 
                   <a
                     href={activeProject.link}
-                    className="absolute right-[40px] bottom-[40px] w-[118px] h-[118px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300"
+                    className="absolute right-[40px] bottom-[40px] max-xl:right-[20px] max-xl:bottom-[20px] max-sm:right-[15px] max-sm:bottom-[15px]  w-[118px] h-[118px] max-xl:w-[90px] max-xl:h-[90px] max-lg:w-[70px] max-lg:h-[70px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300 max-xl:text-[22px] max-lg:text-[18px]"
                   >
                     View
                   </a>
                 </div>
 
                 {/* CONTENT */}
-                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px]">
-                  <div className="max-w-[320px] flex flex-col gap-2">
-                    <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white">
+                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px] max-xl:p-[20px] max-lg:gap-[15px]">
+                  <div className="max-w-[320px] flex flex-col gap-2 max-md:max-w-full">
+                    <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white max-xl:text-[26px] max-xl:leading-[34px] max-lg:text-[22px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[28px]">
                       {activeProject.title}
                     </h2>
 
-                    <p className="font-dm text-[18px] leading-[29px] text-white/80">
+                    <p className="font-dm text-[18px] leading-[29px] text-white/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
                       {activeProject.description}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4">
+                  <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4 max-xl:gap-[5px]">
                     {activeProject.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px]"
+                        className="px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px] max-xl:text-[14px]"
                       >
                         {tag}
                       </span>
@@ -1018,6 +979,8 @@ const Home = () => {
                   transition-all
                   duration-300
                   text-left
+                  max-xl:grid-cols-[100px_1fr]
+                  max-lg:grid-cols-[80px_1fr]
                   ${
                     isActive
                       ? "border-[#217EB9] bg-[#217EB9]/20"
@@ -1028,15 +991,15 @@ const Home = () => {
                       <img
                         src={project.img}
                         alt={project.title}
-                        className="w-[151px] h-[117px] object-cover rounded"
+                        className="w-[151px] h-[117px] object-cover rounded max-xl:w-[100px] max-xl:h-[80px] max-lg:w-[80px] max-lg:h-[60px]"
                       />
 
-                      <span className="flex flex-col gap-2">
-                        <span className="font-instrument font-semibold text-[24px] leading-[29px] text-white">
+                      <span className="flex flex-col gap-2 max-lg:gap-[2px]">
+                        <span className="font-instrument font-semibold text-[24px] leading-[29px] text-white  max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                           {project.title}
                         </span>
 
-                        <span className="font-dm text-[16px] text-white">
+                        <span className="font-dm text-[16px] text-white max-lg:text-[14px]">
                           {project.sub}
                         </span>
                       </span>
@@ -1052,7 +1015,7 @@ const Home = () => {
 
                 <a
                   href="#"
-                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px]"
+                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] max-lg:py-2 max-sm:text-[16px] max-lg:mt-[10px]"
                 >
                   View All Projects
                 </a>
@@ -1102,21 +1065,21 @@ const Home = () => {
 
       {/******** our_goal-section start here  ************/}
       <section
-        className=" relative bg-cover bg-center bg-no-repeat py-[120px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:backdrop-blur-[12px] before:bg-[rgba(17,17,17,0.4)] "
+        className=" relative bg-cover bg-center bg-no-repeat py-[120px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:backdrop-blur-[12px] before:bg-[rgba(17,17,17,0.4)]  block_section-main max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
         style={{ backgroundImage: `url(${goalBg})` }}
       >
-        <div className="max-w-[1720px] mx-auto px-5 relative">
-          <div className=" relative flex flex-col gap-[52px] ">
+        <div className="max-w-[1720px] mx-auto px-5 relative max-sm:px-[15px]">
+          <div className=" relative flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* TOP CONTENT */}
-            <div className=" flex flex-wrap items-center gap-[60px] lg:gap-[282px] ">
-              <div className=" w-full lg:w-[calc(100%_-_1022px)] ">
-                <h2 className=" font-instrument font-bold text-[52px] leading-[62px] capitalize text-white ">
+            <div className=" flex flex-wrap items-center gap-[282px] max-xxl:gap-[60px] max-xl:gap-[30px] max-sm:gap-[15px]">
+              <div className=" w-[calc(100%_-_1022px)] max-xxl:w-[calc(100%_-_710px)] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <h2 className=" font-instrument font-bold text-[52px] leading-[62px] capitalize text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                   {" "}
                   Your Goal is Our Interest. AI is Our Advantage.{" "}
                 </h2>
               </div>
-              <div className=" w-full lg:w-[740px] flex flex-col gap-5 ">
-                <p className=" font-dm font-normal text-[18px] leading-[29px] text-white pl-[14px] border-l-2 border-[#217EB9] ">
+              <div className=" w-[740px] flex flex-col gap-5 max-xxl:w-[650px] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <p className=" font-dm font-normal text-[18px] leading-[29px] text-white pl-[14px] border-l-2 border-[#217EB9] max-md:leading-[26px]">
                   {" "}
                   We embed AI into the way we work — not as a buzzword, but as a
                   real accelerator for faster timelines, sharper insights, and
@@ -1125,27 +1088,27 @@ const Home = () => {
               </div>
             </div>
             {/* BOXES */}{" "}
-            <div className=" flex flex-wrap gap-10 ">
+            <div className=" flex flex-wrap gap-10 max-xl:gap-[30px] max-lg:gap-[20px] justify-center max-sm:gap-[15px]">
               {" "}
               {goals.map((item, index) => (
                 <div
                   key={index}
-                  className=" w-full sm:w-[calc(50%_-_20px)] lg:w-[calc(25%_-_30px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 "
+                  className="w-[calc(25%_-_30px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 max-xl:w-[calc(25%_-_22.5px)]  max-xl:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:p-[15px] max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full"
                 >
                   <div className="inline-flex">
                     {" "}
                     <img
                       src={item.icon}
                       alt="icon"
-                      className=" w-[72px] h-[72px] "
+                      className=" w-[72px] h-[72px] max-xl:w-[60px] max-xl:h-[60px] max-md:w-[50px] max-md:h-[50px] max-sm:w-[40px] max-sm:h-[40px]" 
                     />{" "}
                   </div>
                   <div className=" flex flex-col gap-2 ">
-                    <h4 className=" font-instrument font-semibold text-[24px] leading-[34px] text-white ">
+                    <h4 className=" font-instrument font-semibold text-[24px] leading-[34px] text-white max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                       {" "}
                       {item.title}{" "}
                     </h4>
-                    <p className=" font-dm font-normal text-[18px] leading-[27px] text-white opacity-70 ">
+                    <p className=" font-dm font-normal text-[18px] leading-[27px] text-white opacity-70 max-sm:text-[16px] max-sm:leading-[24px]">
                       {" "}
                       {item.text}{" "}
                     </p>
