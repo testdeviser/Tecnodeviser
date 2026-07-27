@@ -108,4 +108,5 @@ p,footer a{ font-family: var(--font-dm); }
   }
 
 
+ footer,header{ display: none; }
 

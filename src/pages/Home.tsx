@@ -78,16 +78,6 @@ import futureBg from "../assets/images/Future Powered.png";
 
 
 
-
-
-type CounterProps = {
-  end: number;
-  duration?: number;
-  suffix?: string;
-  padStart?: number;
-  className?: string;
-};
-
 const Counter = ({
   end,
   duration = 2000,
@@ -95,113 +85,262 @@ const Counter = ({
   padStart = 0,
   className = "",
 }: CounterProps) => {
+
   const [count, setCount] = useState(0);
   const counterRef = useRef<HTMLSpanElement>(null);
   const hasStarted = useRef(false);
 
+
   useEffect(() => {
 
- function mergeReviewMarquee() {
-        const wrapper = document
-            .querySelector('.review-slider-column')
-            ?.closest('.grid');
-
-        if (!wrapper) return;
+    let animationFrame: number | undefined;
 
 
-        const columns = wrapper.querySelectorAll('.review-slider-column');
+    // ============================
+    // Review Marquee Function
+    // ============================
+
+    function mergeReviewMarquee() {
+
+      const wrapper = document
+        .querySelector('.review-slider-column')
+        ?.closest('.grid');
 
 
-        if (window.innerWidth <= 480 && columns.length === 2) {
-
-            const firstTrack = columns[0].querySelector('.review-slider-track');
-            const secondTrack = columns[1].querySelector('.review-slider-track');
+      if (!wrapper) return;
 
 
-            if (!firstTrack || !secondTrack) return;
+      const columns = wrapper.querySelectorAll(
+        '.review-slider-column'
+      );
 
 
-            while (secondTrack.firstElementChild) {
-                firstTrack.appendChild(secondTrack.firstElementChild);
-            }
+      if (
+        window.innerWidth <= 480 &&
+        columns.length === 2
+      ) {
 
 
-            columns[1].remove();
+        const firstTrack =
+          columns[0].querySelector(
+            '.review-slider-track'
+          );
 
 
-            wrapper.classList.remove("grid-cols-2");
-            wrapper.classList.add("grid-cols-1");
+        const secondTrack =
+          columns[1].querySelector(
+            '.review-slider-track'
+          );
+
+
+        if (!firstTrack || !secondTrack) return;
+
+
+
+        while (secondTrack.firstElementChild) {
+          firstTrack.appendChild(
+            secondTrack.firstElementChild
+          );
         }
-    }
-    mergeReviewMarquee();
-    window.addEventListener("resize", mergeReviewMarquee);
 
-    return () => {
-        window.removeEventListener("resize", mergeReviewMarquee);
-    };
+
+        // React DOM ko remove mat karo
+        columns[1].classList.add("hidden");
+
+
+        wrapper.classList.remove(
+          "grid-cols-2"
+        );
+
+        wrapper.classList.add(
+          "grid-cols-1"
+        );
+
+      }
+
+    }
+
+
+
+    mergeReviewMarquee();
+
+
+    window.addEventListener(
+      "resize",
+      mergeReviewMarquee
+    );
+
+
+
+
+    // ============================
+    // Counter Function
+    // ============================
 
 
     const counterElement = counterRef.current;
 
-    if (!counterElement) return;
 
-    let animationFrame: number;
+    if (counterElement) {
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasStarted.current) {
-          hasStarted.current = true;
 
-          const startTime = performance.now();
+      const observer = new IntersectionObserver(
+        ([entry]) => {
 
-          const animateCounter = (currentTime: number) => {
-            const elapsedTime = currentTime - startTime;
 
-            const progress = Math.min(elapsedTime / duration, 1);
+          if (
+            entry.isIntersecting &&
+            !hasStarted.current
+          ) {
 
-            // Smooth ending animation
-            const easedProgress = 1 - Math.pow(1 - progress, 3);
 
-            const currentCount = Math.floor(easedProgress * end);
+            hasStarted.current = true;
 
-            setCount(currentCount);
 
-            if (progress < 1) {
-              animationFrame = requestAnimationFrame(animateCounter);
-            } else {
-              setCount(end);
-            }
-          };
+            const startTime =
+              performance.now();
 
-          animationFrame = requestAnimationFrame(animateCounter);
 
-          observer.disconnect();
+
+            const animateCounter = (
+              currentTime:number
+            ) => {
+
+
+              const elapsedTime =
+                currentTime - startTime;
+
+
+              const progress =
+                Math.min(
+                  elapsedTime / duration,
+                  1
+                );
+
+
+              const easedProgress =
+                1 - Math.pow(
+                  1 - progress,
+                  3
+                );
+
+
+
+              const currentCount =
+                Math.floor(
+                  easedProgress * end
+                );
+
+
+              setCount(currentCount);
+
+
+
+              if(progress < 1){
+
+                animationFrame =
+                  requestAnimationFrame(
+                    animateCounter
+                  );
+
+              }else{
+
+                setCount(end);
+
+              }
+
+
+            };
+
+
+            animationFrame =
+              requestAnimationFrame(
+                animateCounter
+              );
+
+
+            observer.disconnect();
+
+          }
+
+
+        },
+        {
+          threshold:0.35
         }
-      },
-      {
-        threshold: 0.35,
-      },
-    );
+      );
 
-    observer.observe(counterElement);
 
+
+      observer.observe(
+        counterElement
+      );
+
+
+      // Cleanup observer
+      return () => {
+
+        window.removeEventListener(
+          "resize",
+          mergeReviewMarquee
+        );
+
+
+        observer.disconnect();
+
+
+        if(animationFrame){
+          cancelAnimationFrame(
+            animationFrame
+          );
+        }
+
+      };
+
+
+    }
+
+
+
+    // Cleanup if counter element not available
     return () => {
-      observer.disconnect();
 
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
+      window.removeEventListener(
+        "resize",
+        mergeReviewMarquee
+      );
+
+
+      if(animationFrame){
+        cancelAnimationFrame(
+          animationFrame
+        );
       }
+
     };
+
+
   }, [end, duration]);
 
-  const formattedCount = String(count).padStart(padStart, "0");
+
+
+  const formattedCount =
+    String(count).padStart(
+      padStart,
+      "0"
+    );
+
 
   return (
-    <span ref={counterRef} className={className}>
+    <span 
+      ref={counterRef}
+      className={className}
+    >
       {formattedCount}
       {suffix}
     </span>
   );
+
 };
 
 
