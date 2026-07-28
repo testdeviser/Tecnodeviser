@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import latestNewsImg1 from "../assets/images/lat_ew-1.png";
@@ -76,6 +76,21 @@ import robotImg from "../assets/images/rob.png";
 import userImg from "../assets/images/user.png";
 import futureBg from "../assets/images/Future Powered.png";
 
+interface ContactFormData {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+}
+
+type ContactFormErrors = Partial<Record<keyof ContactFormData, string>>;
+
+const initialContactFormData: ContactFormData = {
+  name: "",
+  email: "",
+  phone: "",
+  message: "",
+};
 
 interface CounterProps {
   end: number;
@@ -353,6 +368,131 @@ const Counter = ({
 
 
 const Home = () => {
+
+  const [formData, setFormData] = useState<ContactFormData>(
+    initialContactFormData
+  );
+  const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [submitSucceeded, setSubmitSucceeded] = useState(false);
+
+  const validateForm = (): ContactFormErrors => {
+    const newErrors: ContactFormErrors = {};
+
+    const nameRegex = /^[a-zA-Z\s.'-]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[0-9+\-\s()]{7,15}$/;
+
+    if (!formData.name.trim()) {
+      newErrors.name = "Name is required.";
+    } else if (formData.name.trim().length < 2) {
+      newErrors.name = "Name must contain at least 2 characters.";
+    } else if (!nameRegex.test(formData.name.trim())) {
+      newErrors.name = "Please enter a valid name.";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required.";
+    } else if (!emailRegex.test(formData.email.trim())) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Phone number is required.";
+    } else if (!phoneRegex.test(formData.phone.trim())) {
+      newErrors.phone = "Please enter a valid phone number.";
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = "Message is required.";
+    } else if (formData.message.trim().length < 10) {
+      newErrors.message = "Message must contain at least 10 characters.";
+    }
+
+    return newErrors;
+  };
+
+  const handleChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const field = event.target.name as keyof ContactFormData;
+    const { value } = event.target;
+
+    setFormData((previousData) => ({
+      ...previousData,
+      [field]: value,
+    }));
+
+    if (errors[field]) {
+      setErrors((previousErrors) => ({
+        ...previousErrors,
+        [field]: undefined,
+      }));
+    }
+
+    setStatusMessage("");
+    setSubmitSucceeded(false);
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const validationErrors = validateForm();
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setStatusMessage("");
+      setSubmitSucceeded(false);
+      return;
+    }
+
+    setErrors({});
+    setIsSubmitting(true);
+    setStatusMessage("");
+    setSubmitSucceeded(false);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = (await response.json().catch(() => null)) as
+        | { message?: string }
+        | null;
+
+      if (!response.ok) {
+        throw new Error(result?.message || "Unable to submit the form.");
+      }
+
+      setSubmitSucceeded(true);
+      setStatusMessage(
+        result?.message || "Your message has been submitted successfully."
+      );
+      setFormData(initialContactFormData);
+    } catch (error) {
+      setSubmitSucceeded(false);
+      setStatusMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const inputClassName = (field: keyof ContactFormData) =>
+    `w-full rounded-lg border px-5 py-4 outline-none transition ${
+      errors[field]
+        ? "border-red-500 focus:border-red-500"
+        : "border-[#ddd] focus:border-[#3578F1]"
+    }`;
+
 
 
 
@@ -1546,37 +1686,93 @@ const Home = () => {
               </div>
 
               {/* Form */}
-              <form>
+             <form onSubmit={handleSubmit} noValidate>
                 <div className="flex flex-col gap-5">
-                  <input
-                    type="text"
-                    placeholder="Name"
-                    className="w-full border border-[#ddd] rounded-lg px-5 py-4 outline-none"
-                  />
+                  <div>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Name"
+                      autoComplete="name"
+                      className={inputClassName("name")}
+                      aria-invalid={Boolean(errors.name)}
+                    />
 
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    className="w-full border border-[#ddd] rounded-lg px-5 py-4 outline-none"
-                  />
+                    {errors.name && (
+                      <p className="mt-1 text-sm text-red-500">{errors.name}</p>
+                    )}
+                  </div>
 
-                  <input
-                    type="tel"
-                    placeholder="Ph No."
-                    className="w-full border border-[#ddd] rounded-lg px-5 py-4 outline-none"
-                  />
+                  <div>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Email"
+                      autoComplete="email"
+                      className={inputClassName("email")}
+                      aria-invalid={Boolean(errors.email)}
+                    />
 
-                  <textarea
-                    placeholder="Write a message"
-                    className="w-full h-[120px] border border-[#ddd] rounded-lg px-5 py-4 outline-none"
-                  />
+                    {errors.email && (
+                      <p className="mt-1 text-sm text-red-500">{errors.email}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="Ph No."
+                      autoComplete="tel"
+                      className={inputClassName("phone")}
+                      aria-invalid={Boolean(errors.phone)}
+                    />
+
+                    {errors.phone && (
+                      <p className="mt-1 text-sm text-red-500">{errors.phone}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <textarea
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Write a message"
+                      className={`${inputClassName(
+                        "message"
+                      )} h-[120px] resize-none`}
+                      aria-invalid={Boolean(errors.message)}
+                    />
+
+                    {errors.message && (
+                      <p className="mt-1 text-sm text-red-500">{errors.message}</p>
+                    )}
+                  </div>
 
                   <button
                     type="submit"
-                    className="w-fit px-8 py-3 rounded-full text-white font-medium bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-[20px] max-lg:py-[10px] max-sm:py-[8px]"
+                    disabled={isSubmitting}
+                    className="w-fit rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-8 py-3 font-medium text-white transition hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] disabled:cursor-not-allowed disabled:opacity-60 max-lg:px-[20px] max-lg:py-[10px] max-sm:py-[8px]"
                   >
-                    Submit
+                    {isSubmitting ? "Submitting..." : "Submit"}
                   </button>
+
+                  {statusMessage && (
+                    <p
+                      className={`text-sm ${
+                        submitSucceeded ? "text-green-600" : "text-red-500"
+                      }`}
+                    >
+                      {statusMessage}
+                    </p>
+                  )}
                 </div>
               </form>
             </div>
