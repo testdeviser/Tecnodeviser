@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import latestNewsImg1 from "../assets/images/lat_ew-1.png";
@@ -38,7 +38,7 @@ import aiImg7 from "../assets/images/ai_img-7.svg";
 import aiImg8 from "../assets/images/ai_img-8.svg";
 import aiImg9 from "../assets/images/ai_img-9.svg";
 import aiImg10 from "../assets/images/ai_img-10.svg";
-import portfolioBg from "../assets/images/Portfolio-Option.png";
+import PortfolioOption from "../assets/images/Portfolio-Option.png";
 import projectImg1 from "../assets/images/img-1.png";
 import projectImg2 from "../assets/images/img-2.png";
 import projectImg3 from "../assets/images/img-3.png";
@@ -76,90 +76,427 @@ import robotImg from "../assets/images/rob.png";
 import userImg from "../assets/images/user.png";
 import futureBg from "../assets/images/Future Powered.png";
 
-type CounterProps = {
+interface ContactFormData {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+}
+
+type ContactFormErrors = Partial<Record<keyof ContactFormData, string>>;
+
+const initialContactFormData: ContactFormData = {
+  name: "",
+  email: "",
+  phone: "",
+  message: "",
+};
+
+interface CounterProps {
   end: number;
   duration?: number;
   suffix?: string;
   padStart?: number;
   className?: string;
-};
-
+}
 const Counter = ({
   end,
   duration = 2000,
   suffix = "",
   padStart = 0,
   className = "",
+  
 }: CounterProps) => {
+
   const [count, setCount] = useState(0);
   const counterRef = useRef<HTMLSpanElement>(null);
   const hasStarted = useRef(false);
 
+
   useEffect(() => {
-    const counterElement = counterRef.current;
 
-    if (!counterElement) return;
+    let animationFrame: number | undefined;
 
-    let animationFrame: number;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasStarted.current) {
-          hasStarted.current = true;
+    // ============================
+    // Review Marquee Function
+    // ============================
 
-          const startTime = performance.now();
+    function mergeReviewMarquee() {
 
-          const animateCounter = (currentTime: number) => {
-            const elapsedTime = currentTime - startTime;
+      const wrapper = document
+        .querySelector('.review-slider-column')
+        ?.closest('.grid');
 
-            const progress = Math.min(elapsedTime / duration, 1);
 
-            // Smooth ending animation
-            const easedProgress = 1 - Math.pow(1 - progress, 3);
+      if (!wrapper) return;
 
-            const currentCount = Math.floor(easedProgress * end);
 
-            setCount(currentCount);
+      const columns = wrapper.querySelectorAll(
+        '.review-slider-column'
+      );
 
-            if (progress < 1) {
-              animationFrame = requestAnimationFrame(animateCounter);
-            } else {
-              setCount(end);
-            }
-          };
 
-          animationFrame = requestAnimationFrame(animateCounter);
+      if (
+        window.innerWidth <= 480 &&
+        columns.length === 2
+      ) {
 
-          observer.disconnect();
+
+        const firstTrack =
+          columns[0].querySelector(
+            '.review-slider-track'
+          );
+
+
+        const secondTrack =
+          columns[1].querySelector(
+            '.review-slider-track'
+          );
+
+
+        if (!firstTrack || !secondTrack) return;
+
+
+
+        while (secondTrack.firstElementChild) {
+          firstTrack.appendChild(
+            secondTrack.firstElementChild
+          );
         }
-      },
-      {
-        threshold: 0.35,
-      },
+
+
+        // React DOM ko remove mat karo
+        columns[1].classList.add("hidden");
+
+
+        wrapper.classList.remove(
+          "grid-cols-2"
+        );
+
+        wrapper.classList.add(
+          "grid-cols-1"
+        );
+
+      }
+
+    }
+
+
+
+    mergeReviewMarquee();
+
+
+    window.addEventListener(
+      "resize",
+      mergeReviewMarquee
     );
 
-    observer.observe(counterElement);
 
+
+
+    // ============================
+    // Counter Function
+    // ============================
+
+
+    const counterElement = counterRef.current;
+
+
+    if (counterElement) {
+
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+
+
+          if (
+            entry.isIntersecting &&
+            !hasStarted.current
+          ) {
+
+
+            hasStarted.current = true;
+
+
+            const startTime =
+              performance.now();
+
+
+
+            const animateCounter = (
+              currentTime:number
+            ) => {
+
+
+              const elapsedTime =
+                currentTime - startTime;
+
+
+              const progress =
+                Math.min(
+                  elapsedTime / duration,
+                  1
+                );
+
+
+              const easedProgress =
+                1 - Math.pow(
+                  1 - progress,
+                  3
+                );
+
+
+
+              const currentCount =
+                Math.floor(
+                  easedProgress * end
+                );
+
+
+              setCount(currentCount);
+
+
+
+              if(progress < 1){
+
+                animationFrame =
+                  requestAnimationFrame(
+                    animateCounter
+                  );
+
+              }else{
+
+                setCount(end);
+
+              }
+
+
+            };
+
+
+            animationFrame =
+              requestAnimationFrame(
+                animateCounter
+              );
+
+
+            observer.disconnect();
+
+          }
+
+
+        },
+        {
+          threshold:0.35
+        }
+      );
+
+
+
+      observer.observe(
+        counterElement
+      );
+
+
+      // Cleanup observer
+      return () => {
+
+        window.removeEventListener(
+          "resize",
+          mergeReviewMarquee
+        );
+
+
+        observer.disconnect();
+
+
+        if(animationFrame){
+          cancelAnimationFrame(
+            animationFrame
+          );
+        }
+
+      };
+
+
+    }
+
+
+
+    // Cleanup if counter element not available
     return () => {
-      observer.disconnect();
 
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
+      window.removeEventListener(
+        "resize",
+        mergeReviewMarquee
+      );
+
+
+      if(animationFrame){
+        cancelAnimationFrame(
+          animationFrame
+        );
       }
+
     };
+
+
   }, [end, duration]);
 
-  const formattedCount = String(count).padStart(padStart, "0");
+
+
+  const formattedCount =
+    String(count).padStart(
+      padStart,
+      "0"
+    );
+
 
   return (
-    <span ref={counterRef} className={className}>
+    <span 
+      ref={counterRef}
+      className={className}
+    >
       {formattedCount}
       {suffix}
     </span>
   );
+
 };
 
+
+
 const Home = () => {
+
+  const [formData, setFormData] = useState<ContactFormData>(
+    initialContactFormData
+  );
+  const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [submitSucceeded, setSubmitSucceeded] = useState(false);
+
+  const validateForm = (): ContactFormErrors => {
+    const newErrors: ContactFormErrors = {};
+
+    const nameRegex = /^[a-zA-Z\s.'-]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[0-9+\-\s()]{7,15}$/;
+
+    if (!formData.name.trim()) {
+      newErrors.name = "Name is required.";
+    } else if (formData.name.trim().length < 2) {
+      newErrors.name = "Name must contain at least 2 characters.";
+    } else if (!nameRegex.test(formData.name.trim())) {
+      newErrors.name = "Please enter a valid name.";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required.";
+    } else if (!emailRegex.test(formData.email.trim())) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Phone number is required.";
+    } else if (!phoneRegex.test(formData.phone.trim())) {
+      newErrors.phone = "Please enter a valid phone number.";
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = "Message is required.";
+    } else if (formData.message.trim().length < 10) {
+      newErrors.message = "Message must contain at least 10 characters.";
+    }
+
+    return newErrors;
+  };
+
+  const handleChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const field = event.target.name as keyof ContactFormData;
+    const { value } = event.target;
+
+    setFormData((previousData) => ({
+      ...previousData,
+      [field]: value,
+    }));
+
+    if (errors[field]) {
+      setErrors((previousErrors) => ({
+        ...previousErrors,
+        [field]: undefined,
+      }));
+    }
+
+    setStatusMessage("");
+    setSubmitSucceeded(false);
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const validationErrors = validateForm();
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setStatusMessage("");
+      setSubmitSucceeded(false);
+      return;
+    }
+
+    setErrors({});
+    setIsSubmitting(true);
+    setStatusMessage("");
+    setSubmitSucceeded(false);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = (await response.json().catch(() => null)) as
+        | { message?: string }
+        | null;
+
+      if (!response.ok) {
+        throw new Error(result?.message || "Unable to submit the form.");
+      }
+
+      setSubmitSucceeded(true);
+      setStatusMessage(
+        result?.message || "Your message has been submitted successfully."
+      );
+      setFormData(initialContactFormData);
+    } catch (error) {
+      setSubmitSucceeded(false);
+      setStatusMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const inputClassName = (field: keyof ContactFormData) =>
+    `w-full rounded-lg border px-5 py-4 outline-none transition ${
+      errors[field]
+        ? "border-red-500 focus:border-red-500"
+        : "border-[#ddd] focus:border-[#3578F1]"
+    }`;
+
+
+
+
+  
   const logoupdate = [
     partnerLogo1,
     partnerLogo2,
@@ -301,31 +638,31 @@ const Home = () => {
    * Using a helper avoids the "component created during render" warning.
    */
   const renderReviewCards = (groupName: string) => (
-    <div className="review-slider-group flex flex-col gap-10 pb-10">
+    <div className="review-slider-group flex flex-col gap-10 pb-10 max-xl:pb-[30px] max-lg:pb-[20px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:pb-[15px]">
       {reviews.map((item, index) => (
         <div
           key={`${groupName}-${item.name}-${index}`}
-          className="p-8 bg-[#217EB9]/5 rounded-xl flex flex-col gap-3"
+          className="p-8 bg-[#217EB9]/5 rounded-xl flex flex-col gap-3 max-lg:p-[15px] max-sm:rounded-[10px]" 
         >
           <div className="flex items-center gap-4">
             <img
               src={clientProfile}
               alt={item.name}
-              className="w-16 h-16 object-cover rounded-full"
+              className="w-16 h-16 object-cover rounded-full max-sm:w-12 max-sm:h-12"
             />
 
             <div className="flex flex-col gap-1">
-              <h6 className="font-instrument font-semibold text-[20px] leading-7 text-[#111]">
+              <h6 className="font-instrument font-semibold text-[20px] leading-7 text-[#111] max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">
                 {item.name}
               </h6>
 
-              <span className="font-dm text-[18px] leading-[25px] text-[#111]/80">
+              <span className="font-dm text-[18px] leading-[25px] text-[#111]/80 max-lg:text-[16px] max-lg:leading-[24px]  max-sm:text-[14px] max-sm:leading-[20px]">
                 {item.role}
               </span>
             </div>
           </div>
 
-          <p className="font-dm text-[18px] leading-[29px] text-[#111]/70">
+          <p className="font-dm text-[18px] leading-[29px] text-[#111]/70 max-sm:text-[16px] max-sm:leading-[24px]">
             {item.text}
           </p>
 
@@ -335,7 +672,7 @@ const Home = () => {
                 key={starItem}
                 src={star}
                 alt="Rating star"
-                className="w-6"
+                className="w-6 max-lg:w-[18px]"
               />
             ))}
           </div>
@@ -531,12 +868,7 @@ const Home = () => {
                 </div>
                 {/* Projects */}
                 <div className=" p-[36px] rounded-lg bg-white/50 flex flex-col gap-[12px]  max-lg:p-[20px]  max-sm:rounded-[10px] max-sm:p-[15px] max-sm:gap-[10px]">
-                  <Counter
-  end={200}
-  suffix="+"
-  duration={2500}
-  className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]"
-/>
+                  <Counter end={200} suffix="+" duration={2500} className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]" />
                   <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] max-lg:text-[20px] max-md:text-[18px] max-sm:text-[16px] ">
                     {" "}
                     Projects Delivered{" "}
@@ -633,9 +965,9 @@ const Home = () => {
                   <img
                     src={quoteImg}
                     alt="quote"
-                    className=" w-[44px] h-[44px] max-sm:rounded-[10px] "
+                    className=" w-[44px] h-[44px] max-sm:rounded-[10px] max-sm:w-[35px] max-sm:w-[35px]"
                   />
-                  <p className=" font-dm italic text-[18px] leading-[29px] text-white/80 ">
+                  <p className=" font-dm italic text-[18px] leading-[29px] text-white/80  max-sm:leading-[26px]">
                     {" "}
                     "TechnoDeviser enhanced our digital presence. Social media
                     grew by 300% in six months, and lead quality improved with
@@ -646,7 +978,7 @@ const Home = () => {
                       {" "}
                       Ahmed Al-Farsi{" "}
                     </span>
-                    <p className=" font-dm font-light text-[16px] leading-[25px] text-white ">
+                    <p className=" font-dm font-light text-[16px] leading-[25px] text-white  max-sm:leading-[24px]">
                       {" "}
                       Operations Manager, Al Farsi Logistics{" "}
                     </p>
@@ -701,7 +1033,7 @@ const Home = () => {
               </div>
               <a
                 href="#"
-                className=" inline-flex px-8 py-4 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px]"
+                className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px]"
               >
                 {" "}
                 More About Us{" "}
@@ -714,12 +1046,12 @@ const Home = () => {
 
       {/*************  AI-Driven section start from here  ************/}
       <section
-        className=" relative py-[120px] bg-cover bg-center bg-no-repeat  block_section-main max-xl:py-[100px] max-lg:py-[90px]  max-md:py-[70px] max-md:py-[70px] max-sm:py-[50px] max-sm::py-[50px]"
+        className=" relative py-[120px] bg-cover bg-center bg-no-repeat max-xl:py-[100px] max-lg:py-[90px]  max-md:py-[70px] max-md:py-[70px] max-sm:py-[50px] max-sm::py-[50px]"
         style={{ backgroundImage: `url(${servicesBg})` }}
       >
         <div className=" absolute inset-0 bg-black/40 " />
-        <div className=" relative max-w-[1720px] mx-auto px-5  max-sm:[px-15px]">
-          <div className=" flex flex-col gap-[52px] max-xl:gap-[30px]">
+        <div className=" relative max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
+          <div className=" flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* TOP */}
             <div className=" flex items-center gap-[30px] max-sm:gap-[15px] flex-wrap">
               <div className=" w-[calc(100%_-_584px)] max-lg:w-[calc(50%_-_15px)] max-sm:w-full ">
@@ -729,7 +1061,7 @@ const Home = () => {
                 </h2>
               </div>
               <div className=" w-[554px] pl-4 border-l-2 border-[#217EB9] max-lg:w-[calc(50%_-_15px)] max-sm:w-full ">
-                <p className=" font-dm text-[18px] leading-[29px] text-white  max-sm:text-[16px] max-sm:leading-[24px]">
+                <p className=" font-dm text-[18px] leading-[29px] text-white  max-sm:text-[16px] max-sm:leading-[24px] max-md:leading-[26px]">
                   {" "}
                   Every service we offer is enhanced with AI-powered tools — so
                   you get faster delivery, smarter campaigns, and outcomes that
@@ -738,7 +1070,7 @@ const Home = () => {
               </div>
             </div>
             {/* BOXES */}
-            <div className=" flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] max-lg:gap-x-[20px] max-sm:gap-[15px]">
+            <div className=" flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] max-lg:gap-x-[20px] max-sm:gap-[15px] justify-center">
               {services.map((item, index) => (
                 <a
                   key={index}
@@ -761,7 +1093,7 @@ const Home = () => {
                         {" "}
                         {item.title}{" "}
                       </h3>
-                      <p className=" font-dm text-[18px] leading-[29px] text-white opacity-0 hidden transition-all duration-300 group-hover:block group-hover:opacity-100  max-sm:text-[16px] max-sm:leading-[24px]">
+                      <p className=" font-dm text-[18px] leading-[29px] text-white opacity-0 hidden transition-all duration-300 group-hover:block group-hover:opacity-100  max-xl:text-[16px] max-xl:leading-[24px]">
                         {" "}
                         We simplify journeys into intuitive experiences using AI
                         and usability testing for effortless interfaces.{" "}
@@ -778,37 +1110,34 @@ const Home = () => {
 
       {/*************  Innovative AI start here   ************/}
       <section
-        className=" overflow-hidden relative py-[120px] bg-cover bg-no-repeat bg-center bg-[url('/images/Ellipse_sec-1.png')] "
+        className=" overflow-hidden relative py-[120px] bg-cover bg-no-repeat bg-center bg-[url('/images/Ellipse_sec-1.png')] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] "
         style={{ backgroundImage: `url(${ellipseBs})` }}
       >
-        <div className=" max-w-[1720px] mx-auto px-5 ">
-          <div className=" flex flex-col gap-[44px] ">
+        <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px]">
+          <div className=" flex flex-col gap-[44px]  max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* TOP TITLE */}
             <div className=" max-w-[656px] mx-auto w-full ">
-              <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] text-[#111111] ">
+              <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                 {" "}
                 How We Build Innovative AI Solutions{" "}
               </h2>
             </div>
             {/* STEPS */}
-            <div
-              className=" relative flex flex-wrap gap-[91px] before:content-[''] before:absolute before:top-[22.5px] before:right-full before:w-screen before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:z-[1] after:content-[''] after:absolute after:top-[22.5px] after:left-full after:w-screen after:h-[1px] after:bg-[url('/images/step_line-img.png')] after:z-[1] "
-              style={{ "--line-bg": `url(${stepLine})` } as React.CSSProperties}
-            >
+          <div className="relative  flex flex-wrap gap-[91px] max-xl:gap-[30px] max-sm:gap-y-[20px] before:content-['']  max-md:before:content-none max-md:after:content-none before:absolute before:top-[22.5px] before:right-full before:w-screen before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat before:bg-[length:100%_100%] before:bg-center before:z-[1] after:content-[''] after:absolute after:top-[22.5px] after:left-full after:w-screen after:h-[1px] after:bg-[image:var(--line-bg)] after:bg-no-repeat after:bg-[length:100%_100%] after:bg-center after:z-[1] max-sm:gap-[15px]" style={ { "--line-bg": `url(${stepLine})`, } as React.CSSProperties } >
               {/* STEP 1 */}
-              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:bg-no-repeat ">
+              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-md:w-[calc(50%-15px)] max-sm:w-[calc(50%-7.5px)] max-xl:w-[calc(25%-22.5px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] max-xl:before:w-[calc(100%+30px)]; before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat max-sm:gap-[15px]">
                 <div className=" inline-flex relative z-[2] ">
-                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-center capitalize text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-center capitalize text-[#217EB9] max-sm:text-[16px] max-sm:leading-[20px] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px] max-sm:px-[20px] max-sm:py-[5px]">
                     {" "}
                     Step-01{" "}
                   </span>
                 </div>
                 <div className=" flex flex-col items-center gap-2 ">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     {" "}
                     Discover & Define{" "}
                   </h6>
-                  <p className=" font-dm font-normal text-[18px] leading-[27px] text-center text-[#111111] ">
+                  <p className=" font-dm font-normal text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
                     {" "}
                     We deep-dive into your goals, audience, and competitive
                     landscape, and market trends. AI analysis surfaces hidden
@@ -817,19 +1146,19 @@ const Home = () => {
                 </div>
               </div>
               {/* STEP 2 */}
-              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:bg-no-repeat ">
+              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-xl:w-[calc(25%-22.5px)] max-sm:w-[calc(50%-7.5px)] max-sm:gap-[15px] max-md:w-[calc(50%-15px)] max-xl:before:w-[calc(100%+30px)] max-md:before:content-none flex flex-col items-center gap-6 max-xl:gap-[20px]  before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat ">
                 <div className="inline-flex relative z-[2]">
-                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-center text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                  <span className=" font-instrument font-medium text-[22px] max-sm:px-[20px] max-sm:py-[5px] leading-[26px]  max-sm:text-[16px] max-sm:leading-[20px] text-center text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px]">
                     {" "}
                     Step-02{" "}
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] max-sm:text-[18px] max-sm:leading-[26px] text-center text-[#111111]  max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px]">
                     {" "}
                     Strategy & Design{" "}
                   </h6>
-                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] ">
+                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
                     {" "}
                     Our team crafts the architecture, UX wireframes, and content
                     strategy — with AI-assisted prototyping to validate before
@@ -838,19 +1167,19 @@ const Home = () => {
                 </div>
               </div>
               {/* STEP 3 */}
-              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[url('/images/step_line-img.png')] before:bg-no-repeat ">
+              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-xl:before:w-[calc(100%+30px)] max-sm:w-[calc(50%-7.5px)] max-sm:gap-[15px]  max-md:w-[calc(50%-15px)] max-xl:w-[calc(25%-22.5px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat ">
                 <div className="inline-flex relative z-[2]">
-                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                  <span className=" font-instrument font-medium text-[22px] max-sm:px-[20px] max-sm:py-[5px]  max-sm:text-[16px] max-sm:leading-[20px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px]">
                     {" "}
                     Step-03{" "}
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] max-sm:text-[18px] max-sm:leading-[26px] text-center text-[#111111]  max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px]">
                     {" "}
                     Build & Integrate{" "}
                   </h6>
-                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] ">
+                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
                     {" "}
                     We ship in focused sprints with demos at every milestone.
                     AI-powered workflows ensure nothing slips—quality stays
@@ -859,19 +1188,19 @@ const Home = () => {
                 </div>
               </div>
               {/* STEP 4 */}
-              <div className=" relative w-[calc(25%-68.25px)] flex flex-col items-center gap-6 ">
+              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-xl:w-[calc(25%-22.5px)] max-sm:gap-[15px] max-sm:w-[calc(50%-7.5px)] max-md:w-[calc(50%-15px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none  before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat">
                 <div className="inline-flex relative z-[2]">
-                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] ">
+                  <span className=" font-instrument font-medium text-[22px] max-sm:px-[20px] max-sm:py-[5px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px] max-sm:text-[16px] max-sm:leading-[20px]">
                     {" "}
                     Step-04{" "}
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] ">
+                  <h6 className=" font-instrument font-semibold text-[24px] max-sm:text-[18px] max-sm:leading-[26px] leading-[31px] text-center text-[#111111]  max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px]">
                     {" "}
                     Launch & Scale{" "}
                   </h6>
-                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] ">
+                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
                     {" "}
                     Go live with confidence. Post-launch, we monitor, optimise,
                     and iterate using real data to keep your digital presence
@@ -885,27 +1214,19 @@ const Home = () => {
       </section>
       {/*************  Innovative AI end here   ************/}
       {/******** Building AI-Powered section start from here ************/}
-      <section
-        className="relative py-[120px] bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${portfolioBg})`,
-        }}
-      >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[12px]" />
-
-        <div className="relative max-w-[1720px] mx-auto px-5">
-          <div className="flex flex-col gap-[52px]">
+      <section className="relative py-[120px] bg-cover bg-center bg-no-repeat max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]" style={{ backgroundImage: `url(${PortfolioOption})`, }} >
+        <div className="relative max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
+          <div className="flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* TOP SECTION */}
-            <div className="flex flex-wrap lg:flex-nowrap items-center gap-[30px]">
-              <div className="w-full lg:w-[calc(100%-584px)]">
-                <h2 className="max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-[30px] max-sm:gap-[15px]">
+              <div className="w-[calc(100%-584px)] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <h2 className="max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[32px]">
                   Building AI-Powered Solutions That Drive Innovation
                 </h2>
               </div>
 
-              <div className="w-full lg:w-[554px] pl-4 relative border-l-2 border-[#217EB9]">
-                <p className="font-dm text-[18px] leading-[29px] text-white">
+              <div className="w-[554px] pl-4 relative border-l-2 border-[#217EB9] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <p className="font-dm text-[18px] leading-[29px] text-white max-lg:leading-[26px] max-sm:text-[16px]  max-sm:leading-[24px]">
                   Explore our portfolio of innovative digital solutions crafted
                   to deliver measurable results and lasting business impact.
                 </p>
@@ -913,37 +1234,14 @@ const Home = () => {
             </div>
 
             {/* PROJECT GRID */}
-            <div className="grid grid-cols-1 xl:grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start">
+            <div className="grid grid-cols-1 grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start max-xl:gap-[30px] max-xl:grid-cols-[250px_minmax(0,1fr)_300px] max-lg:grid-cols-[220px_minmax(0,1fr)_270px] max-lg:gap-[20px] max-md:grid-cols-1">
               {/* LEFT CATEGORY TABS */}
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6">
+              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 max-xl:gap-[15px]  max-lg:gap-[10px] max-sm:p-[15px] max-sm:rounded-[10px]">
                 {projectCategories.map((category) => {
                   const isActive = activeCategory === category.value;
 
                   return (
-                    <button
-                      type="button"
-                      key={category.value}
-                      onClick={() => handleCategoryChange(category.value)}
-                      className={`
-                  w-full
-                  px-5
-                  py-2
-                  text-left
-                  rounded
-                  border-l-2
-                  font-dm
-                  text-[20px]
-                  leading-[32px]
-                  text-white
-                  transition-all
-                  duration-300
-                  ${
-                    isActive
-                      ? "bg-[#217EB9]/50 border-[#217EB9]"
-                      : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]"
-                  }
-                `}
-                    >
+                    <button type="button" key={category.value} onClick={() => handleCategoryChange(category.value)} className={` w-full px-5 py-2 max-xl:px-4 text-left rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all duration-300 max-xl:text-[18px] max-xl:leading-[26px] max-lg:text-[16px] max-lg:leading-[24px] ${ isActive ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]" } `} >
                       {category.label}
                     </button>
                   );
@@ -953,7 +1251,7 @@ const Home = () => {
               {/* MAIN PROJECT CARD */}
               <article
                 key={activeProject.id}
-                className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px]"
+                className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px] max-sm:rounded-[10px]"
               >
                 {/* IMAGE */}
                 <div className="relative overflow-hidden bg-black">
@@ -965,29 +1263,29 @@ const Home = () => {
 
                   <a
                     href={activeProject.link}
-                    className="absolute right-[40px] bottom-[40px] w-[118px] h-[118px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300"
+                    className="absolute right-[40px] bottom-[40px] max-xl:right-[20px] max-xl:bottom-[20px] max-sm:right-[15px] max-sm:bottom-[15px]  w-[118px] h-[118px] max-xl:w-[90px] max-xl:h-[90px] max-lg:w-[70px] max-lg:h-[70px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300 max-xl:text-[22px] max-lg:text-[18px]"
                   >
                     View
                   </a>
                 </div>
 
                 {/* CONTENT */}
-                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px]">
-                  <div className="max-w-[320px] flex flex-col gap-2">
-                    <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white">
+                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px] max-xl:p-[20px] max-lg:gap-[15px]">
+                  <div className="max-w-[320px] flex flex-col gap-2 max-md:max-w-full">
+                    <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white max-xl:text-[26px] max-xl:leading-[34px] max-lg:text-[22px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[28px]">
                       {activeProject.title}
                     </h2>
 
-                    <p className="font-dm text-[18px] leading-[29px] text-white/80">
+                    <p className="font-dm text-[18px] leading-[29px] text-white/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
                       {activeProject.description}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4">
+                  <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4 max-xl:gap-[5px]">
                     {activeProject.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px]"
+                        className="px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px] max-xl:text-[14px]"
                       >
                         {tag}
                       </span>
@@ -1018,6 +1316,8 @@ const Home = () => {
                   transition-all
                   duration-300
                   text-left
+                  max-xl:grid-cols-[100px_1fr]
+                  max-lg:grid-cols-[80px_1fr]
                   ${
                     isActive
                       ? "border-[#217EB9] bg-[#217EB9]/20"
@@ -1028,15 +1328,15 @@ const Home = () => {
                       <img
                         src={project.img}
                         alt={project.title}
-                        className="w-[151px] h-[117px] object-cover rounded"
+                        className="w-[151px] h-[117px] object-cover rounded max-xl:w-[100px] max-xl:h-[80px] max-lg:w-[80px] max-lg:h-[60px]"
                       />
 
-                      <span className="flex flex-col gap-2">
-                        <span className="font-instrument font-semibold text-[24px] leading-[29px] text-white">
+                      <span className="flex flex-col gap-2 max-lg:gap-[2px]">
+                        <span className="font-instrument font-semibold text-[24px] leading-[29px] text-white  max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                           {project.title}
                         </span>
 
-                        <span className="font-dm text-[16px] text-white">
+                        <span className="font-dm text-[16px] text-white max-lg:text-[14px]">
                           {project.sub}
                         </span>
                       </span>
@@ -1052,7 +1352,7 @@ const Home = () => {
 
                 <a
                   href="#"
-                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px]"
+                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] max-lg:py-2 max-sm:text-[16px] max-lg:mt-[10px]"
                 >
                   View All Projects
                 </a>
@@ -1064,11 +1364,11 @@ const Home = () => {
 
       {/******** Building AI-Powered section end here ************/}
       {/******** latest ai start here ************/}
-      <section className="relative py-[120px] block_section-main max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
+      <section className="relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
         {" "}
         <div className="max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
           {" "}
-          <div className=" flex flex-col gap-[52px] max-xl:gap-[30px] ">
+          <div className=" flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* Heading */}
             <div className="">
               <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111]  max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[32px] ">
@@ -1102,21 +1402,21 @@ const Home = () => {
 
       {/******** our_goal-section start here  ************/}
       <section
-        className=" relative bg-cover bg-center bg-no-repeat py-[120px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:backdrop-blur-[12px] before:bg-[rgba(17,17,17,0.4)] "
+        className=" relative bg-cover bg-center bg-no-repeat py-[120px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:backdrop-blur-[12px] before:bg-[rgba(17,17,17,0.4)] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
         style={{ backgroundImage: `url(${goalBg})` }}
       >
-        <div className="max-w-[1720px] mx-auto px-5 relative">
-          <div className=" relative flex flex-col gap-[52px] ">
+        <div className="max-w-[1720px] mx-auto px-5 relative max-sm:px-[15px]">
+          <div className=" relative flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* TOP CONTENT */}
-            <div className=" flex flex-wrap items-center gap-[60px] lg:gap-[282px] ">
-              <div className=" w-full lg:w-[calc(100%_-_1022px)] ">
-                <h2 className=" font-instrument font-bold text-[52px] leading-[62px] capitalize text-white ">
+            <div className=" flex flex-wrap items-center gap-[282px] max-xxl:gap-[60px] max-xl:gap-[30px] max-sm:gap-[15px]">
+              <div className=" w-[calc(100%_-_1022px)] max-xxl:w-[calc(100%_-_710px)] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <h2 className=" font-instrument font-bold text-[52px] leading-[62px] capitalize text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                   {" "}
                   Your Goal is Our Interest. AI is Our Advantage.{" "}
                 </h2>
               </div>
-              <div className=" w-full lg:w-[740px] flex flex-col gap-5 ">
-                <p className=" font-dm font-normal text-[18px] leading-[29px] text-white pl-[14px] border-l-2 border-[#217EB9] ">
+              <div className=" w-[740px] flex flex-col gap-5 max-xxl:w-[650px] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <p className=" font-dm font-normal text-[18px] leading-[29px] text-white pl-[14px] border-l-2 border-[#217EB9] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
                   {" "}
                   We embed AI into the way we work — not as a buzzword, but as a
                   real accelerator for faster timelines, sharper insights, and
@@ -1125,27 +1425,27 @@ const Home = () => {
               </div>
             </div>
             {/* BOXES */}{" "}
-            <div className=" flex flex-wrap gap-10 ">
+            <div className=" flex flex-wrap gap-10 max-xl:gap-[30px] max-lg:gap-[20px] justify-center max-sm:gap-[15px]">
               {" "}
               {goals.map((item, index) => (
                 <div
                   key={index}
-                  className=" w-full sm:w-[calc(50%_-_20px)] lg:w-[calc(25%_-_30px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 "
+                  className="w-[calc(25%_-_30px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 max-xl:w-[calc(25%_-_22.5px)]  max-xl:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:p-[15px] max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full"
                 >
                   <div className="inline-flex">
                     {" "}
                     <img
                       src={item.icon}
                       alt="icon"
-                      className=" w-[72px] h-[72px] "
+                      className=" w-[72px] h-[72px] max-xl:w-[60px] max-xl:h-[60px] max-md:w-[50px] max-md:h-[50px] max-sm:w-[40px] max-sm:h-[40px]" 
                     />{" "}
                   </div>
                   <div className=" flex flex-col gap-2 ">
-                    <h4 className=" font-instrument font-semibold text-[24px] leading-[34px] text-white ">
+                    <h4 className=" font-instrument font-semibold text-[24px] leading-[34px] text-white max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                       {" "}
                       {item.title}{" "}
                     </h4>
-                    <p className=" font-dm font-normal text-[18px] leading-[27px] text-white opacity-70 ">
+                    <p className=" font-dm font-normal text-[18px] leading-[27px] text-white opacity-70 max-sm:text-[16px] max-sm:leading-[24px]">
                       {" "}
                       {item.text}{" "}
                     </p>
@@ -1161,21 +1461,21 @@ const Home = () => {
 
       {/**** ai_tech-section start here ************/}
       <section
-        className="relative bg-cover bg-no-repeat pb-[60px] "
+        className="relative bg-cover bg-no-repeat pb-[60px] max-sm:pb-[50px]"
         style={{ backgroundImage: `url(${ellipseBg})` }}
       >
-        <div className="max-w-[1480px] mx-auto relative pt-[365px] pb-[304px] px-5">
+        <div className="max-w-[1480px] mx-auto relative pt-[365px] pb-[304px] px-5 max-xl:pt-[220px] max-xl:pb-[220px] max-lg:pt-[160px] max-lg:pb-[160px] max-md:pt-[120px] max-md:pb-[120px] max-sm:pt-[50px] max-sm:pb-[50px] max-sm:px-[15px]">
           <img
             src={logoAll}
             alt=""
-            className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+            className="absolute inset-0 w-full h-full object-contain pointer-events-none max-sm:hidden"
           />
-          <div className="relative z-[2] max-w-[637px] mx-auto flex flex-col items-center gap-3">
-            <h2 className="text-center font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111]">
+          <div className="relative z-[2] max-w-[637px] mx-auto flex flex-col items-center gap-3 max-xl:max-w-[500px] max-lg:max-w-[400px] max-md:max-w-[350px] max-sm:max-w-full">
+            <h2 className="text-center font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[32px]">
               {" "}
               AI-Powered Technologies We Use{" "}
             </h2>
-            <p className="text-center font-dm font-normal text-[18px] leading-[29px] text-[#111]/70">
+            <p className="text-center font-dm font-normal text-[18px] leading-[29px] text-[#111]/70 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
               {" "}
               We use top frameworks, cloud platforms, and AI tools to create
               scalable, high-performance digital products for your
@@ -1188,12 +1488,12 @@ const Home = () => {
         <div className="logo-marquee relative overflow-hidden ">
           {/* Left fade */}
           <div
-            className="absolute left-0 top-0 w-[419px] max-w-[25%] h-full bg-no-repeat bg-cover bg-left z-[10] pointer-events-none"
+            className="absolute left-0 top-0 w-[419px] max-w-[25%] h-full bg-no-repeat bg-cover bg-left z-[10] pointer-events-none max-lg:w-[100px] max-sm:hidden"
             style={{ backgroundImage: `url(${leftFade})` }}
           />
           {/* Right fade */}
           <div
-            className="absolute right-0 top-0 w-[419px] max-w-[25%] h-full bg-no-repeat bg-cover bg-right z-[10] pointer-events-none"
+            className="absolute right-0 top-0 w-[419px] max-w-[25%] h-full bg-no-repeat bg-cover bg-right z-[10] pointer-events-none max-lg:w-[100px] max-sm:hidden"
             style={{ backgroundImage: `url(${rightFade})` }}
           />
           <div className="logo-marquee-track">
@@ -1202,14 +1502,14 @@ const Home = () => {
               {logos.map((item, index) => (
                 <div
                   key={`first-${item.name}-${index}`}
-                  className="flex items-center gap-3 shrink-0 whitespace-nowrap"
+                  className="flex items-center gap-3 shrink-0 whitespace-nowrap max-md:gap-[5px]"
                 >
                   <img
                     src={item.img}
                     alt={item.name}
-                    className="w-16 h-16 object-cover rounded-full"
+                    className="w-16 h-16 object-cover rounded-full max-md:w-[40px] max-md:h-[40px]"
                   />
-                  <span className="font-dm font-normal text-[18px] leading-[29px] text-[#111]">
+                  <span className="font-dm font-normal text-[18px] leading-[29px] text-[#111] max-md:text-[16px] max-md:leading-[24px]">
                     {item.name}
                   </span>
                 </div>
@@ -1220,14 +1520,14 @@ const Home = () => {
               {logos.map((item, index) => (
                 <div
                   key={`second-${item.name}-${index}`}
-                  className="flex items-center gap-3 shrink-0 whitespace-nowrap"
+                  className="flex items-center gap-3 shrink-0 whitespace-nowrap  max-md:gap-[5px]"
                 >
                   <img
                     src={item.img}
                     alt=""
-                    className="w-16 h-16 object-cover rounded-full"
+                    className="w-16 h-16 object-cover rounded-full max-md:w-[40px] max-md:h-[40px]"
                   />
-                  <span className="font-dm font-normal text-[18px] leading-[29px] text-[#111]">
+                  <span className="font-dm font-normal text-[18px] leading-[29px] text-[#111] max-md:text-[16px] max-md:leading-[24px]">
                     {item.name}
                   </span>
                 </div>
@@ -1239,44 +1539,44 @@ const Home = () => {
       {/**** ai_tech-section end here ************/}
 
       {/**** Businesses Grow start here *************/}
-      <section className="py-[120px]">
-        <div className="max-w-[1720px] mx-auto px-5">
-          <div className="flex flex-wrap lg:flex-nowrap items-center gap-[60px]">
+      <section className="py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
+        <div className="max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
+          <div className="flex flex-wrap items-center gap-[60px] max-xl:gap-[30px]">
             {/* LEFT */}
-            <div className="w-full lg:w-[510px] lg:flex-none flex flex-col gap-[44px] py-[50px]">
+            <div className="w-[510px] max-xl:w-[400px] flex flex-col gap-[44px] py-[50px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:w-[300px] max-md:w-full max-md:py-[0] max-sm:gap-[15px]">
               <div className="flex flex-col gap-3">
-                <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111]">
+                <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                   Businesses We've Helped Grow
                 </h2>
 
-                <p className="font-dm text-[18px] leading-[29px] text-[#111]">
+                <p className="font-dm text-[18px] leading-[29px] text-[#111] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
                   Our clients worldwide have witnessed tremendous growth in
                   their online presence and business performance. Here's what
                   they say about working with us.
                 </p>
               </div>
 
-              <div className="p-6 max-w-[372px] bg-[#217EB9] border border-[#217EB9]/30 rounded-xl flex flex-col gap-[44px]">
+              <div className="p-6 max-w-[372px] bg-[#217EB9] border border-[#217EB9]/30 rounded-xl flex flex-col gap-[44px] max-xl:gap-[30px] max-lg:gap-[20px] max-md:max-w-full max-lg:p-[20px] max-md:gap-[10px] max-sm:p-[15px] max-sm:rounded-[10px]">
                 <div className="flex flex-col gap-4">
                   <img
                     src={clientImg}
                     alt="Our clients"
-                    className="w-[236px]"
+                    className="w-[236px] max-lg:w-[180px]"
                   />
 
-                  <p className="font-dm text-[18px] leading-[29px] text-white">
+                  <p className="font-dm text-[18px] leading-[29px] text-white max-lg:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
                     Over 15,000+ Attendees Connected Worldwide
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-5">
-                  <h4 className="font-instrument font-medium text-[20px] leading-[30px] text-white">
+                <div className="flex flex-col gap-5 max-md:gap-[15px]">
+                  <h4 className="font-instrument font-medium text-[20px] leading-[30px] text-white max-sm:text-[18px] max-sm:leading-[26px] " >
                     Client Experience Speak For Themselves
                   </h4>
 
                   <a
                     href="#"
-                    className="font-instrument font-medium text-[20px] leading-[30px] text-[#217EB9] px-8 py-3 bg-white rounded-full w-fit "
+                    className="font-instrument font-medium text-[20px] leading-[30px] text-[#217EB9] px-8 py-3 bg-white rounded-full w-fit max-sm:text-[16px] max-sm:leading-[24px] max-lg:text-[18px] max-lg:leading-[28px] max-lg:py-[7.5px] max-lg:px-[20px]"
                   >
                     View All
                   </a>
@@ -1285,7 +1585,7 @@ const Home = () => {
             </div>
 
             {/* RIGHT SLIDER */}
-            <div className="relative w-full lg:flex-1 lg:min-w-0 h-[1052px] overflow-hidden grid grid-cols-2 gap-4 md:gap-10">
+            <div className="relative w-full flex-wrap flex-1 min-w-0 h-[1052px] overflow-hidden max-md:w-full grid grid-cols-2 gap-4 gap-10 max-xl:h-[600px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:h-[500px] max-sm:gap-[15px] max-xs:grid-cols-1">
               {/* Decorative overlay */}
               <div
                 className="pointer-events-none absolute inset-0 z-10 bg-no-repeat bg-cover bg-center"
@@ -1294,7 +1594,7 @@ const Home = () => {
               />
 
               {/* COLUMN 1: TOP TO BOTTOM */}
-              <div className="review-slider-column">
+              <div className="review-slider-column ">
                 <div className="review-slider-track review-slider-down">
                   {renderReviewCards("left-first")}
                   {renderReviewCards("left-second")}
@@ -1302,7 +1602,7 @@ const Home = () => {
               </div>
 
               {/* COLUMN 2: BOTTOM TO TOP */}
-              <div className="review-slider-column">
+              <div className="review-slider-column ">
                 <div className="review-slider-track review-slider-up">
                   {renderReviewCards("right-first")}
                   {renderReviewCards("right-second")}
@@ -1315,19 +1615,19 @@ const Home = () => {
       {/************* Businesses Grow end here *************/}
 
       <section
-        className="relative bg-cover bg-center bg-no-repeat py-[120px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(33,126,185,0.4)] before:backdrop-blur-[12px]"
+        className="relative bg-cover bg-center bg-no-repeat py-[120px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(33,126,185,0.4)] before:backdrop-blur-[12px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
         style={{ backgroundImage: `url(${readyBg})` }}
       >
-        <div className="max-w-[1720px] mx-auto px-5 relative">
-          <div className="relative flex flex-wrap gap-[52px]">
+        <div className="max-w-[1720px] mx-auto px-5 relative max-sm:px-[15px]">
+          <div className="relative flex flex-wrap gap-[52px] max-xl:gap-[30px] max-md:gap-[20px]">
             {/* Left Section */}
-            <div className="w-full lg:w-[722px] flex flex-col gap-11">
-              <div className="flex flex-col gap-4">
-                <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-white">
+            <div className="w-[722px] flex flex-col gap-11 max-xl:gap-[30px] max-xl:w-[calc(50%-15px)] max-lg:gap-[20px] max-md:w-full max-sm:gap-[15px]">
+              <div className="flex flex-col gap-4 max-ms:gap-[12px]">
+                <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                   Ready to Build Something For Grow Your Business?
                 </h2>
 
-                <p className="font-dm font-normal text-[18px] leading-[29px] text-white">
+                <p className="font-dm font-normal text-[18px] leading-[29px] text-white max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
                   Whether you have a clear brief or just an idea we'd love to
                   hear from you. Tell us what you're working on and we'll come
                   back with a plan, a timeline, and a straight answer.
@@ -1338,23 +1638,23 @@ const Home = () => {
                 <img
                   src={readyLeftImg}
                   alt="Ready to build"
-                  className="rounded-2xl"
+                  className="rounded-2xl max-sm:rounded-[10px]"
                 />
               </div>
             </div>
 
             {/* Right Form Section */}
-            <div className="w-full lg:w-[calc(100%_-_774px)] p-10 bg-white rounded-2xl flex flex-col gap-6">
+            <div className="w-[calc(100%_-_774px)] p-10 bg-white rounded-2xl flex flex-col gap-6 max-xl:w-[calc(50%-15px)] max-lg:p-[20px] max-lg:gap-[15px] max-md:w-full max-sm:rounded-[10px] max-sm:p-[15px]">
               {/* Heading */}
               <div className="flex items-center gap-2">
-                <h3 className="font-instrument font-semibold text-[24px] leading-[29px] text-[#111111]">
+                <h3 className="font-instrument font-semibold text-[24px] leading-[29px] text-[#111111] max-lg:leading-[30px] max-lg:text-[22px] max-sm:leading-[28px] max-sm:text-[20px]">
                   You are interested in
                 </h3>
               </div>
 
               {/* Interest Box */}
               <div className="flex flex-wrap gap-4">
-                <div className="w-full sm:w-[calc(20%_-_12.8px)] border border-[rgba(33,126,185,0.08)] rounded-lg bg-[rgba(33,126,185,0.08)] flex flex-col gap-1 justify-center items-center p-[11px]">
+                <div className="w-[calc(20%_-_12.8px)] border border-[rgba(33,126,185,0.08)] rounded-lg bg-[rgba(33,126,185,0.08)] flex flex-col gap-1 justify-center items-center p-[11px]">
                   <svg
                     width="32"
                     height="32"
@@ -1386,37 +1686,93 @@ const Home = () => {
               </div>
 
               {/* Form */}
-              <form>
+             <form onSubmit={handleSubmit} noValidate>
                 <div className="flex flex-col gap-5">
-                  <input
-                    type="text"
-                    placeholder="Name"
-                    className="w-full border border-[#ddd] rounded-lg px-5 py-4 outline-none"
-                  />
+                  <div>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Name"
+                      autoComplete="name"
+                      className={inputClassName("name")}
+                      aria-invalid={Boolean(errors.name)}
+                    />
 
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    className="w-full border border-[#ddd] rounded-lg px-5 py-4 outline-none"
-                  />
+                    {errors.name && (
+                      <p className="mt-1 text-sm text-red-500">{errors.name}</p>
+                    )}
+                  </div>
 
-                  <input
-                    type="tel"
-                    placeholder="Ph No."
-                    className="w-full border border-[#ddd] rounded-lg px-5 py-4 outline-none"
-                  />
+                  <div>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Email"
+                      autoComplete="email"
+                      className={inputClassName("email")}
+                      aria-invalid={Boolean(errors.email)}
+                    />
 
-                  <textarea
-                    placeholder="Write a message"
-                    className="w-full h-[120px] border border-[#ddd] rounded-lg px-5 py-4 outline-none"
-                  />
+                    {errors.email && (
+                      <p className="mt-1 text-sm text-red-500">{errors.email}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="Ph No."
+                      autoComplete="tel"
+                      className={inputClassName("phone")}
+                      aria-invalid={Boolean(errors.phone)}
+                    />
+
+                    {errors.phone && (
+                      <p className="mt-1 text-sm text-red-500">{errors.phone}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <textarea
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Write a message"
+                      className={`${inputClassName(
+                        "message"
+                      )} h-[120px] resize-none`}
+                      aria-invalid={Boolean(errors.message)}
+                    />
+
+                    {errors.message && (
+                      <p className="mt-1 text-sm text-red-500">{errors.message}</p>
+                    )}
+                  </div>
 
                   <button
                     type="submit"
-                    className="w-fit px-8 py-3 rounded-full text-white font-medium bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] "
+                    disabled={isSubmitting}
+                    className="w-fit rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-8 py-3 font-medium text-white transition hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] disabled:cursor-not-allowed disabled:opacity-60 max-lg:px-[20px] max-lg:py-[10px] max-sm:py-[8px]"
                   >
-                    Submit
+                    {isSubmitting ? "Submitting..." : "Submit"}
                   </button>
+
+                  {statusMessage && (
+                    <p
+                      className={`text-sm ${
+                        submitSucceeded ? "text-green-600" : "text-red-500"
+                      }`}
+                    >
+                      {statusMessage}
+                    </p>
+                  )}
                 </div>
               </form>
             </div>
@@ -1426,38 +1782,37 @@ const Home = () => {
       {/**** Ready section end here ****/}
 
       {/**** Latest section start here ****/}
-      <section className="relative py-[120px]">
-        <div className="max-w-[1720px] mx-auto px-5">
-          <div className="flex flex-col gap-[52px]">
+      <section className="relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
+        <div className="max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
+          <div className="flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* Top Section */}
-            <div className="flex flex-wrap items-center gap-[40px] lg:gap-[282px]">
-              <div className="w-full lg:w-[calc(100%_-_1022px)]">
-                <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111]">
-                  Latest News
+            <div className="flex flex-wrap items-center gap-[282px] max-xxl:gap-[60px] max-lg:gap-[30px] max-sm:gap-[15px]">
+              <div className="w-[calc(100%_-_1022px)] max-xxl:w-[calc(100%_-_710px)] max-lg:w-[calc(50%-15px)] max-sm:w-full">
+                <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
+                  Check out latest news update & articles
                 </h2>
               </div>
 
-              <div className="w-full lg:w-[740px] flex flex-col gap-5">
-                <p className="font-dm font-normal text-[18px] leading-[29px] text-[#111111] pl-[14px] border-l-2 border-[#217EB9]">
-                  Stay updated with our latest insights, trends, and business
-                  solutions. Explore our articles and discover new ideas.
+              <div className="w-[740px] flex flex-col gap-5 max-xxl:w-[650px] max-lg:w-[calc(50%-15px)] max-sm:w-full">
+                <p className="font-dm font-normal text-[18px] leading-[29px] text-[#111111] pl-[14px] border-l-2 border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
+                  Stay ahead of the curve with expert insights on technology, digital innovation, and industry trends — curated to help you make smarter decisions and grow your business.
                 </p>
               </div>
             </div>
 
             {/* Cards */}
-            <div className="flex flex-wrap gap-[39px]">
+            <div className="flex flex-wrap gap-[39px] max-xl:gap-[30px] max-lg:gap-[20px] justify-center max-sm:gap-[15px]">
               {latestNews.map((item, index) => (
                 <div
                   key={`${item.title}-${index}`}
-                  className="w-full lg:w-[calc(33.33%_-_26px)]"
+                  className="w-[calc(33.33%_-_26px)] max-xl:w-[calc(33.33%_-_20px)] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:w-full"
                 >
                   <a
                     href="#"
-                    className="block relative group transition-all duration-500"
+                    className="block relative group transition-all duration-500 "
                   >
                     {/* Image */}
-                    <div className="overflow-hidden rounded-xl">
+                    <div className="overflow-hidden rounded-xl max-sm:rounded-[10px]">
                       <img
                         src={item.image}
                         alt={item.title}
@@ -1466,12 +1821,12 @@ const Home = () => {
                     </div>
 
                     {/* Content */}
-                    <div className="p-6 bg-white/80 backdrop-blur-[8px] rounded-lg w-[calc(100%_-_48px)] mx-auto -mt-[73px] relative flex flex-col gap-2">
-                      <span className="font-instrument font-medium text-[16px] leading-[22px] uppercase text-[#111111]/70">
+                    <div className="p-6 bg-white/80 backdrop-blur-[8px] rounded-lg w-[calc(100%_-_48px)] mx-auto -mt-[73px] relative flex flex-col gap-2 max-lg:p-[15px]">
+                      <span className="font-instrument font-medium text-[16px] leading-[22px] uppercase text-[#111111]/70 max-lg:text-[14px] max-lg:leading-[20px]">
                         {item.category}
                       </span>
 
-                      <h4 className="font-instrument font-medium text-[24px] leading-[34px] capitalize text-[#111111] transition-all duration-500 group-hover:text-[#217EB9]">
+                      <h4 className="font-instrument font-medium text-[24px] leading-[34px] capitalize text-[#111111] transition-all duration-500 group-hover:text-[#217EB9] max-xl:text-[22px] max-xl:leading-[30px] max-lg:text-[20px] max-lg:leading-[28px] max-md:text-[18px] max-md:leading-[26px]">
                         {item.title}
                       </h4>
                     </div>
@@ -1484,9 +1839,9 @@ const Home = () => {
             <div className="flex justify-center w-full">
               <a
                 href="#"
-                className="font-instrument font-medium text-[20px] leading-[30px] text-white text-center px-8 py-3 rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] "
+                className=" max-lg:py-2 max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] font-instrument font-medium text-[20px] leading-[30px] text-white text-center px-8 py-3 rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-sm:leading-[24px] "
               >
-                View All News
+                Explore More Blogs
               </a>
             </div>
           </div>

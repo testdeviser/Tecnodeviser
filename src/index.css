@@ -25,7 +25,7 @@ p,footer a{ font-family: var(--font-dm); }
 .logo-marquee { width: 100%; }
 .logo-marquee-track { display: flex; width: max-content; will-change: transform; animation: logoMarqueeLeft 28s linear infinite; }
 .logo-marquee-group { display: flex; align-items: center; gap: 72px; padding-right: 72px; flex-shrink: 0; }
-.review-slider-column { position: relative; height: 100%; min-width: 0; overflow: hidden; }
+.review-slider-column { position: relative; height: 100%; min-width: 0; overflow: hidden;  }
 .review-slider-track { display: flex; flex-direction: column; width: 100%; will-change: transform; }
 /* First column: top to bottom */ 
 .review-slider-down { animation: reviewSliderDown 24s linear infinite; }
@@ -35,7 +35,8 @@ p,footer a{ font-family: var(--font-dm); }
 .logo-marquee:hover .logo-marquee-track { animation-play-state: paused; }
 /* Mobile adjustments */
 .review-slider-column:hover .review-slider-track { animation-play-state: paused; }
-          
+body.menu-open { overflow: hidden;transition: all 0.4s ease-in-out; }
+body.menu-open::before {content:'';background-color: rgb(0 0 0 / 80%);position: fixed;width: 100%;height: 100%;z-index: 99;}         
 
 
 @keyframes logoMarqueeLeft {
@@ -93,7 +94,12 @@ p,footer a{ font-family: var(--font-dm); }
   .logo-marquee-group { gap: 15px; padding-right: 15px; }
  .logo-marquee-track { animation-duration: 20s; }
 }
- 
+ @media (max-width: 480px) {
+  .review-slider-up,
+    .review-slider-down{
+        animation:reviewSliderUp 24s linear infinite;
+    }
+ }
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .logo-marquee-track { animation: none; }
@@ -101,7 +107,3 @@ p,footer a{ font-family: var(--font-dm); }
  @media (prefers-reduced-motion: reduce) {
   .review-slider-track { animation: none; }
   }
-
-/* 
-header, section, footer,section.overflow-hidden.relative.py-\[120px\].bg-cover.bg-no-repeat.bg-center.bg-\[url\(\'\/images\/Ellipse_sec-1\.png\'\)\] { display: none; }
-section.relative.pt-\[52px\].pb-\[100px\].overflow-hidden,section.logo-marquee-section.relative.bg-white.py-\[64px\].overflow-hidden,section.relative.py-\[120px\].overflow-hidden,.block_section-main { display: block; } */
