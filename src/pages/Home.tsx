@@ -77,13 +77,20 @@ import userImg from "../assets/images/user.png";
 import futureBg from "../assets/images/Future Powered.png";
 
 
-
+interface CounterProps {
+  end: number;
+  duration?: number;
+  suffix?: string;
+  padStart?: number;
+  className?: string;
+}
 const Counter = ({
   end,
   duration = 2000,
   suffix = "",
   padStart = 0,
   className = "",
+  
 }: CounterProps) => {
 
   const [count, setCount] = useState(0);
