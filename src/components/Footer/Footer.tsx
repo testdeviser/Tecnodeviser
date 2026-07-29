@@ -31,18 +31,18 @@ const Footer = () => {
 
     return (
 <footer
-            className="relative bg-cover bg-center bg-no-repeat"
+            className="relative bg-cover bg-center bg-no-repeat overflow-hidden"
             style={{ backgroundImage: `url(${footerBg})` }}
         >
     {/* Overlay */}
     <div className="absolute inset-0 bg-black/60 backdrop-blur-[12px]">
     </div>
-    <div className="relative max-w-[1720px] mx-auto px-5">
-        <div className="py-[120px] pb-[198px] flex flex-col gap-9 relative  max-xl:py-[100px] max-xl:pb-[150px] max-lg:py-[90px] max-lg:pb-[120px] max-md:py-[70px] max-md:pb-[100px] max-md:gap-[30px]">
+    <div className="relative max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
+        <div className="py-[120px] pb-[198px] flex flex-col gap-9 relative max-xl:py-[100px] max-xl:pb-[150px] max-lg:py-[90px] max-lg:pb-[120px] max-md:py-[70px] max-md:pb-[100px] max-md:gap-[30px] max-sm:py-[50px] max-sm:pb-[80px] max-xs:pb-[60px]">
             <img src={footerText} alt="footer" className="absolute bottom-0 left-0 w-full" />
             {/* Top Contact */}
-            <div className="flex justify-between items-center flex-wrap gap-5 relative">
-                <a href="mailto:info@technodeviser.com" className="flex items-center gap-4 w-[calc(33.33%-13.33px)] max-lg:w-[calc(30%-13.33px)] max-md:gap-[10px] max-md:w-[calc(34%-13.33px)] " >
+            <div className="flex justify-between items-center flex-wrap gap-5 relative max-sm:gap-[15px]">
+                <a href="mailto:info@technodeviser.com" className="flex items-center gap-4 w-[calc(33.33%-13.33px)] max-sm:w-[calc(50%-7.5px)] max-xs:w-full max-lg:w-[calc(30%-13.33px)] max-md:gap-[10px] max-md:w-[calc(34%-13.33px)] " >
                     <img src={emailIcon} alt="email" className="w-11 h-11 max-xl:w-[30px] max-xl:h-[30px] max-md:w-[25px] max-md:h-[25px]" />
                     <div>
                         <h6 className="text-white text-xl font-medium max-xl:text-[18px] max-xl:leading-[26px]">
@@ -53,8 +53,8 @@ const Footer = () => {
                         </p>
                     </div>
                 </a>
-                <a href="tel:+123-456-7890" className=" relative flex items-center justify-center gap-4 w-[calc(33.33%-13.33px)] max-lg:w-[calc(30%-13.33px)] max-md:gap-[10px] max-md:w-[calc(30%-13.33px)] " >
-                    <span className="block absolute left-0 h-[84px] w-px bg-white/30">
+                <a href="tel:+123-456-7890" className=" relative flex items-center max-xs:w-full max-xs:justify-start justify-center max-sm:w-[calc(50%-7.5px)] gap-4 w-[calc(33.33%-13.33px)] max-lg:w-[calc(30%-13.33px)] max-md:gap-[10px] max-md:w-[calc(30%-13.33px)] " >
+                    <span className="block absolute left-0 h-[84px] w-px bg-white/30 max-sm:hidden">
                     </span>
                     <img src={phoneIcon} alt="phone" className="w-11 h-11 max-xl:w-[30px] max-xl:h-[30px] max-md:w-[25px] max-md:h-[25px]" />
                     <div>
@@ -65,10 +65,10 @@ const Footer = () => {
                             +123-456-7890
                         </p>
                     </div>
-                    <span className="block absolute right-0 h-[84px] w-px bg-white/30">
+                    <span className="block absolute right-0 h-[84px] w-px bg-white/30 max-sm:hidden">
                     </span>
                 </a>
-                <a href="https://maps.app.goo.gl/hUb9KBoHjQDYxLmD9" target="_blank" rel="noreferrer" className=" flex items-center justify-end gap-4 w-[calc(33.33%-13.33px)] max-lg:w-[calc(40%-13.33px)]  max-md:w-[calc(36%-13.33px)] max-md:gap-[10px]" >
+                <a href="https://maps.app.goo.gl/hUb9KBoHjQDYxLmD9" target="_blank" rel="noreferrer" className=" flex max-sm:w-full items-center max-sm:justify-start justify-end gap-4 w-[calc(33.33%-13.33px)] max-lg:w-[calc(40%-13.33px)]  max-md:w-[calc(36%-13.33px)] max-md:gap-[10px]" >
                     <img src={addressIcon} alt="address" className="w-11 h-11 max-xl:w-[30px] max-xl:h-[30px] max-md:w-[25px] max-md:h-[25px]" />
                     <div>
                         <h6 className="text-white text-xl font-medium max-xl:text-[18px] max-xl:leading-[26px]">
@@ -83,18 +83,18 @@ const Footer = () => {
                 </a>
             </div>
             {/* Footer Main */}
-            <div className=" relative flex flex-wrap py-9 gap-[172px] max-xxl:gap-[60px] before:content-[''] before:absolute before:left-0 before:top-0 before:w-full before:h-[1px] before:bg-[linear-gradient(90deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1px] after:bg-[linear-gradient(90deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-md:gap-y-[30px]" >
+            <div className=" relative flex flex-wrap py-9  max-sm:py-[30px] gap-[172px] max-xxl:gap-[60px] max-xs:gap-[30px] before:content-[''] before:absolute before:left-0 before:top-0 before:w-full before:h-[1px] before:bg-[linear-gradient(90deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1px] after:bg-[linear-gradient(90deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-md:gap-y-[30px] max-sm:gap-y-[20px]" >
                 {/* About */}
-                <div className=" relative w-[calc(38%-129px)] max-xxl:w-[calc(38%-45px)] max-lg:w-[calc(34%-45px)]  max-md:w-full flex flex-col gap-4 after:content-[''] after:absolute after:right-[-86px] max-xxl:after:right-[-22px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-md:after:hidden" >
+                <div className=" relative w-[calc(38%-129px)] max-xxl:w-[calc(38%-45px)] max-lg:w-[calc(34%-45px)] max-sm:gap-[10px] max-md:w-full flex flex-col gap-4 after:content-[''] after:absolute after:right-[-86px] max-xxl:after:right-[-22px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-md:after:hidden " >
                     <h2 className=" text-white font-bold text-[40px] leading-[48px] capitalize max-xl:text-[34px] max-xl:leading-[42px] max-lg:text-[28px] max-lg:leading-[36px] max-md:text-[24px] max-md:leading-[32px] " >
                         Your goal is our interest.
                     </h2>
-                    <p className="text-white text-lg leading-7">
+                    <p className="text-white text-lg leading-7 max-sm:text-[16px] max-sm:leading-[24px] max-md:leading-[26px]">
                         Share your project details, and we'll create a solution
                                 that fits your goals and budget. Our expert team uses AI
                                 tools to deliver quality results fast.
                     </p>
-                    <ul className="relative flex gap-3 mt-4 after:absolute max-md:mt-[0px]">
+                    <ul className="relative flex gap-3 mt-4 after:absolute max-md:mt-[0px] max-sm:gap-[8px]">
                         <li>
                             <a href="#" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={fbIcon} alt="Facebook" className="w-7 h-7 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
                         </li>
@@ -113,7 +113,7 @@ const Footer = () => {
                     </ul>
                 </div>
                 {/* Company */}
-                <div className="relative w-[calc(14%-129px)] max-xxl:w-[calc(14%-45px)]  max-lg:w-[calc(17%-45px)]  max-md:w-[calc(33.33%-40px)] flex flex-col gap-3 after:absolute after:right-[-86px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-xxl:after:right-[-22px]">
+                <div className="relative w-[calc(14%-129px)] max-xxl:w-[calc(14%-45px)] max-xs:w-[calc(40%-15px)] max-lg:w-[calc(17%-45px)]  max-sm:w-[calc(50%-30px)] max-md:w-[calc(33.33%-40px)] flex flex-col gap-3 after:absolute after:right-[-86px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-xxl:after:right-[-22px] max-xs:after:right-[-10px]">
                     <h6 className="text-white text-xl font-medium max-md:text-[18px] max-md:leading-[26px]">
                         Company
                     </h6>
@@ -128,7 +128,7 @@ const Footer = () => {
                     </ul>
                 </div>
                 {/* Services */}
-                <div className=" w-[calc(21%-129px)] max-xxl:w-[calc(21%-45px)] max-lg:w-[calc(22%-45px)] max-md:w-[calc(33.33%-40px)]  relative flex flex-col gap-3 after:absolute after:right-[-86px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-xxl:after:right-[-22px] ">
+                <div className=" w-[calc(21%-129px)] max-sm:before:hidden max-xs:w-[calc(60%-15px)] max-xxl:w-[calc(21%-45px)] max-sm:w-[calc(50%-30px)] max-lg:w-[calc(22%-45px)] max-md:w-[calc(33.33%-40px)]  relative flex flex-col gap-3 after:absolute after:right-[-86px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-xxl:after:right-[-22px] max-sm:after:hidden ">
                     <h6 className="text-white text-xl font-medium max-md:text-[18px] max-md:leading-[26px]">
                         Services
                     </h6>
@@ -143,26 +143,26 @@ const Footer = () => {
                     </ul>
                 </div>
                 {/* Newsletter */}
-                <div className="ml-auto flex flex-col gap-5 w-[calc(27%-129px)] max-xxl:w-[calc(27%-45px)] max-lg:w-[calc(27%-45px)]  max-md:w-[calc(33.33%-40px)] ">
+                <div className="flex flex-col gap-5 w-[calc(27%-129px)] max-xxl:w-[calc(27%-45px)] max-lg:w-[calc(27%-45px)]  max-md:w-[calc(33.33%-40px)] max-sm:gap-[10px] max-sm:w-full">
                     <h4 className="text-white text-2xl font-bold  max-xl:text-[20px] max-xl:leading-[28px] max-lg:text-[18px] max-lg:leading-[26px]">
                         Subscribe Our Newsletter
                     </h4>
                     <form className="flex flex-col gap-5 max-lg:gap-[10px]">
                         <input type="email" placeholder="Your Email Here..." className=" px-5 py-4 rounded-lg bg-white/5 border border-white/30 text-white max-lg:py-[8px] max-lg:px-[15px]" />
-                        <button className=" w-fit px-8 py-3 rounded-full text-white bg-gradient-to-r from-[#3578F1] to-[#00BFD0] max-lg:py-[9px] max-lg:px-[20px] " > Submit </button>
+                        <button className=" w-fit px-8 py-3 rounded-full text-white bg-gradient-to-r from-[#3578F1] to-[#00BFD0] max-lg:py-[9px] max-lg:px-[20px]  max-xs:py-[8px]" > Submit </button>
                     </form>
                 </div>
             </div>
             {/* Copyright */}
-            <div className="flex justify-between flex-wrap gap-5 max-md:gap-[10px]">
-                <p className="text-white text-lg max-md:text-[16px] max-md:leading-[24px]">
+            <div className="flex justify-between flex-wrap gap-5 max-md:gap-[10px] max-sm:justify-center">
+                <p className="text-white text-lg max-md:text-[16px] max-md:leading-[24px] max-sm:text-center">
                     © 2026
                     <a href="#" className="hover:text-[#217EB9]">
                         Techno Deviser
                     </a>
                     . All Rights Reserved.
                 </p>
-                <ul className="flex flex-wrap">
+                <ul className="flex flex-wrap max-sm:justify-center">
                     <li className=" relative pr-6 mr-6 max-md:pr-[8px] max-md:mr-[8px] after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-px after:h-full after:bg-white/30 last:pr-0 last:mr-0 last:after:hidden " >
                         <a href="#" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Terms & Conditions </a>
                     </li>
