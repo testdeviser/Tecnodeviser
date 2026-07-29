@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
+import Counter from "../components/Counter/Counter.tsx";
 import latestNewsImg1 from "../assets/images/lat_ew-1.png";
 import latestNewsImg2 from "../assets/images/lat_ew-2.png";
 import latestNewsImg3 from "../assets/images/lat_ew-3.png";
@@ -92,278 +93,34 @@ const initialContactFormData: ContactFormData = {
   message: "",
 };
 
-interface CounterProps {
-  end: number;
-  duration?: number;
-  suffix?: string;
-  padStart?: number;
-  className?: string;
+// ============================
+// Review Marquee Helper
+// ============================
+
+function mergeReviewMarquee() {
+  const wrapper = document
+    .querySelector(".review-slider-column")
+    ?.closest(".grid");
+
+  if (!wrapper) return;
+
+  const columns = wrapper.querySelectorAll(".review-slider-column");
+
+  if (window.innerWidth <= 480 && columns.length === 2) {
+    const firstTrack = columns[0].querySelector(".review-slider-track");
+    const secondTrack = columns[1].querySelector(".review-slider-track");
+
+    if (!firstTrack || !secondTrack) return;
+
+    while (secondTrack.firstElementChild) {
+      firstTrack.appendChild(secondTrack.firstElementChild);
+    }
+
+    columns[1].classList.add("hidden");
+    wrapper.classList.remove("grid-cols-2");
+    wrapper.classList.add("grid-cols-1");
+  }
 }
-const Counter = ({
-  end,
-  duration = 2000,
-  suffix = "",
-  padStart = 0,
-  className = "",
-  
-}: CounterProps) => {
-
-  const [count, setCount] = useState(0);
-  const counterRef = useRef<HTMLSpanElement>(null);
-  const hasStarted = useRef(false);
-
-
-  useEffect(() => {
-
-    let animationFrame: number | undefined;
-
-
-    // ============================
-    // Review Marquee Function
-    // ============================
-
-    function mergeReviewMarquee() {
-
-      const wrapper = document
-        .querySelector('.review-slider-column')
-        ?.closest('.grid');
-
-
-      if (!wrapper) return;
-
-
-      const columns = wrapper.querySelectorAll(
-        '.review-slider-column'
-      );
-
-
-      if (
-        window.innerWidth <= 480 &&
-        columns.length === 2
-      ) {
-
-
-        const firstTrack =
-          columns[0].querySelector(
-            '.review-slider-track'
-          );
-
-
-        const secondTrack =
-          columns[1].querySelector(
-            '.review-slider-track'
-          );
-
-
-        if (!firstTrack || !secondTrack) return;
-
-
-
-        while (secondTrack.firstElementChild) {
-          firstTrack.appendChild(
-            secondTrack.firstElementChild
-          );
-        }
-
-
-        // React DOM ko remove mat karo
-        columns[1].classList.add("hidden");
-
-
-        wrapper.classList.remove(
-          "grid-cols-2"
-        );
-
-        wrapper.classList.add(
-          "grid-cols-1"
-        );
-
-      }
-
-    }
-
-
-
-    mergeReviewMarquee();
-
-
-    window.addEventListener(
-      "resize",
-      mergeReviewMarquee
-    );
-
-
-
-
-    // ============================
-    // Counter Function
-    // ============================
-
-
-    const counterElement = counterRef.current;
-
-
-    if (counterElement) {
-
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-
-
-          if (
-            entry.isIntersecting &&
-            !hasStarted.current
-          ) {
-
-
-            hasStarted.current = true;
-
-
-            const startTime =
-              performance.now();
-
-
-
-            const animateCounter = (
-              currentTime:number
-            ) => {
-
-
-              const elapsedTime =
-                currentTime - startTime;
-
-
-              const progress =
-                Math.min(
-                  elapsedTime / duration,
-                  1
-                );
-
-
-              const easedProgress =
-                1 - Math.pow(
-                  1 - progress,
-                  3
-                );
-
-
-
-              const currentCount =
-                Math.floor(
-                  easedProgress * end
-                );
-
-
-              setCount(currentCount);
-
-
-
-              if(progress < 1){
-
-                animationFrame =
-                  requestAnimationFrame(
-                    animateCounter
-                  );
-
-              }else{
-
-                setCount(end);
-
-              }
-
-
-            };
-
-
-            animationFrame =
-              requestAnimationFrame(
-                animateCounter
-              );
-
-
-            observer.disconnect();
-
-          }
-
-
-        },
-        {
-          threshold:0.35
-        }
-      );
-
-
-
-      observer.observe(
-        counterElement
-      );
-
-
-      // Cleanup observer
-      return () => {
-
-        window.removeEventListener(
-          "resize",
-          mergeReviewMarquee
-        );
-
-
-        observer.disconnect();
-
-
-        if(animationFrame){
-          cancelAnimationFrame(
-            animationFrame
-          );
-        }
-
-      };
-
-
-    }
-
-
-
-    // Cleanup if counter element not available
-    return () => {
-
-      window.removeEventListener(
-        "resize",
-        mergeReviewMarquee
-      );
-
-
-      if(animationFrame){
-        cancelAnimationFrame(
-          animationFrame
-        );
-      }
-
-    };
-
-
-  }, [end, duration]);
-
-
-
-  const formattedCount =
-    String(count).padStart(
-      padStart,
-      "0"
-    );
-
-
-  return (
-    <span 
-      ref={counterRef}
-      className={className}
-    >
-      {formattedCount}
-      {suffix}
-    </span>
-  );
-
-};
 
 
 
@@ -376,6 +133,15 @@ const Home = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [submitSucceeded, setSubmitSucceeded] = useState(false);
+
+  // Wire up the review marquee merge on mount and resize
+  useEffect(() => {
+    mergeReviewMarquee();
+    window.addEventListener("resize", mergeReviewMarquee);
+    return () => {
+      window.removeEventListener("resize", mergeReviewMarquee);
+    };
+  }, []);
 
   const validateForm = (): ContactFormErrors => {
     const newErrors: ContactFormErrors = {};

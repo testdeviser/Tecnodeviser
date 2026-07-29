@@ -4,17 +4,17 @@ import instagram from "../../assets/images/insta.svg";
 import facebook from "../../assets/images/fb.svg";
 import tocloseImg from "../../assets/images/close.svg";
 import openImg from "../../assets/images/open.svg";
-import { useState } from "react";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 const Header = () => {
 const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const menuItems: string[] = [
-        "Home",
-        "About Us",
-        "Case Studies",
-        "Technologies",
-        "Techno School",
-        "Services"
+    const menuItems: { label: string; to: string }[] = [
+        { label: "Home",         to: "/" },
+        { label: "About Us",     to: "/about" },
+        { label: "Case Studies", to: "#" },
+        { label: "Technologies", to: "#" },
+        { label: "Techno School",to: "#" },
+        { label: "Services",     to: "#" },
     ];
       useEffect(() => {
     if (isMobileMenuOpen) {
@@ -46,8 +46,8 @@ const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
                 {/* Menu */}
                 <nav className="max-lg:hidden">
                     <ul className="flex items-center list-none p-3 rounded-full gap-[5px]">
-                        {menuItems.map((item: string, index: number) => (
-                        <li key={index} className="flex"> <a href="#" className=" font-normal text-[20px] leading-[160%] text-[#111111]/80 px-6 py-2 rounded-full hover:bg-[#eef6fb] hover:text-[#111111] transition-all duration-300 max-xxl:text-[18px] max-xxl:leading-[120%] max-xxl:py-[6px] max-xxl:px-[12px] max-xl:text-[16px]" > {item} </a> </li>
+                        {menuItems.map((item, index: number) => (
+                        <li key={index} className="flex"> <Link to={item.to} className=" font-normal text-[20px] leading-[160%] text-[#111111]/80 px-6 py-2 rounded-full hover:bg-[#eef6fb] hover:text-[#111111] transition-all duration-300 max-xxl:text-[18px] max-xxl:leading-[120%] max-xxl:py-[6px] max-xxl:px-[12px] max-xl:text-[16px]" > {item.label} </Link> </li>
                         ))}
                     </ul>
                 </nav>
@@ -101,15 +101,15 @@ const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     {/* Mobile Menu */}
     <nav className="block lg:hidden">
       <ul className="flex flex-col items-start gap-[15px] list-none p-0">
-        {menuItems.map((item: string, index: number) => (
+        {menuItems.map((item, index: number) => (
           <li key={index} className="flex">
-            <a
-              href="#"
+            <Link
+              to={item.to}
               onClick={() => setIsMobileMenuOpen(false)}
               className="rounded-none bg-transparent p-0 text-[18px] leading-[26px] font-normal text-[#111111]/80 transition-all duration-300 hover:bg-transparent hover:text-[#111111]"
             >
-              {item}
-            </a>
+              {item.label}
+            </Link>
           </li>
         ))}
       </ul>
