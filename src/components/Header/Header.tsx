@@ -11,7 +11,7 @@ const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const menuItems: { label: string; to: string }[] = [
         { label: "Home",         to: "/" },
         { label: "About Us",     to: "/about" },
-        { label: "Case Studies", to: "#" },
+        { label: "Case Studies", to: "/case-studies" },
         { label: "Technologies", to: "#" },
         { label: "Techno School",to: "#" },
         { label: "Services",     to: "#" },
