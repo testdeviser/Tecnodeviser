@@ -223,11 +223,11 @@ const CaseStudies = () => {
       {/************* Case Studies *************/}
         <section className="py-[50px]">
           <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px] ">
-            <div className="flex flex-col gap-16">
+            <div className="flex flex-col gap-16 max-xl:gap-[30px]">
               {caseStudies.map((study, index) => (
-                <div key={study.id} className={`flex flex-wrap gap-10 ${ index % 2 !== 0 ? "flex-row-reverse" : "" }`} >
+                <div key={study.id} className={`flex flex-wrap gap-10 max-xl:gap-[30px] ${ index % 2 !== 0 ? "flex-row-reverse" : "" }`} >
                   {/* Left Content */}
-                  <div className="w-[calc(100%-717px)] flex flex-col gap-6 p-8 bg-white border border-[rgba(33,126,185,0.24)] rounded-2xl">
+                  <div className="w-[calc(100%-717px)] flex flex-col gap-6 p-8 bg-white border border-[rgba(33,126,185,0.24)] rounded-2xl max-xl:w-[calc(50%-15px)] ">
                     <div className="flex flex-col gap-4">
                       {/* Industry */}
                       <span className="w-max px-4 py-1 text-[14px] leading-[22px] font-normal text-[#217EB9] border border-[#217EB9] rounded-full"> {study.industry} </span>
@@ -275,8 +275,8 @@ const CaseStudies = () => {
                     </div>
                   </div>
                   {/* Right Image */}
-                  <div className="w-[677px]">
-                    <img src={study.image} alt={study.title} className="w-full aspect-[677/532] object-cover rounded-2xl" />
+                  <div className="w-[677px] max-xl:w-[calc(50%-15px)] ">
+                    <img src={study.image} alt={study.title} className="w-full aspect-[677/532] object-cover rounded-2xl h-full" />
                   </div>
                 </div>
               ))}
