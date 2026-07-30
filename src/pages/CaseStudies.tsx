@@ -222,7 +222,7 @@ const CaseStudies = () => {
 
       {/************* Case Studies *************/}
         <section className="py-[50px]">
-          <div className="container mx-auto">
+          <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px] ">
             <div className="flex flex-col gap-16">
               {caseStudies.map((study, index) => (
                 <div key={study.id} className={`flex flex-wrap gap-10 ${ index % 2 !== 0 ? "flex-row-reverse" : "" }`} >
