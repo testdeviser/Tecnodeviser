@@ -192,126 +192,97 @@ const CaseStudies = () => {
     <div>
       <Header />
 
-      {/************* Hero Banner *************/}
-      <section className="relative pt-[52px] pb-[100px] overflow-hidden max-xl:pb-[90px] max-lg:pb-[70px] max-sm:pb-[50px] max-sm:pt-[50px]">
-        {/* Glow */}
-        <div className="absolute top-[-130px] left-1/2 -translate-x-1/2 w-full h-[980px] bg-[#217EB9]/10 blur-[150px] z-0" />
-        <div className="max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
-          <div className="relative z-10 flex flex-wrap gap-[30px] items-center max-sm:gap-[20px]">
-            {/* Left */}
-            <div className="w-[calc(100%-652px)] max-lg:w-[calc(50%-15px)] max-sm:w-full flex flex-col gap-4">
-              <span className="inline-block font-dm text-[16px] leading-[24px] text-[#217EB9] uppercase tracking-[2px]">
-                Our Portfolio
-              </span>
-              <h1 className="max-w-[815px] font-instrument font-bold text-[72px] leading-[120%] text-[#111111] max-xxl:text-[60px] max-xl:text-[48px] max-lg:text-[40px] max-md:text-[36px] max-sm:text-[32px]">
-                Digital Solutions That Drive Real Business Growth
-              </h1>
-              <p className="max-w-[640px] font-dm text-[18px] leading-[29px] text-[#111]/80 max-sm:text-[16px] max-sm:leading-[26px]">
-                Every project represents a partnership, a challenge, and an opportunity to create something meaningful. From AI-powered websites and mobile applications to enterprise platforms and digital marketing campaigns, our work is designed to help businesses grow, engage users, and achieve measurable results.
-              </p>
-            </div>
-            {/* Right – banner image matching the HTML */}
-            <div className="w-[622px] max-lg:w-[calc(50%-15px)] max-sm:hidden">
-              <img
-                src={caseBanner}
-                alt="Digital solutions"
-                className="w-full h-full object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/************ Hero Banner *************/}
+      <section className="abt-main-scn overflow-hidden relative bg-white">
+			<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+				<div className="abt_outer-main flex items-end pr-[87px] gap-[74px] max-xxl:pr-0 max-xl:gap-7.5 max-lg:gap-5">
+					<div className="abt_lft-section w-[calc(100%-764px)] pt-[84px] pb-[126px] flex flex-col gap-5 max-xl:w-[calc(100%-630px)] max-xl:pb-[90px] max-lg:w-[calc(50%-10px)] max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px]">
+						<div className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px]">
+							<span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sn:leading-[14px]">
+								OUR PORTFOLIO
+							</span>
+						</div>
+						
+						<div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5">
+							<h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px]">Digital Solutions That Drive Real Business Growth</h1>
+							<p className="font-['DM_Sans'] font-normal text-[20px] leading-[160%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">Every project represents a partnership, a challenge, and an opportunity to create something meaningful. From AI-powered websites and mobile applications to enterprise platforms and digital marketing campaigns, our work is designed to help businesses grow, engage users, and achieve measurable results.</p>
+						</div>
+					</div>
+
+					<div className="abt_ryt-section relative z-[1] w-[690px] rounded-full flex items-center justify-center pt-[30px] px-[108px] max-xl:w-[600px] max-lg:w-[calc(50%-10px)] max-md:hidden"> 
+						<div className="absolute top-0 left-1/2 w-[690px] h-[690px] max-xl:w-[600px] max-xl:h-[600px] max-lg:w-[470px] max-lg:h-[470px] bg-gradient-to-b from-[#0080BE] to-[rgba(0,128,190,0)] z-0 opacity-10 rounded-[500px] -translate-x-1/2"></div>
+						 <img src={caseBanner} alt="About TechnoDeviser" className="w-full h-full object-contain align-top aspect-[474/510]" />
+					</div>
+				</div>
+			</div>
+		</section>
+
+
       {/************* Hero Banner end *************/}
 
       {/************* Case Studies *************/}
-      <section className="cs_projects-sec relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
-        <div className="max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
-          <div className="cs_projects-wrapper flex flex-col gap-[80px] max-xl:gap-[60px] max-lg:gap-[50px] max-md:gap-[40px] max-sm:gap-[30px]">
-
-            {caseStudies.map((study) => (
-                <article
-                  key={study.id}
-                  className="cs_project-card flex flex-wrap gap-[50px] items-center max-xl:gap-[30px] max-md:gap-[25px] max-sm:gap-[20px]"
-                >
-                  {/* Content — always LEFT */}
-                  <div className="cs_ct-col w-[calc(50%-25px)] max-xl:w-[calc(50%-15px)] max-md:w-full flex flex-col gap-6 max-xl:gap-5 max-sm:gap-4">
-
-                    {/* Industry badge + title */}
-                    <div className="flex flex-col gap-3">
-                      <span className="inline-block w-fit font-dm text-[14px] leading-[20px] text-[#217EB9] uppercase tracking-[2px] px-3 py-1 bg-[#217EB9]/10 rounded-full">
-                        {study.industry}
-                      </span>
-                      <h2 className="font-instrument font-bold text-[42px] leading-[52px] text-[#111] max-xl:text-[36px] max-xl:leading-[46px] max-lg:text-[30px] max-lg:leading-[40px] max-md:text-[26px] max-md:leading-[34px] max-sm:text-[22px] max-sm:leading-[30px]">
-                        {study.title}
-                      </h2>
-                      <p className="font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
-                        {study.description}
-                      </p>
-                    </div>
-
-                    {/* Highlights */}
-                    <ul className="flex flex-col gap-2">
-                      {study.highlights.map((hl) => (
-                        <li key={hl} className="flex items-start gap-3 font-dm text-[16px] leading-[26px] text-[#111]/80 max-sm:text-[14px] max-sm:leading-[22px]">
-                          <img src={tickIcon} alt="" className="w-5 h-5 flex-shrink-0 mt-[3px]" />
-                          {hl}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Services & Tools row */}
-                    <div className="flex flex-wrap gap-5 max-sm:gap-4">
-                      <div className="flex flex-col gap-2 w-full">
-                        <h6 className="font-instrument font-semibold text-[14px] leading-[20px] uppercase tracking-[1.5px] text-[#111]/50">Services</h6>
-                        <div className="flex flex-wrap gap-2">
-                          {study.services.map((s) => (
-                            <span key={s} className="font-dm text-[14px] leading-[20px] text-[#111] px-3 py-1 rounded-full border border-[#217EB9]/20 bg-[#217EB9]/5 max-sm:text-[13px]">
-                              {s}
+        <section className="py-[50px]">
+          <div className="container mx-auto">
+            <div className="flex flex-col gap-16">
+              {caseStudies.map((study, index) => (
+                <div key={study.id} className={`flex flex-wrap gap-10 ${ index % 2 !== 0 ? "flex-row-reverse" : "" }`} >
+                  {/* Left Content */}
+                  <div className="w-[calc(100%-717px)] flex flex-col gap-6 p-8 bg-white border border-[rgba(33,126,185,0.24)] rounded-2xl">
+                    <div className="flex flex-col gap-4">
+                      {/* Industry */}
+                      <span className="w-max px-4 py-1 text-[14px] leading-[22px] font-normal text-[#217EB9] border border-[#217EB9] rounded-full"> {study.industry} </span>
+                      <div className="flex flex-col gap-[9px]">
+                        <h3 className="text-[32px] leading-[45px] font-semibold text-[#111111]"> {study.title} </h3>
+                        <p className="text-[18px] leading-[29px] text-[#111111]/80"> {study.description} </p>
+                      </div>
+                      {/* Highlights */}
+                      <ul className="flex flex-col gap-2">
+                        {study.highlights.map((item,index)=>( <li key={index} className="flex items-center gap-3" >
+                            <img src={tickIcon} alt="tick" className="w-6 h-6" />
+                            <span className="text-[18px] leading-[29px] text-[#111111]/80">
+                              {item}
                             </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="flex flex-col gap-2 w-full">
-                        <h6 className="font-instrument font-semibold text-[14px] leading-[20px] uppercase tracking-[1.5px] text-[#111]/50">Tools</h6>
-                        <div className="flex flex-wrap gap-3">
-                          {study.tools.map((t) => (
-                            <div key={t.label} className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#217EB9]/20 bg-[#217EB9]/5">
-                              <img src={t.icon} alt={t.label} className="w-5 h-5 object-contain" />
-                              <span className="font-dm text-[14px] leading-[20px] text-[#111] max-sm:text-[13px]">{t.label}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-
-                    {/* CTA */}
-                    <div>
-                      <a
-                        href="#"
-                        className="inline-flex items-center gap-2 font-instrument font-medium text-[18px] leading-[26px] text-white px-8 py-3 rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] transition-all duration-300 max-lg:px-6 max-lg:py-[10px] max-sm:text-[16px] max-sm:px-5 max-sm:py-[9px]"
-                      >
+                    <div className="flex flex-col gap-[25px]">
+                      {/* Services */}
+                      <ul className="flex flex-wrap gap-3">
+                        {study.services.map((service,index)=>(
+                          <li key={index} className="px-4 py-1 rounded-full bg-[#217EB91F] text-[14px] leading-[22px]" >
+                            {service}
+                          </li>
+                        ))}
+                      </ul>
+                      {/* Tools */}
+                      <ul className="flex flex-wrap items-center gap-6">
+                        {study.tools.map((tool,index)=>(
+                          <li key={index} className="flex items-center gap-2" >
+                            <img src={tool.icon} alt={tool.label} className="w-6 h-6" />
+                            <span className="text-base leading-[26px]">
+                              {tool.label}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    {/* Button */}
+                    <div className="pt-2">
+                      <a href="#" className="inline-flex px-6 py-3 rounded-full text-white bg-[#217EB9] hover:bg-gradient-to-r hover:from-[#00BFD0] hover:to-[#3578F1] transition-all duration-300" >
                         View Full Project
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                       </a>
                     </div>
-
                   </div>
-
-                  {/* Image — always RIGHT */}
-                  <div className="cs_img-col w-[calc(50%-25px)] max-xl:w-[calc(50%-15px)] max-md:w-full rounded-2xl overflow-hidden max-sm:rounded-[10px]">
-                    <img
-                      src={study.image}
-                      alt={study.title}
-                      className="w-full aspect-[680/510] object-cover transition-all duration-500 hover:scale-[1.02]"
-                    />
+                  {/* Right Image */}
+                  <div className="w-[677px]">
+                    <img src={study.image} alt={study.title} className="w-full aspect-[677/532] object-cover rounded-2xl" />
                   </div>
-
-                </article>
-            ))}
-
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
       {/************* Case Studies end *************/}
 
       {/************* Contact Form *************/}
