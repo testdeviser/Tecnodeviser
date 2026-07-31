@@ -296,7 +296,7 @@ const About = () => {
 					</div>
 			
 					<div className="wc_img-ct-dv flex flex-wrap items-center gap-10 max-xl:gap-7.5 max-lg:gap-5 max-sm:gap-[15px]">
-						<div className="wc_img-dv-lt flex gap-10 w-[calc(50%-20px)] max-xl:w-[calc(50%-15px)] max-xl:gap-7.5 max-lg:gap-5 max-lg:w-full max-sm:gap-[15px]">
+						<div className="wc_img-dv-lt flex gap-10 w-[calc(50%-20px)] max-xl:w-[calc(50%-15px)] max-xl:gap-7.5 max-lg:gap-5 max-md:w-full max-sm:gap-[15px]">
 							<img className="wc_first-img w-[calc(100%-342px)] rounded-[16px] align-top object-cover max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:aspect-[1/1.2] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px]" src="/src/assets/images/why_choose-img1.jpg" alt="why_choose-img1"/>
 							<img className="wc_sec-img w-[302px] rounded-[16px] align-top object-cover max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:aspect-[1/1.2] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px]" src="/src/assets/images/why_choose-img2.jpg" alt="why_choose-img2" />
 						</div>
@@ -440,39 +440,39 @@ const About = () => {
       {/******** latest ai  End here ************/}
 
 	{/************* Why AI Matters Section Start *************/}
-	<section className="why_ai-matters-sec relative bg-cover bg-center bg-no-repeat bg-[url('/src/assets/images/ai-bg-img.jpg')] before:content-[''] before:absolute before:top-0 before:right-0 before:h-full before:w-[calc(50%+70px)] before:bg-[rgba(33,126,185,0.4)] before:backdrop-blur-[22px]">
-		<div className="container w-full max-w-[1720px] px-5 mx-auto">
+	<section className="why_ai-matters-sec relative bg-cover bg-center bg-no-repeat bg-[url('/src/assets/images/ai-bg-img.jpg')] before:content-[''] before:absolute before:top-0 before:right-0 before:h-full before:w-[calc(50%+70px)] before:bg-[rgba(33,126,185,0.4)] before:backdrop-blur-[22px] before:z-[1] max-xxl:before:w-[calc(100%-650px)] max-xl:before:w-[calc(50%+20px)] max-lg:before:w-full max-lg:py-17.5 max-sm:py-12.5">
+		<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
 			<div className="why_matters-wrpper relative flex flex-wrap">
-				<div className="matters_lt-col w-[770px] pt-10 flex">
-					<img src="/src/assets/images/robot_img-lt.png" alt="robot_img-lt" className="w-full align-top" />
+				<div className="matters_lt-col w-[770px] pt-10 flex max-xxl:w-[650px] max-xl:w-[50%] max-lg:hidden items-end">
+					<img src="/src/assets/images/robot_img-lt.png" alt="robot_img-lt" className="w-full align-top object-contain" />
 				</div>
 				
-				<div className="matters_rt-col w-[calc(100%-770px)] py-21 pr-7 pl-21 flex flex-col gap-10" >
-					<div className="title_glb-div flex flex-col gap-[24px] max-w-[676px]">
-						<h2 className="glb_sc-hd font-['Instrument_Sans'] not-italic font-bold text-[52px] leading-[62px] capitalize text-white">Why AI Matters</h2>
+				<div className="matters_rt-col w-[calc(100%-770px)] py-21 pr-7 pl-21 flex flex-col justify-center gap-10 z-[2] max-xxl:py-13 max-xxl:pl-7 max-xxl:w-[calc(100%-650px)] max-xl:w-[50%] max-xl:pl-0 max-xl:pr-0 max-xl:gap-7.5 max-lg:w-full max-lg:py-0 max-sm:gap-5" >
+					<div className="title_glb-div flex flex-col gap-[24px] max-w-[676px] max-xl:gap-5 max-lg:max-w-full max-sm:gap-[10px]">
+						<h2 className="glb_sc-hd font-['Instrument_Sans'] not-italic font-bold text-[52px] leading-[62px] capitalize text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[32px]">Why AI Matters</h2>
 						<div className="global_white-desc-dv flex flex-col gap-2">
-							<h5 className="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-white m-0 mb-[4px]">Smarter Technology. Better Results.</h5>
-							<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-white m-0">Artificial Intelligence helps us work faster, make informed decisions, improve user experiences, and reduce unnecessary development time.</p>
-							<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-white m-0">Rather than replacing creativity, AI strengthens our team's ability to deliver more efficient, accurate, and scalable digital solutions — allowing our clients to benefit from faster delivery, better insights, and continuous optimization.</p>
+							<h5 className="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-white m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">Smarter Technology. Better Results.</h5>
+							<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">Artificial Intelligence helps us work faster, make informed decisions, improve user experiences, and reduce unnecessary development time.</p>
+							<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">Rather than replacing creativity, AI strengthens our team's ability to deliver more efficient, accurate, and scalable digital solutions — allowing our clients to benefit from faster delivery, better insights, and continuous optimization.</p>
 						</div>
 					</div>
 					
-					<div className="help_us-deliver p-[25px] bg-[rgba(255,255,255,0.08)] rounded-[16px] flex flex-col gap-5">
-						<h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] capitalize text-white m-0">What AI Helps Us Deliver</h6>
+					<div className="help_us-deliver p-[25px] bg-[rgba(255,255,255,0.08)] rounded-[16px] flex flex-col gap-5 max-xl:gap-[15px] max-xl:p-5">
+						<h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] capitalize text-white m-0 max-sm:text-[20px] max-sm:leading-[26px]">What AI Helps Us Deliver</h6>
 						<ul className="flex flex-wrap gap-3">
-							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start"><img className="w-[24px] h-[24px] object-contain relative top-[2px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0">Faster Research & Discovery</span></li>
-							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start"><img className="w-[24px] h-[24px] object-contain relative top-[2px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0">Intelligent UX & Design Workflows</span></li>
-							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start"><img className="w-[24px] h-[24px] object-contain relative top-[2px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0">Accelerated Development</span></li>
-							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start"><img className="w-[24px] h-[24px] object-contain relative top-[2px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0">Intelligent UX & Design Workflows</span></li>
-							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start"><img className="w-[24px] h-[24px] object-contain relative top-[2px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0">Data-Driven Decision Making</span></li>
-							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start"><img className="w-[24px] h-[24px] object-contain relative top-[2px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0">Automated Testing & Quality Assurance</span></li>
-							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start"><img className="w-[24px] h-[24px] object-contain relative top-[2px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0">Smarter Customer Experiences</span></li>
-							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start"><img className="w-[24px] h-[24px] object-contain relative top-[2px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0">Continuous Performance Optimization</span></li>
+							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start max-sm:gap-2 max-sm:w-full"><img className="w-[24px] h-[24px] object-contain relative top-[2px] max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="w-[calc(100%-36px)] font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-sm:w-[calc(100%-26px)]">Faster Research & Discovery</span></li>
+							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start max-sm:gap-2 max-sm:w-full"><img className="w-[24px] h-[24px] object-contain relative top-[2px] max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="w-[calc(100%-36px)] font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-sm:w-[calc(100%-26px)]">Intelligent UX & Design Workflows</span></li>
+							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start max-sm:gap-2 max-sm:w-full"><img className="w-[24px] h-[24px] object-contain relative top-[2px] max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="w-[calc(100%-36px)] font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-sm:w-[calc(100%-26px)]">Accelerated Development</span></li>
+							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start max-sm:gap-2 max-sm:w-full"><img className="w-[24px] h-[24px] object-contain relative top-[2px] max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="w-[calc(100%-36px)] font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-sm:w-[calc(100%-26px)]">Intelligent UX & Design Workflows</span></li>
+							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start max-sm:gap-2 max-sm:w-full"><img className="w-[24px] h-[24px] object-contain relative top-[2px] max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="w-[calc(100%-36px)] font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-sm:w-[calc(100%-26px)]">Data-Driven Decision Making</span></li>
+							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start max-sm:gap-2 max-sm:w-full"><img className="w-[24px] h-[24px] object-contain relative top-[2px] max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="w-[calc(100%-36px)] font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-sm:w-[calc(100%-26px)]">Automated Testing & Quality Assurance</span></li>
+							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start max-sm:gap-2 max-sm:w-full"><img className="w-[24px] h-[24px] object-contain relative top-[2px] max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="w-[calc(100%-36px)] font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-sm:w-[calc(100%-26px)]">Smarter Customer Experiences</span></li>
+							<li className="list-none flex gap-3 w-[calc(50%-6px)] items-start max-sm:gap-2 max-sm:w-full"><img className="w-[24px] h-[24px] object-contain relative top-[2px] max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px]" src="/src/assets/images/tick-list-icon.svg" alt="tick-list-icon" /><span className="w-[calc(100%-36px)] font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-sm:w-[calc(100%-26px)]">Continuous Performance Optimization</span></li>
 						</ul>
 					</div>
 					
 					<div class="btn_lat-nes flex w-full justify-start">
-						<a href="#" class="glb_btn-bl font-['Instrument_Sans'] not-italic font-medium text-[20px] leading-[30px] text-white text-center py-[12px] px-[32px] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] rounded-full transition-all duration-[400ms] ease-in-out hover:bg-gradient-to-l hover:from-[#3578F1] hover:to-[#00BFD0] focus:bg-gradient-to-l focus:from-[#3578F1] focus:to-[#00BFD0] active:bg-gradient-to-l active:from-[#3578F1] active:to-[#00BFD0]">Explore Our AI Process</a>
+						<a href="#" class="glb_btn-bl font-['Instrument_Sans'] not-italic font-medium text-[20px] leading-[30px] text-white text-center py-[12px] px-[32px] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] rounded-full transition-all duration-[400ms] ease-in-out hover:bg-gradient-to-l hover:from-[#3578F1] hover:to-[#00BFD0] focus:bg-gradient-to-l focus:from-[#3578F1] focus:to-[#00BFD0] active:bg-gradient-to-l active:from-[#3578F1] active:to-[#00BFD0] max-lg:py-2 max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:leading-[24px]">Explore Our AI Process</a>
 					</div>
 				</div>
 			</div>
@@ -481,7 +481,7 @@ const About = () => {
 	{/************* Why AI Matters Section Start *************/}
 
       {/************* Businesses We've Helped Grow *************/}
-      <section className="buss_gr-sec relative bg-white">
+      <section className="buss_gr-sec relative bg-white max-md:pt-[70px] max-sm:pt-[50px]">
         <div className="max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
           <div className="flex flex-wrap items-center gap-[60px] max-xl:gap-[30px]">
 
