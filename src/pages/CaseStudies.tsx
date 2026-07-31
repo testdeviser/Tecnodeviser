@@ -216,37 +216,35 @@ const CaseStudies = () => {
 				</div>
 			</div>
 		</section>
-
-
       {/************* Hero Banner end *************/}
 
       {/************* Case Studies *************/}
         <section className="py-[50px]">
           <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px] ">
-            <div className="flex flex-col gap-16 max-xl:gap-[30px]">
+            <div className="flex flex-col gap-16 max-xl:gap-[30px] max-sm:gap-[20px]">
               {caseStudies.map((study, index) => (
-                <div key={study.id} className={`flex flex-wrap gap-10 max-xl:gap-[30px] ${ index % 2 !== 0 ? "flex-row-reverse" : "" }`} >
+                <div key={study.id} className={`flex flex-wrap gap-10 max-xl:gap-[30px]  max-lg:gap-[20px] max-lg:flex-col-reverse max-sm:gap-[15px] ${ index % 2 !== 0 ? "flex-row-reverse" : "" }`} >
                   {/* Left Content */}
-                  <div className="w-[calc(100%-717px)] flex flex-col gap-6 p-8 bg-white border border-[rgba(33,126,185,0.24)] rounded-2xl max-xl:w-[calc(50%-15px)] ">
-                    <div className="flex flex-col gap-4">
+                  <div className="w-[calc(100%-717px)] flex flex-col gap-6 p-8 bg-white border border-[rgba(33,126,185,0.24)] rounded-2xl max-sm:rounded-[10px] max-xl:w-[calc(50%-15px)] max-lg:w-full max-lg:gap-[20px] max-lg:p-[20px] max-sm:p-[15px]">
+                    <div className="flex flex-col gap-4 max-sm:gap-[15px]" >
                       {/* Industry */}
                       <span className="w-max px-4 py-1 text-[14px] leading-[22px] font-normal text-[#217EB9] border border-[#217EB9] rounded-full"> {study.industry} </span>
                       <div className="flex flex-col gap-[9px]">
-                        <h3 className="text-[32px] leading-[45px] font-semibold text-[#111111]"> {study.title} </h3>
-                        <p className="text-[18px] leading-[29px] text-[#111111]/80"> {study.description} </p>
+                        <h3 className="text-[32px] leading-[45px] font-semibold text-[#111111] max-lg:text-[26px] max-lg:leading-[34px] max-md:text-[22px] max-md:leading-[30px] max-sm:text-[22px] max-md:leading-[30px]"> {study.title} </h3>
+                        <p className="text-[18px] leading-[29px] text-[#111111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]"> {study.description} </p>
                       </div>
                       {/* Highlights */}
-                      <ul className="flex flex-col gap-2">
-                        {study.highlights.map((item,index)=>( <li key={index} className="flex items-center gap-3" >
-                            <img src={tickIcon} alt="tick" className="w-6 h-6" />
-                            <span className="text-[18px] leading-[29px] text-[#111111]/80">
+                      <ul className="flex flex-col gap-2 max-sm:gap-[5px]">
+                        {study.highlights.map((item,index)=>( <li key={index} className="flex items-center gap-3 max-sm:gap-[10px]" >
+                            <img src={tickIcon} alt="tick" className="w-6 h-6 max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px]" />
+                            <span className="text-[18px] leading-[29px] text-[#111111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
                               {item}
                             </span>
                           </li>
                         ))}
                       </ul>
                     </div>
-                    <div className="flex flex-col gap-[25px]">
+                    <div className="flex flex-col gap-[25px] max-sm:gap-[15px]">
                       {/* Services */}
                       <ul className="flex flex-wrap gap-3">
                         {study.services.map((service,index)=>(
@@ -259,7 +257,7 @@ const CaseStudies = () => {
                       <ul className="flex flex-wrap items-center gap-6">
                         {study.tools.map((tool,index)=>(
                           <li key={index} className="flex items-center gap-2" >
-                            <img src={tool.icon} alt={tool.label} className="w-6 h-6" />
+                            <img src={tool.icon} alt={tool.label} className="w-6 h-6 max-md:w-[20px] max-md:h-[20px]" />
                             <span className="text-base leading-[26px]">
                               {tool.label}
                             </span>
@@ -268,15 +266,15 @@ const CaseStudies = () => {
                       </ul>
                     </div>
                     {/* Button */}
-                    <div className="pt-2">
-                      <a href="#" className=" px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px]" >
+                    <div className="pt-2 flex max-sm:pt-[0px]">
+                      <a href="#" className=" px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px] max-md:text-[16px] max-md:leading-[24px] max-md:py-[10px] max-sm:py-[8px]" >
                         View Full Project
                       </a>
                     </div>
                   </div>
                   {/* Right Image */}
-                  <div className="w-[677px] max-xl:w-[calc(50%-15px)] ">
-                    <img src={study.image} alt={study.title} className="w-full aspect-[677/532] object-cover rounded-2xl h-full" />
+                  <div className="w-[677px] max-xl:w-[calc(50%-15px)] max-lg:w-full">
+                    <img src={study.image} alt={study.title} className="w-full aspect-[677/532] object-cover rounded-2xl max-sm:rounded-[10px] h-full " />
                   </div>
                 </div>
               ))}
