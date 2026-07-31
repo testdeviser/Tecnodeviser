@@ -254,7 +254,7 @@ const CaseStudies = () => {
                         ))}
                       </ul>
                       {/* Tools */}
-                      <ul className="flex flex-wrap items-center gap-6 max-sm:gap-[12px]">
+                      <ul className="flex flex-wrap items-center gap-6 max-sm:gap-[10px]">
                         {study.tools.map((tool,index)=>(
                           <li key={index} className="flex items-center gap-2" >
                             <img src={tool.icon} alt={tool.label} className="w-6 h-6 max-md:w-[20px] max-md:h-[20px]" />
