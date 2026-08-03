@@ -1,15 +1,16 @@
-import { useEffect, useState } from "react";
-
-const [isMobile, setIsMobile] = useState(window.innerWidth <= 480);
-
-useEffect(() => {
-  const handleResize = () => {
-    setIsMobile(window.innerWidth <= 480);
-  };
-
-  window.addEventListener("resize", handleResize);
-
-  return () => window.removeEventListener("resize", handleResize);
-}, []);
-
-
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        dm: ['"DM Sans"', 'sans-serif'],
+        instrument: ['"Instrument Sans"', 'sans-serif'],
+      },
+    },
+  },
+  plugins: [],
+}

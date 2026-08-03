@@ -10,6 +10,16 @@ plugins:[
     tailwindcss()
 ],
 
+optimizeDeps: {
+  include: ["react-slick"],
+},
+build: {
+  commonjsOptions: {
+    include: [/react-slick/, /node_modules/],
+    transformMixedEsModules: true,
+  },
+},
+
   server: {
     port: 5173,
     strictPort: true,
