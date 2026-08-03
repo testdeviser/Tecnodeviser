@@ -77,7 +77,7 @@ const ContactForm = () => {
   };
 
   const inputCls = (field: keyof ContactFormData) =>
-    `w-full rounded-lg border px-5 py-4 outline-none transition ${
+    `w-full rounded-lg border px-5 py-4 outline-none transition max-lg:py-[8px] ${
       errors[field] ? "border-red-500 focus:border-red-500" : "border-[#ddd] focus:border-[#3578F1]"
     }`;
 
@@ -110,11 +110,11 @@ const ContactForm = () => {
               <h3 className="font-instrument font-semibold text-[24px] leading-[29px] text-[#111111] max-lg:text-[22px] max-sm:text-[20px]">
                 You are interested in
               </h3>
-              <span><img src="/src/assets/images/frm_hd-ig.png" alt="" /></span>
+              <span className="max-lg:hidden"><img src="/src/assets/images/frm_hd-ig.png" alt="" /></span>
             </div>
 
             <div className="int_box-row flex flex-wrap gap-4">
-              <div className="intr_bx-col w-[calc(20%_-_12.8px)] border border-[rgba(33,126,185,0.08)] rounded-lg bg-[rgba(33,126,185,0.08)] flex flex-col gap-1 justify-center items-center p-[11px]">
+              <div className="intr_bx-col w-[calc(20%_-_12.8px)] max-lg:w-[calc(25%_-_12px)] border border-[rgba(33,126,185,0.08)] rounded-lg bg-[rgba(33,126,185,0.08)] flex flex-col gap-1 justify-center items-center p-[11px] max-xs:w-[calc(33.33%_-_10.66px)]">
                 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <rect x="4" y="5" width="24" height="22" rx="3" stroke="currentColor" strokeWidth="2" />
                   <path d="M4 11H28M10 8H10.01M14 8H14.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -124,7 +124,7 @@ const ContactForm = () => {
             </div>
 
             <form onSubmit={handleSubmit} noValidate>
-              <div className="ready_build-form flex flex-col gap-5">
+              <div className="ready_build-form flex flex-col gap-5 max-sm:gap-[10px]">
                 <div className="ready_field-div">
                   <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Name" autoComplete="name" className={inputCls("name")} aria-invalid={Boolean(errors.name)} />
                   {errors.name && <p className="mt-1 text-sm text-red-500">{errors.name}</p>}
@@ -142,7 +142,7 @@ const ContactForm = () => {
                   {errors.message && <p className="mt-1 text-sm text-red-500">{errors.message}</p>}
                 </div>
                 <div className="ready_field-submit">
-                  <button type="submit" disabled={isSubmitting} className="w-fit rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-8 py-3 font-medium text-white transition hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] disabled:cursor-not-allowed disabled:opacity-60 max-lg:px-[20px] max-lg:py-[10px] max-sm:py-[8px] cursor-pointer">
+                  <button type="submit" disabled={isSubmitting} className="w-fit rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-8 py-3 font-medium text-white transition hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] disabled:cursor-not-allowed disabled:opacity-60 max-xl:py-[13.5px] max-lg:px-[20px] max-lg:py-[9.5px] max-sm:py-[8px] cursor-pointer">
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </button>
                   {statusMessage && (

@@ -182,7 +182,7 @@ const CaseStudies = () => {
                     </div>
                     {/* Button */}
                     <div className="pt-2 flex max-sm:pt-[0px]">
-                      <a href="#" className=" px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px] max-md:text-[16px] max-md:leading-[24px] max-md:py-[10px] max-sm:py-[8px]" >
+                      <a href="#" className=" px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px] max-lg:py-[8px] max-md:text-[16px] max-md:leading-[24px] max-md:py-[9.5px] max-sm:py-[8px]" >
                         View Full Project
                       </a>
                     </div>
