@@ -44,7 +44,7 @@ const LatestNews = () => {
           </div>
 
           <div className="flex justify-center w-full">
-            <a href="#" className="max-lg:py-2 max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] font-instrument font-medium text-[20px] leading-[30px] text-white text-center px-8 py-3 rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-sm:leading-[24px]">
+            <a href="#" className="py-2 max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] font-instrument font-medium text-[20px] leading-[30px] text-white text-center px-8 py-3 rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-sm:leading-[24px]  max-xl:py-[10.5px] max-lg:py-[8.5px] max-sm:py-[8px] max-sm:px-[20px]">
               Explore More Blogs
             </a>
           </div>
