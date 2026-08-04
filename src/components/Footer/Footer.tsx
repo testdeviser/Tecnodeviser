@@ -149,7 +149,7 @@ const Footer = () => {
                     </h4>
                     <form className="flex flex-col gap-5 max-lg:gap-[10px]">
                         <input type="email" placeholder="Your Email Here..." className=" px-5 py-4 rounded-lg bg-white/5 border border-white/30 text-white max-lg:py-[8px] max-lg:px-[15px]" />
-                        <button className=" w-fit px-8 py-3 rounded-full text-white bg-gradient-to-r from-[#3578F1] to-[#00BFD0] max-lg:py-[9px] max-lg:px-[20px]  max-xs:py-[8px]" > Submit </button>
+                        <button className=" w-fit px-8 py-3 rounded-full text-white bg-gradient-to-r from-[#3578F1] to-[#00BFD0] max-lg:py-[9.5px] max-lg:px-[20px]  max-xs:py-[8px] max-xl:py-[13.5px] max-sm:py-[8px] max-sm:px-[20px]" > Submit </button>
                     </form>
                 </div>
             </div>

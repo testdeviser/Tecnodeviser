@@ -238,6 +238,10 @@ const About = () => {
 										breakpoint: 768,
 										settings: { slidesToShow: 3, slidesToScroll: 1 },
 									},
+									{
+										breakpoint: 480,
+										settings: { slidesToShow: 2, slidesToScroll: 1 },
+									}
 								]}
 							>
 								<div className="trusted_slide-item"><div><img src={partnerLogo1} alt="Partner logo 1" /></div></div>
@@ -291,7 +295,7 @@ const About = () => {
 					</div>
 					
 					<div className="btn_lat-nes flex w-full justify-start">
-						<a href="#" className="glb_btn-bl font-['Instrument_Sans'] not-italic font-medium text-[20px] leading-[30px] text-white text-center py-[12px] px-[32px] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] rounded-full transition-all duration-[400ms] ease-in-out hover:bg-gradient-to-l hover:from-[#3578F1] hover:to-[#00BFD0] focus:bg-gradient-to-l focus:from-[#3578F1] focus:to-[#00BFD0] active:bg-gradient-to-l active:from-[#3578F1] active:to-[#00BFD0] max-lg:py-2 max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:leading-[24px]">Explore Our AI Process</a>
+						<a href="#" className="glb_btn-bl font-['Instrument_Sans'] not-italic font-medium text-[20px] leading-[30px] text-white text-center py-[12px] px-[32px] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] rounded-full transition-all duration-[400ms] ease-in-out hover:bg-gradient-to-l hover:from-[#3578F1] hover:to-[#00BFD0] focus:bg-gradient-to-l focus:from-[#3578F1] focus:to-[#00BFD0] active:bg-gradient-to-l active:from-[#3578F1] active:to-[#00BFD0] max-lg:py-[8.5px] max-md:py-[8px] max-sm:text-[16px] max-sm:px-[20px] max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:leading-[24px] max-xl:py-[10.5px]">Explore Our AI Process</a>
 					</div>
 				</div>
 			</div>
