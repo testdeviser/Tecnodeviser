@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
@@ -101,7 +102,43 @@ const caseStudies: CaseStudy[] = [
   },
 ];
 
+const ITEMS_PER_PAGE = 2;
+
 const CaseStudies = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.ceil(caseStudies.length / ITEMS_PER_PAGE);
+  const paginatedStudies = caseStudies.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  const handlePageChange = (page: number) => {
+    if (page < 1 || page > totalPages) return;
+    setCurrentPage(page);
+  };
+
+  // Scroll to section after page state updates and React re-renders
+  useEffect(() => {
+    document.getElementById("case-studies-section")?.scrollIntoView({ behavior: "smooth" });
+  }, [currentPage]);
+
+  // Build page number array with ellipsis: e.g. [1, 2, 3, "...", 10]
+  const getPageNumbers = (): (number | "...")[] => {
+    const pages: (number | "...")[] = [];
+    if (totalPages <= 5) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages.push(1);
+      if (currentPage > 3) pages.push("...");
+      const start = Math.max(2, currentPage - 1);
+      const end = Math.min(totalPages - 1, currentPage + 1);
+      for (let i = start; i <= end; i++) pages.push(i);
+      if (currentPage < totalPages - 2) pages.push("...");
+      pages.push(totalPages);
+    }
+    return pages;
+  };
 
   return (
     <div>
@@ -134,10 +171,10 @@ const CaseStudies = () => {
       {/************* Hero Banner end *************/}
 
       {/************* Case Studies *************/}
-        <section className="py-[50px]">
+        <section id="case-studies-section" className="py-[50px]">
           <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px] ">
             <div className="flex flex-col gap-16 max-xl:gap-[30px] max-sm:gap-[20px]">
-              {caseStudies.map((study, index) => (
+              {paginatedStudies.map((study, index) => (
                 <div key={study.id} className={`flex flex-wrap gap-10 max-xl:gap-[30px]  max-lg:gap-[20px] max-lg:flex-col-reverse max-sm:gap-[15px] ${ index % 2 !== 0 ? "flex-row-reverse" : "" }`} >
                   {/* Left Content */}
                   <div className="w-[calc(100%-717px)] flex flex-col gap-6 p-8 bg-white border border-[rgba(33,126,185,0.24)] rounded-2xl max-sm:rounded-[10px] max-xl:w-[calc(50%-15px)] max-lg:w-full max-lg:gap-[20px] max-lg:p-[20px] max-sm:p-[15px]">
@@ -194,6 +231,51 @@ const CaseStudies = () => {
                 </div>
               ))}
             </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-2 mt-12 flex-wrap max-sm:mt-[30px] max-sm:gap-[6px]">
+                {/* Prev */}
+                <button
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className="px-4 py-2 text-[14px] leading-[22px] font-medium text-[#111111] border border-[rgba(33,126,185,0.24)] rounded-lg hover:border-[#217EB9] hover:text-[#217EB9] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 max-sm:px-3 max-sm:py-[6px]"
+                >
+                  Prev
+                </button>
+
+                {/* Page numbers */}
+                {getPageNumbers().map((page, i) =>
+                  page === "..." ? (
+                    <span key={`ellipsis-${i}`} className="px-2 py-2 text-[14px] text-[#111111]/60 select-none">
+                      ...
+                    </span>
+                  ) : (
+                    <button
+                      key={page}
+                      onClick={() => handlePageChange(page)}
+                      className={`w-[38px] h-[38px] flex items-center justify-center text-[14px] leading-[22px] font-medium rounded-lg border transition-all duration-200 max-sm:w-[32px] max-sm:h-[32px] max-sm:text-[13px] ${
+                        currentPage === page
+                          ? "bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white border-transparent"
+                          : "text-[#111111] border-[rgba(33,126,185,0.24)] hover:border-[#217EB9] hover:text-[#217EB9]"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  )
+                )}
+
+                {/* Next */}
+                <button
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className="px-4 py-2 text-[14px] leading-[22px] font-medium text-[#111111] border border-[rgba(33,126,185,0.24)] rounded-lg hover:border-[#217EB9] hover:text-[#217EB9] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 max-sm:px-3 max-sm:py-[6px]"
+                >
+                  Next
+                </button>
+              </div>
+            )}
+
           </div>
         </section>
       {/************* Case Studies end *************/}
