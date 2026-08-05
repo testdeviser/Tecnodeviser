@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
 import { readyBg, readyLeftImg } from "../../assets/images";
 
 interface ContactFormData {
@@ -23,6 +23,16 @@ const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [submitSucceeded, setSubmitSucceeded] = useState(false);
+
+  // Auto-hide the status message after 5 seconds
+  useEffect(() => {
+    if (!statusMessage) return;
+    const timer = setTimeout(() => {
+      setStatusMessage("");
+      setSubmitSucceeded(false);
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [statusMessage]);
 
   const validateForm = (): ContactFormErrors => {
     const e: ContactFormErrors = {};
