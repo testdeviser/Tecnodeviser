@@ -5,519 +5,633 @@ import "dotenv/config";
 
 const app = express();
 
-const PORT = process.env.PORT || 5000;
+const PORT =
+  process.env.PORT || 5000;
 
 app.use(express.json());
 
-/* =========================================================
-   MYSQL CONNECTION
-========================================================= */
+/* =========================================
+   MYSQL
+========================================= */
 
 const db = mysql.createPool({
-  host: process.env.DB_HOST || "localhost",
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASS || "",
-  database: process.env.DB_NAME || "tecnodeviser",
+  host:
+    process.env.DB_HOST ||
+    "127.0.0.1",
+
+  port: Number(
+    process.env.DB_PORT ||
+      3306,
+  ),
+
+  user:
+    process.env.DB_USER ||
+    "root",
+
+  password:
+    process.env.DB_PASS ||
+    "",
+
+  database:
+    process.env.DB_NAME ||
+    "tecnodeviser",
 
   waitForConnections: true,
+
   connectionLimit: 10,
+
   queueLimit: 0,
 });
 
-/* Test database connection */
+/* Test MySQL connection */
 
 db.getConnection()
-  .then((conn) => {
-    console.log("MySQL connected successfully.");
-    conn.release();
+  .then((connection) => {
+    console.log(
+      "MySQL connected successfully.",
+    );
+
+    connection.release();
   })
-  .catch((err) => {
+  .catch((error) => {
     console.error(
       "MySQL connection failed:",
-      err.message,
     );
+
+    console.error(error);
   });
 
-/* =========================================================
+/* =========================================
    NODEMAILER
-========================================================= */
+========================================= */
 
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT || 465),
+const transporter =
+  nodemailer.createTransport({
+    host:
+      process.env.SMTP_HOST,
 
-  secure:
-    process.env.SMTP_SECURE === "true",
+    port: Number(
+      process.env.SMTP_PORT ||
+        465,
+    ),
 
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
+    secure:
+      process.env
+        .SMTP_SECURE ===
+      "true",
 
-/* =========================================================
-   HELPERS
-========================================================= */
+    auth: {
+      user:
+        process.env.SMTP_USER,
 
-const escapeHtml = (value = "") => {
+      pass:
+        process.env.SMTP_PASS,
+    },
+  });
+
+/* =========================================
+   HTML ESCAPE
+========================================= */
+
+const escapeHtml = (
+  value = "",
+) => {
   return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+    .replaceAll(
+      "&",
+      "&amp;",
+    )
+    .replaceAll(
+      "<",
+      "&lt;",
+    )
+    .replaceAll(
+      ">",
+      "&gt;",
+    )
+    .replaceAll(
+      '"',
+      "&quot;",
+    )
+    .replaceAll(
+      "'",
+      "&#039;",
+    );
 };
 
-/*
-  Convert frontend values into nice labels
-*/
+/* =========================================
+   SERVICE LABELS
+========================================= */
 
 const interestLabels = {
   websites: "Websites",
-  "mobile-app": "Mobile App",
+
+  "mobile-app":
+    "Mobile App",
+
   branding: "Branding",
-  "ui-ux-design": "UI/UX Design",
-  "ai-solutions": "AI Solutions",
+
+  "ui-ux-design":
+    "UI/UX Design",
+
+  "ai-solutions":
+    "AI Solutions",
+
   marketing: "Marketing",
-  other: "Other",
 };
 
-/* =========================================================
-   BASIC ROUTES
-========================================================= */
+/* =========================================
+   HOME
+========================================= */
 
 app.get("/", (_req, res) => {
   res.send(
-    "TechnoDeviser contact mail server is running.",
+    "TechnoDeviser contact server is running.",
   );
 });
 
-app.get("/api/contact", (_req, res) => {
-  res.json({
-    success: true,
-    message:
-      "Contact API is active. Submit the form using POST.",
-  });
-});
+/* =========================================
+   CONTACT API CHECK
+========================================= */
 
-/* =========================================================
-   CONTACT FORM
-========================================================= */
-
-app.post("/api/contact", async (req, res) => {
-  try {
-    const {
-      interests,
-      otherInterest,
-      name,
-      email,
-      phone,
-      message,
-    } = req.body;
-
-    /* -----------------------------------------
-       Validate interests
-    ------------------------------------------ */
-
-    if (
-      !Array.isArray(interests) ||
-      interests.length === 0
-    ) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Please select at least one service.",
-      });
-    }
-
-    /*
-      Remove invalid/empty values and duplicates.
-    */
-
-    const cleanInterests = [
-      ...new Set(
-        interests
-          .filter(
-            (interest) =>
-              typeof interest === "string",
-          )
-          .map((interest) => interest.trim())
-          .filter(Boolean),
-      ),
-    ];
-
-    if (cleanInterests.length === 0) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Please select at least one service.",
-      });
-    }
-
-    /* -----------------------------------------
-       Validate Other
-    ------------------------------------------ */
-
-    const hasOther =
-      cleanInterests.includes("other");
-
-    const cleanOtherInterest =
-      typeof otherInterest === "string"
-        ? otherInterest.trim()
-        : "";
-
-    if (
-      hasOther &&
-      !cleanOtherInterest
-    ) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Please specify what you're interested in.",
-      });
-    }
-
-    /* -----------------------------------------
-       Validate basic fields
-    ------------------------------------------ */
-
-    const cleanName =
-      typeof name === "string"
-        ? name.trim()
-        : "";
-
-    const cleanEmail =
-      typeof email === "string"
-        ? email.trim()
-        : "";
-
-    const cleanPhone =
-      typeof phone === "string"
-        ? phone.trim()
-        : "";
-
-    const cleanMessage =
-      typeof message === "string"
-        ? message.trim()
-        : "";
-
-    if (
-      !cleanName ||
-      !cleanEmail ||
-      !cleanPhone ||
-      !cleanMessage
-    ) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Name, email, phone and message are required.",
-      });
-    }
-
-    /* -----------------------------------------
-       Email validation
-    ------------------------------------------ */
-
-    const emailRegex =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(cleanEmail)) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Please enter a valid email address.",
-      });
-    }
-
-    /* -----------------------------------------
-       Phone validation
-    ------------------------------------------ */
-
-    const phoneRegex =
-      /^[0-9+\-\s()]{7,15}$/;
-
-    if (!phoneRegex.test(cleanPhone)) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Please enter a valid phone number.",
-      });
-    }
-
-    /* -----------------------------------------
-       Message validation
-    ------------------------------------------ */
-
-    if (cleanMessage.length < 10) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Message must contain at least 10 characters.",
-      });
-    }
-
-    /* -----------------------------------------
-       Save interests as JSON
-    ------------------------------------------ */
-
-    const interestsJson =
-      JSON.stringify(cleanInterests);
-
-    /* =====================================================
-       1. SAVE TO MYSQL
-    ===================================================== */
-
-    const [dbResult] = await db.execute(
-      `
-        INSERT INTO contact_submissions
-        (
-          interests,
-          other_interest,
-          name,
-          email,
-          phone,
-          message
-        )
-        VALUES (?, ?, ?, ?, ?, ?)
-      `,
-      [
-        interestsJson,
-
-        hasOther
-          ? cleanOtherInterest
-          : null,
-
-        cleanName,
-        cleanEmail,
-        cleanPhone,
-        cleanMessage,
-      ],
-    );
-
-    /* -----------------------------------------
-       Convert service names for email
-    ------------------------------------------ */
-
-    const selectedServices =
-      cleanInterests.map(
-        (interest) =>
-          interestLabels[interest] ||
-          interest,
-      );
-
-    const servicesHtml = selectedServices
-      .map(
-        (service) =>
-          `<li>${escapeHtml(service)}</li>`,
-      )
-      .join("");
-
-    /* =====================================================
-       2. SEND EMAIL
-    ===================================================== */
-
-    try {
-      await transporter.sendMail({
-        from: `"TechnoDeviser Website" <${process.env.SMTP_USER}>`,
-
-        to: process.env.MAIL_TO,
-
-        replyTo: cleanEmail,
-
-        subject: `New website inquiry from ${cleanName}`,
-
-        html: `
-          <div
-            style="
-              font-family: Arial, sans-serif;
-              max-width: 650px;
-              margin: auto;
-              padding: 20px;
-              color: #222;
-            "
-          >
-
-            <h2
-              style="
-                margin-bottom: 20px;
-                color: #217eb9;
-              "
-            >
-              New Contact Form Submission
-            </h2>
-
-            <p>
-              <strong>Interested In:</strong>
-            </p>
-
-            <ul>
-              ${servicesHtml}
-            </ul>
-
-            ${
-              hasOther
-                ? `
-                    <p>
-                      <strong>
-                        Other Requirement:
-                      </strong>
-                      ${escapeHtml(
-                        cleanOtherInterest,
-                      )}
-                    </p>
-                  `
-                : ""
-            }
-
-            <hr
-              style="
-                border: 0;
-                border-top: 1px solid #ddd;
-                margin: 20px 0;
-              "
-            />
-
-            <p>
-              <strong>Name:</strong>
-              ${escapeHtml(cleanName)}
-            </p>
-
-            <p>
-              <strong>Email:</strong>
-              ${escapeHtml(cleanEmail)}
-            </p>
-
-            <p>
-              <strong>Phone:</strong>
-              ${escapeHtml(cleanPhone)}
-            </p>
-
-            <p>
-              <strong>Message:</strong>
-            </p>
-
-            <p
-              style="
-                white-space: pre-wrap;
-              "
-            >
-              ${escapeHtml(cleanMessage)}
-            </p>
-
-          </div>
-        `,
-      });
-    } catch (mailError) {
-      /*
-        Data is already saved in DB.
-
-        We log email error but don't lose
-        the submitted contact information.
-      */
-
-      console.error(
-        "Email sending failed:",
-        mailError,
-      );
-    }
-
-    /* =====================================================
-       SUCCESS RESPONSE
-    ===================================================== */
-
-    return res.status(200).json({
+app.get(
+  "/api/contact",
+  (_req, res) => {
+    res.json({
       success: true,
 
       message:
-        "Your message has been sent successfully.",
-
-      submissionId:
-        dbResult.insertId,
+        "Contact API is active. Use POST to submit.",
     });
-  } catch (error) {
-    console.error(
-      "Contact submission error:",
-      error,
-    );
+  },
+);
 
-    return res.status(500).json({
-      success: false,
+/* =========================================
+   POST CONTACT
+========================================= */
 
-      message:
-        "Something went wrong. Please try again.",
-    });
-  }
-});
+app.post(
+  "/api/contact",
+  async (req, res) => {
+    try {
+      const {
+        interests,
+        name,
+        email,
+        phone,
+        message,
+      } = req.body;
 
-/* =========================================================
+      /* ============================
+         CLEAN INTERESTS
+      ============================ */
+
+      if (
+        !Array.isArray(
+          interests,
+        ) ||
+        interests.length === 0
+      ) {
+        return res
+          .status(400)
+          .json({
+            success: false,
+
+            message:
+              "Please select at least one service.",
+          });
+      }
+
+      const cleanInterests = [
+        ...new Set(
+          interests
+            .filter(
+              (interest) =>
+                typeof interest ===
+                "string",
+            )
+            .map((interest) =>
+              interest.trim(),
+            )
+            .filter(Boolean),
+        ),
+      ];
+
+      if (
+        cleanInterests.length ===
+        0
+      ) {
+        return res
+          .status(400)
+          .json({
+            success: false,
+
+            message:
+              "Please select at least one service.",
+          });
+      }
+
+      /* ============================
+         CLEAN OTHER FIELDS
+      ============================ */
+
+      const cleanName =
+        typeof name === "string"
+          ? name.trim()
+          : "";
+
+      const cleanEmail =
+        typeof email === "string"
+          ? email.trim()
+          : "";
+
+      const cleanPhone =
+        typeof phone === "string"
+          ? phone.trim()
+          : "";
+
+      const cleanMessage =
+        typeof message === "string"
+          ? message.trim()
+          : "";
+
+      /* ============================
+         REQUIRED VALIDATION
+      ============================ */
+
+      if (
+        !cleanName ||
+        !cleanEmail ||
+        !cleanPhone ||
+        !cleanMessage
+      ) {
+        return res
+          .status(400)
+          .json({
+            success: false,
+
+            message:
+              "Name, email, phone and message are required.",
+          });
+      }
+
+      /* ============================
+         EMAIL VALIDATION
+      ============================ */
+
+      const emailRegex =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (
+        !emailRegex.test(
+          cleanEmail,
+        )
+      ) {
+        return res
+          .status(400)
+          .json({
+            success: false,
+
+            message:
+              "Please enter a valid email address.",
+          });
+      }
+
+      /* ============================
+         PHONE VALIDATION
+      ============================ */
+
+      const phoneRegex =
+        /^[0-9+\-\s()]{7,15}$/;
+
+      if (
+        !phoneRegex.test(
+          cleanPhone,
+        )
+      ) {
+        return res
+          .status(400)
+          .json({
+            success: false,
+
+            message:
+              "Please enter a valid phone number.",
+          });
+      }
+
+      /* ============================
+         MESSAGE VALIDATION
+      ============================ */
+
+      if (
+        cleanMessage.length <
+        10
+      ) {
+        return res
+          .status(400)
+          .json({
+            success: false,
+
+            message:
+              "Message must contain at least 10 characters.",
+          });
+      }
+
+      /* ============================
+         INTERESTS JSON
+      ============================ */
+
+      const interestsJson =
+        JSON.stringify(
+          cleanInterests,
+        );
+
+      /*
+       Example:
+
+       [
+         "websites",
+         "ai-solutions",
+         "Other: SEO Services"
+       ]
+      */
+
+      /* ============================
+         SAVE MYSQL
+      ============================ */
+
+      const [dbResult] =
+        await db.execute(
+          `
+            INSERT INTO contact_submissions
+            (
+              interests,
+              name,
+              email,
+              phone,
+              message
+            )
+            VALUES (?, ?, ?, ?, ?)
+          `,
+          [
+            interestsJson,
+            cleanName,
+            cleanEmail,
+            cleanPhone,
+            cleanMessage,
+          ],
+        );
+
+      /* ============================
+         EMAIL INTEREST LABELS
+      ============================ */
+
+      const selectedServices =
+        cleanInterests.map(
+          (interest) => {
+            /*
+             Standard options will use
+             nice labels.
+
+             "Other: custom text"
+             stays unchanged.
+            */
+
+            return (
+              interestLabels[
+                interest
+              ] || interest
+            );
+          },
+        );
+
+      const servicesHtml =
+        selectedServices
+          .map(
+            (service) =>
+              `<li>${escapeHtml(
+                service,
+              )}</li>`,
+          )
+          .join("");
+
+      /* ============================
+         SEND EMAIL
+      ============================ */
+
+      try {
+        await transporter.sendMail(
+          {
+            from: `"TechnoDeviser Website" <${process.env.SMTP_USER}>`,
+
+            to:
+              process.env
+                .MAIL_TO,
+
+            replyTo:
+              cleanEmail,
+
+            subject: `New website inquiry from ${cleanName}`,
+
+            html: `
+              <div
+                style="
+                  font-family: Arial, sans-serif;
+                  max-width: 650px;
+                  margin: auto;
+                  padding: 25px;
+                  color: #222;
+                "
+              >
+
+                <h2
+                  style="
+                    color: #217eb9;
+                    margin-bottom: 20px;
+                  "
+                >
+                  New Contact Form Submission
+                </h2>
+
+                <p>
+                  <strong>
+                    Interested In:
+                  </strong>
+                </p>
+
+                <ul>
+                  ${servicesHtml}
+                </ul>
+
+                <hr
+                  style="
+                    border: 0;
+                    border-top: 1px solid #ddd;
+                    margin: 20px 0;
+                  "
+                />
+
+                <p>
+                  <strong>Name:</strong>
+                  ${escapeHtml(
+                    cleanName,
+                  )}
+                </p>
+
+                <p>
+                  <strong>Email:</strong>
+                  ${escapeHtml(
+                    cleanEmail,
+                  )}
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>
+                  ${escapeHtml(
+                    cleanPhone,
+                  )}
+                </p>
+
+                <p>
+                  <strong>
+                    Message:
+                  </strong>
+                </p>
+
+                <p
+                  style="
+                    white-space: pre-wrap;
+                  "
+                >
+                  ${escapeHtml(
+                    cleanMessage,
+                  )}
+                </p>
+
+              </div>
+            `,
+          },
+        );
+
+        console.log(
+          "Email sent successfully.",
+        );
+      } catch (mailError) {
+        console.error(
+          "Email sending failed:",
+          mailError,
+        );
+
+        /*
+         The contact is already stored
+         in MySQL, so we don't delete it.
+        */
+      }
+
+      /* ============================
+         SUCCESS
+      ============================ */
+
+      return res
+        .status(200)
+        .json({
+          success: true,
+
+          message:
+            "Your message has been sent successfully.",
+
+          submissionId:
+            dbResult.insertId,
+        });
+    } catch (error) {
+      console.error(
+        "Contact submission error:",
+        error,
+      );
+
+      return res
+        .status(500)
+        .json({
+          success: false,
+
+          message:
+            "Something went wrong. Please try again.",
+        });
+    }
+  },
+);
+
+/* =========================================
    GET ALL SUBMISSIONS
-========================================================= */
+========================================= */
 
 app.get(
   "/api/submissions",
   async (_req, res) => {
     try {
-      const [rows] = await db.execute(`
-        SELECT
-          id,
-          interests,
-          other_interest,
-          name,
-          email,
-          phone,
-          message,
-          submitted_at
-        FROM contact_submissions
-        ORDER BY submitted_at DESC
-      `);
+      const [rows] =
+        await db.execute(`
+          SELECT
+            id,
+            interests,
+            name,
+            email,
+            phone,
+            message,
+            submitted_at
+          FROM contact_submissions
+          ORDER BY submitted_at DESC
+        `);
 
-      /*
-        Convert JSON interests back into array.
-      */
-
-      const formattedRows = rows.map(
-        (row) => {
-          let parsedInterests = [];
+      const formattedRows =
+        rows.map((row) => {
+          let interests = [];
 
           try {
-            parsedInterests =
+            interests =
               JSON.parse(
-                row.interests || "[]",
+                row.interests ||
+                  "[]",
               );
           } catch {
-            parsedInterests = [];
+            interests = [];
           }
 
           return {
             ...row,
-            interests: parsedInterests,
+            interests,
           };
-        },
-      );
+        });
 
-      return res.status(200).json({
-        success: true,
-        data: formattedRows,
-      });
+      return res
+        .status(200)
+        .json({
+          success: true,
+
+          data:
+            formattedRows,
+        });
     } catch (error) {
       console.error(
         "DB fetch error:",
         error,
       );
 
-      return res.status(500).json({
-        success: false,
-        message:
-          "Failed to fetch submissions.",
-      });
+      return res
+        .status(500)
+        .json({
+          success: false,
+
+          message:
+            "Failed to fetch submissions.",
+        });
     }
   },
 );
 
-/* =========================================================
+/* =========================================
    START SERVER
-========================================================= */
+========================================= */
 
 app.listen(
   PORT,
