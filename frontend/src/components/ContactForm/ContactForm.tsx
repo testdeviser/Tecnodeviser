@@ -499,17 +499,13 @@ const ContactForm = () => {
        */
 
       const finalInterests =
-        formData.interests.map(
-          (interest) => {
-            if (
-              interest === "other"
-            ) {
-              return `Other: ${formData.otherInterest.trim()}`;
-            }
+      formData.interests.map((interest) => {
+        if (interest === "other") {
+          return formData.otherInterest.trim();
+        }
 
-            return interest;
-          },
-        );
+        return interest;
+      });
 
       const payload = {
         interests: finalInterests,
