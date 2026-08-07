@@ -60,20 +60,19 @@ const interestOptions = [
   },
 ];
 
-/* ---------------------------------
-   Service icons
----------------------------------- */
-
-const InterestIcon = ({ type }: { type: string }) => {
+const InterestIcon = ({
+  type,
+}: {
+  type: string;
+}) => {
   switch (type) {
     case "websites":
       return (
         <svg
-          width="28"
-          height="28"
+          width="30"
+          height="30"
           viewBox="0 0 32 32"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
           <rect
@@ -83,36 +82,21 @@ const InterestIcon = ({ type }: { type: string }) => {
             height="22"
             rx="3"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
           />
 
           <path
             d="M4 11H28"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
           />
 
           <path
-            d="M12 17L9 20L12 23"
+            d="M12 17L9 20L12 23M20 17L23 20L20 23M18 16L14 24"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
-          />
-
-          <path
-            d="M20 17L23 20L20 23"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          <path
-            d="M18 16L14 24"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
           />
         </svg>
       );
@@ -120,11 +104,10 @@ const InterestIcon = ({ type }: { type: string }) => {
     case "mobile-app":
       return (
         <svg
-          width="28"
-          height="28"
+          width="30"
+          height="30"
           viewBox="0 0 32 32"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
           <rect
@@ -134,13 +117,13 @@ const InterestIcon = ({ type }: { type: string }) => {
             height="26"
             rx="2.5"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
           />
 
           <path
             d="M13 7H19"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinecap="round"
           />
 
@@ -156,38 +139,30 @@ const InterestIcon = ({ type }: { type: string }) => {
     case "branding":
       return (
         <svg
-          width="28"
-          height="28"
+          width="30"
+          height="30"
           viewBox="0 0 32 32"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
           <path
             d="M9 7L16 3L23 7L16 11L9 7Z"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
 
           <path
-            d="M9 13L16 17L23 13"
+            d="M9 13L16 17L23 13M9 19L16 23L23 19"
             stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinejoin="round"
-          />
-
-          <path
-            d="M9 19L16 23L23 19"
-            stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
 
           <path
             d="M9 7V25L16 29L23 25V7"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
         </svg>
@@ -196,48 +171,26 @@ const InterestIcon = ({ type }: { type: string }) => {
     case "ui-ux-design":
       return (
         <svg
-          width="28"
-          height="28"
+          width="30"
+          height="30"
           viewBox="0 0 32 32"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
           <rect
-            x="9"
-            y="6"
-            width="14"
-            height="20"
+            x="8"
+            y="5"
+            width="16"
+            height="22"
             rx="4"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
           />
 
           <path
-            d="M16 6V13"
+            d="M16 5V12M16 20V27M5 11V21M27 11V21"
             stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="M16 19V26"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="M6 10V22"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="M26 10V22"
-            stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinecap="round"
           />
         </svg>
@@ -246,33 +199,18 @@ const InterestIcon = ({ type }: { type: string }) => {
     case "ai-solutions":
       return (
         <svg
-          width="28"
-          height="28"
+          width="30"
+          height="30"
           viewBox="0 0 32 32"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
           <path
-            d="M12 6C12 3.8 13.8 2 16 2C18.2 2 20 3.8 20 6C22.8 6 25 8.2 25 11C25 12.3 24.5 13.5 23.7 14.4C25.1 15.4 26 17 26 19C26 21.8 23.8 24 21 24H20C20 27.3 17.3 30 14 30C10.7 30 8 27.3 8 24C5.8 23.3 4 21.2 4 18.8C4 16.8 5.1 15 6.7 14C5.7 13 5 11.6 5 10C5 7.2 7.2 5 10 5C10.7 5 11.3 5.1 12 5.4"
+            d="M11 7C11 4.8 12.8 3 15 3C17.2 3 19 4.8 19 7C22.3 7 25 9.7 25 13C25 14.3 24.6 15.5 23.9 16.5C25.2 17.5 26 19 26 20.7C26 23.6 23.6 26 20.7 26H20C19.2 28.3 17 30 14.4 30C11.2 30 8.6 27.5 8.5 24.3C6 23.6 4 21.3 4 18.6C4 16.8 4.8 15.2 6.1 14.1C5.4 13.2 5 12.1 5 11C5 8.2 7.2 6 10 6C10.4 6 10.7 6 11 6.1"
             stroke="currentColor"
             strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"
-          />
-
-          <path
-            d="M13 10C13 12 14.5 13.5 16.5 13.5"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="M13 20C15 20 16.5 18.5 16.5 16.5"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
           />
         </svg>
       );
@@ -280,31 +218,30 @@ const InterestIcon = ({ type }: { type: string }) => {
     case "marketing":
       return (
         <svg
-          width="28"
-          height="28"
+          width="30"
+          height="30"
           viewBox="0 0 32 32"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
           <path
-            d="M5 16L20 7V25L5 16Z"
+            d="M5 16L21 7V25L5 16Z"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
 
           <path
-            d="M20 11C23 11 25 13 25 16C25 19 23 21 20 21"
+            d="M21 11C24 11 26 13 26 16C26 19 24 21 21 21"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinecap="round"
           />
 
           <path
             d="M8 18L11 27H15L12 16"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
         </svg>
@@ -313,32 +250,24 @@ const InterestIcon = ({ type }: { type: string }) => {
     case "other":
       return (
         <svg
-          width="28"
-          height="28"
+          width="30"
+          height="30"
           viewBox="0 0 32 32"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
           <circle
             cx="16"
             cy="16"
-            r="10"
+            r="11"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
           />
 
           <path
-            d="M16 11V21"
+            d="M16 10V22M10 16H22"
             stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="M11 16H21"
-            stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinecap="round"
           />
         </svg>
@@ -351,57 +280,61 @@ const InterestIcon = ({ type }: { type: string }) => {
 
 const ContactForm = () => {
   const [formData, setFormData] =
-    useState<ContactFormData>(initialFormData);
+    useState<ContactFormData>(
+      initialFormData,
+    );
 
   const [errors, setErrors] =
     useState<ContactFormErrors>({});
 
-  const [isSubmitting, setIsSubmitting] =
-    useState(false);
+  const [
+    isSubmitting,
+    setIsSubmitting,
+  ] = useState(false);
 
-  const [statusMessage, setStatusMessage] =
-    useState("");
+  const [
+    statusMessage,
+    setStatusMessage,
+  ] = useState("");
 
-  const [submitSucceeded, setSubmitSucceeded] =
-    useState(false);
-
-  /* ---------------------------------
-     Hide status after 5 seconds
-  ---------------------------------- */
+  const [
+    submitSucceeded,
+    setSubmitSucceeded,
+  ] = useState(false);
 
   useEffect(() => {
-    if (!statusMessage) return;
+    if (!statusMessage) {
+      return;
+    }
 
     const timer = setTimeout(() => {
       setStatusMessage("");
       setSubmitSucceeded(false);
     }, 5000);
 
-    return () => clearTimeout(timer);
+    return () =>
+      clearTimeout(timer);
   }, [statusMessage]);
 
-  /* ---------------------------------
-     Interest checkbox handler
-  ---------------------------------- */
-
-  const handleInterestChange = (value: string) => {
+  const handleInterestChange = (
+    value: string,
+  ) => {
     setFormData((prev) => {
-      const isAlreadySelected =
+      const selected =
         prev.interests.includes(value);
 
-      const updatedInterests = isAlreadySelected
+      const newInterests = selected
         ? prev.interests.filter(
-            (interest) => interest !== value,
+            (item) => item !== value,
           )
         : [...prev.interests, value];
 
       return {
         ...prev,
-        interests: updatedInterests,
+        interests: newInterests,
 
-        // Clear Other input if Other is unchecked
         otherInterest:
-          value === "other" && isAlreadySelected
+          value === "other" && selected
             ? ""
             : prev.otherInterest,
       };
@@ -417,26 +350,22 @@ const ContactForm = () => {
     setSubmitSucceeded(false);
   };
 
-  /* ---------------------------------
-     Normal input handler
-  ---------------------------------- */
-
   const handleChange = (
     ev: ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement
+      HTMLInputElement |
+      HTMLTextAreaElement
     >,
   ) => {
-    const field = ev.target
-      .name as Exclude<
-      keyof ContactFormData,
-      "interests"
-    >;
-
-    const value = ev.target.value;
+    const field =
+      ev.target
+        .name as Exclude<
+        keyof ContactFormData,
+        "interests"
+      >;
 
     setFormData((prev) => ({
       ...prev,
-      [field]: value,
+      [field]: ev.target.value,
     }));
 
     if (errors[field]) {
@@ -450,89 +379,91 @@ const ContactForm = () => {
     setSubmitSucceeded(false);
   };
 
-  /* ---------------------------------
-     Validation
-  ---------------------------------- */
+  const validateForm =
+    (): ContactFormErrors => {
+      const newErrors: ContactFormErrors =
+        {};
 
-  const validateForm = (): ContactFormErrors => {
-    const newErrors: ContactFormErrors = {};
+      const nameRx =
+        /^[a-zA-Z\s.'-]+$/;
 
-    const nameRx = /^[a-zA-Z\s.'-]+$/;
+      const emailRx =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const emailRx =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneRx =
+        /^[0-9+\-\s()]{7,15}$/;
 
-    const phoneRx =
-      /^[0-9+\-\s()]{7,15}$/;
+      if (
+        formData.interests.length === 0
+      ) {
+        newErrors.interests =
+          "Please select at least one service.";
+      }
 
-    // Interests
-    if (formData.interests.length === 0) {
-      newErrors.interests =
-        "Please select at least one service.";
-    }
+      if (
+        formData.interests.includes(
+          "other",
+        ) &&
+        !formData.otherInterest.trim()
+      ) {
+        newErrors.otherInterest =
+          "Please specify your requirement.";
+      }
 
-    // Other
-    if (
-      formData.interests.includes("other") &&
-      !formData.otherInterest.trim()
-    ) {
-      newErrors.otherInterest =
-        "Please tell us what you're interested in.";
-    }
+      if (!formData.name.trim()) {
+        newErrors.name =
+          "Name is required.";
+      } else if (
+        formData.name.trim().length < 2
+      ) {
+        newErrors.name =
+          "Name must contain at least 2 characters.";
+      } else if (
+        !nameRx.test(
+          formData.name.trim(),
+        )
+      ) {
+        newErrors.name =
+          "Please enter a valid name.";
+      }
 
-    // Name
-    if (!formData.name.trim()) {
-      newErrors.name = "Name is required.";
-    } else if (
-      formData.name.trim().length < 2
-    ) {
-      newErrors.name =
-        "Name must contain at least 2 characters.";
-    } else if (
-      !nameRx.test(formData.name.trim())
-    ) {
-      newErrors.name =
-        "Please enter a valid name.";
-    }
+      if (!formData.email.trim()) {
+        newErrors.email =
+          "Email is required.";
+      } else if (
+        !emailRx.test(
+          formData.email.trim(),
+        )
+      ) {
+        newErrors.email =
+          "Please enter a valid email address.";
+      }
 
-    // Email
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required.";
-    } else if (
-      !emailRx.test(formData.email.trim())
-    ) {
-      newErrors.email =
-        "Please enter a valid email address.";
-    }
+      if (!formData.phone.trim()) {
+        newErrors.phone =
+          "Phone number is required.";
+      } else if (
+        !phoneRx.test(
+          formData.phone.trim(),
+        )
+      ) {
+        newErrors.phone =
+          "Please enter a valid phone number.";
+      }
 
-    // Phone
-    if (!formData.phone.trim()) {
-      newErrors.phone =
-        "Phone number is required.";
-    } else if (
-      !phoneRx.test(formData.phone.trim())
-    ) {
-      newErrors.phone =
-        "Please enter a valid phone number.";
-    }
+      if (!formData.message.trim()) {
+        newErrors.message =
+          "Message is required.";
+      } else if (
+        formData.message.trim()
+          .length < 10
+      ) {
+        newErrors.message =
+          "Message must contain at least 10 characters.";
+      }
 
-    // Message
-    if (!formData.message.trim()) {
-      newErrors.message =
-        "Message is required.";
-    } else if (
-      formData.message.trim().length < 10
-    ) {
-      newErrors.message =
-        "Message must contain at least 10 characters.";
-    }
-
-    return newErrors;
-  };
-
-  /* ---------------------------------
-     Submit
-  ---------------------------------- */
+      return newErrors;
+    };
 
   const handleSubmit = async (
     ev: FormEvent<HTMLFormElement>,
@@ -543,7 +474,9 @@ const ContactForm = () => {
       validateForm();
 
     if (
-      Object.keys(validationErrors).length > 0
+      Object.keys(
+        validationErrors,
+      ).length > 0
     ) {
       setErrors(validationErrors);
       return;
@@ -555,19 +488,71 @@ const ContactForm = () => {
     setSubmitSucceeded(false);
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
+      /*
+       * Important:
+       *
+       * Replace "other" with the text
+       * entered by the user.
+       *
+       * We DO NOT send otherInterest
+       * separately to the backend.
+       */
 
-        headers: {
-          "Content-Type": "application/json",
+      const finalInterests =
+        formData.interests.map(
+          (interest) => {
+            if (
+              interest === "other"
+            ) {
+              return `Other: ${formData.otherInterest.trim()}`;
+            }
+
+            return interest;
+          },
+        );
+
+      const payload = {
+        interests: finalInterests,
+
+        name:
+          formData.name.trim(),
+
+        email:
+          formData.email.trim(),
+
+        phone:
+          formData.phone.trim(),
+
+        message:
+          formData.message.trim(),
+      };
+
+      console.log(
+        "Sending:",
+        payload,
+      );
+
+      const res = await fetch(
+        "/api/contact",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json",
+          },
+
+          body: JSON.stringify(
+            payload,
+          ),
         },
-
-        body: JSON.stringify(formData),
-      });
+      );
 
       const result = (await res
         .json()
-        .catch(() => null)) as {
+        .catch(
+          () => null,
+        )) as {
         message?: string;
       } | null;
 
@@ -585,23 +570,23 @@ const ContactForm = () => {
           "Your message has been submitted successfully.",
       );
 
-      setFormData(initialFormData);
-    } catch (err) {
+      setFormData(
+        initialFormData,
+      );
+    } catch (error) {
+      console.error(error);
+
       setSubmitSucceeded(false);
 
       setStatusMessage(
-        err instanceof Error
-          ? err.message
+        error instanceof Error
+          ? error.message
           : "Something went wrong. Please try again.",
       );
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  /* ---------------------------------
-     Input classes
-  ---------------------------------- */
 
   const inputCls = (
     field: keyof ContactFormData,
@@ -618,6 +603,7 @@ const ContactForm = () => {
     transition
     placeholder:text-[#333333]
     max-lg:py-[10px]
+
     ${
       errors[field]
         ? "border-red-500 focus:border-red-500"
@@ -661,28 +647,22 @@ const ContactForm = () => {
             max-md:flex-col
           "
         >
-          {/* ---------------------------
-              LEFT SIDE
-          ---------------------------- */}
+          {/* LEFT */}
 
           <div
             className="
-              lf_ready-div
               flex
               w-[722px]
               flex-col
               gap-11
               max-xl:w-[calc(50%-15px)]
               max-xl:gap-[30px]
-              max-lg:gap-[20px]
               max-md:w-full
-              max-sm:gap-[15px]
             "
           >
-            <div className="title_glb-div flex flex-col gap-4">
+            <div className="flex flex-col gap-4">
               <h2
                 className="
-                  glb_sc-hd
                   font-instrument
                   text-[52px]
                   leading-[62px]
@@ -699,8 +679,9 @@ const ContactForm = () => {
                   max-sm:leading-[34px]
                 "
               >
-                Ready to Build Something For Grow
-                Your Business?
+                Ready to Build
+                Something For Grow Your
+                Business?
               </h2>
 
               <p
@@ -708,42 +689,36 @@ const ContactForm = () => {
                   font-dm
                   text-[18px]
                   leading-[29px]
-                  font-normal
                   text-white
-                  max-md:leading-[26px]
                   max-sm:text-[16px]
-                  max-sm:leading-[24px]
                 "
               >
-                Whether you have a clear brief or
-                just an idea we'd love to hear from
-                you. Tell us what you're working on
-                and we'll come back with a plan, a
-                timeline, and a straight answer.
+                Whether you have a
+                clear brief or just an
+                idea we'd love to hear
+                from you. Tell us what
+                you're working on and
+                we'll come back with a
+                plan, a timeline, and a
+                straight answer.
               </p>
             </div>
 
-            <div className="img_lf-rd">
-              <img
-                src={readyLeftImg}
-                alt="Ready to build"
-                className="
-                  w-full
-                  rounded-2xl
-                  object-cover
-                  max-sm:rounded-[10px]
-                "
-              />
-            </div>
+            <img
+              src={readyLeftImg}
+              alt="Ready to build"
+              className="
+                w-full
+                rounded-2xl
+                object-cover
+              "
+            />
           </div>
 
-          {/* ---------------------------
-              RIGHT SIDE
-          ---------------------------- */}
+          {/* RIGHT */}
 
           <div
             className="
-              rt_ready-div
               w-[calc(100%_-_774px)]
               rounded-2xl
               bg-white
@@ -751,57 +726,43 @@ const ContactForm = () => {
               max-xl:w-[calc(50%-15px)]
               max-lg:p-[20px]
               max-md:w-full
-              max-sm:rounded-[10px]
               max-sm:p-[15px]
             "
           >
             <form
-              onSubmit={handleSubmit}
+              onSubmit={
+                handleSubmit
+              }
               noValidate
             >
               <div
                 className="
-                  ready_build-form
                   flex
                   flex-col
                   gap-5
-                  max-sm:gap-[12px]
                 "
               >
-                {/* Heading */}
-
-                <div className="hd_frm-div flex items-center gap-2">
+                <div className="flex items-center gap-2">
                   <h3
                     className="
                       font-instrument
                       text-[24px]
-                      leading-[29px]
                       font-semibold
-                      text-[#111111]
-                      max-lg:text-[22px]
-                      max-sm:text-[20px]
+                      text-[#111]
                     "
                   >
-                    You are interested in
+                    You are interested
+                    in
                   </h3>
 
-                  <span
-                    className="
-                      h-[1px]
-                      flex-1
-                      bg-[#E5E5E5]
-                    "
-                  />
+                  <span className="h-[1px] flex-1 bg-[#E5E5E5]" />
                 </div>
 
-                {/* ---------------------------
-                    INTEREST CHECKBOX CARDS
-                ---------------------------- */}
+                {/* INTERESTS */}
 
                 <div>
                   <div
                     className="
-                      int_box-row
                       flex
                       flex-wrap
                       gap-4
@@ -817,9 +778,10 @@ const ContactForm = () => {
 
                         return (
                           <label
-                            key={item.value}
+                            key={
+                              item.value
+                            }
                             className={`
-                              intr_bx-col
                               relative
                               flex
                               min-h-[78px]
@@ -835,25 +797,23 @@ const ContactForm = () => {
                               p-[10px]
                               text-center
                               transition-all
-                              duration-200
 
                               max-lg:w-[calc(25%_-_12px)]
                               max-sm:w-[calc(33.333%_-_6px)]
-                              max-xs:w-[calc(50%_-_4px)]
 
                               ${
                                 isSelected
-                                  ? "border-[#3578F1] bg-[#EEF7FC] text-[#111111] shadow-sm"
-                                  : "border-transparent bg-[rgba(33,126,185,0.08)] text-[#111111] hover:border-[#B6D7EB]"
+                                  ? "border-[#3578F1] bg-[#EEF7FC] text-[#217EB9]"
+                                  : "border-transparent bg-[rgba(33,126,185,0.08)] text-[#111]"
                               }
                             `}
                           >
-                            {/* Actual checkbox */}
-
                             <input
                               type="checkbox"
                               name="interests"
-                              value={item.value}
+                              value={
+                                item.value
+                              }
                               checked={
                                 isSelected
                               }
@@ -865,8 +825,6 @@ const ContactForm = () => {
                               className="sr-only"
                             />
 
-                            {/* Optional selected tick */}
-
                             {isSelected && (
                               <span
                                 className="
@@ -874,8 +832,8 @@ const ContactForm = () => {
                                   top-[5px]
                                   right-[5px]
                                   flex
-                                  h-[16px]
-                                  w-[16px]
+                                  h-[17px]
+                                  w-[17px]
                                   items-center
                                   justify-center
                                   rounded-full
@@ -888,32 +846,16 @@ const ContactForm = () => {
                               </span>
                             )}
 
-                            <span
-                              className={`
-                                transition-colors
-                                ${
-                                  isSelected
-                                    ? "text-[#217EB9]"
-                                    : "text-[#111111]"
-                                }
-                              `}
-                            >
-                              <InterestIcon
-                                type={
-                                  item.value
-                                }
-                              />
-                            </span>
+                            <InterestIcon
+                              type={
+                                item.value
+                              }
+                            />
 
-                            <p
-                              className="
-                                font-dm
-                                text-[12px]
-                                leading-[16px]
-                                font-normal
-                              "
-                            >
-                              {item.label}
+                            <p className="font-dm text-[12px] text-[#111]">
+                              {
+                                item.label
+                              }
                             </p>
                           </label>
                         );
@@ -923,32 +865,31 @@ const ContactForm = () => {
 
                   {errors.interests && (
                     <p className="mt-2 text-sm text-red-500">
-                      {errors.interests}
+                      {
+                        errors.interests
+                      }
                     </p>
                   )}
                 </div>
 
-                {/* ---------------------------
-                    OTHER INPUT
-                ---------------------------- */}
+                {/* OTHER TEXT BOX */}
 
                 {formData.interests.includes(
                   "other",
                 ) && (
-                  <div className="ready_field-div">
+                  <div>
                     <input
                       type="text"
                       name="otherInterest"
                       value={
                         formData.otherInterest
                       }
-                      onChange={handleChange}
+                      onChange={
+                        handleChange
+                      }
                       placeholder="Please specify your requirement"
                       className={inputCls(
                         "otherInterest",
-                      )}
-                      aria-invalid={Boolean(
-                        errors.otherInterest,
                       )}
                     />
 
@@ -962,9 +903,7 @@ const ContactForm = () => {
                   </div>
                 )}
 
-                {/* ---------------------------
-                    NAME / EMAIL / PHONE
-                ---------------------------- */}
+                {/* NAME EMAIL PHONE */}
 
                 <div
                   className="
@@ -974,115 +913,119 @@ const ContactForm = () => {
                     max-lg:grid-cols-1
                   "
                 >
-                  {/* Name */}
-
-                  <div className="ready_field-div">
+                  <div>
                     <input
                       type="text"
                       name="name"
-                      value={formData.name}
-                      onChange={handleChange}
+                      value={
+                        formData.name
+                      }
+                      onChange={
+                        handleChange
+                      }
                       placeholder="Name"
                       autoComplete="name"
                       className={inputCls(
                         "name",
                       )}
-                      aria-invalid={Boolean(
-                        errors.name,
-                      )}
                     />
 
                     {errors.name && (
                       <p className="mt-1 text-sm text-red-500">
-                        {errors.name}
+                        {
+                          errors.name
+                        }
                       </p>
                     )}
                   </div>
 
-                  {/* Email */}
-
-                  <div className="ready_field-div">
+                  <div>
                     <input
                       type="email"
                       name="email"
-                      value={formData.email}
-                      onChange={handleChange}
+                      value={
+                        formData.email
+                      }
+                      onChange={
+                        handleChange
+                      }
                       placeholder="Email"
                       autoComplete="email"
                       className={inputCls(
                         "email",
                       )}
-                      aria-invalid={Boolean(
-                        errors.email,
-                      )}
                     />
 
                     {errors.email && (
                       <p className="mt-1 text-sm text-red-500">
-                        {errors.email}
+                        {
+                          errors.email
+                        }
                       </p>
                     )}
                   </div>
 
-                  {/* Phone */}
-
-                  <div className="ready_field-div">
+                  <div>
                     <input
                       type="tel"
                       name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
+                      value={
+                        formData.phone
+                      }
+                      onChange={
+                        handleChange
+                      }
                       placeholder="Ph No."
                       autoComplete="tel"
                       className={inputCls(
                         "phone",
                       )}
-                      aria-invalid={Boolean(
-                        errors.phone,
-                      )}
                     />
 
                     {errors.phone && (
                       <p className="mt-1 text-sm text-red-500">
-                        {errors.phone}
+                        {
+                          errors.phone
+                        }
                       </p>
                     )}
                   </div>
                 </div>
 
-                {/* ---------------------------
-                    MESSAGE
-                ---------------------------- */}
+                {/* MESSAGE */}
 
-                <div className="ready_field-div">
+                <div>
                   <textarea
                     name="message"
-                    value={formData.message}
-                    onChange={handleChange}
+                    value={
+                      formData.message
+                    }
+                    onChange={
+                      handleChange
+                    }
                     placeholder="Write a message"
                     className={`${inputCls(
                       "message",
                     )} h-[120px] resize-none`}
-                    aria-invalid={Boolean(
-                      errors.message,
-                    )}
                   />
 
                   {errors.message && (
                     <p className="mt-1 text-sm text-red-500">
-                      {errors.message}
+                      {
+                        errors.message
+                      }
                     </p>
                   )}
                 </div>
 
-                {/* ---------------------------
-                    SUBMIT
-                ---------------------------- */}
+                {/* SUBMIT */}
 
-                <div className="ready_field-submit flex flex-col items-center">
+                <div className="flex flex-col items-center">
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={
+                      isSubmitting
+                    }
                     className="
                       min-w-[154px]
                       cursor-pointer
@@ -1098,8 +1041,6 @@ const ContactForm = () => {
                       hover:opacity-90
                       disabled:cursor-not-allowed
                       disabled:opacity-60
-                      max-lg:px-[25px]
-                      max-lg:py-[10px]
                     "
                   >
                     {isSubmitting
@@ -1115,7 +1056,9 @@ const ContactForm = () => {
                           : "text-red-500"
                       }`}
                     >
-                      {statusMessage}
+                      {
+                        statusMessage
+                      }
                     </p>
                   )}
                 </div>
