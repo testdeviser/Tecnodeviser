@@ -627,12 +627,13 @@ const ContactForm = () => {
         max-lg:py-[90px]
         max-md:py-[70px]
         max-sm:py-[50px]
+
       "
       style={{
         backgroundImage: `url(${readyBg})`,
       }}
     >
-      <div className="container relative z-10 mx-auto px-4">
+      <div className="container relative z-10 mx-auto px-4 max-lg:max-w-full">
         <div
           className="
             flex
@@ -641,6 +642,7 @@ const ContactForm = () => {
             gap-[52px]
             max-xl:gap-[30px]
             max-md:flex-col
+            max-sm:gap-[15px]
           "
         >
           {/* LEFT */}
@@ -707,6 +709,7 @@ const ContactForm = () => {
                 w-full
                 rounded-2xl
                 object-cover
+                max-sm:rounded-[10px]
               "
             />
           </div>
@@ -723,6 +726,7 @@ const ContactForm = () => {
               max-lg:p-[20px]
               max-md:w-full
               max-sm:p-[15px]
+              max-sm:rounded-[10px]
             "
           >
             <form
