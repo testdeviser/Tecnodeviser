@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import CaseStudies from "./pages/CaseStudies";
+import SingleCaseStudy from "./pages/SingleCaseStudy";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/case-studies" element={<CaseStudies />} />
+        <Route path="/case-studies/:id" element={<SingleCaseStudy />} />
       </Routes>
     </BrowserRouter>
   );
