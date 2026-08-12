@@ -1,106 +1,12 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
 import LatestNews from "../components/LatestNews/LatestNews.tsx";
 
-// Case Studies-specific images
-import {
-  caseBanner,
-  projectImg1, projectImg2, projectImg3, projectImg4,
-  figmaIcon, wordpressIcon, webflowIcon, reactIcon, photoshopIcon, shopifyIcon,
-  tickIcon,
-} from "../assets/images/caseStudies.images";
-
-// ── Case study data ──────────────────────────────────────────────────────────
-interface Tool { icon: string; label: string; }
-
-interface CaseStudy {
-  id: string;
-  industry: string;
-  title: string;
-  description: string;
-  highlights: string[];
-  services: string[];
-  tools: Tool[];
-  image: string;
-}
-
-const caseStudies: CaseStudy[] = [
-  {
-    id: "dairy-block",
-    industry: "Hospitality",
-    title: "Dairy Block",
-    description: "Developed a modern website for Dairy Block, showcasing restaurants, retail, events, and local attractions with a user-friendly interface.",
-    highlights: [
-      "Modern destination-focused user experience",
-      "Immersive visual storytelling",
-      "Responsive design across all devices",
-    ],
-    services: ["UI/UX Design", "Responsive Web Development", "Destination & Experience Platform", "SEO-Friendly Architecture"],
-    tools: [
-      { icon: figmaIcon,     label: "Figma" },
-      { icon: wordpressIcon, label: "Wordpress" },
-      { icon: webflowIcon,   label: "Webflow" },
-      { icon: reactIcon,     label: "React Js" },
-    ],
-    image: projectImg1,
-  },
-  {
-    id: "enjoy-plant-foods",
-    industry: "Food & Beverage",
-    title: "Enjoy! Plant Foods",
-    description: "Designed and developed a modern, responsive website for Enjoy! Plant Foods to showcase its plant-based product range, recipes, sustainability initiatives, and brand story.",
-    highlights: [
-      "Modern, conversion-focused shopping experience",
-      "Mobile-first responsive design across all devices",
-      "Improved product discovery with intuitive navigation",
-    ],
-    services: ["Product Showcase", "Brand Storytelling", "UI/UX Design", "SEO-Friendly Structure", "Accessibility Best Practices"],
-    tools: [
-      { icon: photoshopIcon, label: "Photoshop" },
-      { icon: webflowIcon,   label: "Webflow" },
-    ],
-    image: projectImg2,
-  },
-  {
-    id: "cowboy-ebike",
-    industry: "E-Commerce",
-    title: "Cowboy E-Bike Platform",
-    description: "Designed a premium e-commerce experience for Cowboy, showcasing connected electric bikes through a modern, visually immersive digital platform reflecting the brand's minimalist identity.",
-    highlights: [
-      "Sustainable, zero-waste shopping experience",
-      "Responsive e-commerce interface",
-      "Seamless product browsing and category navigation",
-    ],
-    services: ["UX Research", "User Journey Mapping", "Responsive UI Design", "Shopify Development", "Product Customization"],
-    tools: [
-      { icon: figmaIcon,   label: "Figma" },
-      { icon: shopifyIcon, label: "Shopify" },
-      { icon: reactIcon,   label: "React Js" },
-    ],
-    image: projectImg3,
-  },
-  {
-    id: "re-grocery",
-    industry: "Retail & eCommerce",
-    title: "Re_ Grocery",
-    description: "Designed and developed a modern eCommerce experience for a zero-waste grocery brand, making sustainable shopping simple through an intuitive online ordering, pickup, and delivery platform.",
-    highlights: [
-      "Sustainable, zero-waste shopping experience",
-      "Responsive e-commerce interface",
-      "Seamless product browsing and category navigation",
-    ],
-    services: ["UI/UX Design", "eCommerce Experience", "Quality Assurance", "Responsive Web Design", "API Integration"],
-    tools: [
-      { icon: figmaIcon,   label: "Figma" },
-      { icon: shopifyIcon, label: "Shopify" },
-      { icon: webflowIcon, label: "Webflow" },
-      { icon: reactIcon,   label: "React Js" },
-    ],
-    image: projectImg4,
-  },
-];
+import { caseBanner } from "../assets/images/caseStudies.images";
+import { caseStudies, tickIcon } from "../data/caseStudies.data";
 
 const ITEMS_PER_PAGE = 2;
 
@@ -219,9 +125,9 @@ const CaseStudies = () => {
                     </div>
                     {/* Button */}
                     <div className="pt-2 flex max-sm:pt-[0px]">
-                      <a href="#" className=" px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px] max-lg:py-[8px] max-md:text-[16px] max-md:leading-[24px] max-md:py-[9.5px] max-sm:py-[8px]" >
+                      <Link to={`/case-studies/${study.id}`} className=" px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px] max-lg:py-[8px] max-md:text-[16px] max-md:leading-[24px] max-md:py-[9.5px] max-sm:py-[8px]" >
                         View Full Project
-                      </a>
+                      </Link>
                     </div>
                   </div>
                   {/* Right Image */}
