@@ -6,7 +6,7 @@
 export { default as caseBanner } from "./case_stu-bnr.png";
 
 // Case study project screenshots
-export { default as projectImg1 } from "./site_icn-img-1.png";
+export { default as projectImg1 } from "./single-case-img.png";
 export { default as projectImg2 } from "./site_icn-img-2.png";
 export { default as projectImg3 } from "./site_icn-img-3.png";
 export { default as projectImg4 } from "./site_icn-img-4.png";

@@ -9,8 +9,11 @@ const latestNews = [
 const LatestNews = () => {
   return (
     <section className="relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
-      <div className="max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
-        <div className="flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
+		<div className="news_abs-shape absolute bottom-0 left-0 right-0 mx-auto z-0">
+			<img className="w-full h-full object-cover" src="/src/assets/images/blog_abs-img.png" alt="blog_abs-img" />
+		</div>
+      <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+        <div className=" relative flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
 
           <div className="flex flex-wrap items-center gap-[282px] max-xxl:gap-[60px] max-lg:gap-[30px] max-sm:gap-[15px]">
             <div className="w-[calc(100%_-_1022px)] max-xxl:w-[calc(100%_-_710px)] max-lg:w-[calc(50%-15px)] max-sm:w-full">
