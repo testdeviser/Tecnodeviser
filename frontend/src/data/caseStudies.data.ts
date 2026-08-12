@@ -13,10 +13,10 @@ import {
 } from "../assets/images/caseStudies.images";
 
 // Solution icons — reusing the project screenshots as card icons
-import solutionIcon1 from "../assets/images/site_icn-img-1.png";
-import solutionIcon2 from "../assets/images/site_icn-img-2.png";
-import solutionIcon3 from "../assets/images/site_icn-img-3.png";
-import solutionIcon4 from "../assets/images/site_icn-img-4.png";
+import solutionIcon1 from "../assets/images/solution-icon1.svg";
+import solutionIcon2 from "../assets/images/solution-icon2.svg";
+import solutionIcon3 from "../assets/images/solution-icon3.svg";
+import solutionIcon4 from "../assets/images/solution-icon4.svg";
 
 export interface Tool {
   icon: string;
