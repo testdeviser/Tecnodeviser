@@ -73,7 +73,7 @@ const serviceTabs: ServiceTab[] = [
   },
   {
     label: "UI/UX & Graphics Design",
-    icon: "/src/assets/images/tab-1.svg",
+    icon: "/src/assets/images/tab-2.svg",
     heading: "UI/UX & Graphics Design",
     descriptions: [
       "Great design is more than aesthetics—it's how users feel when they interact with your brand. We craft intuitive, visually compelling interfaces that guide users effortlessly, reduce friction, and turn browsers into buyers.",
@@ -97,7 +97,7 @@ const serviceTabs: ServiceTab[] = [
   },
   {
     label: "SEO & Digital Growth",
-    icon: "/src/assets/images/tab-1.svg",
+    icon: "/src/assets/images/tab-3.svg",
     heading: "SEO & Digital Growth",
     descriptions: [
       "Visibility drives growth. We help your business climb search rankings, attract qualified traffic, and convert more visitors with a comprehensive SEO and digital growth strategy built around your goals.",
@@ -121,7 +121,7 @@ const serviceTabs: ServiceTab[] = [
   },
   {
     label: "AI Social Media Marketing",
-    icon: "/src/assets/images/tab-1.svg",
+    icon: "/src/assets/images/tab-4.svg",
     heading: "AI Social Media Marketing",
     descriptions: [
       "Social media is your most direct channel to your audience. We combine creative strategy with AI-powered tools to build meaningful engagement, grow your following, and drive real business outcomes.",
@@ -145,7 +145,7 @@ const serviceTabs: ServiceTab[] = [
   },
   {
     label: "Web Hosting & Maintenance",
-    icon: "/src/assets/images/tab-1.svg",
+    icon: "/src/assets/images/tab-5.svg",
     heading: "Web Hosting & Maintenance",
     descriptions: [
       "Your website needs a reliable home and a proactive team to keep it running at peak performance. We provide secure, fast, and scalable hosting solutions backed by 24/7 monitoring and expert support.",
@@ -169,7 +169,7 @@ const serviceTabs: ServiceTab[] = [
   },
   {
     label: "Social Media Management",
-    icon: "/src/assets/images/tab-1.svg",
+    icon: "/src/assets/images/tab-6.svg",
     heading: "Social Media Management",
     descriptions: [
       "Consistent, high-quality social media presence takes time and expertise. We handle every aspect of your social channels—from content planning and creation to publishing and community engagement.",
@@ -193,7 +193,7 @@ const serviceTabs: ServiceTab[] = [
   },
   {
     label: "Data Analysis & Business Consulting",
-    icon: "/src/assets/images/tab-1.svg",
+    icon: "/src/assets/images/tab-7.svg",
     heading: "Data Analysis & Business Consulting",
     descriptions: [
       "Data is only valuable when it drives action. We help you collect, structure, and analyse the right data to uncover insights that lead to smarter business decisions and faster growth.",
@@ -217,7 +217,7 @@ const serviceTabs: ServiceTab[] = [
   },
   {
     label: "Pay-Per-Click (PPC) Advertising",
-    icon: "/src/assets/images/tab-1.svg",
+    icon: "/src/assets/images/tab-8.svg",
     heading: "Pay-Per-Click (PPC) Advertising",
     descriptions: [
       "PPC done right delivers immediate, measurable results. We design and manage high-performing paid campaigns across Google, Meta, LinkedIn, and more—ensuring every pound of your budget works as hard as possible.",
@@ -279,7 +279,7 @@ const Services = () => {
       {/************* Hero Banner end *************/}
 
       {/****** Everything You Need section start from here **********/}
-      <section className=" diti_main-outer relative z-0 px-5 py-[120px] bg-[url('/src/assets/images/Services-bg.png')] bg-center bg-no-repeat bg-cover">
+      <section className=" diti_main-outer relative z-0  py-[120px] bg-[url('/src/assets/images/Services-bg.png')] bg-center bg-no-repeat bg-cover max-xl:py-[100px]">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="diti_outer-inn z-50 relative">
             <div className="title_glb-div flex-title-desc flex flex-wrap items-center gap-[94px] max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
@@ -289,7 +289,7 @@ const Services = () => {
                 </h2>
               </div>
               <div className="global_white-desc-dv w-[calc(100%-860px)] flex flex-col gap-3 max-xl:w-[calc(100%-680px)] max-lg:w-[calc(50%-10px)] max-md:w-full">
-                <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#fff] opacity-100 pl-[14px] border-l-[6px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
+                <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#fff] opacity-100 pl-[14px] border-l-[2px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
                   Whether you're launching a startup, modernizing your business,
                   or scaling an enterprise, TechnoDeviser provides end-to-end
                   digital services that work together to strengthen your online
@@ -297,20 +297,20 @@ const Services = () => {
                 </p>
               </div>
             </div>
-           <div className="relative mt-[52px] flex flex-wrap gap-10 pt-[52px] before:absolute before:left-0 before:right-0 before:top-0 before:h-px before:bg-[linear-gradient(to_right,transparent_0%,#ffffff63_50%,transparent_100%)]">
+           <div className="relative mt-[52px] flex flex-wrap gap-10 pt-[52px] before:absolute before:left-0 before:right-0 before:top-0 before:h-px before:bg-[linear-gradient(to_right,transparent_0%,#ffffff63_50%,transparent_100%)] max-xl:pt-[30px] max-xl:mt-[30px] max-xl:gap-[30px] max-sm:gap-[15px] max-sm:pt-[20px] max-sm:mt-[20px]">
 
             {/* Tab Buttons */}
             <div className="w-full">
-              <ul className="flex flex-wrap gap-4 max-lg:gap-3">
+              <ul className="flex flex-wrap gap-4 max-xl:gap-[15px] max-xs:gap-[5px]">
                 {serviceTabs.map((tab, index) => {
                   const isActive = activeTab === index;
                   return (
-                    <li key={tab.label} className="w-[calc(25%-12px)] max-xl:w-[calc(25%-9px)] max-lg:w-[calc(50%-6px)] max-sm:w-full">
+                    <li key={tab.label} className="w-[calc(25%-12px)] max-xl:w-[calc(25%-11.25px)] max-lg:w-[calc(33.33%-10px)] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                       <button
                         onClick={() => setActiveTab(index)}
-                        className={`flex w-full items-center gap-3 rounded-lg border px-5 py-3 text-left font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] transition-colors duration-200 max-xl:text-[16px] max-md:text-[15px] max-sm:text-[14px]
+                        className={`flex w-full items-center gap-3 rounded-lg border px-5 py-3 text-left font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] transition-colors duration-200 max-xl:text-[16px] max-md:text-[15px] max-sm:text-[14px] h-full max-sm:p-[5px] max-sm:rounded-[5px]
                           ${isActive
-                            ? "border-[#217EB9] bg-[#217EB9] text-white"
+                            ? "border-[#217eb94d] bg-[#217eb94d] text-white"
                             : "border-[#217EB952] bg-[#217EB914] text-white hover:bg-[#217EB930] hover:border-[#217EB980]"
                           }`}
                         aria-selected={isActive}
@@ -333,10 +333,10 @@ const Services = () => {
             <div className="w-full">
               <div
                 key={activeTab}
-                className="flex gap-[70px] rounded-2xl bg-[#217EB93D] p-12 max-xl:gap-10 max-xl:p-10 max-lg:flex-col max-lg:gap-8 max-lg:p-8 max-md:p-6 max-sm:p-4"
+                className="flex gap-[70px] rounded-2xl bg-[#217EB93D] p-12 gap-10 p-10 flex-wrap max-xl:gap-[30px] max-xl:p-[30px] max-lg:gap-[20px] max-md:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px]"
               >
                 {/* Left — description */}
-                <div className="flex w-[calc(51%-35px)] flex-col gap-4 max-xl:w-[calc(51%-20px)] max-lg:w-full">
+                <div className="flex w-[calc(51%-35px)] flex-col gap-4 max-xl:w-[calc(50%-15px)] max-lg:w-full">
                   <h3 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-white max-xl:text-[34px] max-lg:text-[30px] max-md:text-[26px] max-sm:text-[22px]">
                     {activeService.heading}
                   </h3>
@@ -344,33 +344,25 @@ const Services = () => {
                     {activeService.descriptions.map((para, i) => (
                       <p
                         key={i}
-                        className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-xl:text-[16px] max-sm:text-[15px]"
+                        className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-sm:text-[16px] max-sm:leading-[24px]"
                       >
                         {para}
                       </p>
                     ))}
                   </div>
-                  <div className="mt-2">
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#217EB9] px-6 py-3 font-['Instrument_Sans'] text-[16px] font-medium text-white transition-opacity hover:opacity-90"
-                    >
-                      Learn More
-                    </a>
-                  </div>
                 </div>
 
                 {/* Right — what we offer */}
-                <div className="flex w-[calc(49%-35px)] flex-col gap-5 max-xl:w-[calc(49%-20px)] max-lg:w-full">
+                <div className="flex w-[calc(49%-35px)] flex-col gap-5 max-xl:w-[calc(50%-15px)] max-lg:w-full max-md:gap-[15px]">
                   <h4 className="font-['Instrument_Sans'] text-[28px] font-semibold leading-[120%] text-white max-xl:text-[24px] max-md:text-[22px]">
                     What We Offer
                   </h4>
-                  <div className="flex flex-wrap gap-x-[50px] gap-y-4 max-xl:gap-x-8 max-sm:gap-x-0">
-                    <ul className="flex w-[calc(50%-25px)] flex-col gap-3 max-xl:w-[calc(50%-16px)] max-sm:w-full">
+                  <div className="flex flex-wrap gap-x-[50px] gap-y-4 max-xl:gap-x-8 max-sm:gap-x-0 p-[32px] bg-[#217EB93D] rounded-[16px] max-xl:p-[20px] max-lg:gap-[15px] max-sm:gap-[12px] max-sm:p-[15px] max-sm:rounded-[10px]">
+                    <ul className="flex w-[calc(50%-25px)] flex-col gap-3 max-xl:w-[calc(50%-16px)]  max-lg:w-[calc(50%-7.5px)] max-sm:w-full">
                       {activeService.offersLeft.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-xl:text-[16px] max-sm:text-[15px]"
+                          className="flex items-start gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-sm:text-[16px] max-sm:leading-[24px max-sm:gap-[8px]"
                         >
                           <img
                             src="/src/assets/images/tick.svg"
@@ -381,11 +373,11 @@ const Services = () => {
                         </li>
                       ))}
                     </ul>
-                    <ul className="flex w-[calc(50%-25px)] flex-col gap-3 max-xl:w-[calc(50%-16px)] max-sm:w-full">
+                    <ul className="flex w-[calc(50%-25px)] flex-col gap-3 max-xl:w-[calc(50%-16px)]  max-lg:w-[calc(50%-7.5px)] max-sm:w-full">
                       {activeService.offersRight.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-xl:text-[16px] max-sm:text-[15px]"
+                          className="flex items-start gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-sm:text-[16px] max-sm:leading-[24px max-sm:gap-[8px]"
                         >
                           <img
                             src="/src/assets/images/tick.svg"
@@ -396,6 +388,9 @@ const Services = () => {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                     <div className="mt-[10px] flex max-lg:mt-[0px]">
+                    <a href="#" class=" px-6 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]">Learn More</a>
                   </div>
                 </div>
               </div>
@@ -418,7 +413,7 @@ const Services = () => {
                 </h2>
               </div>
               <div className="global_white-desc-dv w-[calc(100%-860px)] flex flex-col gap-3 max-xl:w-[calc(100%-680px)] max-lg:w-[calc(50%-10px)] max-md:w-full">
-                <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-100 pl-[14px] border-l-[6px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
+                <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-100 pl-[14px] border-l-[2px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
                   Every service is backed by business strategy, AI-powered
                   insights, user-centered design, and measurable
                   performance—ensuring every investment contributes to your
@@ -426,10 +421,10 @@ const Services = () => {
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-[40px]">
+            <div className="flex flex-wrap gap-[40px] max-xl:gap-[20px] max-sm:gap-[15px]">
               {/* Box 1 */}
-              <div className=" relative flex w-full flex-col gap-[12px] p-[20px] md:w-[calc(50%-20px)] lg:w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] ">
-                <div className="h-[64px] w-[64px]">
+              <div className=" relative flex flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
+                <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   {" "}
                   <img
                     src="src/assets/images/enha-1.svg"
@@ -438,11 +433,11 @@ const Services = () => {
                   />
                 </div>
                 <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     {" "}
                     Business First{" "}
                   </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     {" "}
                     We align with your goals and audience. Our solutions enhance
                     experiences and support growth.{" "}
@@ -450,8 +445,8 @@ const Services = () => {
                 </div>
               </div>
               {/* Box 2 */}
-              <div className=" relative flex w-full flex-col gap-[12px] p-[20px] md:w-[calc(50%-20px)] lg:w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] ">
-                <div className="h-[64px] w-[64px]">
+              <div className=" relative flex flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
+                <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   <img
                     src="src/assets/images/enha-2.svg"
                     alt="icon"
@@ -459,11 +454,11 @@ const Services = () => {
                   />
                 </div>
                 <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     {" "}
                     AI Enhanced{" "}
                   </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     {" "}
                     We integrate AI into research, planning, content creation,
                     and design — enabling faster delivery and smarter
@@ -472,8 +467,8 @@ const Services = () => {
                 </div>
               </div>
               {/* Box 3 */}
-              <div className=" relative flex w-full flex-col gap-[12px] p-[20px] md:w-[calc(50%-20px)] lg:w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] ">
-                <div className="h-[64px] w-[64px]">
+              <div className=" relative flex flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
+                <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   <img
                     src="src/assets/images/enha-3.svg"
                     alt="icon"
@@ -481,11 +476,11 @@ const Services = () => {
                   />
                 </div>
                 <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     {" "}
                     Built to Scale{" "}
                   </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     {" "}
                     Our solutions focus on scalability and flexibility. Your
                     digital ecosystem evolves with your business.{" "}
@@ -494,8 +489,8 @@ const Services = () => {
               </div>
 
               {/* Box 4 */}
-              <div className=" relative flex w-full flex-col gap-[12px] p-[20px] md:w-[calc(50%-20px)] lg:w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] ">
-                <div className="h-[64px] w-[64px]">
+              <div className=" relative flex  flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
+                <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   <img
                     src="src/assets/images/enha-4.svg"
                     alt="icon"
@@ -504,11 +499,11 @@ const Services = () => {
                 </div>
 
                 <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     {" "}
                     Long-Term Partnership{" "}
                   </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     {" "}
                     Launching your project is just the start. We provide
                     maintenance to keep your products valuable.{" "}
@@ -700,25 +695,25 @@ const Services = () => {
                 </h2>
               </div>
               <div className="global_white-desc-dv w-[calc(100%-860px)] flex flex-col gap-3 max-xl:w-[calc(100%-680px)] max-lg:w-[calc(50%-10px)] max-md:w-full">
-                <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-100 pl-[14px] border-l-[6px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
+                <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-100 pl-[14px] border-l-[2px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
                   You need a team that understands why you're building
                   something, who you're building it for, and how technology can
                   create a measurable difference.
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-10">
-              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+            <div className="flex flex-wrap gap-10 max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
+              <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
                   src="/src/assets/images/icon-1.svg"
                   alt="icon"
-                  className="h-16 w-16"
+                  className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
                 <div className="flex flex-col gap-3">
-                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     AI-First Thinking
                   </h5>
-                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     We look for opportunities to use AI where it creates genuine
                     business value — enhancing efficiency, improving decision
                     making, and delivering meaningful outcomes for our clients.
@@ -726,17 +721,17 @@ const Services = () => {
                 </div>
               </div>
 
-              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+              <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
                   src="/src/assets/images/icon-2.svg"
                   alt="icon"
-                  className="h-16 w-16"
+                  className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
                 <div className="flex flex-col gap-3">
-                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Business Before Technology
                   </h5>
-                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     With your problem not a predetermined technology stack.
                     Every solution we build is tailored to your unique
                     challenges, ensuring the right tools and approach are chosen
@@ -745,17 +740,17 @@ const Services = () => {
                 </div>
               </div>
 
-              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+              <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
                   src="/src/assets/images/icon-3.svg"
                   alt="icon"
-                  className="h-16 w-16"
+                  className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
                 <div className="flex flex-col gap-3">
-                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Built to Scale
                   </h5>
-                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     Our solutions are engineered to scale seamlessly alongside
                     your growing user base, evolving data needs, and expanding
                     business objectives — ensuring long-term performance without
@@ -764,17 +759,17 @@ const Services = () => {
                 </div>
               </div>
 
-              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+              <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
                   src="/src/assets/images/icon-4.svg"
                   alt="icon"
-                  className="h-16 w-16"
+                  className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
                 <div className="flex flex-col gap-3">
-                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Human-Centred Experiences
                   </h5>
-                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     Powerful technology means little if people don't enjoy using
                     it. The best tools are the ones that feel invisible into the
                     background, letting people focus on what matters most: their
@@ -783,17 +778,17 @@ const Services = () => {
                 </div>
               </div>
 
-              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+              <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
                   src="/src/assets/images/icon-5.svg"
                   alt="icon"
-                  className="h-16 w-16"
+                  className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
                 <div className="flex flex-col gap-3">
-                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     End-to-End Expertise
                   </h5>
-                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     Strategy, design, development, AI, integration, deployment,
                     optimisation, consulting, branding, user research,
                     analytics, ongoing support, and maintenance.
@@ -801,17 +796,17 @@ const Services = () => {
                 </div>
               </div>
 
-              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+              <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
                   src="/src/assets/images/icon-6.svg"
                   alt="icon"
-                  className="h-16 w-16"
+                  className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
                 <div className="flex flex-col gap-3">
-                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111] max-xl:text-[22px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Long-Term Partnership
                   </h5>
-                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
                     We build lasting relationships rooted in continuous
                     improvement, ongoing collaboration, and shared growth—not
                     one-off projects that end when the deliverables are handed
