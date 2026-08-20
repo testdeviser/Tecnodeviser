@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import AiSolutions from "../components/AiSolutions/AiSolutions.tsx";
@@ -35,7 +36,215 @@ const goals = [
   },
 ];
 
+type ServiceTab = {
+  label: string;
+  icon: string;
+  heading: string;
+  descriptions: string[];
+  offersLeft: string[];
+  offersRight: string[];
+  learnMoreLink?: string;
+};
+
+const serviceTabs: ServiceTab[] = [
+  {
+    label: "Website Design & Development",
+    icon: "/src/assets/images/tab-1.svg",
+    heading: "Website Design & Development",
+    descriptions: [
+      "Your website is often the first impression customers have of your business, making it one of your most valuable digital assets. We design and develop modern, responsive, and high-performing websites that strengthen your brand, build trust, generate leads, and deliver seamless user experiences across every device.",
+      "From strategy and UI/UX design to custom development and launch, every website is tailored to your business goals. Whether it's a corporate website, eCommerce store, landing page, or custom web application, we create scalable, engaging digital experiences designed to convert visitors into customers.",
+      "Built with performance, scalability, accessibility, security, and SEO best practices in mind, our websites are powered by modern technologies and AI-assisted workflows to accelerate development, improve efficiency, and ensure your business is ready for long-term growth.",
+    ],
+    offersLeft: [
+      "Corporate Website Development",
+      "Business Websites",
+      "Landing Pages",
+      "Custom Web Applications",
+      "CMS Development",
+    ],
+    offersRight: [
+      "WordPress Development",
+      "Shopify Development",
+      "Webflow Development",
+      "Website Redesign",
+      "Website Maintenance",
+    ],
+  },
+  {
+    label: "UI/UX & Graphics Design",
+    icon: "/src/assets/images/tab-1.svg",
+    heading: "UI/UX & Graphics Design",
+    descriptions: [
+      "Great design is more than aesthetics—it's how users feel when they interact with your brand. We craft intuitive, visually compelling interfaces that guide users effortlessly, reduce friction, and turn browsers into buyers.",
+      "Our design process begins with deep user research, competitive analysis, and wireframing before a single pixel is placed. Every decision is grounded in UX principles and your brand identity.",
+      "From mobile apps to enterprise dashboards, we deliver pixel-perfect designs that are accessible, responsive, and built to perform across all devices and screen sizes.",
+    ],
+    offersLeft: [
+      "UI/UX Design",
+      "Wireframing & Prototyping",
+      "Mobile App Design",
+      "Dashboard & Admin Design",
+      "User Research & Testing",
+    ],
+    offersRight: [
+      "Brand Identity Design",
+      "Logo Design",
+      "Marketing Collateral",
+      "Social Media Graphics",
+      "Presentation Design",
+    ],
+  },
+  {
+    label: "SEO & Digital Growth",
+    icon: "/src/assets/images/tab-1.svg",
+    heading: "SEO & Digital Growth",
+    descriptions: [
+      "Visibility drives growth. We help your business climb search rankings, attract qualified traffic, and convert more visitors with a comprehensive SEO and digital growth strategy built around your goals.",
+      "Our AI-powered keyword research, technical audits, and content strategies are designed to sustainably grow your organic presence—while reducing your reliance on paid channels over time.",
+      "We track every metric that matters, continuously refining your strategy with real data so that every effort compounds into long-term, measurable results.",
+    ],
+    offersLeft: [
+      "Technical SEO Audits",
+      "Keyword Research & Strategy",
+      "On-Page Optimisation",
+      "Link Building",
+      "Local SEO",
+    ],
+    offersRight: [
+      "Content Marketing",
+      "Conversion Rate Optimisation",
+      "Analytics & Reporting",
+      "Competitor Analysis",
+      "E-commerce SEO",
+    ],
+  },
+  {
+    label: "AI Social Media Marketing",
+    icon: "/src/assets/images/tab-1.svg",
+    heading: "AI Social Media Marketing",
+    descriptions: [
+      "Social media is your most direct channel to your audience. We combine creative strategy with AI-powered tools to build meaningful engagement, grow your following, and drive real business outcomes.",
+      "Our team crafts platform-specific content strategies, schedules posts at optimal times, and uses audience intelligence to ensure every piece of content reaches the right people at the right moment.",
+      "From organic growth to viral campaigns, we manage your social presence with a focus on building genuine community and brand loyalty that converts.",
+    ],
+    offersLeft: [
+      "Social Media Strategy",
+      "Content Creation & Scheduling",
+      "Community Management",
+      "Influencer Outreach",
+      "Social Media Audits",
+    ],
+    offersRight: [
+      "AI-Powered Targeting",
+      "Campaign Management",
+      "Performance Analytics",
+      "Platform Setup & Optimisation",
+      "Trend Monitoring",
+    ],
+  },
+  {
+    label: "Web Hosting & Maintenance",
+    icon: "/src/assets/images/tab-1.svg",
+    heading: "Web Hosting & Maintenance",
+    descriptions: [
+      "Your website needs a reliable home and a proactive team to keep it running at peak performance. We provide secure, fast, and scalable hosting solutions backed by 24/7 monitoring and expert support.",
+      "Our maintenance plans cover everything from security patches and plugin updates to performance optimisation and regular backups—so you never have to worry about downtime or vulnerabilities.",
+      "Whether you need managed hosting for a WordPress site or a high-availability cloud environment for a custom application, we tailor the infrastructure to your exact needs.",
+    ],
+    offersLeft: [
+      "Managed Web Hosting",
+      "Cloud Hosting (AWS / GCP)",
+      "SSL Certificate Management",
+      "Daily Backups",
+      "Uptime Monitoring",
+    ],
+    offersRight: [
+      "Security Patching",
+      "CMS & Plugin Updates",
+      "Performance Optimisation",
+      "Domain Management",
+      "Emergency Support",
+    ],
+  },
+  {
+    label: "Social Media Management",
+    icon: "/src/assets/images/tab-1.svg",
+    heading: "Social Media Management",
+    descriptions: [
+      "Consistent, high-quality social media presence takes time and expertise. We handle every aspect of your social channels—from content planning and creation to publishing and community engagement.",
+      "Using AI-assisted tools, we identify the best content formats, posting times, and messaging angles for each platform, ensuring your brand always shows up at its best.",
+      "Our monthly reports give you full visibility into growth, engagement, and ROI, with actionable insights to continuously sharpen your strategy.",
+    ],
+    offersLeft: [
+      "Multi-Platform Management",
+      "Content Calendar Planning",
+      "Copywriting & Visuals",
+      "Hashtag & Trend Research",
+      "Audience Engagement",
+    ],
+    offersRight: [
+      "Profile Optimisation",
+      "Competitor Benchmarking",
+      "Story & Reel Production",
+      "Monthly Reporting",
+      "Brand Voice Development",
+    ],
+  },
+  {
+    label: "Data Analysis & Business Consulting",
+    icon: "/src/assets/images/tab-1.svg",
+    heading: "Data Analysis & Business Consulting",
+    descriptions: [
+      "Data is only valuable when it drives action. We help you collect, structure, and analyse the right data to uncover insights that lead to smarter business decisions and faster growth.",
+      "Our consulting engagements go beyond reporting—we work alongside your team to interpret findings, identify opportunities, and build the processes that turn intelligence into competitive advantage.",
+      "From setting up analytics infrastructure to delivering boardroom-ready strategic reports, we bridge the gap between raw data and clear direction.",
+    ],
+    offersLeft: [
+      "Analytics Infrastructure Setup",
+      "Google Analytics & GA4",
+      "Custom Dashboard Creation",
+      "Data Visualisation",
+      "KPI Framework Design",
+    ],
+    offersRight: [
+      "Business Strategy Consulting",
+      "Market Research & Analysis",
+      "Growth Roadmapping",
+      "Competitor Intelligence",
+      "Reporting & Insights",
+    ],
+  },
+  {
+    label: "Pay-Per-Click (PPC) Advertising",
+    icon: "/src/assets/images/tab-1.svg",
+    heading: "Pay-Per-Click (PPC) Advertising",
+    descriptions: [
+      "PPC done right delivers immediate, measurable results. We design and manage high-performing paid campaigns across Google, Meta, LinkedIn, and more—ensuring every pound of your budget works as hard as possible.",
+      "Our AI-powered bidding strategies, audience segmentation, and continuous A/B testing ensure your ads reach the most relevant users and convert at the lowest possible cost.",
+      "With transparent reporting and ongoing optimisation, you always know exactly what your campaigns are achieving and how we're improving them.",
+    ],
+    offersLeft: [
+      "Google Ads Management",
+      "Meta (Facebook & Instagram) Ads",
+      "LinkedIn Advertising",
+      "Remarketing Campaigns",
+      "Display & Banner Ads",
+    ],
+    offersRight: [
+      "Keyword & Audience Research",
+      "Ad Copywriting & Creatives",
+      "Landing Page Optimisation",
+      "Bid Strategy Management",
+      "Campaign Reporting",
+    ],
+  },
+];
+
 const Services = () => {
+  const [activeTab, setActiveTab] = useState(0);
+  const activeService = serviceTabs[activeTab];
+
   return (
     <div>
       <Header />
@@ -89,302 +298,109 @@ const Services = () => {
               </div>
             </div>
            <div className="relative mt-[52px] flex flex-wrap gap-10 pt-[52px] before:absolute before:left-0 before:right-0 before:top-0 before:h-px before:bg-[linear-gradient(to_right,transparent_0%,#ffffff63_50%,transparent_100%)]">
-            {/* Tab Top */}
+
+            {/* Tab Buttons */}
             <div className="w-full">
-              <ul className="flex flex-wrap gap-6">
-                
-                <li className="w-[calc(25%-18px)]">
-                  <a
-                    href="#"
-                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
-                  >
-                    <img
-                      src="/src/assets/images/tab-1.svg"
-                      alt="icon"
-                      className="h-12 w-12"
-                    />
-                    <span>Website Design & Development</span>
-                  </a>
-                </li>
-
-                <li className="w-[calc(25%-18px)]">
-                  <a
-                    href="#"
-                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
-                  >
-                    <img
-                      src="/src/assets/images/tab-1.svg"
-                      alt="icon"
-                      className="h-12 w-12"
-                    />
-                    <span>UI/UX & Graphics Design</span>
-                  </a>
-                </li>
-
-                <li className="w-[calc(25%-18px)]">
-                  <a
-                    href="#"
-                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
-                  >
-                    <img
-                      src="/src/assets/images/tab-1.svg"
-                      alt="icon"
-                      className="h-12 w-12"
-                    />
-                    <span>SEO & Digital Growth</span>
-                  </a>
-                </li>
-
-                <li className="w-[calc(25%-18px)]">
-                  <a
-                    href="#"
-                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
-                  >
-                    <img
-                      src="/src/assets/images/tab-1.svg"
-                      alt="icon"
-                      className="h-12 w-12"
-                    />
-                    <span>AI Social Media Marketing</span>
-                  </a>
-                </li>
-
-                <li className="w-[calc(25%-18px)]">
-                  <a
-                    href="#"
-                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
-                  >
-                    <img
-                      src="/src/assets/images/tab-1.svg"
-                      alt="icon"
-                      className="h-12 w-12"
-                    />
-                    <span>Web Hosting & Maintenance</span>
-                  </a>
-                </li>
-
-                <li className="w-[calc(25%-18px)]">
-                  <a
-                    href="#"
-                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
-                  >
-                    <img
-                      src="/src/assets/images/tab-1.svg"
-                      alt="icon"
-                      className="h-12 w-12"
-                    />
-                    <span>Social Media Management</span>
-                  </a>
-                </li>
-
-                <li className="w-[calc(25%-18px)]">
-                  <a
-                    href="#"
-                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
-                  >
-                    <img
-                      src="/src/assets/images/tab-1.svg"
-                      alt="icon"
-                      className="h-12 w-12"
-                    />
-                    <span>Data Analysis & Business Consulting</span>
-                  </a>
-                </li>
-
-                <li className="w-[calc(25%-18px)]">
-                  <a
-                    href="#"
-                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
-                  >
-                    <img
-                      src="/src/assets/images/tab-1.svg"
-                      alt="icon"
-                      className="h-12 w-12"
-                    />
-                    <span>Pay-Per-Click (PPC) Advertising</span>
-                  </a>
-                </li>
-
+              <ul className="flex flex-wrap gap-4 max-lg:gap-3">
+                {serviceTabs.map((tab, index) => {
+                  const isActive = activeTab === index;
+                  return (
+                    <li key={tab.label} className="w-[calc(25%-12px)] max-xl:w-[calc(25%-9px)] max-lg:w-[calc(50%-6px)] max-sm:w-full">
+                      <button
+                        onClick={() => setActiveTab(index)}
+                        className={`flex w-full items-center gap-3 rounded-lg border px-5 py-3 text-left font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] transition-colors duration-200 max-xl:text-[16px] max-md:text-[15px] max-sm:text-[14px]
+                          ${isActive
+                            ? "border-[#217EB9] bg-[#217EB9] text-white"
+                            : "border-[#217EB952] bg-[#217EB914] text-white hover:bg-[#217EB930] hover:border-[#217EB980]"
+                          }`}
+                        aria-selected={isActive}
+                        role="tab"
+                      >
+                        <img
+                          src={tab.icon}
+                          alt=""
+                          className="h-10 w-10 shrink-0 max-xl:h-9 max-xl:w-9"
+                        />
+                        <span>{tab.label}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
-            {/* Tab Bottom */}
+            {/* Active Tab Content */}
             <div className="w-full">
-              <div className="flex flex-col gap-6">
-
-                {/* Tab Content 1 */}
-                <div className="flex gap-[70px] rounded-2xl bg-[#217EB93D] p-12">
-
-                  {/* Left */}
-                  <div className="flex w-[calc(51%-35px)] flex-col gap-4">
-                    <h3 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-white">
-                      Website Design & Development
-                    </h3>
-
-                    <div className="flex flex-col gap-2">
-                      <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white">
-                        Your website is often the first impression customers have of
-                        your business, making it one of your most valuable digital
-                        assets. We design and develop modern, responsive, and
-                        high-performing websites that strengthen your brand, build trust,
-                        generate leads, and deliver seamless user experiences across
-                        every device.
+              <div
+                key={activeTab}
+                className="flex gap-[70px] rounded-2xl bg-[#217EB93D] p-12 max-xl:gap-10 max-xl:p-10 max-lg:flex-col max-lg:gap-8 max-lg:p-8 max-md:p-6 max-sm:p-4"
+              >
+                {/* Left — description */}
+                <div className="flex w-[calc(51%-35px)] flex-col gap-4 max-xl:w-[calc(51%-20px)] max-lg:w-full">
+                  <h3 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-white max-xl:text-[34px] max-lg:text-[30px] max-md:text-[26px] max-sm:text-[22px]">
+                    {activeService.heading}
+                  </h3>
+                  <div className="flex flex-col gap-3">
+                    {activeService.descriptions.map((para, i) => (
+                      <p
+                        key={i}
+                        className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-xl:text-[16px] max-sm:text-[15px]"
+                      >
+                        {para}
                       </p>
-
-                      <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white">
-                        From strategy and UI/UX design to custom development and launch,
-                        every website is tailored to your business goals. Whether it's a
-                        corporate website, eCommerce store, landing page, or custom web
-                        application, we create scalable, engaging digital experiences
-                        designed to convert visitors into customers.
-                      </p>
-
-                      <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white">
-                        Built with performance, scalability, accessibility, security,
-                        and SEO best practices in mind, our websites are powered by
-                        modern technologies and AI-assisted workflows to accelerate
-                        development, improve efficiency, and ensure your business is
-                        ready for long-term growth.
-                      </p>
-                    </div>
+                    ))}
                   </div>
-
-                  {/* Right */}
-                  <div className="flex w-[calc(49%-35px)] flex-col gap-5">
-                    <h4 className="font-['Instrument_Sans'] text-[28px] font-semibold leading-[120%] text-white">
-                      What We Offer
-                    </h4>
-
-                    <div className="flex flex-wrap gap-[50px]">
-
-                      <ul className="flex w-[calc(50%-25px)] flex-col gap-3">
-                        {[
-                          "Corporate Website Development",
-                          "Business Websites",
-                          "Landing Pages",
-                          "Custom Web Applications",
-                          "CMS Development",
-                        ].map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-center gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white"
-                          >
-                            <img
-                              src="/src/assets/images/tick.svg"
-                              alt="icon"
-                              className="h-6 w-6"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <ul className="flex w-[calc(50%-25px)] flex-col gap-3">
-                        {[
-                          "WordPress Development",
-                          "Shopify Development",
-                          "Webflow Development",
-                          "Website Redesign",
-                          "Website Maintenance",
-                        ].map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-center gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white"
-                          >
-                            <img
-                              src="/src/assets/images/tick.svg"
-                              alt="icon"
-                              className="h-6 w-6"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                    </div>
+                  <div className="mt-2">
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#217EB9] px-6 py-3 font-['Instrument_Sans'] text-[16px] font-medium text-white transition-opacity hover:opacity-90"
+                    >
+                      Learn More
+                    </a>
                   </div>
                 </div>
 
-                {/* Tab Content 2 */}
-                <div className="flex gap-[70px] rounded-2xl bg-[#217EB93D] p-12">
-
-                  {/* Left */}
-                  <div className="flex w-[calc(51%-35px)] flex-col gap-4">
-                    <h3 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-white">
-                      Website Design & Development
-                    </h3>
-
-                    <div className="flex flex-col gap-2">
-                      <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white">
-                        Your website is often the first impression customers have of
-                        your business, making it one of your most valuable digital
-                        assets. We design and develop modern, responsive, and
-                        high-performing websites that strengthen your brand, build trust,
-                        generate leads, and deliver seamless user experiences across
-                        every device.
-                      </p>
-                    </div>
+                {/* Right — what we offer */}
+                <div className="flex w-[calc(49%-35px)] flex-col gap-5 max-xl:w-[calc(49%-20px)] max-lg:w-full">
+                  <h4 className="font-['Instrument_Sans'] text-[28px] font-semibold leading-[120%] text-white max-xl:text-[24px] max-md:text-[22px]">
+                    What We Offer
+                  </h4>
+                  <div className="flex flex-wrap gap-x-[50px] gap-y-4 max-xl:gap-x-8 max-sm:gap-x-0">
+                    <ul className="flex w-[calc(50%-25px)] flex-col gap-3 max-xl:w-[calc(50%-16px)] max-sm:w-full">
+                      {activeService.offersLeft.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-xl:text-[16px] max-sm:text-[15px]"
+                        >
+                          <img
+                            src="/src/assets/images/tick.svg"
+                            alt=""
+                            className="mt-1 h-5 w-5 shrink-0"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className="flex w-[calc(50%-25px)] flex-col gap-3 max-xl:w-[calc(50%-16px)] max-sm:w-full">
+                      {activeService.offersRight.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-xl:text-[16px] max-sm:text-[15px]"
+                        >
+                          <img
+                            src="/src/assets/images/tick.svg"
+                            alt=""
+                            className="mt-1 h-5 w-5 shrink-0"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-
-                  {/* Right */}
-                  <div className="flex w-[calc(49%-35px)] flex-col gap-5">
-                    <h4 className="font-['Instrument_Sans'] text-[28px] font-semibold leading-[120%] text-white">
-                      What We Offer
-                    </h4>
-
-                    <div className="flex flex-wrap gap-[50px]">
-
-                      <ul className="flex w-[calc(50%-25px)] flex-col gap-3">
-                        {[
-                          "Corporate Website Development",
-                          "Business Websites",
-                          "Landing Pages",
-                          "Custom Web Applications",
-                          "CMS Development",
-                        ].map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-center gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white"
-                          >
-                            <img
-                              src="/src/assets/images/tick.svg"
-                              alt="icon"
-                              className="h-6 w-6"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <ul className="flex w-[calc(50%-25px)] flex-col gap-3">
-                        {[
-                          "WordPress Development",
-                          "Shopify Development",
-                          "Webflow Development",
-                          "Website Redesign",
-                          "Website Maintenance",
-                        ].map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-center gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white"
-                          >
-                            <img
-                              src="/src/assets/images/tick.svg"
-                              alt="icon"
-                              className="h-6 w-6"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                    </div>
-                  </div>
-
                 </div>
-
               </div>
             </div>
+
           </div>
           </div>
         </div>
