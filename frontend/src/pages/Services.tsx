@@ -40,26 +40,472 @@ const Services = () => {
     <div>
       <Header />
       {/************* Hero Banner *************/}
-		<section className="abt-main-scn overflow-hidden relative bg-white">
-			<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
-				<div className="abt_outer-main flex items-end pr-[87px] gap-[74px] max-xxl:pr-0 max-xl:gap-7.5 max-lg:gap-5">
-					<div className="abt_lft-section w-full pt-[84px] pb-[126px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">
-						<div className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px]">
-							<span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sn:leading-[14px]">
-								OUR SERVICES
-							</span>
-						</div>
-						
-						<div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5 max-w-[1130px]">
-							<h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center">AI-Powered Digital Services That Help Businesses Grow</h1>
-							<p className="font-['DM_Sans'] font-normal text-[20px] leading-[120%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] text-center">At TechnoDeviser, we deliver more than websites and applications—we create intelligent digital solutions that solve real business challenges. By combining strategy, creativity, modern technologies, and AI-powered workflows, we help businesses improve customer experiences, streamline operations, and accelerate growth.</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		{/************* Hero Banner end *************/}
-   {/*************  Innovative AI start here   ************/}
+      <section className="abt-main-scn overflow-hidden relative bg-white">
+        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="abt_outer-main flex items-end pr-[87px] gap-[74px] max-xxl:pr-0 max-xl:gap-7.5 max-lg:gap-5">
+            <div className="abt_lft-section w-full pt-[84px] pb-[126px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">
+              <div className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px]">
+                <span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sn:leading-[14px]">
+                  OUR SERVICES
+                </span>
+              </div>
+
+              <div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5 max-w-[1130px]">
+                <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center">
+                  AI-Powered Digital Services That Help Businesses Grow
+                </h1>
+                <p className="font-['DM_Sans'] font-normal text-[20px] leading-[120%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] text-center">
+                  At TechnoDeviser, we deliver more than websites and
+                  applications—we create intelligent digital solutions that
+                  solve real business challenges. By combining strategy,
+                  creativity, modern technologies, and AI-powered workflows, we
+                  help businesses improve customer experiences, streamline
+                  operations, and accelerate growth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/************* Hero Banner end *************/}
+
+      {/****** Everything You Need section start from here **********/}
+      <section className=" diti_main-outer relative z-0 px-5 py-[120px] bg-[url('/src/assets/images/Services-bg.png')] bg-center bg-no-repeat bg-cover">
+        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="diti_outer-inn z-50 relative">
+            <div className="title_glb-div flex-title-desc flex flex-wrap items-center gap-[94px] max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
+              <div className="wc_title-lt w-[766px] max-xl:w-[650px] max-lg:w-[calc(50%-10px)] max-md:w-full">
+                <h2 className="glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-[#fff] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] max-w-[580px]">
+                  Everything You Need. One Digital Partner.
+                </h2>
+              </div>
+              <div className="global_white-desc-dv w-[calc(100%-860px)] flex flex-col gap-3 max-xl:w-[calc(100%-680px)] max-lg:w-[calc(50%-10px)] max-md:w-full">
+                <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#fff] opacity-100 pl-[14px] border-l-[6px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
+                  Whether you're launching a startup, modernizing your business,
+                  or scaling an enterprise, TechnoDeviser provides end-to-end
+                  digital services that work together to strengthen your online
+                  presence and accelerate growth.
+                </p>
+              </div>
+            </div>
+           <div className="relative mt-[52px] flex flex-wrap gap-10 pt-[52px] before:absolute before:left-0 before:right-0 before:top-0 before:h-px before:bg-[linear-gradient(to_right,transparent_0%,#ffffff63_50%,transparent_100%)]">
+            {/* Tab Top */}
+            <div className="w-full">
+              <ul className="flex flex-wrap gap-6">
+                
+                <li className="w-[calc(25%-18px)]">
+                  <a
+                    href="#"
+                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
+                  >
+                    <img
+                      src="/src/assets/images/tab-1.svg"
+                      alt="icon"
+                      className="h-12 w-12"
+                    />
+                    <span>Website Design & Development</span>
+                  </a>
+                </li>
+
+                <li className="w-[calc(25%-18px)]">
+                  <a
+                    href="#"
+                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
+                  >
+                    <img
+                      src="/src/assets/images/tab-1.svg"
+                      alt="icon"
+                      className="h-12 w-12"
+                    />
+                    <span>UI/UX & Graphics Design</span>
+                  </a>
+                </li>
+
+                <li className="w-[calc(25%-18px)]">
+                  <a
+                    href="#"
+                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
+                  >
+                    <img
+                      src="/src/assets/images/tab-1.svg"
+                      alt="icon"
+                      className="h-12 w-12"
+                    />
+                    <span>SEO & Digital Growth</span>
+                  </a>
+                </li>
+
+                <li className="w-[calc(25%-18px)]">
+                  <a
+                    href="#"
+                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
+                  >
+                    <img
+                      src="/src/assets/images/tab-1.svg"
+                      alt="icon"
+                      className="h-12 w-12"
+                    />
+                    <span>AI Social Media Marketing</span>
+                  </a>
+                </li>
+
+                <li className="w-[calc(25%-18px)]">
+                  <a
+                    href="#"
+                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
+                  >
+                    <img
+                      src="/src/assets/images/tab-1.svg"
+                      alt="icon"
+                      className="h-12 w-12"
+                    />
+                    <span>Web Hosting & Maintenance</span>
+                  </a>
+                </li>
+
+                <li className="w-[calc(25%-18px)]">
+                  <a
+                    href="#"
+                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
+                  >
+                    <img
+                      src="/src/assets/images/tab-1.svg"
+                      alt="icon"
+                      className="h-12 w-12"
+                    />
+                    <span>Social Media Management</span>
+                  </a>
+                </li>
+
+                <li className="w-[calc(25%-18px)]">
+                  <a
+                    href="#"
+                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
+                  >
+                    <img
+                      src="/src/assets/images/tab-1.svg"
+                      alt="icon"
+                      className="h-12 w-12"
+                    />
+                    <span>Data Analysis & Business Consulting</span>
+                  </a>
+                </li>
+
+                <li className="w-[calc(25%-18px)]">
+                  <a
+                    href="#"
+                    className="flex items-center gap-2 rounded-lg border border-[#217EB952] bg-[#217EB914] px-5 py-3 font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] text-white"
+                  >
+                    <img
+                      src="/src/assets/images/tab-1.svg"
+                      alt="icon"
+                      className="h-12 w-12"
+                    />
+                    <span>Pay-Per-Click (PPC) Advertising</span>
+                  </a>
+                </li>
+
+              </ul>
+            </div>
+
+            {/* Tab Bottom */}
+            <div className="w-full">
+              <div className="flex flex-col gap-6">
+
+                {/* Tab Content 1 */}
+                <div className="flex gap-[70px] rounded-2xl bg-[#217EB93D] p-12">
+
+                  {/* Left */}
+                  <div className="flex w-[calc(51%-35px)] flex-col gap-4">
+                    <h3 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-white">
+                      Website Design & Development
+                    </h3>
+
+                    <div className="flex flex-col gap-2">
+                      <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white">
+                        Your website is often the first impression customers have of
+                        your business, making it one of your most valuable digital
+                        assets. We design and develop modern, responsive, and
+                        high-performing websites that strengthen your brand, build trust,
+                        generate leads, and deliver seamless user experiences across
+                        every device.
+                      </p>
+
+                      <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white">
+                        From strategy and UI/UX design to custom development and launch,
+                        every website is tailored to your business goals. Whether it's a
+                        corporate website, eCommerce store, landing page, or custom web
+                        application, we create scalable, engaging digital experiences
+                        designed to convert visitors into customers.
+                      </p>
+
+                      <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white">
+                        Built with performance, scalability, accessibility, security,
+                        and SEO best practices in mind, our websites are powered by
+                        modern technologies and AI-assisted workflows to accelerate
+                        development, improve efficiency, and ensure your business is
+                        ready for long-term growth.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Right */}
+                  <div className="flex w-[calc(49%-35px)] flex-col gap-5">
+                    <h4 className="font-['Instrument_Sans'] text-[28px] font-semibold leading-[120%] text-white">
+                      What We Offer
+                    </h4>
+
+                    <div className="flex flex-wrap gap-[50px]">
+
+                      <ul className="flex w-[calc(50%-25px)] flex-col gap-3">
+                        {[
+                          "Corporate Website Development",
+                          "Business Websites",
+                          "Landing Pages",
+                          "Custom Web Applications",
+                          "CMS Development",
+                        ].map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white"
+                          >
+                            <img
+                              src="/src/assets/images/tick.svg"
+                              alt="icon"
+                              className="h-6 w-6"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <ul className="flex w-[calc(50%-25px)] flex-col gap-3">
+                        {[
+                          "WordPress Development",
+                          "Shopify Development",
+                          "Webflow Development",
+                          "Website Redesign",
+                          "Website Maintenance",
+                        ].map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white"
+                          >
+                            <img
+                              src="/src/assets/images/tick.svg"
+                              alt="icon"
+                              className="h-6 w-6"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tab Content 2 */}
+                <div className="flex gap-[70px] rounded-2xl bg-[#217EB93D] p-12">
+
+                  {/* Left */}
+                  <div className="flex w-[calc(51%-35px)] flex-col gap-4">
+                    <h3 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-white">
+                      Website Design & Development
+                    </h3>
+
+                    <div className="flex flex-col gap-2">
+                      <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white">
+                        Your website is often the first impression customers have of
+                        your business, making it one of your most valuable digital
+                        assets. We design and develop modern, responsive, and
+                        high-performing websites that strengthen your brand, build trust,
+                        generate leads, and deliver seamless user experiences across
+                        every device.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Right */}
+                  <div className="flex w-[calc(49%-35px)] flex-col gap-5">
+                    <h4 className="font-['Instrument_Sans'] text-[28px] font-semibold leading-[120%] text-white">
+                      What We Offer
+                    </h4>
+
+                    <div className="flex flex-wrap gap-[50px]">
+
+                      <ul className="flex w-[calc(50%-25px)] flex-col gap-3">
+                        {[
+                          "Corporate Website Development",
+                          "Business Websites",
+                          "Landing Pages",
+                          "Custom Web Applications",
+                          "CMS Development",
+                        ].map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white"
+                          >
+                            <img
+                              src="/src/assets/images/tick.svg"
+                              alt="icon"
+                              className="h-6 w-6"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <ul className="flex w-[calc(50%-25px)] flex-col gap-3">
+                        {[
+                          "WordPress Development",
+                          "Shopify Development",
+                          "Webflow Development",
+                          "Website Redesign",
+                          "Website Maintenance",
+                        ].map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white"
+                          >
+                            <img
+                              src="/src/assets/images/tick.svg"
+                              alt="icon"
+                              className="h-6 w-6"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+      {/****** Everything You Need section end here **********/}
+
+      {/*************Why Our Services Are Different section Start here *************/}
+      <section className="abt_why-choose-sec relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[#217EB9]/5">
+        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="abt_why-choose-wrapper flex flex-col gap-[52px] max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
+            <div className="title_glb-div flex-title-desc flex flex-wrap items-center gap-[94px] max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
+              <div className="wc_title-lt w-[766px] max-xl:w-[650px] max-lg:w-[calc(50%-10px)] max-md:w-full">
+                <h2 className="glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] max-w-[524px]">
+                  Why Our Services Are Different
+                </h2>
+              </div>
+              <div className="global_white-desc-dv w-[calc(100%-860px)] flex flex-col gap-3 max-xl:w-[calc(100%-680px)] max-lg:w-[calc(50%-10px)] max-md:w-full">
+                <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-100 pl-[14px] border-l-[6px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
+                  Every service is backed by business strategy, AI-powered
+                  insights, user-centered design, and measurable
+                  performance—ensuring every investment contributes to your
+                  long-term growth.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-[40px]">
+              {/* Box 1 */}
+              <div className=" relative flex w-full flex-col gap-[12px] p-[20px] md:w-[calc(50%-20px)] lg:w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] ">
+                <div className="h-[64px] w-[64px]">
+                  {" "}
+                  <img
+                    src="src/assets/images/enha-1.svg"
+                    alt="icon"
+                    className="h-full w-full"
+                  />
+                </div>
+                <div className="flex flex-col gap-[8px]">
+                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111]">
+                    {" "}
+                    Business First{" "}
+                  </h5>
+                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80">
+                    {" "}
+                    We align with your goals and audience. Our solutions enhance
+                    experiences and support growth.{" "}
+                  </p>
+                </div>
+              </div>
+              {/* Box 2 */}
+              <div className=" relative flex w-full flex-col gap-[12px] p-[20px] md:w-[calc(50%-20px)] lg:w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] ">
+                <div className="h-[64px] w-[64px]">
+                  <img
+                    src="src/assets/images/enha-2.svg"
+                    alt="icon"
+                    className="h-full w-full"
+                  />
+                </div>
+                <div className="flex flex-col gap-[8px]">
+                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111]">
+                    {" "}
+                    AI Enhanced{" "}
+                  </h5>
+                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80">
+                    {" "}
+                    We integrate AI into research, planning, content creation,
+                    and design — enabling faster delivery and smarter
+                    decisions.{" "}
+                  </p>
+                </div>
+              </div>
+              {/* Box 3 */}
+              <div className=" relative flex w-full flex-col gap-[12px] p-[20px] md:w-[calc(50%-20px)] lg:w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] ">
+                <div className="h-[64px] w-[64px]">
+                  <img
+                    src="src/assets/images/enha-3.svg"
+                    alt="icon"
+                    className="h-full w-full"
+                  />
+                </div>
+                <div className="flex flex-col gap-[8px]">
+                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111]">
+                    {" "}
+                    Built to Scale{" "}
+                  </h5>
+                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80">
+                    {" "}
+                    Our solutions focus on scalability and flexibility. Your
+                    digital ecosystem evolves with your business.{" "}
+                  </p>
+                </div>
+              </div>
+
+              {/* Box 4 */}
+              <div className=" relative flex w-full flex-col gap-[12px] p-[20px] md:w-[calc(50%-20px)] lg:w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] ">
+                <div className="h-[64px] w-[64px]">
+                  <img
+                    src="src/assets/images/enha-4.svg"
+                    alt="icon"
+                    className="h-full w-full"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-[8px]">
+                  <h5 className="font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111111]">
+                    {" "}
+                    Long-Term Partnership{" "}
+                  </h5>
+                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111] opacity-80">
+                    {" "}
+                    Launching your project is just the start. We provide
+                    maintenance to keep your products valuable.{" "}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/************* Why Our Services Are Different section End here *************/}
+
+      {/*************  Innovative AI start here   ************/}
       <section
         className=" overflow-hidden relative py-[120px] bg-cover bg-no-repeat bg-center bg-[url('/images/Ellipse_sec-1.png')] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] "
         style={{ backgroundImage: `url(${ellipseBs})` }}
@@ -74,7 +520,10 @@ const Services = () => {
               </h2>
             </div>
             {/* STEPS */}
-          <div className="relative  flex flex-wrap gap-[91px] max-xl:gap-[30px] max-sm:gap-y-[20px] before:content-['']  max-md:before:content-none max-md:after:content-none before:absolute before:top-[22.5px] before:right-full before:w-screen before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat before:bg-[length:100%_100%] before:bg-center before:z-[1] after:content-[''] after:absolute after:top-[22.5px] after:left-full after:w-screen after:h-[1px] after:bg-[image:var(--line-bg)] after:bg-no-repeat after:bg-[length:100%_100%] after:bg-center after:z-[1] max-sm:gap-[15px]" style={ { "--line-bg": `url(${stepLine})`, } as React.CSSProperties } >
+            <div
+              className="relative  flex flex-wrap gap-[91px] max-xl:gap-[30px] max-sm:gap-y-[20px] before:content-['']  max-md:before:content-none max-md:after:content-none before:absolute before:top-[22.5px] before:right-full before:w-screen before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat before:bg-[length:100%_100%] before:bg-center before:z-[1] after:content-[''] after:absolute after:top-[22.5px] after:left-full after:w-screen after:h-[1px] after:bg-[image:var(--line-bg)] after:bg-no-repeat after:bg-[length:100%_100%] after:bg-center after:z-[1] max-sm:gap-[15px]"
+              style={{ "--line-bg": `url(${stepLine})` } as React.CSSProperties}
+            >
               {/* STEP 1 */}
               <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-md:w-[calc(50%-15px)] max-sm:w-[calc(50%-7.5px)] max-xl:w-[calc(25%-22.5px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] max-xl:before:w-[calc(100%+30px)]; before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat max-sm:gap-[15px]">
                 <div className=" inline-flex relative z-[2] ">
@@ -164,192 +613,201 @@ const Services = () => {
         </div>
       </section>
       {/*************  Innovative AI end here   ************/}
-     {/******** our_goal-section start here  ************/}
-        <section
-          className="relative bg-cover bg-center bg-no-repeat py-[120px] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px] before:content-[''] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
-          style={{ backgroundImage: `url(${goalBg})` }}
-        >
-          {/* Background Effect */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(33,126,185,0.30),transparent_45%)]" />
-          <div className="pointer-events-none absolute inset-0 bg-[rgba(17,17,17,0.35)]" />
-          {/* Container */}
-          <div className="relative mx-auto max-w-[1720px] px-5 max-sm:px-[15px]">
-            <div className="flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
-              {/* TOP CONTENT */}
-              <div className="flex flex-wrap items-center justify-between gap-[30px] max-lg:gap-[25px] max-sm:gap-[15px]">
-                {/* LEFT CONTENT */}
-                <div className="w-[calc(50%-15px)] max-lg:w-full">
-                  <h2 className="font-instrument text-[52px] font-bold leading-[62px] capitalize text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
-                    Your Goal is Our Interest. AI is Our Advantage.
-                  </h2>
+      {/******** our_goal-section start here  ************/}
+      <section
+        className="relative bg-cover bg-center bg-no-repeat py-[120px] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px] before:content-[''] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
+        style={{ backgroundImage: `url(${goalBg})` }}
+      >
+        {/* Background Effect */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(33,126,185,0.30),transparent_45%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[rgba(17,17,17,0.35)]" />
+        {/* Container */}
+        <div className="relative mx-auto max-w-[1720px] px-5 max-sm:px-[15px]">
+          <div className="flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
+            {/* TOP CONTENT */}
+            <div className="flex flex-wrap items-center justify-between gap-[30px] max-lg:gap-[25px] max-sm:gap-[15px]">
+              {/* LEFT CONTENT */}
+              <div className="w-[calc(50%-15px)] max-lg:w-full">
+                <h2 className="font-instrument text-[52px] font-bold leading-[62px] capitalize text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] max-w-[660px]">
+                  Your Goal is Our Interest. AI is Our Advantage.
+                </h2>
+              </div>
+              {/* RIGHT CONTENT */}
+              <div className="w-[calc(50%-15px)] max-lg:w-full">
+                <p className="border-l-2 border-[#217EB9] pl-[14px] font-dm text-[18px] font-normal leading-[29px] text-white max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
+                  We embed AI into the way we work — not as a buzzword, but as a
+                  real accelerator for faster timelines, sharper insights, and
+                  better outcomes for your business.
+                </p>
+              </div>
+            </div>
+            {/* BOXES */}
+            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
+              {goals.map((item, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-[rgba(33,126,185,0.5)] p-8 backdrop-blur-[16px] max-xl:p-5 max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:p-[15px]"
+                >
+                  {/* ICON */}
+                  <div className="inline-flex">
+                    <img
+                      src={item.icon}
+                      alt={item.title}
+                      className="h-[72px] w-[72px] object-contain max-xl:h-[60px] max-xl:w-[60px] max-md:h-[50px] max-md:w-[50px] max-sm:h-[40px] max-sm:w-[40px]"
+                    />
+                  </div>
+                  {/* CONTENT */}
+                  <div className="flex flex-col gap-2">
+                    <h4 className="font-instrument text-[24px] font-semibold leading-[34px] text-white max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+                      {item.title}
+                    </h4>
+                    <p className="font-dm text-[18px] font-normal leading-[27px] text-white opacity-70 max-sm:text-[16px] max-sm:leading-[24px]">
+                      {item.text}
+                    </p>
+                  </div>
                 </div>
-                {/* RIGHT CONTENT */}
-                <div className="w-[calc(50%-15px)] max-lg:w-full">
-                  <p className="border-l-2 border-[#217EB9] pl-[14px] font-dm text-[18px] font-normal leading-[29px] text-white max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
-                    We embed AI into the way we work — not as a buzzword, but as a
-                    real accelerator for faster timelines, sharper insights, and
-                    better outcomes for your business.
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* ******** our_goal-section end here ******** */}
+
+      {/************* More Than Techno section Start here *************/}
+      <section className="abt_why-choose-sec relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[#217EB9]/3">
+        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="abt_why-choose-wrapper flex flex-col gap-[52px] max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
+            <div className="title_glb-div flex-title-desc flex flex-wrap items-center gap-[94px] max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
+              <div className="wc_title-lt w-[766px] max-xl:w-[650px] max-lg:w-[calc(50%-10px)] max-md:w-full">
+                <h2 className="glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] max-w-[524px]">
+                  More Than a Technology Partner
+                </h2>
+              </div>
+              <div className="global_white-desc-dv w-[calc(100%-860px)] flex flex-col gap-3 max-xl:w-[calc(100%-680px)] max-lg:w-[calc(50%-10px)] max-md:w-full">
+                <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-100 pl-[14px] border-l-[6px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
+                  You need a team that understands why you're building
+                  something, who you're building it for, and how technology can
+                  create a measurable difference.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-10">
+              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+                <img
+                  src="/src/assets/images/icon-1.svg"
+                  alt="icon"
+                  className="h-16 w-16"
+                />
+                <div className="flex flex-col gap-3">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                    AI-First Thinking
+                  </h5>
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                    We look for opportunities to use AI where it creates genuine
+                    business value — enhancing efficiency, improving decision
+                    making, and delivering meaningful outcomes for our clients.
                   </p>
                 </div>
               </div>
-              {/* BOXES */}
-              <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
-                {goals.map((item, index) => (
-                  <div
-                    key={index}
-                    className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-[rgba(33,126,185,0.5)] p-8 backdrop-blur-[16px] max-xl:p-5 max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:p-[15px]"
-                  >
-                    {/* ICON */}
-                    <div className="inline-flex">
-                      <img
-                        src={item.icon}
-                        alt={item.title}
-                        className="h-[72px] w-[72px] object-contain max-xl:h-[60px] max-xl:w-[60px] max-md:h-[50px] max-md:w-[50px] max-sm:h-[40px] max-sm:w-[40px]"
-                      />
-                    </div>
-                    {/* CONTENT */}
-                    <div className="flex flex-col gap-2">
-                      <h4 className="font-instrument text-[24px] font-semibold leading-[34px] text-white max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                        {item.title}
-                      </h4>
-                      <p className="font-dm text-[18px] font-normal leading-[27px] text-white opacity-70 max-sm:text-[16px] max-sm:leading-[24px]">
-                        {item.text}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+
+              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+                <img
+                  src="/src/assets/images/icon-2.svg"
+                  alt="icon"
+                  className="h-16 w-16"
+                />
+                <div className="flex flex-col gap-3">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                    Business Before Technology
+                  </h5>
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                    With your problem not a predetermined technology stack.
+                    Every solution we build is tailored to your unique
+                    challenges, ensuring the right tools and approach are chosen
+                    to deliver real, lasting results.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+                <img
+                  src="/src/assets/images/icon-3.svg"
+                  alt="icon"
+                  className="h-16 w-16"
+                />
+                <div className="flex flex-col gap-3">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                    Built to Scale
+                  </h5>
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                    Our solutions are engineered to scale seamlessly alongside
+                    your growing user base, evolving data needs, and expanding
+                    business objectives — ensuring long-term performance without
+                    compromise.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+                <img
+                  src="/src/assets/images/icon-4.svg"
+                  alt="icon"
+                  className="h-16 w-16"
+                />
+                <div className="flex flex-col gap-3">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                    Human-Centred Experiences
+                  </h5>
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                    Powerful technology means little if people don't enjoy using
+                    it. The best tools are the ones that feel invisible into the
+                    background, letting people focus on what matters most: their
+                    work, their creativity.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+                <img
+                  src="/src/assets/images/icon-5.svg"
+                  alt="icon"
+                  className="h-16 w-16"
+                />
+                <div className="flex flex-col gap-3">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                    End-to-End Expertise
+                  </h5>
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                    Strategy, design, development, AI, integration, deployment,
+                    optimisation, consulting, branding, user research,
+                    analytics, ongoing support, and maintenance.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
+                <img
+                  src="/src/assets/images/icon-6.svg"
+                  alt="icon"
+                  className="h-16 w-16"
+                />
+                <div className="flex flex-col gap-3">
+                  <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
+                    Long-Term Partnership
+                  </h5>
+                  <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
+                    We build lasting relationships rooted in continuous
+                    improvement, ongoing collaboration, and shared growth—not
+                    one-off projects that end when the deliverables are handed
+                    over.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-    {/* ******** our_goal-section end here ******** */}
-
-		{/************* More Than Techno section Start here *************/}
-		<section className="abt_why-choose-sec relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[#217EB9]/3">
-			<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
-				<div className="abt_why-choose-wrapper flex flex-col gap-[52px] max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
-					<div className="title_glb-div flex-title-desc flex flex-wrap items-center gap-[94px] max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
-						<div className="wc_title-lt w-[766px] max-xl:w-[650px] max-lg:w-[calc(50%-10px)] max-md:w-full"> 
-							<h2 className="glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] max-w-[524px]">More Than a Technology Partner</h2>
-						</div>
-						<div className="global_white-desc-dv w-[calc(100%-860px)] flex flex-col gap-3 max-xl:w-[calc(100%-680px)] max-lg:w-[calc(50%-10px)] max-md:w-full">
-							<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-100 pl-[14px] border-l-[6px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">You need a team that understands why you're building something, who you're building it for, and how technology can create a measurable difference.</p>
-						</div>
-					</div>
-         <div className="flex flex-wrap gap-10">
-            <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
-              <img
-                src="/src/assets/images/icon-1.svg"
-                alt="icon"
-                className="h-16 w-16"
-              />
-              <div className="flex flex-col gap-3">
-                <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
-                  AI-First Thinking
-                </h5>
-                <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
-                  We look for opportunities to use AI where it creates genuine business
-                  value — enhancing efficiency, improving decision making, and delivering
-                  meaningful outcomes for our clients.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
-              <img
-                src="/src/assets/images/icon-2.svg"
-                alt="icon"
-                className="h-16 w-16"
-              />
-              <div className="flex flex-col gap-3">
-                <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
-                  Business Before Technology
-                </h5>
-                <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
-                  With your problem not a predetermined technology stack. Every solution
-                  we build is tailored to your unique challenges, ensuring the right
-                  tools and approach are chosen to deliver real, lasting results.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
-              <img
-                src="/src/assets/images/icon-3.svg"
-                alt="icon"
-                className="h-16 w-16"
-              />
-              <div className="flex flex-col gap-3">
-                <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
-                  Built to Scale
-                </h5>
-                <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
-                  Our solutions are engineered to scale seamlessly alongside your
-                  growing user base, evolving data needs, and expanding business
-                  objectives — ensuring long-term performance without compromise.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
-              <img
-                src="/src/assets/images/icon-4.svg"
-                alt="icon"
-                className="h-16 w-16"
-              />
-              <div className="flex flex-col gap-3">
-                <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
-                  Human-Centred Experiences
-                </h5>
-                <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
-                  Powerful technology means little if people don't enjoy using it. The
-                  best tools are the ones that feel invisible into the background,
-                  letting people focus on what matters most: their work, their
-                  creativity.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
-              <img
-                src="/src/assets/images/icon-5.svg"
-                alt="icon"
-                className="h-16 w-16"
-              />
-              <div className="flex flex-col gap-3">
-                <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
-                  End-to-End Expertise
-                </h5>
-                <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
-                  Strategy, design, development, AI, integration, deployment,
-                  optimisation, consulting, branding, user research, analytics, ongoing
-                  support, and maintenance.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 md:w-[calc(50%-20px)] lg:w-[calc(33.333%-26.667px)]">
-              <img
-                src="/src/assets/images/icon-6.svg"
-                alt="icon"
-                className="h-16 w-16"
-              />
-              <div className="flex flex-col gap-3">
-                <h5 className="text-center font-['Instrument_Sans'] text-2xl font-semibold leading-[29px] text-[#111111]">
-                  Long-Term Partnership
-                </h5>
-                <p className="text-center font-['DM_Sans'] text-lg font-normal leading-[160%] text-[#111111] opacity-80">
-                  We build lasting relationships rooted in continuous improvement,
-                  ongoing collaboration, and shared growth—not one-off projects that end
-                  when the deliverables are handed over.
-                </p>
-              </div>
-            </div>
-          </div>
-				</div>
-			</div>
-		</section>
-		{/************* More Than Techno section End here *************/}
+        </div>
+      </section>
+      {/************* More Than Techno section End here *************/}
       {/************ AI Solutions For Every Industry ************/}
       <AiSolutions />
       {/************ AI Solutions End ************/}
