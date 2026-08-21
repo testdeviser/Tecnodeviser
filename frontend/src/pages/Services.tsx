@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { serviceTabs } from "../data/services.data";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import AiSolutions from "../components/AiSolutions/AiSolutions.tsx";
 import ReviewSlider from "../components/ReviewSlider/ReviewSlider.tsx";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
 import LatestNews from "../components/LatestNews/LatestNews.tsx";
+import ProcessSteps from "../components/ProcessSteps/ProcessSteps.tsx";
 import goalIcon1 from "../assets/images/Icon_goal-1.svg";
 import goalIcon2 from "../assets/images/Icon_goal-2.svg";
 import goalIcon3 from "../assets/images/Icon_goal-3.svg";
@@ -36,210 +39,7 @@ const goals = [
   },
 ];
 
-type ServiceTab = {
-  label: string;
-  icon: string;
-  heading: string;
-  descriptions: string[];
-  offersLeft: string[];
-  offersRight: string[];
-  learnMoreLink?: string;
-};
 
-const serviceTabs: ServiceTab[] = [
-  {
-    label: "Website Design & Development",
-    icon: "/src/assets/images/tab-1.svg",
-    heading: "Website Design & Development",
-    descriptions: [
-      "Your website is often the first impression customers have of your business, making it one of your most valuable digital assets. We design and develop modern, responsive, and high-performing websites that strengthen your brand, build trust, generate leads, and deliver seamless user experiences across every device.",
-      "From strategy and UI/UX design to custom development and launch, every website is tailored to your business goals. Whether it's a corporate website, eCommerce store, landing page, or custom web application, we create scalable, engaging digital experiences designed to convert visitors into customers.",
-      "Built with performance, scalability, accessibility, security, and SEO best practices in mind, our websites are powered by modern technologies and AI-assisted workflows to accelerate development, improve efficiency, and ensure your business is ready for long-term growth.",
-    ],
-    offersLeft: [
-      "Corporate Website Development",
-      "Business Websites",
-      "Landing Pages",
-      "Custom Web Applications",
-      "CMS Development",
-    ],
-    offersRight: [
-      "WordPress Development",
-      "Shopify Development",
-      "Webflow Development",
-      "Website Redesign",
-      "Website Maintenance",
-    ],
-  },
-  {
-    label: "UI/UX & Graphics Design",
-    icon: "/src/assets/images/tab-2.svg",
-    heading: "UI/UX & Graphics Design",
-    descriptions: [
-      "Great design is more than aesthetics—it's how users feel when they interact with your brand. We craft intuitive, visually compelling interfaces that guide users effortlessly, reduce friction, and turn browsers into buyers.",
-      "Our design process begins with deep user research, competitive analysis, and wireframing before a single pixel is placed. Every decision is grounded in UX principles and your brand identity.",
-      "From mobile apps to enterprise dashboards, we deliver pixel-perfect designs that are accessible, responsive, and built to perform across all devices and screen sizes.",
-    ],
-    offersLeft: [
-      "UI/UX Design",
-      "Wireframing & Prototyping",
-      "Mobile App Design",
-      "Dashboard & Admin Design",
-      "User Research & Testing",
-    ],
-    offersRight: [
-      "Brand Identity Design",
-      "Logo Design",
-      "Marketing Collateral",
-      "Social Media Graphics",
-      "Presentation Design",
-    ],
-  },
-  {
-    label: "SEO & Digital Growth",
-    icon: "/src/assets/images/tab-3.svg",
-    heading: "SEO & Digital Growth",
-    descriptions: [
-      "Visibility drives growth. We help your business climb search rankings, attract qualified traffic, and convert more visitors with a comprehensive SEO and digital growth strategy built around your goals.",
-      "Our AI-powered keyword research, technical audits, and content strategies are designed to sustainably grow your organic presence—while reducing your reliance on paid channels over time.",
-      "We track every metric that matters, continuously refining your strategy with real data so that every effort compounds into long-term, measurable results.",
-    ],
-    offersLeft: [
-      "Technical SEO Audits",
-      "Keyword Research & Strategy",
-      "On-Page Optimisation",
-      "Link Building",
-      "Local SEO",
-    ],
-    offersRight: [
-      "Content Marketing",
-      "Conversion Rate Optimisation",
-      "Analytics & Reporting",
-      "Competitor Analysis",
-      "E-commerce SEO",
-    ],
-  },
-  {
-    label: "AI Social Media Marketing",
-    icon: "/src/assets/images/tab-4.svg",
-    heading: "AI Social Media Marketing",
-    descriptions: [
-      "Social media is your most direct channel to your audience. We combine creative strategy with AI-powered tools to build meaningful engagement, grow your following, and drive real business outcomes.",
-      "Our team crafts platform-specific content strategies, schedules posts at optimal times, and uses audience intelligence to ensure every piece of content reaches the right people at the right moment.",
-      "From organic growth to viral campaigns, we manage your social presence with a focus on building genuine community and brand loyalty that converts.",
-    ],
-    offersLeft: [
-      "Social Media Strategy",
-      "Content Creation & Scheduling",
-      "Community Management",
-      "Influencer Outreach",
-      "Social Media Audits",
-    ],
-    offersRight: [
-      "AI-Powered Targeting",
-      "Campaign Management",
-      "Performance Analytics",
-      "Platform Setup & Optimisation",
-      "Trend Monitoring",
-    ],
-  },
-  {
-    label: "Web Hosting & Maintenance",
-    icon: "/src/assets/images/tab-5.svg",
-    heading: "Web Hosting & Maintenance",
-    descriptions: [
-      "Your website needs a reliable home and a proactive team to keep it running at peak performance. We provide secure, fast, and scalable hosting solutions backed by 24/7 monitoring and expert support.",
-      "Our maintenance plans cover everything from security patches and plugin updates to performance optimisation and regular backups—so you never have to worry about downtime or vulnerabilities.",
-      "Whether you need managed hosting for a WordPress site or a high-availability cloud environment for a custom application, we tailor the infrastructure to your exact needs.",
-    ],
-    offersLeft: [
-      "Managed Web Hosting",
-      "Cloud Hosting (AWS / GCP)",
-      "SSL Certificate Management",
-      "Daily Backups",
-      "Uptime Monitoring",
-    ],
-    offersRight: [
-      "Security Patching",
-      "CMS & Plugin Updates",
-      "Performance Optimisation",
-      "Domain Management",
-      "Emergency Support",
-    ],
-  },
-  {
-    label: "Social Media Management",
-    icon: "/src/assets/images/tab-6.svg",
-    heading: "Social Media Management",
-    descriptions: [
-      "Consistent, high-quality social media presence takes time and expertise. We handle every aspect of your social channels—from content planning and creation to publishing and community engagement.",
-      "Using AI-assisted tools, we identify the best content formats, posting times, and messaging angles for each platform, ensuring your brand always shows up at its best.",
-      "Our monthly reports give you full visibility into growth, engagement, and ROI, with actionable insights to continuously sharpen your strategy.",
-    ],
-    offersLeft: [
-      "Multi-Platform Management",
-      "Content Calendar Planning",
-      "Copywriting & Visuals",
-      "Hashtag & Trend Research",
-      "Audience Engagement",
-    ],
-    offersRight: [
-      "Profile Optimisation",
-      "Competitor Benchmarking",
-      "Story & Reel Production",
-      "Monthly Reporting",
-      "Brand Voice Development",
-    ],
-  },
-  {
-    label: "Data Analysis & Business Consulting",
-    icon: "/src/assets/images/tab-7.svg",
-    heading: "Data Analysis & Business Consulting",
-    descriptions: [
-      "Data is only valuable when it drives action. We help you collect, structure, and analyse the right data to uncover insights that lead to smarter business decisions and faster growth.",
-      "Our consulting engagements go beyond reporting—we work alongside your team to interpret findings, identify opportunities, and build the processes that turn intelligence into competitive advantage.",
-      "From setting up analytics infrastructure to delivering boardroom-ready strategic reports, we bridge the gap between raw data and clear direction.",
-    ],
-    offersLeft: [
-      "Analytics Infrastructure Setup",
-      "Google Analytics & GA4",
-      "Custom Dashboard Creation",
-      "Data Visualisation",
-      "KPI Framework Design",
-    ],
-    offersRight: [
-      "Business Strategy Consulting",
-      "Market Research & Analysis",
-      "Growth Roadmapping",
-      "Competitor Intelligence",
-      "Reporting & Insights",
-    ],
-  },
-  {
-    label: "Pay-Per-Click (PPC) Advertising",
-    icon: "/src/assets/images/tab-8.svg",
-    heading: "Pay-Per-Click (PPC) Advertising",
-    descriptions: [
-      "PPC done right delivers immediate, measurable results. We design and manage high-performing paid campaigns across Google, Meta, LinkedIn, and more—ensuring every pound of your budget works as hard as possible.",
-      "Our AI-powered bidding strategies, audience segmentation, and continuous A/B testing ensure your ads reach the most relevant users and convert at the lowest possible cost.",
-      "With transparent reporting and ongoing optimisation, you always know exactly what your campaigns are achieving and how we're improving them.",
-    ],
-    offersLeft: [
-      "Google Ads Management",
-      "Meta (Facebook & Instagram) Ads",
-      "LinkedIn Advertising",
-      "Remarketing Campaigns",
-      "Display & Banner Ads",
-    ],
-    offersRight: [
-      "Keyword & Audience Research",
-      "Ad Copywriting & Creatives",
-      "Landing Page Optimisation",
-      "Bid Strategy Management",
-      "Campaign Reporting",
-    ],
-  },
-];
 
 const Services = () => {
   const [activeTab, setActiveTab] = useState(0);
@@ -390,7 +190,7 @@ const Services = () => {
                     </ul>
                   </div>
                      <div className="mt-[10px] flex max-lg:mt-[0px]">
-                    <a href="#" class=" px-6 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]">Learn More</a>
+                    <Link to={`/services/${activeService.slug}`} className=" px-6 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]">Learn More</Link>
                   </div>
                 </div>
               </div>
@@ -516,114 +316,10 @@ const Services = () => {
       </section>
       {/************* Why Our Services Are Different section End here *************/}
 
-      {/*************  Innovative AI start here   ************/}
-      <section
-        className=" overflow-hidden relative py-[120px] bg-cover bg-no-repeat bg-center bg-[url('/images/Ellipse_sec-1.png')] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] "
-        style={{ backgroundImage: `url(${ellipseBs})` }}
-      >
-        <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px]">
-          <div className=" flex flex-col gap-[44px]  max-xl:gap-[30px] max-sm:gap-[20px]">
-            {/* TOP TITLE */}
-            <div className=" max-w-[656px] mx-auto w-full ">
-              <h2 className=" text-center font-instrument font-bold text-[52px] leading-[62px] text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
-                {" "}
-                How We Build Innovative AI Solutions{" "}
-              </h2>
-            </div>
-            {/* STEPS */}
-            <div
-              className="relative  flex flex-wrap gap-[91px] max-xl:gap-[30px] max-sm:gap-y-[20px] before:content-['']  max-md:before:content-none max-md:after:content-none before:absolute before:top-[22.5px] before:right-full before:w-screen before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat before:bg-[length:100%_100%] before:bg-center before:z-[1] after:content-[''] after:absolute after:top-[22.5px] after:left-full after:w-screen after:h-[1px] after:bg-[image:var(--line-bg)] after:bg-no-repeat after:bg-[length:100%_100%] after:bg-center after:z-[1] max-sm:gap-[15px]"
-              style={{ "--line-bg": `url(${stepLine})` } as React.CSSProperties}
-            >
-              {/* STEP 1 */}
-              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-md:w-[calc(50%-15px)] max-sm:w-[calc(50%-7.5px)] max-xl:w-[calc(25%-22.5px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] max-xl:before:w-[calc(100%+30px)]; before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat max-sm:gap-[15px]">
-                <div className=" inline-flex relative z-[2] ">
-                  <span className=" font-instrument font-medium text-[22px] leading-[26px] text-center capitalize text-[#217EB9] max-sm:text-[16px] max-sm:leading-[20px] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px] max-sm:px-[20px] max-sm:py-[5px]">
-                    {" "}
-                    Step-01{" "}
-                  </span>
-                </div>
-                <div className=" flex flex-col items-center gap-2 ">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] text-center text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                    {" "}
-                    Discover & Define{" "}
-                  </h6>
-                  <p className=" font-dm font-normal text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
-                    {" "}
-                    We deep-dive into your goals, audience, and competitive
-                    landscape, and market trends. AI analysis surfaces hidden
-                    opportunities others miss.{" "}
-                  </p>
-                </div>
-              </div>
-              {/* STEP 2 */}
-              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-xl:w-[calc(25%-22.5px)] max-sm:w-[calc(50%-7.5px)] max-sm:gap-[15px] max-md:w-[calc(50%-15px)] max-xl:before:w-[calc(100%+30px)] max-md:before:content-none flex flex-col items-center gap-6 max-xl:gap-[20px]  before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat ">
-                <div className="inline-flex relative z-[2]">
-                  <span className=" font-instrument font-medium text-[22px] max-sm:px-[20px] max-sm:py-[5px] leading-[26px]  max-sm:text-[16px] max-sm:leading-[20px] text-center text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px]">
-                    {" "}
-                    Step-02{" "}
-                  </span>
-                </div>
-                <div className="flex flex-col items-center gap-2">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] max-sm:text-[18px] max-sm:leading-[26px] text-center text-[#111111]  max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px]">
-                    {" "}
-                    Strategy & Design{" "}
-                  </h6>
-                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
-                    {" "}
-                    Our team crafts the architecture, UX wireframes, and content
-                    strategy — with AI-assisted prototyping to validate before
-                    full build.{" "}
-                  </p>
-                </div>
-              </div>
-              {/* STEP 3 */}
-              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-xl:before:w-[calc(100%+30px)] max-sm:w-[calc(50%-7.5px)] max-sm:gap-[15px]  max-md:w-[calc(50%-15px)] max-xl:w-[calc(25%-22.5px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat ">
-                <div className="inline-flex relative z-[2]">
-                  <span className=" font-instrument font-medium text-[22px] max-sm:px-[20px] max-sm:py-[5px]  max-sm:text-[16px] max-sm:leading-[20px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px]">
-                    {" "}
-                    Step-03{" "}
-                  </span>
-                </div>
-                <div className="flex flex-col items-center gap-2">
-                  <h6 className=" font-instrument font-semibold text-[24px] leading-[31px] max-sm:text-[18px] max-sm:leading-[26px] text-center text-[#111111]  max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px]">
-                    {" "}
-                    Build & Integrate{" "}
-                  </h6>
-                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
-                    {" "}
-                    We ship in focused sprints with demos at every milestone.
-                    AI-powered workflows ensure nothing slips—quality stays
-                    high, deadlines stay real.{" "}
-                  </p>
-                </div>
-              </div>
-              {/* STEP 4 */}
-              <div className=" relative w-[calc(25%-68.25px)] max-xs:w-full max-xl:w-[calc(25%-22.5px)] max-sm:gap-[15px] max-sm:w-[calc(50%-7.5px)] max-md:w-[calc(50%-15px)] flex flex-col items-center gap-6 max-xl:gap-[20px] max-md:before:content-none  before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat">
-                <div className="inline-flex relative z-[2]">
-                  <span className=" font-instrument font-medium text-[22px] max-sm:px-[20px] max-sm:py-[5px] leading-[26px] text-[#217EB9] bg-[#E6F5FF] rounded-full px-[28px] py-[10px] max-xl:text-[20px] max-xl:leading-[24px] max-md:text-[18px] max-md:leading-[22px] max-sm:text-[16px] max-sm:leading-[20px]">
-                    {" "}
-                    Step-04{" "}
-                  </span>
-                </div>
-                <div className="flex flex-col items-center gap-2">
-                  <h6 className=" font-instrument font-semibold text-[24px] max-sm:text-[18px] max-sm:leading-[26px] leading-[31px] text-center text-[#111111]  max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px]">
-                    {" "}
-                    Launch & Scale{" "}
-                  </h6>
-                  <p className=" font-dm text-[18px] leading-[27px] text-center text-[#111111] max-sm:text-[16px] max-sm:leading-[24px] ">
-                    {" "}
-                    Go live with confidence. Post-launch, we monitor, optimise,
-                    and iterate using real data to keep your digital presence
-                    growing.{" "}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/*************  Innovative AI end here   ************/}
+      {/************* Innovative AI *************/}
+      <ProcessSteps />
+      {/************* Innovative AI End *************/}
+
       {/******** our_goal-section start here  ************/}
       <section
         className="relative bg-cover bg-center bg-no-repeat py-[120px] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px] before:content-[''] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
