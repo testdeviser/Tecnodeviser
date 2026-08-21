@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 
@@ -7,442 +6,370 @@ import buysell from "../assets/images/buysell.png";
 import news from "../assets/images/news.png";
 import astrology from "../assets/images/astrology.jpg";
 
-
 interface Product {
-    id:number;
-    title:string;
-    category:string;
-    price:number;
-    oldPrice?:number;
-    discount?:string;
-    sales:number;
-    image:string;
+  id: number;
+  title: string;
+  category: string;
+  price: number;
+  oldPrice?: number;
+  discount?: string;
+  sales: number;
+  image: string;
+  url: string;
 }
 
-const productData:Product[] = [
-
-    {
-        id:1,
-        title:"TD BuySell",
-        category:"eCommerce",
-        price:1,
-        oldPrice:2,
-        discount:"50% OFF",
-        sales:543,
-        image:buysell
-    },
-
-
-    {
-        id:2,
-        title:"TD News",
-        category:"Technology",
-        price:6500,
-        oldPrice:13000,
-        discount:"50% OFF",
-        sales:546,
-        image:news
-    },
-
-
-    {
-        id:3,
-        title:"TD Astrology",
-        category:"Education",
-        price:13000,
-        sales:545,
-        image:astrology
-    }
-
+const productData: Product[] = [
+  {
+    id: 1,
+    title: "TD BuySell",
+    category: "eCommerce",
+    price: 1,
+    oldPrice: 2,
+    discount: "50% OFF",
+    sales: 543,
+    image: buysell,
+    url: "https://technodeviser.com/buysell/",
+  },
+  {
+    id: 2,
+    title: "TD News",
+    category: "Technology",
+    price: 6500,
+    oldPrice: 13000,
+    discount: "50% OFF",
+    sales: 546,
+    image: news,
+    url: "https://technodeviser.com/news/",
+  },
+  {
+    id: 3,
+    title: "TD Astrology",
+    category: "Education",
+    price: 13000,
+    sales: 545,
+    image: astrology,
+    url: "https://technodeviser.com/astrology/",
+  },
 ];
 
+const categories = [
+  "All",
+  "eCommerce",
+  "Education",
+  "Technology",
+];
 
-const Products =()=>{
+const Products = () => {
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [sort, setSort] = useState("");
+  const [filterOpen, setFilterOpen] = useState(false);
+
+  const filteredProducts = productData
+    .filter((product) => {
+      const matchesSearch = product.title
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+      const matchesCategory =
+        selectedCategory === "All" ||
+        product.category === selectedCategory;
+
+      return matchesSearch && matchesCategory;
+    })
+    .sort((a, b) => {
+      if (sort === "low") {
+        return a.price - b.price;
+      }
+
+      if (sort === "high") {
+        return b.price - a.price;
+      }
+
+      if (sort === "popularity") {
+        return b.sales - a.sales;
+      }
+
+      return 0;
+    });
+
+  const handleCategory = (category: string) => {
+    setSelectedCategory(category);
+    setFilterOpen(false);
+  };
+
+  return (
+    <>
+      <Header />
+
+      <section className="bg-white py-[80px] max-md:py-[50px]">
+        <div className="mx-auto w-full max-w-[1440px] px-[20px] max-sm:px-[15px]">
+
+          {/* TITLE */}
+          <div className="mb-[50px] text-center">
+            <h1 className="m-0 font-['Instrument_Sans'] text-[64px] font-bold leading-[1.2] text-[#111111] max-xl:text-[54px] max-lg:text-[44px] max-md:text-[36px] max-sm:text-[32px]">
+              Our Products
+            </h1>
+          </div>
+
+          {/* TOP BAR */}
+          <div className="flex items-center justify-end gap-[20px] max-md:justify-between">
+
+            {/* MOBILE FILTER BUTTON */}
+            <button
+              type="button"
+              onClick={() => setFilterOpen(true)}
+              className="hidden rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[24px] text-black max-md:block"
+            >
+              Filter
+            </button>
+
+            {/* SORT */}
+            <div className="flex items-center gap-[20px]">
+              <span className=" text-[18px] leading-[26px] text-black">
+                Sort By:
+              </span>
+
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="rounded-[5px] border border-black bg-white px-[20px] py-[11px]  text-[18px] leading-[26px] text-black outline-none"
+              >
+                <option value="">Select Filter</option>
+                <option value="low">Price: Low To High</option>
+                <option value="high">Price: High To Low</option>
+                <option value="popularity">Most Popular</option>
+              </select>
+            </div>
+          </div>
+
+          {/* MAIN AREA */}
+          <div className="mt-[15px] flex gap-[30px] border-t border-[#f1f1f1] pt-[50px] max-md:block">
+
+            {/* DESKTOP FILTER */}
+            <aside className="w-[350px] shrink-0 max-md:hidden gap-[15px] flex flex-column">
+
+              {/* SEARCH */}
+              <input type="text" placeholder="Search products..." value={search} onChange={(e) => setSearch(e.target.value)} className=" m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('https://technodeviser.com/my-content/uploads/2026/05/search-svgrepo-com.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none " />
 
 
-const [search,setSearch] = useState("");
+              {/* CATEGORY */}
+              <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#f1f1f1] p-[20px]">
 
-const [categories,setCategories] = useState<string[]>([
-    "All"
-]);
+                <h3 className="m-0  text-[24px] font-normal leading-[32px] text-black">
+                  Category&apos;s
+                </h3>
 
+                <div className="flex flex-col gap-[5px]">
 
-const [sort,setSort] = useState("");
+                  {categories.map((category) => (
+                    <label
+                      key={category}
+                      className="flex cursor-pointer items-center  text-[18px] leading-[26px] text-black"
+                    >
+                      <input
+                        type="radio"
+                        name="category"
+                        checked={selectedCategory === category}
+                        onChange={() => handleCategory(category)}
+                        className="mr-[10px] h-[18px] w-[18px] accent-black"
+                      />
 
+                      <span>{category}</span>
+                    </label>
+                  ))}
 
+                </div>
+              </div>
+            </aside>
 
-const handleCategory = (category:string)=>{
+            {/* PRODUCT GRID */}
+            <div className="min-w-0 flex-1">
 
-    if(category==="All"){
+              <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
 
-        setCategories(["All"]);
-        return;
+                {filteredProducts.length > 0 ? (
+                  filteredProducts.map((product) => (
+                    <div
+                      key={product.id}
+                      className="group relative overflow-hidden rounded-[10px] border border-[#f1f1f1] bg-white p-[20px] transition-all duration-300 hover:shadow-[0_5px_20px_rgba(0,0,0,0.1)] "
+                    >
 
-    }
+                      {/* IMAGE */}
+                      <div className="overflow-hidden rounded-[5px]">
 
+                        <a
+                          href={product.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <img
+                            src={product.image}
+                            alt={product.title}
+                            className="block aspect-[331/265] w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                          />
+                        </a>
 
-    let updated=[...categories];
+                      </div>
 
+                      {/* PRODUCT CONTENT */}
+                      <div className="flex flex-col gap-[15px] pt-[15px]">
 
-    updated = updated.filter(
-        item=>item !== "All"
-    );
+                        {/* TITLE */}
+                        <h3 className="m-0  text-[20px] font-normal leading-[28px] text-black">
+                          <a
+                            href={product.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-black no-underline"
+                          >
+                            {product.title}
+                          </a>
+                        </h3>
 
+                        {/* PRICE + BUTTON */}
+                        <div className="flex items-end justify-between gap-[10px]">
 
-    if(updated.includes(category)){
+                          <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
 
-        updated = updated.filter(
-            item=>item !== category
-        );
+                            {/* DISCOUNT */}
+                            {product.discount && (
+                              <span className="absolute left-[0px] top-[0px] rounded-br-[10px] bg-[#b9213f] px-[10px] py-[5px]  text-[14px] font-medium leading-[20px] text-white">
+                                {product.discount}
+                              </span>
+                            )}
 
-    }else{
+                            {/* PRICE */}
+                            <div className="flex items-center gap-[10px]">
 
-        updated.push(category);
+                              <span className="text-[18px] leading-[26px] text-black">
+                                ₹{product.price}.00
+                              </span>
 
-    }
+                              {product.oldPrice !== undefined && (
+                                <del className="text-[14px] leading-[18px] text-[rgba(0,0,0,0.4)]">
+                                  ₹{product.oldPrice}.00
+                                </del>
+                              )}
 
+                            </div>
 
-    if(updated.length===0){
+                            {/* SALES */}
+                            <span className="text-[14px] leading-[18px] text-black">
+                              {product.sales} sales
+                            </span>
 
-        updated.push("All");
+                            {/* RATING */}
+                            <div className="flex items-center gap-[5px]">
 
-    }
+                              <span className="text-[16px] text-yellow-400">
+                                ★★★★★
+                              </span>
 
+                              <span className="text-[14px] leading-[18px] text-black">
+                                (26.2k)
+                              </span>
 
-    setCategories(updated);
+                            </div>
 
+                          </div>
+
+                          {/* MORE INFO */}
+                          <a
+                            href={product.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className=" px-6 py-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px]"
+                          >
+                            More Info
+                          </a>
+
+                        </div>
+                      </div>
+
+                    </div>
+                  ))
+                ) : (
+                  <div className="col-span-full py-[30px] text-center">
+                    <p className="m-0 text-[20px] text-black">
+                      No Products Found
+                    </p>
+                  </div>
+                )}
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* MOBILE FILTER BACKDROP */}
+      {filterOpen && (
+        <div
+          className="fixed inset-0 z-[9998] bg-black/40"
+          onClick={() => setFilterOpen(false)}
+        />
+      )}
+
+      {/* MOBILE FILTER */}
+      <div
+        className={`fixed right-0 top-0 z-[9999] h-screen w-full max-w-[400px] overflow-y-auto bg-white p-[20px] transition-transform duration-300 ${
+          filterOpen
+            ? "translate-x-0"
+            : "translate-x-full"
+        }`}
+      >
+
+        <div className="mb-[30px] flex items-center justify-between">
+
+          <h3 className="m-0  text-[24px] font-normal leading-[32px] text-black">
+            Filter
+          </h3>
+
+          <button
+            type="button"
+            onClick={() => setFilterOpen(false)}
+            className="text-[28px] leading-none text-black"
+          >
+            ×
+          </button>
+
+        </div>
+
+        <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#f1f1f1] p-[20px]">
+
+          <h3 className="m-0  text-[24px] font-normal leading-[32px] text-black">
+            Category&apos;s
+          </h3>
+
+          <div className="flex flex-col gap-[8px]">
+
+            {categories.map((category) => (
+              <label
+                key={category}
+                className="flex cursor-pointer items-center  text-[18px] leading-[26px] text-black"
+              >
+                <input
+                  type="radio"
+                  name="mobile-category"
+                  checked={selectedCategory === category}
+                  onChange={() => handleCategory(category)}
+                  className="mr-[10px] h-[18px] w-[18px] accent-black"
+                />
+
+                <span>{category}</span>
+              </label>
+            ))}
+
+          </div>
+        </div>
+
+      </div>
+
+      <Footer />
+    </>
+  );
 };
-
-
-
-
-
-let filteredProducts = productData.filter(product=>{
-
-
-    const searchMatch =
-    product.title
-    .toLowerCase()
-    .includes(
-        search.toLowerCase()
-    );
-
-
-    const categoryMatch =
-    categories.includes("All") ||
-    categories.includes(product.category);
-
-
-    return searchMatch && categoryMatch;
-
-
-});
-
-
-
-if(sort==="low"){
-
-    filteredProducts.sort(
-        (a,b)=>a.price-b.price
-    );
-
-}
-
-
-if(sort==="high"){
-
-    filteredProducts.sort(
-        (a,b)=>b.price-a.price
-    );
-
-}
-
-
-
-
-return (
-
-<>
-
-<Header />
-
-
-<section className="py-16 bg-white">
-
-<div className="max-w-7xl mx-auto px-5">
-
-
-<h1 className="text-center text-4xl md:text-5xl font-bold mb-12">
-    Our Products
-</h1>
-
-
-
-<div className="flex justify-end mb-8">
-
-
-<div className="flex items-center gap-3">
-
-<label className="font-medium">
-Sort By:
-</label>
-
-
-<select
-
-className="border rounded-lg px-4 py-2"
-
-value={sort}
-
-onChange={(e)=>setSort(e.target.value)}
-
->
-
-<option value="">
-Select Filter
-</option>
-
-<option value="low">
-Price Low to High
-</option>
-
-<option value="high">
-Price High to Low
-</option>
-
-
-</select>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8">
-
-
-
-
-
-{/* FILTER */}
-
-
-<aside className="bg-gray-100 rounded-xl p-5 h-fit">
-
-
-<input
-
-type="text"
-
-placeholder="Search products..."
-
-value={search}
-
-onChange={(e)=>setSearch(e.target.value)}
-
-className="w-full border rounded-lg px-4 py-3 mb-6 outline-none"
-
- />
-
-
-
-<h3 className="text-xl font-semibold mb-4">
-Category
-</h3>
-
-
-
-{
-
-[
-"All",
-"eCommerce",
-"Education",
-"Technology"
-
-].map((category)=>(
-
-
-<label 
-key={category}
-className="flex items-center gap-3 mb-4 cursor-pointer"
->
-
-
-<input
-
-type="checkbox"
-
-checked={categories.includes(category)}
-
-onChange={()=>handleCategory(category)}
-
-className="w-4 h-4"
-
-/>
-
-
-<span>
-{category}
-</span>
-
-
-</label>
-
-
-))
-
-
-}
-
-
-</aside>
-
-
-
-
-
-
-{/* PRODUCTS */}
-
-
-
-<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-
-
-
-{
-
-filteredProducts.length > 0 ?
-
-
-filteredProducts.map(product=>(
-
-
-<div
-
-key={product.id}
-
-className="border rounded-xl p-4 relative hover:shadow-lg transition"
-
-
->
-
-{
-product.discount && (
-
-<div className="absolute top-0 left-0 bg-red-600 text-white text-xs px-3 py-1 rounded-br-lg">
-    {product.discount}
-</div>
-
-)
-}
-
-
-
-
-<img src={product.image} alt={product.title} className="w-full h-48 object-contain mb-5" />
-
-
-
-<h3 className="text-xl font-semibold mb-3"> {product.title} </h3>
-
-
-
-
-<div className="text-xl font-bold"> ₹{product.price}.00
-{
-
-product.oldPrice &&
-
-<span className="text-sm text-gray-400 line-through ml-3">
-
-₹{product.oldPrice}.00
-
-</span>
-
-}
-
-
-</div>
-
-
-
-<p className="text-gray-500 mt-2">
-
-{product.sales} Sales
-
-</p>
-
-
-
-
-
-<div className="flex justify-between items-center mt-5">
-
-
-<div className="text-yellow-400">
-
-★★★★★
-
-</div>
-
-
-
-<button className="border border-gray-900 rounded-full px-5 py-2 hover:bg-black hover:text-white transition">
-
-More Info
-
-</button>
-
-
-
-</div>
-
-
-
-</div>
-
-
-))
-
-
-:
-
-<p className="text-xl">
-No Products Found
-</p>
-
-
-}
-
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</section>
-
-
-<Footer />
-
-</>
-
-)
-
-
-}
-
 
 export default Products;
