@@ -18,7 +18,7 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/services/:slug" element={<SingleService />} />
 		{/* Products Page */}
-        <Route  path="/products" element={<Products />} />
+        <Route path="/products" element={<Products />} />
       </Routes>
     </BrowserRouter>
   );
