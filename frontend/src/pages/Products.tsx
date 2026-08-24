@@ -1,0 +1,375 @@
+import { useState } from "react";
+import Header from "../components/Header/Header.tsx";
+import Footer from "../components/Footer/Footer.tsx";
+
+import buysell from "../assets/images/buysell.png";
+import news from "../assets/images/news.png";
+import astrology from "../assets/images/astrology.jpg";
+
+interface Product {
+  id: number;
+  title: string;
+  category: string;
+  price: number;
+  oldPrice?: number;
+  discount?: string;
+  sales: number;
+  image: string;
+  url: string;
+}
+
+const productData: Product[] = [
+  {
+    id: 1,
+    title: "TD BuySell",
+    category: "eCommerce",
+    price: 1,
+    oldPrice: 2,
+    discount: "50% OFF",
+    sales: 543,
+    image: buysell,
+    url: "https://technodeviser.com/buysell/",
+  },
+  {
+    id: 2,
+    title: "TD News",
+    category: "Technology",
+    price: 6500,
+    oldPrice: 13000,
+    discount: "50% OFF",
+    sales: 546,
+    image: news,
+    url: "https://technodeviser.com/news/",
+  },
+  {
+    id: 3,
+    title: "TD Astrology",
+    category: "Education",
+    price: 13000,
+    sales: 545,
+    image: astrology,
+    url: "https://technodeviser.com/astrology/",
+  },
+];
+
+const categories = [
+  "All",
+  "eCommerce",
+  "Education",
+  "Technology",
+];
+
+const Products = () => {
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [sort, setSort] = useState("");
+  const [filterOpen, setFilterOpen] = useState(false);
+
+  const filteredProducts = productData
+    .filter((product) => {
+      const matchesSearch = product.title
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+      const matchesCategory =
+        selectedCategory === "All" ||
+        product.category === selectedCategory;
+
+      return matchesSearch && matchesCategory;
+    })
+    .sort((a, b) => {
+      if (sort === "low") {
+        return a.price - b.price;
+      }
+
+      if (sort === "high") {
+        return b.price - a.price;
+      }
+
+      if (sort === "popularity") {
+        return b.sales - a.sales;
+      }
+
+      return 0;
+    });
+
+  const handleCategory = (category: string) => {
+    setSelectedCategory(category);
+    setFilterOpen(false);
+  };
+
+  return (
+    <>
+      <Header />
+
+      <section className="bg-white py-[80px] max-md:py-[50px]">
+        <div className="mx-auto w-full max-w-[1440px] px-[20px] max-sm:px-[15px]">
+
+          {/* TITLE */}
+          <div className="mb-[50px] text-center">
+            <h1 className="m-0 font-['Instrument_Sans'] text-[64px] font-bold leading-[1.2] text-[#111111] max-xl:text-[54px] max-lg:text-[44px] max-md:text-[36px] max-sm:text-[32px]">
+              Our Products
+            </h1>
+          </div>
+
+          {/* TOP BAR */}
+          <div className="flex items-center justify-end gap-[20px] max-md:justify-between">
+
+            {/* MOBILE FILTER BUTTON */}
+            <button
+              type="button"
+              onClick={() => setFilterOpen(true)}
+              className="hidden rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[24px] text-black max-md:block"
+            >
+              Filter
+            </button>
+
+            {/* SORT */}
+            <div className="flex items-center gap-[20px]">
+              <span className=" text-[18px] leading-[26px] text-black">
+                Sort By:
+              </span>
+
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="rounded-[5px] border border-black bg-white px-[20px] py-[11px]  text-[18px] leading-[26px] text-black outline-none"
+              >
+                <option value="">Select Filter</option>
+                <option value="low">Price: Low To High</option>
+                <option value="high">Price: High To Low</option>
+                <option value="popularity">Most Popular</option>
+              </select>
+            </div>
+          </div>
+
+          {/* MAIN AREA */}
+          <div className="mt-[15px] flex gap-[30px] border-t border-[#f1f1f1] pt-[50px] max-md:block">
+
+            {/* DESKTOP FILTER */}
+            <aside className="w-[350px] shrink-0 max-md:hidden gap-[15px] flex flex-column">
+
+              {/* SEARCH */}
+              <input type="text" placeholder="Search products..." value={search} onChange={(e) => setSearch(e.target.value)} className=" m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('https://technodeviser.com/my-content/uploads/2026/05/search-svgrepo-com.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none " />
+
+
+              {/* CATEGORY */}
+              <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#f1f1f1] p-[20px]">
+
+                <h3 className="m-0  text-[24px] font-normal leading-[32px] text-black">
+                  Category&apos;s
+                </h3>
+
+                <div className="flex flex-col gap-[5px]">
+
+                  {categories.map((category) => (
+                    <label
+                      key={category}
+                      className="flex cursor-pointer items-center  text-[18px] leading-[26px] text-black"
+                    >
+                      <input
+                        type="radio"
+                        name="category"
+                        checked={selectedCategory === category}
+                        onChange={() => handleCategory(category)}
+                        className="mr-[10px] h-[18px] w-[18px] accent-black"
+                      />
+
+                      <span>{category}</span>
+                    </label>
+                  ))}
+
+                </div>
+              </div>
+            </aside>
+
+            {/* PRODUCT GRID */}
+            <div className="min-w-0 flex-1">
+
+              <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
+
+                {filteredProducts.length > 0 ? (
+                  filteredProducts.map((product) => (
+                    <div
+                      key={product.id}
+                      className="group relative overflow-hidden rounded-[10px] border border-[#f1f1f1] bg-white p-[20px] transition-all duration-300 hover:shadow-[0_5px_20px_rgba(0,0,0,0.1)] "
+                    >
+
+                      {/* IMAGE */}
+                      <div className="overflow-hidden rounded-[5px]">
+
+                        <a
+                          href={product.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <img
+                            src={product.image}
+                            alt={product.title}
+                            className="block aspect-[331/265] w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                          />
+                        </a>
+
+                      </div>
+
+                      {/* PRODUCT CONTENT */}
+                      <div className="flex flex-col gap-[15px] pt-[15px]">
+
+                        {/* TITLE */}
+                        <h3 className="m-0  text-[20px] font-normal leading-[28px] text-black">
+                          <a
+                            href={product.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-black no-underline"
+                          >
+                            {product.title}
+                          </a>
+                        </h3>
+
+                        {/* PRICE + BUTTON */}
+                        <div className="flex items-end justify-between gap-[10px]">
+
+                          <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
+
+                            {/* DISCOUNT */}
+                            {product.discount && (
+                              <span className="absolute left-[0px] top-[0px] rounded-br-[10px] bg-[#b9213f] px-[10px] py-[5px]  text-[14px] font-medium leading-[20px] text-white">
+                                {product.discount}
+                              </span>
+                            )}
+
+                            {/* PRICE */}
+                            <div className="flex items-center gap-[10px]">
+
+                              <span className="text-[18px] leading-[26px] text-black">
+                                ₹{product.price}.00
+                              </span>
+
+                              {product.oldPrice !== undefined && (
+                                <del className="text-[14px] leading-[18px] text-[rgba(0,0,0,0.4)]">
+                                  ₹{product.oldPrice}.00
+                                </del>
+                              )}
+
+                            </div>
+
+                            {/* SALES */}
+                            <span className="text-[14px] leading-[18px] text-black">
+                              {product.sales} sales
+                            </span>
+
+                            {/* RATING */}
+                            <div className="flex items-center gap-[5px]">
+
+                              <span className="text-[16px] text-yellow-400">
+                                ★★★★★
+                              </span>
+
+                              <span className="text-[14px] leading-[18px] text-black">
+                                (26.2k)
+                              </span>
+
+                            </div>
+
+                          </div>
+
+                          {/* MORE INFO */}
+                          <a
+                            href={product.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className=" px-6 py-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px]"
+                          >
+                            More Info
+                          </a>
+
+                        </div>
+                      </div>
+
+                    </div>
+                  ))
+                ) : (
+                  <div className="col-span-full py-[30px] text-center">
+                    <p className="m-0 text-[20px] text-black">
+                      No Products Found
+                    </p>
+                  </div>
+                )}
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* MOBILE FILTER BACKDROP */}
+      {filterOpen && (
+        <div
+          className="fixed inset-0 z-[9998] bg-black/40"
+          onClick={() => setFilterOpen(false)}
+        />
+      )}
+
+      {/* MOBILE FILTER */}
+      <div
+        className={`fixed right-0 top-0 z-[9999] h-screen w-full max-w-[400px] overflow-y-auto bg-white p-[20px] transition-transform duration-300 ${
+          filterOpen
+            ? "translate-x-0"
+            : "translate-x-full"
+        }`}
+      >
+
+        <div className="mb-[30px] flex items-center justify-between">
+
+          <h3 className="m-0  text-[24px] font-normal leading-[32px] text-black">
+            Filter
+          </h3>
+
+          <button
+            type="button"
+            onClick={() => setFilterOpen(false)}
+            className="text-[28px] leading-none text-black"
+          >
+            ×
+          </button>
+
+        </div>
+
+        <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#f1f1f1] p-[20px]">
+
+          <h3 className="m-0  text-[24px] font-normal leading-[32px] text-black">
+            Category&apos;s
+          </h3>
+
+          <div className="flex flex-col gap-[8px]">
+
+            {categories.map((category) => (
+              <label
+                key={category}
+                className="flex cursor-pointer items-center  text-[18px] leading-[26px] text-black"
+              >
+                <input
+                  type="radio"
+                  name="mobile-category"
+                  checked={selectedCategory === category}
+                  onChange={() => handleCategory(category)}
+                  className="mr-[10px] h-[18px] w-[18px] accent-black"
+                />
+
+                <span>{category}</span>
+              </label>
+            ))}
+
+          </div>
+        </div>
+
+      </div>
+
+      <Footer />
+    </>
+  );
+};
+
+export default Products;

@@ -14,7 +14,7 @@ const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
         { label: "Case Studies", to: "/case-studies" },
         { label: "Technologies", to: "#" },
         { label: "Techno School",to: "#" },
-        { label: "Services",     to: "#" },
+        { label: "Services",     to: "/services" },
     ];
       useEffect(() => {
     if (isMobileMenuOpen) {
