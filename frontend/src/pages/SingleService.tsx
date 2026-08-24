@@ -39,34 +39,26 @@ const SingleService = () => {
     <div>
       <Header />
 
-      {/************* Hero Banner *************/}
-      <section className="ss-hero-sec relative overflow-hidden bg-[#F5F7FA]">
-        <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
-          <div className="flex flex-col items-center gap-5 py-[80px] text-center max-lg:py-[60px] max-md:gap-4 max-md:py-[50px] max-sm:py-[40px]">
-
-            {/* H1 */}
-            <h1 className="m-0 max-w-[860px] font-['Instrument_Sans'] text-[56px] font-bold leading-[120%] text-[#111111] max-xl:text-[48px] max-lg:text-[40px] max-md:text-[34px] max-sm:text-[28px] max-sm:leading-[36px]">
-              {service.heading}
-            </h1>
-
-            {/* Description */}
-            <p className="m-0 max-w-[700px] font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111]/60 max-md:text-[16px] max-sm:text-[15px]">
-              {service.heroDescription}
-            </p>
-
-            {/* CTA link */}
-            <a
-              href="#contact"
-              className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#217EB9] underline underline-offset-2 transition-opacity hover:opacity-75 max-md:text-[16px]"
-            >
-              {service.heroCta}
-            </a>
-
+        {/************* Hero Banner *************/}
+      <section className="abt-main-scn overflow-hidden relative bg-[#217EB9]/[3%]">
+        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="abt_outer-main flex items-end pr-[87px] gap-[74px] max-xxl:pr-0 max-xl:gap-7.5 max-lg:gap-5">
+            <div className="abt_lft-section w-full pt-[84px] pb-[126px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">
+              <div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5 max-w-[1130px]">
+                <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center">
+                  Website Design & Development
+                </h1>
+                <p className="font-['DM_Sans'] font-normal text-[20px] leading-[120%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] text-center">
+                  Your website is more than a digital presence—it's your most valuable business asset. At TechnoDeviser, we design and develop intelligent, high-performance websites that combine stunning design, seamless user experiences, and AI-powered innovation to help businesses attract customers, generate leads, and accelerate growth.
+                </p>
+                <p className="font-instrument font-semibold text-[24px] leading-[120%] text-center text-[#217EB9]">Let's build a website that works as hard as you do.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-      {/************* Hero Banner End *************/}
-
+      {/************* Hero Banner end *************/}
+      
       {/************* Why Section *************/}
       <section className="ss-why-sec relative overflow-hidden bg-white py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
         <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
