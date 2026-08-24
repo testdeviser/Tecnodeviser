@@ -102,12 +102,12 @@ const Products = () => {
     <>
       <Header />
 
-      <section className="bg-white py-[80px] max-md:py-[50px]">
+      <section className="bg-white py-[80px_120px] max-md:py-[50px] max-xl:py-[80px_100px] max-lg:py-[70px] max-sm:py-[50px]">
         <div className="mx-auto w-full max-w-[1440px] px-[20px] max-sm:px-[15px]">
 
           {/* TITLE */}
-          <div className="mb-[50px] text-center">
-            <h1 className="m-0 font-['Instrument_Sans'] text-[64px] font-bold leading-[1.2] text-[#111111] max-xl:text-[54px] max-lg:text-[44px] max-md:text-[36px] max-sm:text-[32px]">
+          <div className="mb-[50px] text-center max-xl:mb-[35px] max-lg:mb-[25px]">
+            <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center">
               Our Products
             </h1>
           </div>
@@ -119,21 +119,20 @@ const Products = () => {
             <button
               type="button"
               onClick={() => setFilterOpen(true)}
-              className="hidden rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[24px] text-black max-md:block"
-            >
+              className="hidden rounded-[5px] border border-black bg-white px-[20px] py-[11px] pr-[50px] text-[18px] font-normal leading-[24px] text-black capitalize bg-[url('../src/assets/images/filter-svgrepo-com-1.svg')] bg-[length:21px] bg-[position:center_right_20px] bg-no-repeat max-md:block max-sm:h-[44px] max-sm:py-0" >
               Filter
             </button>
 
             {/* SORT */}
             <div className="flex items-center gap-[20px]">
-              <span className=" text-[18px] leading-[26px] text-black">
+              <span className="text-[18px] leading-[26px] text-black max-xs:hidden">
                 Sort By:
               </span>
 
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="rounded-[5px] border border-black bg-white px-[20px] py-[11px]  text-[18px] leading-[26px] text-black outline-none"
+                className="rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[26px] text-black outline-none [appearance:none] [background-image:url('../src/assets/images/down-arrow.png')] [background-size:12px] [background-position:right_15px_center] [background-repeat:no-repeat] max-sm:h-[44px] max-sm:py-[0]"
               >
                 <option value="">Select Filter</option>
                 <option value="low">Price: Low To High</option>
@@ -144,19 +143,24 @@ const Products = () => {
           </div>
 
           {/* MAIN AREA */}
-          <div className="mt-[15px] flex gap-[30px] border-t border-[#f1f1f1] pt-[50px] max-md:block">
+          <div className="mt-[15px] flex gap-[30px] border-t border-[#f1f1f1] pt-[50px] max-md:block max-lg:gap-[20px] max-lg:pt-[25px] max-sm:pt-[15px]">
 
             {/* DESKTOP FILTER */}
-            <aside className="w-[350px] shrink-0 max-md:hidden gap-[15px] flex flex-column">
+            <aside className="flex w-[350px] shrink-0 flex-col gap-[15px] max-lg:w-[280px] max-md:w-full max-md:pb-[20px] max-sm:pb-[15px]">
 
               {/* SEARCH */}
-              <input type="text" placeholder="Search products..." value={search} onChange={(e) => setSearch(e.target.value)} className=" m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('https://technodeviser.com/my-content/uploads/2026/05/search-svgrepo-com.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none " />
-
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('https://technodeviser.com/my-content/uploads/2026/05/search-svgrepo-com.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none max-sm:h-[44px]"
+              />
 
               {/* CATEGORY */}
-              <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#f1f1f1] p-[20px]">
+              <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#f1f1f1] p-[20px] max-lg:p-[15px] max-lg:gap-[15px] max-md:hidden">
 
-                <h3 className="m-0  text-[24px] font-normal leading-[32px] text-black">
+                <h3 className="m-0 text-[24px] font-normal leading-[32px] text-black">
                   Category&apos;s
                 </h3>
 
@@ -165,7 +169,7 @@ const Products = () => {
                   {categories.map((category) => (
                     <label
                       key={category}
-                      className="flex cursor-pointer items-center  text-[18px] leading-[26px] text-black"
+                      className="flex cursor-pointer items-center text-[18px] leading-[26px] text-black"
                     >
                       <input
                         type="radio"
@@ -184,57 +188,50 @@ const Products = () => {
             </aside>
 
             {/* PRODUCT GRID */}
-            <div className="min-w-0 flex-1">
-
-              <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-1">
-
+            <div className="min-w-0 flex-1 max-lg:w-[calc(100%_-_300px)] max-md:w-full">
+              <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-2  max-sm:gap-[15px] max-xs:grid-cols-1">
                 {filteredProducts.length > 0 ? (
                   filteredProducts.map((product) => (
-                    <div
-                      key={product.id}
-                      className="group relative overflow-hidden rounded-[10px] border border-[#f1f1f1] bg-white p-[20px] transition-all duration-300 hover:shadow-[0_5px_20px_rgba(0,0,0,0.1)] "
-                    >
-
-                      {/* IMAGE */}
-                      <div className="overflow-hidden rounded-[5px]">
-
-                        <a
-                          href={product.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <img
-                            src={product.image}
-                            alt={product.title}
-                            className="block aspect-[331/265] w-full object-cover transition-transform duration-300 group-hover:scale-110"
-                          />
+                    <div key={product.id} className="group relative overflow-hidden rounded-[10px] border border-[#f1f1f1] bg-white p-[20px] transition-all duration-300 hover:shadow-[0_5px_20px_rgba(0,0,0,0.1)] max-lg:p-[15px]" >
+                      {/* IMAGE AREA */}
+                      <div className="group relative overflow-hidden rounded-[5px]">
+                        {/* PRODUCT IMAGE */}
+                        <a href={product.url} target="_blank" rel="noopener noreferrer" className="block" >
+                          <img src={product.image} alt={product.title} className="block aspect-[331/265] w-full object-cover transition-transform duration-300 group-hover:scale-110" />
                         </a>
-
+                        {/* STORE ICON OVERLAY */}
+                        <div className=" absolute inset-0 z-[5] flex items-center justify-center gap-[20px] bg-black/45 opacity-0 invisible transition-all duration-300 ease-in-out group-hover:visible group-hover:opacity-100 " >
+                          {/* WEBSITE */}
+                          <a href="https://technodeviser.com/buysell/#scrolling-section" target="_blank" rel="noopener noreferrer" className=" flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110 " >
+                            <img src="/src/assets/images/globe2.png" alt="Website" className="h-full w-full object-contain !transform-none" />
+                          </a>
+                          {/* GOOGLE PLAY */}
+                          <a href="https://play.google.com/store/apps?hl=en_IN" target="_blank" rel="noopener noreferrer" className=" flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110 " >
+                            <img src="/src/assets/images/googleplay_logo_icon_147281.webp" alt="Google Play Store" className="h-full w-full object-contain !transform-none" />
+                          </a>
+                          {/* APPLE APP STORE */}
+                          <a href="https://www.apple.com/in/app-store/" target="_blank" rel="noopener noreferrer" className=" flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110 " >
+                           <img src="/src/assets/images/apple-logo.png" alt="Apple App Store" className="h-full w-full object-contain !transform-none" />
+                          </a>
+                        </div>
                       </div>
-
                       {/* PRODUCT CONTENT */}
                       <div className="flex flex-col gap-[15px] pt-[15px]">
-
                         {/* TITLE */}
-                        <h3 className="m-0  text-[20px] font-normal leading-[28px] text-black">
-                          <a
-                            href={product.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-black no-underline"
-                          >
+                        <h3 className="m-0 text-[20px] font-normal leading-[28px] text-black">
+                          <a href={product.url} target="_blank" rel="noopener noreferrer" className="text-black no-underline" >
                             {product.title}
                           </a>
                         </h3>
 
                         {/* PRICE + BUTTON */}
-                        <div className="flex items-end justify-between gap-[10px]">
+                        <div className="flex items-end justify-between gap-[10px] flex-wrap">
 
-                          <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
+                          <div className="flex min-w-0 flex-1 flex-col gap-[5px] max-sm:w-full max-sm:min-w-full">
 
                             {/* DISCOUNT */}
                             {product.discount && (
-                              <span className="absolute left-[0px] top-[0px] rounded-br-[10px] bg-[#b9213f] px-[10px] py-[5px]  text-[14px] font-medium leading-[20px] text-white">
+                              <span className="absolute left-[0px] top-[0px] rounded-br-[10px] bg-[#b9213f] px-[10px] py-[5px] text-[14px] font-medium leading-[20px] text-white">
                                 {product.discount}
                               </span>
                             )}
@@ -242,7 +239,7 @@ const Products = () => {
                             {/* PRICE */}
                             <div className="flex items-center gap-[10px]">
 
-                              <span className="text-[18px] leading-[26px] text-black">
+                              <span className="text-[18px] leading-[26px] text-black ">
                                 ₹{product.price}.00
                               </span>
 
@@ -262,7 +259,7 @@ const Products = () => {
                             {/* RATING */}
                             <div className="flex items-center gap-[5px]">
 
-                              <span className="text-[16px] text-yellow-400">
+                              <span className="text-[20px] text-yellow-400">
                                 ★★★★★
                               </span>
 
@@ -279,7 +276,7 @@ const Products = () => {
                             href={product.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className=" px-6 py-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px]"
+                            className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-2 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px] max-sm:text-[16px] max-sm:leading-[24px]"
                           >
                             More Info
                           </a>
@@ -321,25 +318,26 @@ const Products = () => {
         }`}
       >
 
-        <div className="mb-[30px] flex items-center justify-between">
+        <div className="mb-[20px] flex items-center justify-between">
 
-          <h3 className="m-0  text-[24px] font-normal leading-[32px] text-black">
+          <h3 className="m-0 text-[24px] font-normal leading-[32px] text-black">
             Filter
           </h3>
 
           <button
             type="button"
             onClick={() => setFilterOpen(false)}
-            className="text-[28px] leading-none text-black"
+            className="text-[40px] leading-none text-black"
           >
             ×
           </button>
 
         </div>
 
-        <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#f1f1f1] p-[20px]">
+        {/* MOBILE CATEGORY */}
+        <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#f1f1f1] p-[20px] max-lg:gap-[15px] max-lg:p-[15px]">
 
-          <h3 className="m-0  text-[24px] font-normal leading-[32px] text-black">
+          <h3 className="m-0 text-[24px] font-normal leading-[32px] text-black">
             Category&apos;s
           </h3>
 
@@ -348,7 +346,7 @@ const Products = () => {
             {categories.map((category) => (
               <label
                 key={category}
-                className="flex cursor-pointer items-center  text-[18px] leading-[26px] text-black"
+                className="flex cursor-pointer items-center text-[18px] leading-[26px] text-black"
               >
                 <input
                   type="radio"
