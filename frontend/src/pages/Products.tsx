@@ -102,7 +102,7 @@ const Products = () => {
     <>
       <Header />
 
-      <section className="bg-white py-[80px_120px] max-md:py-[50px] max-xl:py-[80px_100px] max-lg:py-[70px] max-sm:py-[50px]">
+      <section className="bg-white py-[80px_120px] max-md:py-[50px] max-xl:py-[80px_100px] max-lg:py-[70px] max-sm:py-[50px] devtest">
         <div className="mx-auto w-full max-w-[1440px] px-[20px] max-sm:px-[15px]">
 
           {/* TITLE */}
