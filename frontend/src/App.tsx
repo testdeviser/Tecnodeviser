@@ -6,6 +6,9 @@ import SingleCaseStudy from "./pages/SingleCaseStudy";
 import Services from "./pages/Services";
 import SingleService from "./pages/SingleService";
 import Products from "./pages/Products";
+import BuySell from "./pages/BuySell";
+
+
 
 function App() {
   return (
@@ -19,6 +22,7 @@ function App() {
         <Route path="/services/:slug" element={<SingleService />} />
 		{/* Products Page */}
         <Route path="/products" element={<Products />} />
+        <Route path="/buysell" element={<BuySell />} />
       </Routes>
     </BrowserRouter>
   );
