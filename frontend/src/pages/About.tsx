@@ -37,7 +37,7 @@ const About = () => {
    
 	  
 	  {/************* Hero Banner *************/}
-		<section className="abt-main-scn overflow-hidden relative bg-white">
+		<section className="abt-main-scn overflow-hidden relative bg-[#217EB9]/[2%]">
 			<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
 				<div className="abt_outer-main flex items-end pr-[87px] gap-[74px] max-xxl:pr-0 max-xl:gap-7.5 max-lg:gap-5">
 					<div className="abt_lft-section w-[calc(100%-764px)] pt-[84px] pb-[126px] flex flex-col gap-5 max-xl:w-[calc(100%-630px)] max-xl:pb-[90px] max-lg:w-[calc(50%-10px)] max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px]">
