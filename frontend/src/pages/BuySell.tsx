@@ -1068,7 +1068,7 @@ const [activeAccordion, setActiveAccordion] = useState(0);
 
 
               </div>
-                {/* Mobile Accordion */}
+              {/* Mobile Accordion */}
 
             <div className="accordion-container hidden w-full max-lg:block">
 
