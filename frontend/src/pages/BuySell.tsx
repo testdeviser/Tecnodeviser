@@ -1,7 +1,232 @@
+import { useEffect, useRef, useState } from "react";
+
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 
+
+// Counter Component
+const Counter = ({ end, duration = 1800 }) => {
+  const [count, setCount] = useState(0);
+
+  const counterRef = useRef(null);
+  const hasAnimated = useRef(false);
+
+
+  useEffect(() => {
+
+    const element = counterRef.current;
+
+    if (!element) return;
+
+
+    let animationFrame;
+
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+
+        if (entry.isIntersecting && !hasAnimated.current) {
+
+          hasAnimated.current = true;
+
+
+          const startTime = performance.now();
+
+
+          const animate = (currentTime) => {
+
+            const progress = Math.min(
+              (currentTime - startTime) / duration,
+              1
+            );
+
+
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+
+
+            setCount(Math.floor(end * easeOut));
+
+
+            if (progress < 1) {
+
+              animationFrame = requestAnimationFrame(animate);
+
+            } else {
+
+              setCount(end);
+
+            }
+
+          };
+
+
+          animationFrame = requestAnimationFrame(animate);
+
+
+          observer.unobserve(element);
+
+        }
+
+      },
+      {
+        threshold: 0.3,
+      }
+    );
+
+
+    observer.observe(element);
+
+
+    return () => {
+
+      observer.disconnect();
+
+
+      if (animationFrame) {
+
+        cancelAnimationFrame(animationFrame);
+
+      }
+
+    };
+
+
+  }, [end, duration]);
+
+
+
+  return (
+    <span ref={counterRef}>
+      {count}
+    </span>
+  );
+
+};
+
+
+
+
+// BuySell Component
 const BuySell = () => {
+
+
+  const [activeFeature, setActiveFeature] = useState(0);
+
+
+
+  const features = [
+
+    {
+      title: "Effortless Listing & Selling",
+      description:
+        "Users must handle easy posting and advertisement management through flexible listing solutions.",
+      image:
+        "src/assets/images/click-change-img1.png",
+    },
+
+
+    {
+      title: "Live Chat & Call Support",
+      description:
+        "Platform users need to have immediate communication tools for buyers to interact with sellers.",
+      image:
+        "src/assets/images/click-change-img2.png",
+    },
+
+
+    {
+      title: "Smart Search & Filters",
+      description:
+        "The system produces search results by implementing sophisticated search functionality along with category tools.",
+      image:
+        "src/assets/images/click-change-img3.png",
+    },
+
+
+    {
+      title: "Instant Buy & Sell Requests",
+      description:
+        "Users can instantly start connecting by using quick inquiry options through a single touch.",
+      image:
+        "src/assets/images/click-change-img4.png",
+    },
+
+
+    {
+      title: "Advanced Data Security",
+      description:
+        "The system maintains safe merchandise transactions through encryption methods combined with fraud detection.",
+      image:
+        "src/assets/images/click-change-img5.png",
+    },
+
+
+    {
+      title: "Verified Reviews & Ratings",
+      description:
+        "Users can base their decisions on authentic feedback from the platform.",
+      image:
+        "src/assets/images/click-change-img6.png",
+    },
+
+
+    {
+      title: "Timely Notifications & Alerts",
+      description:
+        "Users need to receive automatic alerts about new listings alongside their messages and current offers.",
+      image:
+        "src/assets/images/click-change-img7.png",
+    },
+
+
+    {
+      title: "Flexible Subscription Plans",
+      description:
+        "The platform provides high-profile ads together with special commercial privileges for sellers.",
+      image:
+        "src/assets/images/click-change-img8.png",
+    },
+
+
+    {
+      title: "Personalized Recommendations",
+      description:
+        "Recommend specific items that align with what users previously bought.",
+      image:
+        "src/assets/images/click-change-img9.png",
+    },
+
+
+    {
+      title: "Insightful Blogs & Articles",
+      description:
+        "The platform provides market knowledge together with buying and selling recommendations.",
+      image:
+        "src/assets/images/click-change-img10.png",
+    },
+
+
+    {
+      title: "Customizable UI & Dark Mode",
+      description:
+        "Enhance user experience with theme customization and dark mode support.",
+      image:
+        "src/assets/images/click-change-img11.png",
+    },
+
+
+    {
+      title: "Multi-Language & Currency Support",
+      description:
+        "Allow users to browse in their selected language and transact in multiple currencies.",
+      image:
+        "src/assets/images/click-change-img12.png",
+    },
+
+  ];
+
+
+
   return (
     <>
       <Header />
@@ -193,46 +418,54 @@ const BuySell = () => {
       </section>
 
       {/* Stats section */}
+      {/* Stats section */}
       <section className="relative m-0 bg-transparent px-[20px]">
         <div className="mx-auto w-full max-w-[1440px]">
+
           <div className="-mt-[115px] flex flex-wrap gap-[80px] rounded-[20px] bg-white p-[30px] shadow-[0px_4px_64px_rgba(33,181,255,0.1)]">
+
             {[
               {
                 icon: "/src/assets/images/user-icon1.svg",
-                number: "200",
+                number: 200,
                 suffix: "M+",
                 text: "Monthly Active Users",
               },
               {
                 icon: "/src/assets/images/user-icon2.svg",
-                number: "150",
+                number: 150,
                 suffix: "+",
                 text: "Countries Covered",
               },
               {
                 icon: "/src/assets/images/user-icon3.svg",
-                number: "100",
+                number: 100,
                 suffix: "M+",
                 text: "Monthly New Items Posted",
               },
               {
                 icon: "/src/assets/images/user-icon4.svg",
-                number: "100",
+                number: 100,
                 suffix: "+",
                 text: "Languages Available In",
               },
             ].map((stat, index) => (
+
               <div
                 key={index}
                 className="flex w-[calc(25%-60px)] items-center gap-[20px] max-lg:w-[calc(50%-40px)] max-md:w-full"
               >
+
                 <div className="h-[90px] w-[90px] shrink-0">
+
                   <img
                     src={stat.icon}
                     alt={stat.text}
                     className="h-full w-full object-contain"
                   />
+
                 </div>
+
 
                 <div
                   className={`relative w-[calc(100%-110px)] ${
@@ -241,18 +474,31 @@ const BuySell = () => {
                       : ""
                   }`}
                 >
+
                   <h4 className="mb-0 font-['Rajdhani'] text-[30px] font-semibold leading-[36px] text-black">
-                    <span>{stat.number}</span>
+
+                    <Counter end={stat.number} />
+
                     {stat.suffix}
+
                   </h4>
 
+
                   <p className="mt-[4px] mb-0 font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-black">
+
                     {stat.text}
+
                   </p>
+
+
                 </div>
+
               </div>
+
             ))}
+
           </div>
+
         </div>
       </section>
 
@@ -570,594 +816,273 @@ const BuySell = () => {
         </div>
       </section>
 
-      {/* Complete Solution Package start*/}
+      {/* Powerful News Features Section Start */}
+
       <section className="powerfull_news-sec relative bg-white px-[20px] pt-[50px]">
+
         <div className="mx-auto max-w-[1520px]">
+
           <div className="flex flex-col gap-[40px]">
-            {/* Title Section */}
+
+
+            {/* Title */}
+
             <div className="buysell_csp-title flex flex-col items-center gap-[20px] text-center">
+
+
               <div className="subtitle_dv-wicon flex items-center gap-[20px]">
+
                 <img
                   src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
-                  alt="subtitle Img"
+                  alt="subtitle"
                   className="h-[20px] w-[20px] object-contain"
                 />
+
 
                 <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+
                   Powerful News Features
+
                 </span>
+
 
                 <img
                   src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
-                  alt="subtitle Img"
+                  alt="subtitle"
                   className="h-[20px] w-[20px] object-contain"
                 />
+
+
               </div>
+
+
 
               <h2 className="buysell_new-title m-0 !font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px] max-sm:text-[30px] max-sm:leading-[40px]">
+
                 Instant, Feature-Rich AstroTalk
+
                 <br />
+
                 <span className="font-semibold text-[#21B5FF]">
+
                   Clone App Solution
+
                 </span>
+
               </h2>
 
-              <div className="global_desc-col">
-                <p className="m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-black max-md:text-[18px] max-md:leading-[28px]">
-                  Our comprehensive development solution includes everything
-                  needed to seamlessly connect astrologers with
-                  <br className="max-md:hidden" />
-                  clients for consultations and predictions.
-                </p>
-              </div>
+
+              <p className="m-0 max-w-[1000px] !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-black max-md:text-[18px]">
+
+                Our comprehensive development solution includes everything needed to seamlessly connect astrologers with clients for consultations and predictions.
+
+              </p>
+
+
             </div>
 
-            {/* Feature Section */}
+
+
+
+            {/* Feature Area */}
+
             <div className="every_feature-outer flex items-center gap-[30px] max-lg:flex-col">
-              {/* Left Cards */}
+
+
+
+              {/* Cards */}
+
               <div className="every_lt-col flex w-[calc(100%-371px)] flex-wrap gap-[30px] max-lg:w-full max-sm:hidden">
-                {/* Card 1 */}
-                <div className="group flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Effortless Listing &amp; Selling
-                  </h5>
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Users must handle easy posting and advertisement
-                      management through flexible listing solutions.
-                    </p>
-                  </div>
-                </div>
 
-                {/* Card 2 */}
-                <div className="group flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Live Chat &amp; Call Support
-                  </h5>
+                {
+                  features.map((item,index)=>(
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Platform users need to have immediate communication tools
-                      for buyers to interact with sellers.
-                    </p>
-                  </div>
-                </div>
 
-                {/* Card 3 */}
-                <div className="group flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Smart Search &amp; Filters
-                  </h5>
+                    <div
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      The system produces search results by implementing
-                      sophisticated search functionality along with category
-                      tools.
-                    </p>
-                  </div>
-                </div>
+                      key={index}
 
-                {/* Card 4 */}
-                <div className="group flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Instant Buy &amp; Sell Requests
-                  </h5>
+                      onClick={() => setActiveFeature(index)}
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Users can instantly start connecting by using quick
-                      inquiry options through a single touch.
-                    </p>
-                  </div>
-                </div>
+                      className={`
+                      
+                      cursor-pointer
+                      
+                      flex 
+                      w-[calc(25%-22.5px)]
+                      flex-col
+                      rounded-[20px]
+                      px-[20px]
+                      py-[30px]
+                      transition-all
+                      duration-300
+                      
+                      max-xl:w-[calc(33.333%-20px)]
+                      max-md:w-[calc(50%-15px)]
+                      
+                      ${
+                        activeFeature === index
+                        ?
+                        "border border-[#016BD2] bg-[#016BD2]"
+                        :
+                        "border border-[#E2F0FF] bg-white"
+                      }
 
-                {/* Card 5 - Active */}
-                <div className="flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#016BD2] bg-[#016BD2] px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-white">
-                    Advanced Data Security
-                  </h5>
+                      `}
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-white">
-                      The system maintains safe merchandise transactions through
-                      encryption methods combined with fraud detection.
-                    </p>
-                  </div>
-                </div>
+                    >
 
-                {/* Card 6 */}
-                <div className="flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Verified Reviews &amp; Ratings
-                  </h5>
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Users can base their decisions on authentic feedback from
-                      the platform.
-                    </p>
-                  </div>
-                </div>
 
-                {/* Card 7 */}
-                <div className="flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Timely Notifications &amp; Alerts
-                  </h5>
+                      <h5
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Users need to receive automatic alerts about new listings
-                      alongside their messages and current offers.
-                    </p>
-                  </div>
-                </div>
+                      className={`
+                      
+                      relative
+                      m-0
+                      mb-[20px]
+                      pb-[15px]
+                      
+                      !font-['Golos_Text']
+                      text-[20px]
+                      font-semibold
+                      leading-[24px]
+                      
+                      after:absolute
+                      after:left-0
+                      after:bottom-0
+                      after:h-[2px]
+                      after:w-[57px]
+                      
+                      ${
+                        activeFeature === index
+                        ?
+                        "text-white after:bg-white"
+                        :
+                        "text-black after:bg-[#0C7BE8]"
+                      }
 
-                {/* Card 8 */}
-                <div className="flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Flexible Subscription Plans
-                  </h5>
+                      `}
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      The platform provides high-profile ads together with
-                      special commercial privileges for sellers.
-                    </p>
-                  </div>
-                </div>
+                      >
 
-                {/* Card 9 */}
-                <div className="flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Personalized Recommendations
-                  </h5>
+                        {item.title}
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Recommend specific items that align with what users
-                      previously bought.
-                    </p>
-                  </div>
-                </div>
 
-                {/* Card 10 */}
-                <div className="flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Insightful Blogs &amp; Articles
-                  </h5>
+                      </h5>
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      The platform provides market knowledge together with
-                      buying and selling recommendations and industry data for
-                      both groups.
-                    </p>
-                  </div>
-                </div>
 
-                {/* Card 11 */}
-                <div className="flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Customizable UI &amp; Dark Mode
-                  </h5>
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Enhance user experience with theme customization and dark
-                      mode support for a comfortable browsing experience.
-                    </p>
-                  </div>
-                </div>
 
-                {/* Card 12 */}
-                <div className="flex w-[calc(25%-22.5px)] flex-col rounded-[20px] border border-[#E2F0FF] bg-white px-[20px] py-[30px] max-xl:w-[calc(33.333%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-full">
-                  <h5 className="relative m-0 mb-[20px] border-none pb-[15px] !font-['Golos_Text'] text-[20px] font-semibold leading-[24px] text-black after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-[57px] after:rounded-[20px] after:bg-[#0C7BE8]">
-                    Multi-Language &amp; Currency Support
-                  </h5>
+                      <p
 
-                  <div>
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Allow users to browse in their selected language and
-                      transact in multiple currencies.
-                    </p>
-                  </div>
-                </div>
+                      className={`
+                      
+                      m-0
+                      
+                      !font-['Clash_Display']
+                      text-[16px]
+                      leading-[24px]
+                      
+                      ${
+                        activeFeature === index
+                        ?
+                        "text-white"
+                        :
+                        "text-[rgba(0,0,0,0.8)]"
+                      }
+
+                      `}
+
+                      >
+
+                        {item.description}
+
+
+                      </p>
+
+
+
+                    </div>
+
+
+                  ))
+                }
+
+
               </div>
 
-              {/* Right Image Area */}
+
+
+
+
+              {/* Dynamic Image */}
+
+
               <div className="fetch_img-particularDiv relative w-[341px] shrink-0 max-lg:hidden">
-                {/* Shape */}
+
+
                 <div className="shape_abs-img absolute right-[-86px] top-[-93px] z-0">
+
+
                   <img
+
                     src="src/assets/images/shape-img1.png"
-                    alt="shape img"
-                    className="h-[276px] w-[274px] object-contain align-top"
+
+                    alt="shape"
+
+                    className="h-[276px] w-[274px] object-contain"
+
                   />
+
+
                 </div>
 
-                {/* Image 1 */}
-                <div className="cate_img-select-new z-1 relative">
+
+
+                <div className="cate_img-select-new relative z-10">
+
+
                   <img
-                    src="src/assets/images/click-change-img1.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-1"
+
+                    key={activeFeature}
+
+                    src={features[activeFeature].image}
+
+                    alt={features[activeFeature].title}
+
+                    className="
+                    h-auto
+                    w-full
+                    object-contain
+                    transition-all
+                    duration-500
+                    "
+
                   />
+
+
                 </div>
 
-                {/* Image 2 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img2.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-2"
-                  />
-                </div>
 
-                {/* Image 3 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img3.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-3"
-                  />
-                </div>
 
-                {/* Image 4 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img4.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-4"
-                  />
-                </div>
-
-                {/* Image 5 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img5.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-5"
-                  />
-                </div>
-
-                {/* Image 6 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img6.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-6"
-                  />
-                </div>
-
-                {/* Image 7 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img7.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-7"
-                  />
-                </div>
-
-                {/* Image 8 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img8.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-8"
-                  />
-                </div>
-
-                {/* Image 9 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img9.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-9"
-                  />
-                </div>
-
-                {/* Image 10 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img10.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-10"
-                  />
-                </div>
-
-                {/* Image 11 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img11.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-11"
-                  />
-                </div>
-
-                {/* Image 12 */}
-                <div className="hidden">
-                  <img
-                    src="src/assets/images/click-change-img12.png"
-                    className="h-auto w-full object-contain"
-                    alt="img-responsive-12"
-                  />
-                </div>
               </div>
 
-              {/* Mobile Accordion */}
-              <div
-                id="accordion"
-                className="accordion-container hidden w-full max-lg:block"
-              >
-                {/* Accordion 1 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Effortless Listing &amp; Selling
-                  </h4>
 
-                  <div className="flex flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img1.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-1"
-                    />
 
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Users must handle easy posting and advertisement
-                      management through flexible listing solutions.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 2 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Live Chat &amp; Call Support
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img2.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-2"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Platform users need to have immediate communication tools
-                      for buyers to interact with sellers.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 3 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Smart Search &amp; Filters
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img3.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-3"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      The system produces search results by implementing
-                      sophisticated search functionality along with category
-                      tools.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 4 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Instant Buy &amp; Sell Requests
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img4.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-4"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Users can instantly start connecting by using quick
-                      inquiry options through a single touch.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 5 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Advanced Data Security
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img5.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-5"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      The system maintains safe merchandise transactions through
-                      encryption methods combined with fraud detection.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 6 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Verified Reviews &amp; Ratings
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img6.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-6"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Users can base their decisions on authentic feedback from
-                      the platform.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 7 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Timely Notifications &amp; Alerts
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img7.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-7"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Users need to receive automatic alerts about new listings
-                      alongside their messages and current offers.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 8 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Flexible Subscription Plans
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img8.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-8"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      The platform provides high-profile ads together with
-                      special commercial privileges for sellers.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 9 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Personalized Recommendations
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img9.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-9"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Recommend specific items that align with what users
-                      previously bought.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 10 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Insightful Blogs &amp; Articles
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img10.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-10"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      The platform provides market knowledge together with
-                      buying and selling recommendations and industry data for
-                      both groups.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 11 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Customizable UI &amp; Dark Mode
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img11.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-11"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Enhance user experience with theme customization and dark
-                      mode support for a comfortable browsing experience.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Accordion 12 */}
-                <div className="accordion-Main border-b border-[#E2F0FF]">
-                  <h4 className="m-0 cursor-pointer !font-['Clash_Display'] text-[20px] font-[500] leading-[24px] text-black py-[18px]">
-                    Multi-Language &amp; Currency Support
-                  </h4>
-
-                  <div className="hidden flex-col gap-[15px] pb-[20px]">
-                    <img
-                      src="src/assets/images/click-change-img12.png"
-                      className="h-auto w-full object-contain"
-                      alt="img-responsive-12"
-                    />
-
-                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-[rgba(0,0,0,0.8)]">
-                      Allow users to browse in their selected language and
-                      transact in multiple currencies.
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
+
+
           </div>
+
+
         </div>
+
+
       </section>
+
+{/* Powerful News Features Section End */}
 
       {/* Insight Hub section start from here */}
       <section className="relative bg-white px-[20px] py-[50px] pl-[30px] max-lg:px-[20px]">
@@ -1973,5 +1898,6 @@ const BuySell = () => {
     </>
   );
 };
+
 
 export default BuySell;
