@@ -111,7 +111,7 @@ const BuySell = () => {
 
 
   const [activeFeature, setActiveFeature] = useState(0);
-
+const [activeAccordion, setActiveAccordion] = useState(0);
 
 
   const features = [
@@ -1068,7 +1068,111 @@ const BuySell = () => {
 
 
               </div>
+              {/* Mobile Accordion */}
 
+            <div className="accordion-container hidden w-full max-lg:block">
+
+            {
+            features.map((item,index)=>(
+
+            <div
+            key={index}
+            className="accordion-Main border-b border-[#E2F0FF]"
+            >
+
+
+            <h4
+
+            onClick={() =>
+            setActiveAccordion(
+            activeAccordion === index ? -1 : index
+            )
+            }
+
+            className="
+            m-0
+            cursor-pointer
+            py-[18px]
+            font-['Clash_Display']
+            text-[20px]
+            font-medium
+            leading-[24px]
+            text-black
+            "
+
+            >
+
+            {item.title}
+
+            </h4>
+
+
+
+            <div
+
+            className={`
+            flex-col
+            gap-[15px]
+            pb-[20px]
+
+            ${
+            activeAccordion === index
+            ?
+            "flex"
+            :
+            "hidden"
+            }
+
+            `}
+
+            >
+
+
+            <img
+
+            src={item.image}
+
+            alt={item.title}
+
+            className="
+            h-auto
+            w-full
+            object-contain
+            "
+
+            />
+
+
+
+            <p
+
+            className="
+            m-0
+            font-['Clash_Display']
+            text-[16px]
+            leading-[24px]
+            text-[rgba(0,0,0,0.8)]
+            "
+
+            >
+
+            {item.description}
+
+            </p>
+
+
+            </div>
+
+
+            </div>
+
+
+            ))
+
+            }
+
+
+            </div>
 
 
             </div>
