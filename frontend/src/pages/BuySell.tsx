@@ -69,7 +69,7 @@ const Counter = ({ end, duration = 1800 }) => {
 const BuySell = () => {
   const [activeFeature, setActiveFeature] = useState(0);
   const [activeAccordion, setActiveAccordion] = useState(0);
-
+const [activeFaq, setActiveFaq] = useState(0);
   const features = [
     {
       title: "Effortless Listing & Selling",
@@ -155,6 +155,45 @@ const BuySell = () => {
       image: "src/assets/images/click-change-img12.png",
     },
   ];
+  
+  const faqData = [
+  {
+    question: "Will the OLX clone scale with thousands of users?",
+    answer:
+      "Yes, the OLX clone solution is built with scalable architecture that can handle large numbers of users, listings, and transactions efficiently.",
+  },
+  {
+    question: "What tech stack is used for the OLX clone?",
+    answer:
+      "The platform can be developed using modern technologies like React Native, Laravel, Node.js, and MySQL for better performance and scalability.",
+  },
+  {
+    question: "Is there a mobile app for the OLX clone?",
+    answer:
+      "Yes, the solution includes dedicated Android and iOS applications with a smooth user experience.",
+  },
+  {
+    question: "Can the OLX clone be customized to my business needs?",
+    answer:
+      "Absolutely. The platform can be customized with your branding, features, workflows, and business requirements.",
+  },
+  {
+    question:
+      "Can I integrate additional payment gateways and services in the OLX clone?",
+    answer:
+      "Yes, multiple payment gateways, APIs, and third-party services can be integrated according to your business needs.",
+  },
+  {
+    question: "Does the platform support multiple languages and currencies?",
+    answer:
+      "Yes, the platform can support multiple languages and currencies to help you serve users globally.",
+  },
+  {
+    question: "What support is available after launch?",
+    answer:
+      "You get technical assistance, maintenance support, updates, and customization services after deployment.",
+  },
+];
 
   return (
     <>
@@ -2562,174 +2601,58 @@ const BuySell = () => {
               </div>
               {/* Tailwind: FAQ Accordion */}
               <div className="accordion_faq-news flex flex-col gap-6">
-                {/* FAQ 01 */}
-                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
-                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
-                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
-                      Will the OLX clone scale with thousands of users?
-                    </h5>
-                    <span
-                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
-                      style={{
-                        backgroundImage:
-                          "url('src/assets/images/faq_down-arrow.svg')",
-                      }}
-                    />
-                  </div>
-                  <div className="accordion-item-body hidden">
-                    <div className="all_cnt-faq pb-6">
-                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
-                        The system provides a dependable solution for managing
-                        large numbers of users who access the platform.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                {/* FAQ 02 */}
-                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
-                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
-                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
-                      What tech stack is used for the OLX clone?
-                    </h5>
-                    <span
-                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
-                      style={{
-                        backgroundImage:
-                          "url('src/assets/images/faq_down-arrow.svg')",
-                      }}
-                    />
-                  </div>
-                  <div className="accordion-item-body hidden">
-                    <div className="all_cnt-faq pb-6">
-                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
-                        The project depends on current tech frameworks,
-                        including React Native alongside Node.js and Laravel and
-                        MySQL for achieving high performance.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                {/* FAQ 03 */}
-                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
-                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
-                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
-                      Is there a mobile app for the OLX clone?
-                    </h5>
-                    <span
-                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
-                      style={{
-                        backgroundImage:
-                          "url('src/assets/images/faq_down-arrow.svg')",
-                      }}
-                    />
-                  </div>
-                  <div className="accordion-item-body hidden">
-                    <div className="all_cnt-faq pb-6">
-                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
-                        The solution comes with dedicated mobile applications
-                        for both Android and iOS platforms that guarantee an
-                        optimal user interface.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                {/* FAQ 04 */}
-                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
-                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
-                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
-                      Can the OLX clone be customized to my business needs?
-                    </h5>
 
-                    <span
-                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
-                      style={{
-                        backgroundImage:
-                          "url('src/assets/images/faq_down-arrow.svg')",
-                      }}
-                    />
-                  </div>
-                  <div className="accordion-item-body hidden">
-                    <div className="all_cnt-faq pb-6">
-                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
-                        Absolutely! Your business needs are the foundation for
-                        this app because it allows full customization.
-                      </p>
+                {faqData.map((faq, index) => (
+                  <div
+                    key={index}
+                    className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0"
+                  >
+
+                    {/* Question */}
+                    <div
+                      onClick={() =>
+                        setActiveFaq(activeFaq === index ? -1 : index)
+                      }
+                      className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6"
+                    >
+
+                      <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] text-[#151515]">
+                        {faq.question}
+                      </h5>
+
+
+                      <span
+                        className={`block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300 ${
+                          activeFaq === index ? "rotate-180" : ""
+                        }`}
+                        style={{
+                          backgroundImage:
+                            "url('/src/assets/images/faq_down-arrow.svg')",
+                        }}
+                      />
+
                     </div>
-                  </div>
-                </div>
-                {/* FAQ 05 */}
-                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
-                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
-                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
-                      Can I integrate additional payment gateways and services
-                      in the OLX clone?
-                    </h5>
-                    <span
-                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
-                      style={{
-                        backgroundImage:
-                          "url('src/assets/images/faq_down-arrow.svg')",
-                      }}
-                    />
-                  </div>
-                  <div className="accordion-item-body hidden">
-                    <div className="all_cnt-faq pb-6">
-                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
-                        Our company enables businesses to use multiple payment
-                        gateways as well as APIs and third-party services
-                        integrated into their systems.
+
+
+                    {/* Answer */}
+                    <div
+                      className={`overflow-hidden transition-all duration-300 ${
+                        activeFaq === index
+                          ? "max-h-[300px] opacity-100 pb-6"
+                          : "max-h-0 opacity-0"
+                      }`}
+                    >
+
+                      <p className="m-0 font-['Clash_Display'] text-[16px] leading-6 text-[#717171]">
+                        {faq.answer}
                       </p>
+
                     </div>
+
+
                   </div>
-                </div>
-                {/* FAQ 06 */}
-                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
-                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
-                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
-                      What services does This ’n That Digital offer?
-                    </h5>
-                    <span
-                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
-                      style={{
-                        backgroundImage:
-                          "url('src/assets/images/faq_down-arrow.svg')",
-                      }}
-                    />
-                  </div>
-                  <div className="accordion-item-body hidden">
-                    <div className="all_cnt-faq pb-6">
-                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
-                        The system provides multilingual support combined with
-                        multi-currency capabilities to serve a universal user
-                        base.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                {/* FAQ 07 */}
-                <div className="accordion-item border-0 last:border-0">
-                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-0 max-[767px]:gap-3">
-                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
-                      What services does This ’n That Digital offer?
-                    </h5>
-                    <span
-                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
-                      style={{
-                        backgroundImage:
-                          "url('src/assets/images/faq_down-arrow.svg')",
-                      }}
-                    />
-                  </div>
-                  <div className="accordion-item-body hidden">
-                    <div className="all_cnt-faq">
-                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
-                        Users of Techno Deviser receive a solution based on
-                        flexible scaling and security features with
-                        round-the-clock support and customizable services.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                ))}
+
               </div>
             </div>
           </div>
