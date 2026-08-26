@@ -5,6 +5,11 @@ import Footer from "../components/Footer/Footer";
 import acwaPower from "../assets/images/01-acwa-power-copy@3x.webp";
 import viking from "../assets/images/01-viking-copy@3x.webp";
 import ucsf from "../assets/images/01-university-of-california-san-francisco-logo-copy@3x.webp";
+import SliderLib from "react-slick";
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const Slider = (SliderLib as any).default ?? SliderLib;
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 // Counter Component
 const Counter = ({ end, duration = 1800 }) => {
@@ -70,6 +75,66 @@ const BuySell = () => {
   const [activeFeature, setActiveFeature] = useState(0);
   const [activeAccordion, setActiveAccordion] = useState(0);
 const [activeFaq, setActiveFaq] = useState(0);
+const managementSliderSettings = {
+  dots: true,
+  arrows: false,
+  infinite: true,
+  speed: 500,
+  autoplay: true,
+  autoplaySpeed: 3000,
+
+  slidesToShow: 4,
+  slidesToScroll: 1,
+
+  responsive: [
+    {
+      breakpoint: 1400,
+      settings: {
+        slidesToShow: 3,
+      },
+    },
+    {
+      breakpoint: 991,
+      settings: {
+        slidesToShow: 2,
+      },
+    },
+    {
+      breakpoint: 767,
+      settings: {
+        slidesToShow: 1,
+      },
+    },
+  ],
+};
+
+
+const successSliderSettings = {
+  dots: true,
+  arrows: false,
+  infinite: true,
+  speed: 500,
+  autoplay: true,
+  autoplaySpeed: 3000,
+  slidesToShow: 2,
+  slidesToScroll: 1,
+
+  responsive: [
+    {
+      breakpoint: 1199,
+      settings: {
+        slidesToShow: 2,
+      },
+    },
+    {
+      breakpoint: 767,
+      settings: {
+        slidesToShow: 1,
+      },
+    },
+  ],
+};
+
   const features = [
     {
       title: "Effortless Listing & Selling",
@@ -195,78 +260,455 @@ const [activeFaq, setActiveFaq] = useState(0);
   },
 ];
 
+const heroSliderRef = useRef(null);
+
+const [heroCurrent, setHeroCurrent] = useState(1);
+
+
+const heroSliderSettings = {
+  dots: false,
+  arrows: false,
+  infinite: true,
+  speed: 600,
+  fade: true,
+  autoplay: true,
+  autoplaySpeed: 4000,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+
+  beforeChange: (oldIndex, newIndex) => {
+    setHeroCurrent(newIndex + 1);
+  },
+};
+
+const heroSlides = [
+  {
+    subtitle: "CUSTOM MARKETPLACE SOLUTION",
+
+    title: (
+      <>
+        Launch Your{" "}
+        <span className="text-[#18B1F2]">
+          OLX-Like
+        </span>{" "}
+        Marketplace in 2026!
+      </>
+    ),
+
+    description:
+      "Build a fully customized buy & sell classified platform with our pre-built OLX clone—ready in less than 30 days!",
+
+    image:
+      "src/assets/images/banner-img.png",
+  },
+
+
+  {
+    subtitle: "ADVANCED CLASSIFIED PLATFORM",
+
+    title: (
+      <>
+        Build Your Own{" "}
+        <span className="text-[#18B1F2]">
+          Buy & Sell
+        </span>{" "}
+        Marketplace Faster!
+      </>
+    ),
+
+    description:
+      "Launch a powerful marketplace solution with advanced features, seamless user experience, and complete customization.",
+
+    image:
+      "src/assets/images/banner-img.png",
+  },
+
+
+  {
+    subtitle: "SMART MARKETPLACE SOLUTION",
+
+    title: (
+      <>
+        Scale Your Business With A{" "}
+        <span className="text-[#18B1F2]">
+          Powerful Marketplace
+        </span>
+      </>
+    ),
+
+    description:
+      "Create a scalable OLX-style platform with modern technology, secure transactions, and flexible features.",
+
+    image:
+      "src/assets/images/banner-img.png",
+  },
+];
+
   return (
     <>
       <Header />
       {/* Hero section start */}
-      <section className="mx-auto max-w-[1860px] px-5 ">
-        <div className="overflow-hidden rounded-[40px] bg-[linear-gradient(256.38deg,#D4E8FF_0.39%,#F8FBFF_99.61%)] px-5 pt-[120px]">
-          <div className="relative mx-auto max-w-[1420px] overflow-hidden">
-            {/* Slide 1 */}
-            <div className="relative flex w-full flex-col gap-[60px] opacity-100 md:flex-row">
-              {/* Left Content */}
-              <div className="w-full pb-[120px] md:w-[669px]">
-                {/* Subtitle */}
-                <div className="flex items-center gap-3 text-black">
-                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle" className="h-auto w-auto" />
-                  <span className="text-center font-['DM_Sans',sans-serif] text-[16px] font-semibold uppercase leading-[21px] text-black">
-                    CUSTOM MARKETPLACE SOLUTION
-                  </span>
-                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle" className="h-auto w-auto" />
-                </div>
-                {/* Heading */}
-                <h1 className="my-4 font-['Clash_Display'] text-[72px] leading-[78px] font-semibold not-italic text-black">
-                  Launch Your <span className="text-[#18B1F2] font-semibold">OLX-Like</span>{" "}
-                  Marketplace in 2026!
-                </h1>
-                {/* Description */}
-                <div>
-                  <p className="font-['Clash_Display'] text-[18px] font-medium leading-[28px] text-black md:text-[24px] md:leading-[32px]">
-                    Build a fully customized buy &amp; sell classified platform
-                    with our pre-built OLX clone—ready in less than 30 days!
-                  </p>
-                </div>
-                {/* Buttons */}
-                <div className="mt-10 flex flex-wrap items-center gap-5">
-                  <a href="#" className="group flex items-center gap-[18px] rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold leading-[24px] capitalize text-[rgba(255,255,255,0.8)] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)]" >
-                    Book Free Demo
-                    <span className=" h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-white flex">
-                      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" > {" "} <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7231C0.155444 15.464 0.00653691 15.1161 0.000523683 14.7557C-0.00548954 14.3954 0.131884 14.0522 0.382424 13.8017L11.3273 2.85684L3.07879 2.72111C2.718 2.71509 2.3696 2.566 2.11023 2.30663C1.85086 2.04726 1.70177 1.69885 1.69574 1.33807C1.68972 0.977284 1.82727 0.633667 2.07813 0.382811C2.32898 0.131954 2.6726 -0.00559275 3.03339 0.000428067L14.5617 0.192814C14.7404 0.19557 14.918 0.233557 15.0843 0.304596C15.2506 0.375636 15.4023 0.478334 15.5308 0.606807C15.6592 0.73528 15.7619 0.887004 15.833 1.05329C15.904 1.21958 15.942 1.39716 15.9448 1.57586L16.1371 13.1042C16.1432 13.465 16.0056 13.8086 15.7548 14.0594C15.5039 14.3103 15.1603 14.4478 14.7995 14.4418C14.4387 14.4358 14.0903 14.2867 13.8309 14.0273C13.5716 13.768 13.4225 13.4196 13.4165 13.0588L13.2807 4.8103L2.33588 15.7551C2.08534 16.0057 1.74215 16.1431 1.38182 16.137C1.02149 16.131 0.673532 15.9821 0.414488 15.7231Z" fill="#18B1F2" />{" "} </svg>
-                    </span>
-                  </a>
-                  <a href="#" className="group flex items-center gap-[18px] rounded-[300px] bg-[transparent] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold leading-[24px] capitalize text-[#026fd4] hover:text-[#fff] focus:text-[] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)] border border-[#026FD4]" >
-                    Buy Now
-                    <span className="h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-[#026dd3] flex">
-                      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" > {" "} <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7228C0.155444 15.4638 0.00653685 15.1158 0.000523729 14.7555C-0.00548942 14.3952 0.131884 14.052 0.382424 13.8014L11.3273 2.8566L3.07879 2.72087C2.718 2.71485 2.3696 2.56575 2.11023 2.30638C1.85086 2.04701 1.70177 1.69861 1.69574 1.33782C1.68972 0.97704 1.82727 0.633423 2.07813 0.382566C2.32898 0.13171 2.6726 -0.00583704 3.03339 0.000183722L14.5617 0.19257C14.7404 0.195326 14.918 0.233313 15.0843 0.304352C15.2506 0.375392 15.4023 0.478089 15.5308 0.606562C15.6592 0.735035 15.7619 0.88676 15.833 1.05305C15.904 1.21933 15.942 1.39691 15.9448 1.57561L16.1371 13.1039C16.1432 13.4647 16.0056 13.8083 15.7548 14.0592C15.5039 14.3101 15.1603 14.4476 14.7995 14.4416C14.4387 14.4356 14.0903 14.2865 13.8309 14.0271C13.5716 13.7677 13.4225 13.4193 13.4165 13.0585L13.2807 4.81005L2.33588 15.7549C2.08534 16.0054 1.74215 16.1428 1.38182 16.1368C1.02149 16.1308 0.673532 15.9819 0.414488 15.7228Z" fill="white" />{" "} </svg>
-                    </span>
-                  </a>
-                </div>
-              </div>
-              {/* Right Image */}
-              <div className="relative mt-auto w-full md:absolute md:bottom-0 md:right-0 md:top-0 md:w-[55%]">
-                <img src="src/assets/images/banner-img.png" alt="OLX Marketplace" className="h-full w-full object-contain object-bottom" />
-              </div>
-            </div>
-            {/* Navigation */}
-            <div className="absolute bottom-[60px] left-1/2 z-20 flex -translate-x-1/2 items-center rounded-full border border-white bg-white/10 shadow-[0px_4px_10px_0px_rgba(1,107,210,0.1)] backdrop-blur-sm">
-              {/* Previous */}
-              <button type="button" aria-label="Previous slide" className="flex border-0 bg-transparent px-5 py-[15px]" >
-                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg" > {" "} <path d="M7.13395 11.91L6.07295 12.97L0.29395 7.193C0.200796 7.10043 0.126867 6.99036 0.0764193 6.86911C0.0259713 6.74786 0 6.61783 0 6.4865C0 6.35517 0.0259713 6.22514 0.0764193 6.10389C0.126867 5.98264 0.200796 5.87257 0.29395 5.78L6.07295 0L7.13295 1.06L1.70895 6.485L7.13395 11.91Z" fill="black" />{" "} </svg>
-              </button>
-              {/* Counter */}
-              <div className="flex gap-[3px] border-x border-white px-5 py-[15px]">
-                <span className="font-['Clash_Display'] text-[16px] font-medium leading-5 text-black"> 1 </span>
-                <span className="font-['Clash_Display'] text-[16px] font-medium leading-5 text-black"> / </span>
-                <span className="font-['Clash_Display'] text-[16px] font-medium leading-5 text-black"> 3 </span>
-              </div>
-              {/* Next */}
-              <button type="button" aria-label="Next slide" className="flex border-0 bg-transparent px-5 py-[15px]" >
-                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg" > {" "} <path d="M0.000815392 1.05997L1.06182 -2.86102e-05L6.84082 5.77697C6.93397 5.86954 7.0079 5.97961 7.05835 6.10086C7.10879 6.22212 7.13477 6.35214 7.13477 6.48347C7.13477 6.6148 7.10879 6.74483 7.05835 6.86608C7.0079 6.98733 6.93397 7.0974 6.84082 7.18997L1.06182 12.97L0.00181532 11.91L5.42582 6.48497L0.000815392 1.05997Z" fill="black" />{" "} </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section className="mx-auto max-w-[1860px] px-5">
+
+    <div className="
+    overflow-hidden 
+    rounded-[40px]
+    bg-[linear-gradient(256.38deg,#D4E8FF_0.39%,#F8FBFF_99.61%)]
+    px-5
+    pt-[120px]
+    ">
+
+    <div className="
+    relative 
+    mx-auto 
+    max-w-[1420px]
+    overflow-hidden
+    ">
+
+
+    <Slider
+    ref={heroSliderRef}
+    {...heroSliderSettings}
+    >
+
+
+    {
+    heroSlides.map((slide,index)=>(
+
+
+    <div key={index}>
+
+
+    <div className="
+    relative
+    flex
+    w-full
+    flex-col
+    gap-[60px]
+    md:flex-row
+    ">
+
+
+    {/* Left Content */}
+
+    <div className="
+    w-full
+    pb-[120px]
+    md:w-[669px]
+    ">
+
+
+    {/* Subtitle */}
+
+    <div className="
+    flex
+    items-center
+    gap-3
+    text-black
+    ">
+
+
+    <img
+    src="src/assets/images/subtitle-img.svg"
+    alt="subtitle"
+    className="h-auto w-auto"
+    />
+
+
+    <span className="
+    font-['DM_Sans']
+    text-[16px]
+    font-semibold
+    uppercase
+    leading-[21px]
+    ">
+
+    {slide.subtitle}
+
+    </span>
+
+
+    <img
+    src="src/assets/images/subtitle-img.svg"
+    alt="subtitle"
+    className="h-auto w-auto"
+    />
+
+
+    </div>
+
+
+
+    {/* Heading */}
+
+    <h1 className="
+    my-4
+    font-['Clash_Display']
+    text-[72px]
+    leading-[78px]
+    font-semibold
+    text-black
+    max-xl:text-[60px]
+    max-xl:leading-[68px]
+    max-md:text-[42px]
+    max-md:leading-[50px]
+    ">
+
+
+    {slide.title}
+
+
+    </h1>
+
+
+
+    {/* Description */}
+
+    <p className="
+    font-['Clash_Display']
+    text-[24px]
+    font-medium
+    leading-[32px]
+    text-black
+    max-md:text-[18px]
+    max-md:leading-[28px]
+    ">
+
+
+    {slide.description}
+
+
+    </p>
+
+
+
+
+    {/* Buttons */}
+
+    <div className="
+    mt-10
+    flex
+    flex-wrap
+    items-center
+    gap-5
+    ">
+
+
+    <a
+    href="#"
+    className="
+    group
+    flex
+    items-center
+    gap-[18px]
+    rounded-[300px]
+    bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)]
+    px-[5px]
+    py-[5px]
+    pl-[30px]
+    font-['Golos_Text']
+    text-[20px]
+    font-semibold
+    text-white
+    "
+    >
+
+    Book Free Demo
+
+
+    <span className="
+    flex
+    h-[54px]
+    w-[54px]
+    items-center
+    justify-center
+    rounded-full
+    bg-white
+    ">
+
+    ↗
+
+    </span>
+
+
+    </a>
+
+
+
+    <a
+    href="#"
+    className="
+    group
+    flex
+    items-center
+    gap-[18px]
+    rounded-[300px]
+    border
+    border-[#026FD4]
+    px-[30px]
+    py-[18px]
+    font-['Golos_Text']
+    text-[20px]
+    font-semibold
+    text-[#026FD4]
+    "
+    >
+
+    Buy Now
+
+
+    </a>
+
+
+    </div>
+
+
+
+    </div>
+
+
+
+
+
+    {/* Right Image */}
+
+    <div className="
+    relative
+    mt-auto
+    w-full
+    md:absolute
+    md:bottom-0
+    md:right-0
+    md:top-0
+    md:w-[55%]
+    ">
+
+
+    <img
+    src={slide.image}
+    alt="Marketplace"
+    className="
+    h-full
+    w-full
+    object-contain
+    object-bottom
+    "
+    />
+
+
+    </div>
+
+
+
+    </div>
+
+
+    </div>
+
+
+    ))
+
+    }
+
+
+    </Slider>
+
+
+
+
+
+    {/* Navigation */}
+
+    <div className="
+    absolute
+    bottom-[60px]
+    left-1/2
+    z-20
+    flex
+    -translate-x-1/2
+    items-center
+    rounded-full
+    border
+    border-white
+    bg-white/10
+    shadow-[0px_4px_10px_0px_rgba(1,107,210,0.1)]
+    backdrop-blur-sm
+    ">
+
+
+    <button
+    onClick={() =>
+    heroSliderRef.current.slickPrev()
+    }
+    className="
+    px-5
+    py-[15px]
+    "
+    >
+
+    ←
+
+    </button>
+
+
+
+
+    <div className="
+    flex
+    gap-[3px]
+    border-x
+    border-white
+    px-5
+    py-[15px]
+    ">
+
+
+    <span>
+    {heroCurrent}
+    </span>
+
+
+    <span>
+    /
+    </span>
+
+
+    <span>
+    {heroSlides.length}
+    </span>
+
+
+    </div>
+
+
+
+
+    <button
+    onClick={() =>
+    heroSliderRef.current.slickNext()
+    }
+    className="
+    px-5
+    py-[15px]
+    "
+    >
+
+    →
+
+    </button>
+
+
+    </div>
+
+
+
+    </div>
+
+
+    </div>
+
+
+    </section>
 
       {/* trusted by leaders section start */}
       <section className="trusted-by_leaders relative m-0 overflow-hidden bg-white py-[100px]">
@@ -1769,7 +2211,10 @@ const [activeFaq, setActiveFaq] = useState(0);
             </div>
             {/* Tailwind: Management Core Slider */}
             <div className="main-slider-efrr relative w-full">
-              <div className="effr_sld-nv -mx-[15px] max-[991px]:-mx-[10px] max-[480px]:-mx-[7px]">
+              <Slider
+                  {...managementSliderSettings}
+                  className="effr_sld-nv -mx-[15px] max-[991px]:-mx-[10px] max-[480px]:-mx-[7px]"
+                >
                 {/* Card 01 */}
                 <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
                   <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
@@ -2004,10 +2449,10 @@ const [activeFaq, setActiveFaq] = useState(0);
                     </p>
                   </div>
                 </div>
-              </div>
+              </Slider>
 
-              {/* Tailwind: Slider Navigation */}
-              <div className="slider-icn mt-[30px] flex items-center justify-center gap-3 max-[767px]:mt-[22px]"></div>
+                {/* Tailwind: Slider Navigation */}
+                <div className="slider-icn mt-[30px] flex items-center justify-center gap-3 max-[767px]:mt-[22px]"></div>
             </div>
           </div>
         </div>
@@ -2302,7 +2747,10 @@ const [activeFaq, setActiveFaq] = useState(0);
               </div>
               {/* Tailwind: Success Slider */}
               <div className="success_slider-main w-[calc(100%-546px)] min-w-0 max-[1199px]:w-full">
-                <div className="success_np-slider -mx-[15px] max-[767px]:-mx-[10px]">
+                <Slider
+                  {...successSliderSettings}
+                  className="success_np-slider -mx-[15px] max-[767px]:-mx-[10px]"
+                >
                   {/* Tailwind: Success Card 01 */}
                   <div className="succ_st-main mx-[15px] flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] max-[767px]:mx-[10px] max-[767px]:rounded-[15px] max-[767px]:p-5 max-[480px]:p-[18px_15px]">
                     {/* Tailwind: Client Details */}
@@ -2564,7 +3012,7 @@ const [activeFaq, setActiveFaq] = useState(0);
                       </div>
                     </div>
                   </div>
-                </div>
+                </Slider>
                 {/* Tailwind: Slider Navigation */}
                 <div className="slider-nav mt-5 ml-[15px] flex justify-start gap-3 max-[767px]:ml-[10px]"></div>
               </div>
