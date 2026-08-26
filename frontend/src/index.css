@@ -47,8 +47,20 @@ body.menu-open::before {content:'';background-color: rgb(0 0 0 / 80%);position: 
 .slider_rt-to-lt { animation: sliderRightToLeft 35s linear infinite; }
 @keyframes sliderRightToLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .slider_rt-to-lt:hover { animation-play-state: paused; }
-
-
+.hero-main-slider .slick-track,.main-slider-efrr .slick-track,.success_slider-main  .slick-track{ display: flex; }
+.hero-main-slider .slick-track .slick-slide,.main-slider-efrr .slick-track .slick-slide, .success_slider-main  .slick-slide{ height: inherit; }
+.hero-main-slider .slick-track .slick-slide > div, .hero-main-slider .slick-track .slick-slide > div > div, .hero-main-slider .slick-track .slick-slide > div > div > div,.main-slider-efrr .slick-track .slick-slide > div,.main-slider-efrr .slick-track .slick-slide > div > div,.success_slider-main  .slick-slide > div, .success_slider-main  .slick-slide > div >div{ height: 100%; }
+.main-slider-efrr .slick-slide,.success_slider-main .slick-slide{ margin: 0 15px; }
+.main-slider-efrr .slick-list,.success_slider-main .slick-list{ margin: 0 -15px; }
+.effr_sld-nv button.slick-arrow,.success_np-slider button.slick-arrow{ position: absolute; bottom: 0 !important; left: unset; top: unset; display: flex !important; align-items: center; justify-content: center; background: #fff; border-radius: 50%; transition: 0.4s ease all; width: 48px; height: 48px; border: 1px solid #E2F0FF; transform: unset; }
+.effr_sld-nv,.success_np-slider { padding-bottom: 78px; }
+.effr_sld-nv button.slick-arrow::before,.success_np-slider button.slick-arrow::before{ content: ''; background-image: url('src/assets/images/slidr_prev-arrow.svg'); width: 15px; height: 15px; background-size: 15px; background-repeat: no-repeat; }
+.effr_sld-nv button.slick-arrow.slick-prev,.success_np-slider button.slick-arrow.slick-prev{ left: calc(50% - 53px); }
+.effr_sld-nv button.slick-arrow.slick-next,.success_np-slider button.slick-arrow.slick-next{ right: calc(50% - 53px); }
+.effr_sld-nv button.slick-arrow.slick-next::before,.success_np-slider button.slick-arrow.slick-next::before{ transform: rotate(180deg); }
+.success_np-slider button.slick-arrow.slick-prev { left: 0 !important; background: transparent; border: 1px solid rgba(226, 240, 255, 0.25) !important; }
+.success_np-slider button.slick-arrow.slick-next { background: transparent; border: 1px solid rgba(226, 240, 255, 0.25); right: calc(100% - 108px); }
+.success_np-slider .slick-list { padding-left: 0 !important; }
 /*~~~~~~~~~~~~~~~~~~~~ Media Queries Start Here ~~~~~~~~~~~~~~~~~~~~*/
 @media (max-width: 1720px) {
   .logo-marquee-group { gap: 40px; padding-right: 40px; }
