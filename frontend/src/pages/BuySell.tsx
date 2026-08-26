@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
-
+import acwaPower from "../assets/images/01-acwa-power-copy@3x.webp";
+import viking from "../assets/images/01-viking-copy@3x.webp";
+import ucsf from "../assets/images/01-university-of-california-san-francisco-logo-copy@3x.webp";
 
 // Counter Component
 const Counter = ({ end, duration = 1800 }) => {
@@ -11,225 +13,313 @@ const Counter = ({ end, duration = 1800 }) => {
   const counterRef = useRef(null);
   const hasAnimated = useRef(false);
 
-
   useEffect(() => {
-
     const element = counterRef.current;
 
     if (!element) return;
 
-
     let animationFrame;
-
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-
         if (entry.isIntersecting && !hasAnimated.current) {
-
           hasAnimated.current = true;
-
 
           const startTime = performance.now();
 
-
           const animate = (currentTime) => {
-
-            const progress = Math.min(
-              (currentTime - startTime) / duration,
-              1
-            );
-
+            const progress = Math.min((currentTime - startTime) / duration, 1);
 
             const easeOut = 1 - Math.pow(1 - progress, 3);
 
-
             setCount(Math.floor(end * easeOut));
 
-
             if (progress < 1) {
-
               animationFrame = requestAnimationFrame(animate);
-
             } else {
-
               setCount(end);
-
             }
-
           };
-
 
           animationFrame = requestAnimationFrame(animate);
 
-
           observer.unobserve(element);
-
         }
-
       },
       {
         threshold: 0.3,
-      }
+      },
     );
-
 
     observer.observe(element);
 
-
     return () => {
-
       observer.disconnect();
 
-
       if (animationFrame) {
-
         cancelAnimationFrame(animationFrame);
-
       }
-
     };
-
-
   }, [end, duration]);
 
-
-
-  return (
-    <span ref={counterRef}>
-      {count}
-    </span>
-  );
-
+  return <span ref={counterRef}>{count}</span>;
 };
-
-
-
 
 // BuySell Component
 const BuySell = () => {
-
-
   const [activeFeature, setActiveFeature] = useState(0);
-const [activeAccordion, setActiveAccordion] = useState(0);
-
+  const [activeAccordion, setActiveAccordion] = useState(0);
 
   const features = [
-
     {
       title: "Effortless Listing & Selling",
       description:
         "Users must handle easy posting and advertisement management through flexible listing solutions.",
-      image:
-        "src/assets/images/click-change-img1.png",
+      image: "src/assets/images/click-change-img1.png",
     },
-
 
     {
       title: "Live Chat & Call Support",
       description:
         "Platform users need to have immediate communication tools for buyers to interact with sellers.",
-      image:
-        "src/assets/images/click-change-img2.png",
+      image: "src/assets/images/click-change-img2.png",
     },
-
 
     {
       title: "Smart Search & Filters",
       description:
         "The system produces search results by implementing sophisticated search functionality along with category tools.",
-      image:
-        "src/assets/images/click-change-img3.png",
+      image: "src/assets/images/click-change-img3.png",
     },
-
 
     {
       title: "Instant Buy & Sell Requests",
       description:
         "Users can instantly start connecting by using quick inquiry options through a single touch.",
-      image:
-        "src/assets/images/click-change-img4.png",
+      image: "src/assets/images/click-change-img4.png",
     },
-
 
     {
       title: "Advanced Data Security",
       description:
         "The system maintains safe merchandise transactions through encryption methods combined with fraud detection.",
-      image:
-        "src/assets/images/click-change-img5.png",
+      image: "src/assets/images/click-change-img5.png",
     },
-
 
     {
       title: "Verified Reviews & Ratings",
       description:
         "Users can base their decisions on authentic feedback from the platform.",
-      image:
-        "src/assets/images/click-change-img6.png",
+      image: "src/assets/images/click-change-img6.png",
     },
-
 
     {
       title: "Timely Notifications & Alerts",
       description:
         "Users need to receive automatic alerts about new listings alongside their messages and current offers.",
-      image:
-        "src/assets/images/click-change-img7.png",
+      image: "src/assets/images/click-change-img7.png",
     },
-
 
     {
       title: "Flexible Subscription Plans",
       description:
         "The platform provides high-profile ads together with special commercial privileges for sellers.",
-      image:
-        "src/assets/images/click-change-img8.png",
+      image: "src/assets/images/click-change-img8.png",
     },
-
 
     {
       title: "Personalized Recommendations",
       description:
         "Recommend specific items that align with what users previously bought.",
-      image:
-        "src/assets/images/click-change-img9.png",
+      image: "src/assets/images/click-change-img9.png",
     },
-
 
     {
       title: "Insightful Blogs & Articles",
       description:
         "The platform provides market knowledge together with buying and selling recommendations.",
-      image:
-        "src/assets/images/click-change-img10.png",
+      image: "src/assets/images/click-change-img10.png",
     },
-
 
     {
       title: "Customizable UI & Dark Mode",
       description:
         "Enhance user experience with theme customization and dark mode support.",
-      image:
-        "src/assets/images/click-change-img11.png",
+      image: "src/assets/images/click-change-img11.png",
     },
-
 
     {
       title: "Multi-Language & Currency Support",
       description:
         "Allow users to browse in their selected language and transact in multiple currencies.",
-      image:
-        "src/assets/images/click-change-img12.png",
+      image: "src/assets/images/click-change-img12.png",
     },
-
   ];
-
-
 
   return (
     <>
       <Header />
+      {/* Hero section start */}
+      <section className="mx-auto max-w-[1860px] px-5 ">
+        <div className="overflow-hidden rounded-[40px] bg-[linear-gradient(256.38deg,#D4E8FF_0.39%,#F8FBFF_99.61%)] px-5 pt-[120px]">
+          <div className="relative mx-auto max-w-[1420px] overflow-hidden">
+            {/* Slide 1 */}
+            <div className="relative flex w-full flex-col gap-[60px] opacity-100 md:flex-row">
+              {/* Left Content */}
+              <div className="w-full pb-[120px] md:w-[669px]">
+                {/* Subtitle */}
+                <div className="flex items-center gap-3 text-black">
+                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle" className="h-auto w-auto" />
+                  <span className="text-center font-['DM_Sans',sans-serif] text-[16px] font-semibold uppercase leading-[21px] text-black">
+                    CUSTOM MARKETPLACE SOLUTION
+                  </span>
+                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle" className="h-auto w-auto" />
+                </div>
+                {/* Heading */}
+                <h1 className="my-4 font-['Clash_Display'] text-[72px] leading-[78px] font-semibold not-italic text-black">
+                  Launch Your <span className="text-[#18B1F2] font-semibold">OLX-Like</span>{" "}
+                  Marketplace in 2026!
+                </h1>
+                {/* Description */}
+                <div>
+                  <p className="font-['Clash_Display'] text-[18px] font-medium leading-[28px] text-black md:text-[24px] md:leading-[32px]">
+                    Build a fully customized buy &amp; sell classified platform
+                    with our pre-built OLX clone—ready in less than 30 days!
+                  </p>
+                </div>
+                {/* Buttons */}
+                <div className="mt-10 flex flex-wrap items-center gap-5">
+                  <a href="#" className="group flex items-center gap-[18px] rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold leading-[24px] capitalize text-[rgba(255,255,255,0.8)] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)]" >
+                    Book Free Demo
+                    <span className=" h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-white flex">
+                      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" > {" "} <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7231C0.155444 15.464 0.00653691 15.1161 0.000523683 14.7557C-0.00548954 14.3954 0.131884 14.0522 0.382424 13.8017L11.3273 2.85684L3.07879 2.72111C2.718 2.71509 2.3696 2.566 2.11023 2.30663C1.85086 2.04726 1.70177 1.69885 1.69574 1.33807C1.68972 0.977284 1.82727 0.633667 2.07813 0.382811C2.32898 0.131954 2.6726 -0.00559275 3.03339 0.000428067L14.5617 0.192814C14.7404 0.19557 14.918 0.233557 15.0843 0.304596C15.2506 0.375636 15.4023 0.478334 15.5308 0.606807C15.6592 0.73528 15.7619 0.887004 15.833 1.05329C15.904 1.21958 15.942 1.39716 15.9448 1.57586L16.1371 13.1042C16.1432 13.465 16.0056 13.8086 15.7548 14.0594C15.5039 14.3103 15.1603 14.4478 14.7995 14.4418C14.4387 14.4358 14.0903 14.2867 13.8309 14.0273C13.5716 13.768 13.4225 13.4196 13.4165 13.0588L13.2807 4.8103L2.33588 15.7551C2.08534 16.0057 1.74215 16.1431 1.38182 16.137C1.02149 16.131 0.673532 15.9821 0.414488 15.7231Z" fill="#18B1F2" />{" "} </svg>
+                    </span>
+                  </a>
+                  <a href="#" className="group flex items-center gap-[18px] rounded-[300px] bg-[transparent] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold leading-[24px] capitalize text-[#026fd4] hover:text-[#fff] focus:text-[] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)] border border-[#026FD4]" >
+                    Buy Now
+                    <span className="h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-[#026dd3] flex">
+                      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" > {" "} <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7228C0.155444 15.4638 0.00653685 15.1158 0.000523729 14.7555C-0.00548942 14.3952 0.131884 14.052 0.382424 13.8014L11.3273 2.8566L3.07879 2.72087C2.718 2.71485 2.3696 2.56575 2.11023 2.30638C1.85086 2.04701 1.70177 1.69861 1.69574 1.33782C1.68972 0.97704 1.82727 0.633423 2.07813 0.382566C2.32898 0.13171 2.6726 -0.00583704 3.03339 0.000183722L14.5617 0.19257C14.7404 0.195326 14.918 0.233313 15.0843 0.304352C15.2506 0.375392 15.4023 0.478089 15.5308 0.606562C15.6592 0.735035 15.7619 0.88676 15.833 1.05305C15.904 1.21933 15.942 1.39691 15.9448 1.57561L16.1371 13.1039C16.1432 13.4647 16.0056 13.8083 15.7548 14.0592C15.5039 14.3101 15.1603 14.4476 14.7995 14.4416C14.4387 14.4356 14.0903 14.2865 13.8309 14.0271C13.5716 13.7677 13.4225 13.4193 13.4165 13.0585L13.2807 4.81005L2.33588 15.7549C2.08534 16.0054 1.74215 16.1428 1.38182 16.1368C1.02149 16.1308 0.673532 15.9819 0.414488 15.7228Z" fill="white" />{" "} </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+              {/* Right Image */}
+              <div className="relative mt-auto w-full md:absolute md:bottom-0 md:right-0 md:top-0 md:w-[55%]">
+                <img src="src/assets/images/banner-img.png" alt="OLX Marketplace" className="h-full w-full object-contain object-bottom" />
+              </div>
+            </div>
+            {/* Navigation */}
+            <div className="absolute bottom-[60px] left-1/2 z-20 flex -translate-x-1/2 items-center rounded-full border border-white bg-white/10 shadow-[0px_4px_10px_0px_rgba(1,107,210,0.1)] backdrop-blur-sm">
+              {/* Previous */}
+              <button type="button" aria-label="Previous slide" className="flex border-0 bg-transparent px-5 py-[15px]" >
+                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg" > {" "} <path d="M7.13395 11.91L6.07295 12.97L0.29395 7.193C0.200796 7.10043 0.126867 6.99036 0.0764193 6.86911C0.0259713 6.74786 0 6.61783 0 6.4865C0 6.35517 0.0259713 6.22514 0.0764193 6.10389C0.126867 5.98264 0.200796 5.87257 0.29395 5.78L6.07295 0L7.13295 1.06L1.70895 6.485L7.13395 11.91Z" fill="black" />{" "} </svg>
+              </button>
+              {/* Counter */}
+              <div className="flex gap-[3px] border-x border-white px-5 py-[15px]">
+                <span className="font-['Clash_Display'] text-[16px] font-medium leading-5 text-black"> 1 </span>
+                <span className="font-['Clash_Display'] text-[16px] font-medium leading-5 text-black"> / </span>
+                <span className="font-['Clash_Display'] text-[16px] font-medium leading-5 text-black"> 3 </span>
+              </div>
+              {/* Next */}
+              <button type="button" aria-label="Next slide" className="flex border-0 bg-transparent px-5 py-[15px]" >
+                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg" > {" "} <path d="M0.000815392 1.05997L1.06182 -2.86102e-05L6.84082 5.77697C6.93397 5.86954 7.0079 5.97961 7.05835 6.10086C7.10879 6.22212 7.13477 6.35214 7.13477 6.48347C7.13477 6.6148 7.10879 6.74483 7.05835 6.86608C7.0079 6.98733 6.93397 7.0974 6.84082 7.18997L1.06182 12.97L0.00181532 11.91L5.42582 6.48497L0.000815392 1.05997Z" fill="black" />{" "} </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* trusted by leaders section start */}
+      <section className="trusted-by_leaders relative m-0 overflow-hidden bg-white py-[100px]">
+        <div className="brands_trusts-slider-div flex flex-col gap-[50px]">
+          <div className="slider_rt-to-lt flex w-max items-center gap-[45px]">
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={acwaPower}
+                alt="ACWA Power"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={viking}
+                alt="Viking"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={ucsf}
+                alt="University of California San Francisco"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={acwaPower}
+                alt="ACWA Power"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={viking}
+                alt="Viking"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={ucsf}
+                alt="University of California San Francisco"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={acwaPower}
+                alt="ACWA Power"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={viking}
+                alt="Viking"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={ucsf}
+                alt="University of California San Francisco"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={acwaPower}
+                alt="ACWA Power"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={viking}
+                alt="Viking"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+            <div className="img flex h-[56px] w-[273px] shrink-0 items-center justify-center">
+              <img
+                src={ucsf}
+                alt="University of California San Francisco"
+                className="h-[56px] w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* End-to-End BuySell Solution section start */}
       <section className="relative bg-white px-[20px] pb-[50px]">
@@ -421,9 +511,7 @@ const [activeAccordion, setActiveAccordion] = useState(0);
       {/* Stats section */}
       <section className="relative m-0 bg-transparent px-[20px]">
         <div className="mx-auto w-full max-w-[1440px]">
-
           <div className="-mt-[115px] flex flex-wrap gap-[80px] rounded-[20px] bg-white p-[30px] shadow-[0px_4px_64px_rgba(33,181,255,0.1)]">
-
             {[
               {
                 icon: "/src/assets/images/user-icon1.svg",
@@ -450,22 +538,17 @@ const [activeAccordion, setActiveAccordion] = useState(0);
                 text: "Languages Available In",
               },
             ].map((stat, index) => (
-
               <div
                 key={index}
                 className="flex w-[calc(25%-60px)] items-center gap-[20px] max-lg:w-[calc(50%-40px)] max-md:w-full"
               >
-
                 <div className="h-[90px] w-[90px] shrink-0">
-
                   <img
                     src={stat.icon}
                     alt={stat.text}
                     className="h-full w-full object-contain"
                   />
-
                 </div>
-
 
                 <div
                   className={`relative w-[calc(100%-110px)] ${
@@ -474,31 +557,19 @@ const [activeAccordion, setActiveAccordion] = useState(0);
                       : ""
                   }`}
                 >
-
                   <h4 className="mb-0 font-['Rajdhani'] text-[30px] font-semibold leading-[36px] text-black">
-
                     <Counter end={stat.number} />
 
                     {stat.suffix}
-
                   </h4>
 
-
                   <p className="mt-[4px] mb-0 font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-black">
-
                     {stat.text}
-
                   </p>
-
-
                 </div>
-
               </div>
-
             ))}
-
           </div>
-
         </div>
       </section>
 
@@ -819,93 +890,55 @@ const [activeAccordion, setActiveAccordion] = useState(0);
       {/* Powerful News Features Section Start */}
 
       <section className="powerfull_news-sec relative bg-white px-[20px] pt-[50px]">
-
         <div className="mx-auto max-w-[1520px]">
-
           <div className="flex flex-col gap-[40px]">
-
-
             {/* Title */}
 
             <div className="buysell_csp-title flex flex-col items-center gap-[20px] text-center">
-
-
               <div className="subtitle_dv-wicon flex items-center gap-[20px]">
-
                 <img
                   src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                   alt="subtitle"
                   className="h-[20px] w-[20px] object-contain"
                 />
-
 
                 <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
-
                   Powerful News Features
-
                 </span>
-
 
                 <img
                   src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                   alt="subtitle"
                   className="h-[20px] w-[20px] object-contain"
                 />
-
-
               </div>
 
-
-
               <h2 className="buysell_new-title m-0 !font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px] max-sm:text-[30px] max-sm:leading-[40px]">
-
                 Instant, Feature-Rich AstroTalk
-
                 <br />
-
                 <span className="font-semibold text-[#21B5FF]">
-
                   Clone App Solution
-
                 </span>
-
               </h2>
 
-
               <p className="m-0 max-w-[1000px] !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-black max-md:text-[18px]">
-
-                Our comprehensive development solution includes everything needed to seamlessly connect astrologers with clients for consultations and predictions.
-
+                Our comprehensive development solution includes everything
+                needed to seamlessly connect astrologers with clients for
+                consultations and predictions.
               </p>
-
-
             </div>
-
-
-
 
             {/* Feature Area */}
 
             <div className="every_feature-outer flex items-center gap-[30px] max-lg:flex-col">
-
-
-
               {/* Cards */}
 
               <div className="every_lt-col flex w-[calc(100%-371px)] flex-wrap gap-[30px] max-lg:w-full max-sm:hidden">
-
-
-                {
-                  features.map((item,index)=>(
-
-
-                    <div
-
-                      key={index}
-
-                      onClick={() => setActiveFeature(index)}
-
-                      className={`
+                {features.map((item, index) => (
+                  <div
+                    key={index}
+                    onClick={() => setActiveFeature(index)}
+                    className={`
                       
                       cursor-pointer
                       
@@ -923,20 +956,13 @@ const [activeAccordion, setActiveAccordion] = useState(0);
                       
                       ${
                         activeFeature === index
-                        ?
-                        "border border-[#016BD2] bg-[#016BD2]"
-                        :
-                        "border border-[#E2F0FF] bg-white"
+                          ? "border border-[#016BD2] bg-[#016BD2]"
+                          : "border border-[#E2F0FF] bg-white"
                       }
 
                       `}
-
-                    >
-
-
-
-                      <h5
-
+                  >
+                    <h5
                       className={`
                       
                       relative
@@ -957,26 +983,16 @@ const [activeAccordion, setActiveAccordion] = useState(0);
                       
                       ${
                         activeFeature === index
-                        ?
-                        "text-white after:bg-white"
-                        :
-                        "text-black after:bg-[#0C7BE8]"
+                          ? "text-white after:bg-white"
+                          : "text-black after:bg-[#0C7BE8]"
                       }
 
                       `}
+                    >
+                      {item.title}
+                    </h5>
 
-                      >
-
-                        {item.title}
-
-
-                      </h5>
-
-
-
-
-                      <p
-
+                    <p
                       className={`
                       
                       m-0
@@ -987,71 +1003,34 @@ const [activeAccordion, setActiveAccordion] = useState(0);
                       
                       ${
                         activeFeature === index
-                        ?
-                        "text-white"
-                        :
-                        "text-[rgba(0,0,0,0.8)]"
+                          ? "text-white"
+                          : "text-[rgba(0,0,0,0.8)]"
                       }
 
                       `}
-
-                      >
-
-                        {item.description}
-
-
-                      </p>
-
-
-
-                    </div>
-
-
-                  ))
-                }
-
-
+                    >
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
               </div>
-
-
-
-
 
               {/* Dynamic Image */}
 
-
               <div className="fetch_img-particularDiv relative w-[341px] shrink-0 max-lg:hidden">
-
-
                 <div className="shape_abs-img absolute right-[-86px] top-[-93px] z-0">
-
-
                   <img
-
                     src="src/assets/images/shape-img1.png"
-
                     alt="shape"
-
                     className="h-[276px] w-[274px] object-contain"
-
                   />
-
-
                 </div>
 
-
-
                 <div className="cate_img-select-new relative z-10">
-
-
                   <img
-
                     key={activeFeature}
-
                     src={features[activeFeature].image}
-
                     alt={features[activeFeature].title}
-
                     className="
                     h-auto
                     w-full
@@ -1059,37 +1038,24 @@ const [activeAccordion, setActiveAccordion] = useState(0);
                     transition-all
                     duration-500
                     "
-
                   />
-
-
                 </div>
-
-
-
               </div>
               {/* Mobile Accordion */}
 
-            <div className="accordion-container hidden w-full max-lg:block">
-
-            {
-            features.map((item,index)=>(
-
-            <div
-            key={index}
-            className="accordion-Main border-b border-[#E2F0FF]"
-            >
-
-
-            <h4
-
-            onClick={() =>
-            setActiveAccordion(
-            activeAccordion === index ? -1 : index
-            )
-            }
-
-            className="
+              <div className="accordion-container hidden w-full max-lg:block">
+                {features.map((item, index) => (
+                  <div
+                    key={index}
+                    className="accordion-Main border-b border-[#E2F0FF]"
+                  >
+                    <h4
+                      onClick={() =>
+                        setActiveAccordion(
+                          activeAccordion === index ? -1 : index,
+                        )
+                      }
+                      className="
             m-0
             cursor-pointer
             py-[18px]
@@ -1099,94 +1065,51 @@ const [activeAccordion, setActiveAccordion] = useState(0);
             leading-[24px]
             text-black
             "
+                    >
+                      {item.title}
+                    </h4>
 
-            >
-
-            {item.title}
-
-            </h4>
-
-
-
-            <div
-
-            className={`
+                    <div
+                      className={`
             flex-col
             gap-[15px]
             pb-[20px]
 
-            ${
-            activeAccordion === index
-            ?
-            "flex"
-            :
-            "hidden"
-            }
+            ${activeAccordion === index ? "flex" : "hidden"}
 
             `}
-
-            >
-
-
-            <img
-
-            src={item.image}
-
-            alt={item.title}
-
-            className="
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="
             h-auto
             w-full
             object-contain
             "
+                      />
 
-            />
-
-
-
-            <p
-
-            className="
+                      <p
+                        className="
             m-0
             font-['Clash_Display']
             text-[16px]
             leading-[24px]
             text-[rgba(0,0,0,0.8)]
             "
-
-            >
-
-            {item.description}
-
-            </p>
-
-
+                      >
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-
-
-            </div>
-
-
-            ))
-
-            }
-
-
-            </div>
-
-
-            </div>
-
-
           </div>
-
-
         </div>
-
-
       </section>
 
-{/* Powerful News Features Section End */}
+      {/* Powerful News Features Section End */}
 
       {/* Insight Hub section start from here */}
       <section className="relative bg-white px-[20px] py-[50px] pl-[30px] max-lg:px-[20px]">
@@ -1776,6 +1699,281 @@ const [activeAccordion, setActiveAccordion] = useState(0);
           </div>
         </div>
       </section>
+
+      {/* Management Core section start from here*/}
+      <section className="management_core-sec relative overflow-hidden bg-white px-5 py-20 max-[767px]:px-[15px] max-[767px]:py-[45px] max-[480px]:px-3 max-[480px]:py-10">
+        <div className="container mx-auto w-full max-w-[1520px]">
+          <div className="csp_inner-wrapper flex w-full flex-col gap-[50px] max-[1199px]:gap-10 max-[767px]:gap-[30px]">
+            {/* Tailwind: Section Heading */}
+            <div className="buysell_csp-title mx-auto w-full max-w-[1420px]">
+              <div className="subtitle_dv-wicon mb-[18px] flex items-center justify-center gap-3 max-[767px]:mb-3 max-[767px]:gap-2">
+                <img
+                  src="src/assets/images/subtitle-img.svg"
+                  alt="subtitle Img"
+                  className="block w-[22px] max-[767px]:w-[18px]"
+                />
+                <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+                  Management Core
+                </span>
+                <img
+                  src="src/assets/images/subtitle-img.svg"
+                  alt="subtitle Img"
+                  className="block w-[22px] max-[767px]:w-[18px]"
+                />
+              </div>
+              <h2 className="buysell_new-title m-0 font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px] text-center">
+                Effortlessly Manage &amp; Optimize Your&nbsp;OLX Clone with an{" "}
+                <span className="text-[#21B5FF]">
+                  Advanced&nbsp;Admin Panel
+                </span>
+              </h2>
+            </div>
+            {/* Tailwind: Management Core Slider */}
+            <div className="main-slider-efrr relative w-full">
+              <div className="effr_sld-nv -mx-[15px] max-[991px]:-mx-[10px] max-[480px]:-mx-[7px]">
+                {/* Card 01 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Push Notifications &amp; Alerts
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash10.png"
+                      alt="Push Notifications & Alerts"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Send real-time updates on messages, offers, and
+                      transaction changes.
+                    </p>
+                  </div>
+                </div>
+                {/* Card 02 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Multi-Language &amp; Multi-Currency Support
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash11.png"
+                      alt="Multi-Language & Multi-Currency Support"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Expand globally with localized language and payment
+                      options.
+                    </p>
+                  </div>
+                </div>
+                {/* Card 03 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Ad Promotion &amp; Featured Listings
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash12.png"
+                      alt="Ad Promotion & Featured Listings"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Allow sellers to boost visibility with paid promotions and
+                      featured ad placements.
+                    </p>
+                  </div>
+                </div>
+                {/* Card 04 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Offer &amp; Discount Management
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash1.png"
+                      alt="Offer & Discount Management"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Drive Customer Engagement &amp; Loyalty with Exclusive
+                      Deals, Personalized Discounts, &amp; Valuable Rewards.
+                    </p>
+                  </div>
+                </div>
+                {/* Card 05 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Security &amp; Compliance Controls
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash2.png"
+                      alt="Security & Compliance Controls"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Expand Your Business Globally with Localized Languages,
+                      Currencies, &amp; Flexible Payment Options.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Card 06 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Listings &amp; Seller Management
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash3.png"
+                      alt="Listings & Seller Management"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Build Trust with Consistent Listing Monitoring, Verified
+                      Seller Credentials, &amp; High-Quality Advertisements.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Card 07 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Comprehensive Dashboard
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash4.png"
+                      alt="Comprehensive Dashboard"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Manage everything from one unified interface without
+                      switching screens.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Card 08 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    User Management
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash5.png"
+                      alt="User Management"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Verify and monitor user accounts for smooth and secure
+                      interactions.
+                    </p>
+                  </div>
+                </div>
+                {/* Card 09 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Real-Time Activity Monitoring
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash6.png"
+                      alt="Real-Time Activity Monitoring"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Track live chats, transactions, and listing updates to
+                      maintain platform integrity.
+                    </p>
+                  </div>
+                </div>
+                {/* Card 10 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Revenue &amp; Earnings Management
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash7.png"
+                      alt="Revenue & Earnings Management"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Get a clear view of seller earnings, platform fees, and
+                      transactions.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Card 11 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Advanced Analytics &amp; Reporting
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash8.png"
+                      alt="Advanced Analytics & Reporting"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Gain insights into user behavior, listing performance, and
+                      platform growth.
+                    </p>
+                  </div>
+                </div>
+                {/* Card 12 */}
+                <div className="effr_sld-col mx-[15px] h-full rounded-[20px] bg-[rgba(16,49,89,0.06)] p-[30px_20px] max-[1400px]:p-[25px_18px] max-[991px]:mx-[10px] max-[991px]:p-[22px_18px] max-[767px]:rounded-2xl max-[767px]:p-5 max-[480px]:mx-[7px] max-[480px]:p-[18px_14px]">
+                  <h5 className="mb-[22px] min-h-[48px] font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-[1199px]:text-[18px] max-[1199px]:leading-[23px] max-[767px]:mb-[18px] max-[767px]:min-h-0 max-[480px]:text-[17px] max-[480px]:leading-[22px]">
+                    Custom Pricing &amp; Commission Setup
+                  </h5>
+                  <div className="mb-[22px] w-full max-[767px]:mb-[18px]">
+                    <img
+                      src="src/assets/images/new_dash9.png"
+                      alt="Custom Pricing & Commission Setup"
+                      className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
+                    />
+                  </div>
+                  <div className="global_desc-col w-full">
+                    <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-black max-[1199px]:text-[15px] max-[1199px]:leading-[22px] max-[767px]:text-[15px] max-[767px]:leading-[22px] max-[480px]:text-[14px] max-[480px]:leading-[21px]">
+                      Set platform commissions and allow sellers to adjust
+                      pricing structures.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tailwind: Slider Navigation */}
+              <div className="slider-icn mt-[30px] flex items-center justify-center gap-3 max-[767px]:mt-[22px]"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Marketplace Ready section start from here*/}
       <section className="relative bg-white px-5">
         <div className=" relative mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-[url('src/assets/images/content.png')] bg-cover bg-[right_top] bg-no-repeat px-5 py-[120px] ">
@@ -1958,16 +2156,25 @@ const [activeAccordion, setActiveAccordion] = useState(0);
           <div className="mx-auto w-full max-w-[1420px]">
             <div className="flex flex-wrap items-center gap-[60px]">
               <div className="w-[572px] max-w-full">
-                <img src="src/assets/images/pay-way-img.png" alt="powered by img" className="w-full object-contain align-top" />
+                <img
+                  src="src/assets/images/pay-way-img.png"
+                  alt="powered by img"
+                  className="w-full object-contain align-top"
+                />
               </div>
-
               <div className="flex w-[calc(100%-632px)] max-w-full flex-col gap-5">
                 <div className="flex items-center gap-3">
-                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle Img" />
+                  <img
+                    src="src/assets/images/subtitle-img.svg"
+                    alt="subtitle Img"
+                  />
                   <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
                     Pay your way, with confidence
                   </span>
-                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle Img" />
+                  <img
+                    src="src/assets/images/subtitle-img.svg"
+                    alt="subtitle Img"
+                  />
                 </div>
 
                 <h2 className=" m-0 font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#000] max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px] ">
@@ -1985,12 +2192,543 @@ const [activeAccordion, setActiveAccordion] = useState(0);
                 </div>
 
                 <div className="m-0 flex">
-                  <a href="#" className="group flex items-center gap-[18px] rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold leading-[24px] capitalize text-[rgba(255,255,255,0.8)] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)]" >
+                  <a
+                    href="#"
+                    className="group flex items-center gap-[18px] rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold leading-[24px] capitalize text-[rgba(255,255,255,0.8)] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)]"
+                  >
                     Explore Payment Options
                     <span className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-white">
-                      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" > <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7231C0.155444 15.464 0.00653691 15.1161 0.000523683 14.7557C-0.00548954 14.3954 0.131884 14.0522 0.382424 13.8017L11.3273 2.85684L3.07879 2.72111C2.718 2.71509 2.3696 2.566 2.11023 2.30663C1.85086 2.04726 1.70177 1.69885 1.69574 1.33807C1.68972 0.977284 1.82727 0.633667 2.07813 0.382811C2.32898 0.131954 2.6726 -0.00559275 3.03339 0.000428067L14.5617 0.192814C14.7404 0.19557 14.918 0.233557 15.0843 0.304596C15.2506 0.375636 15.4023 0.478334 15.5308 0.606807C15.6592 0.73528 15.7619 0.887004 15.833 1.05329C15.904 1.21958 15.942 1.39716 15.9448 1.57586L16.1371 13.1042C16.1432 13.465 16.0056 13.8086 15.7548 14.0594C15.5039 14.3103 15.1603 14.4478 14.7995 14.4418C14.4387 14.4358 14.0903 14.2867 13.8309 14.0273C13.5716 13.768 13.4225 13.4196 13.4165 13.0588L13.2807 4.8103L2.33588 15.7551C2.08534 16.0057 1.74215 16.1431 1.38182 16.137C1.02149 16.131 0.673532 15.9821 0.414488 15.7231Z" fill="#18B1F2" /> </svg>
+                      <svg
+                        width="17"
+                        height="17"
+                        viewBox="0 0 17 17"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        {" "}
+                        <path
+                          fillRule="evenodd"
+                          clipRule="evenodd"
+                          d="M0.414488 15.7231C0.155444 15.464 0.00653691 15.1161 0.000523683 14.7557C-0.00548954 14.3954 0.131884 14.0522 0.382424 13.8017L11.3273 2.85684L3.07879 2.72111C2.718 2.71509 2.3696 2.566 2.11023 2.30663C1.85086 2.04726 1.70177 1.69885 1.69574 1.33807C1.68972 0.977284 1.82727 0.633667 2.07813 0.382811C2.32898 0.131954 2.6726 -0.00559275 3.03339 0.000428067L14.5617 0.192814C14.7404 0.19557 14.918 0.233557 15.0843 0.304596C15.2506 0.375636 15.4023 0.478334 15.5308 0.606807C15.6592 0.73528 15.7619 0.887004 15.833 1.05329C15.904 1.21958 15.942 1.39716 15.9448 1.57586L16.1371 13.1042C16.1432 13.465 16.0056 13.8086 15.7548 14.0594C15.5039 14.3103 15.1603 14.4478 14.7995 14.4418C14.4387 14.4358 14.0903 14.2867 13.8309 14.0273C13.5716 13.768 13.4225 13.4196 13.4165 13.0588L13.2807 4.8103L2.33588 15.7551C2.08534 16.0057 1.74215 16.1431 1.38182 16.137C1.02149 16.131 0.673532 15.9821 0.414488 15.7231Z"
+                          fill="#18B1F2"
+                        />{" "}
+                      </svg>
                     </span>
                   </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Client Success section start from here*/}
+      <section className="client_success-story-np buysell-client-sucess-story-sec relative bg-white px-5">
+        <div
+          className="css_outer-dv mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-cover bg-right-top bg-no-repeat py-[120px] pl-[calc((100%-1420px)/2)] max-[1199px]:px-[40px] max-[1199px]:py-[80px] max-[767px]:rounded-[25px] max-[767px]:px-[25px] max-[767px]:py-[60px] max-[480px]:px-5 max-[480px]:py-[45px]"
+          style={{ backgroundImage: "url('src/assets/images/content.png')" }}
+        >
+          <div className="container w-full max-w-full">
+            <div className="css_inner-dv-col flex flex-wrap gap-10 max-[1199px]:gap-[30px]">
+              {/* Tailwind: Left Content */}
+              <div className="tech-left-section flex w-[506px] flex-col gap-5 max-[1199px]:w-full max-[767px]:gap-[15px]">
+                {/* Tailwind: Section Subtitle */}
+                <div className="subtitle_dv-wicon flex items-center gap-3 max-[767px]:gap-2">
+                  <img
+                    src="src/assets/images/subtitle-img.svg"
+                    alt="subtitle Img"
+                    className="block w-[22px] max-[767px]:w-[18px]"
+                  />
+                  <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-white max-[767px]:text-[14px]">
+                    {" "}
+                    Client Success{" "}
+                  </span>
+                  <img
+                    src="src/assets/images/subtitle-img.svg"
+                    alt="subtitle Img"
+                    className="block w-[22px] max-[767px]:w-[18px]"
+                  />
+                </div>
+                {/* Tailwind: Section Heading */}
+                <h2 className="buysell_new-title m-0 !font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-white max-[1399px]:text-[52px] max-[1399px]:leading-[64px] max-[1199px]:text-[48px] max-[1199px]:leading-[58px] max-[767px]:text-[40px] max-[767px]:leading-[50px] max-[480px]:text-[32px] max-[480px]:leading-[40px]">
+                  Success Stories from Our Clients
+                </h2>
+                {/* Tailwind: Description */}
+                <div className="global_desc-col mt-[10px]">
+                  <p className="m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-[rgba(255,255,255,0.8)] max-[767px]:text-[17px] max-[767px]:leading-[26px] max-[480px]:text-[15px] max-[480px]:leading-[23px]">
+                    They’ve unlocked new opportunities and gained a competitive
+                    advantage with our news app development services.
+                  </p>
+                </div>
+              </div>
+              {/* Tailwind: Success Slider */}
+              <div className="success_slider-main w-[calc(100%-546px)] min-w-0 max-[1199px]:w-full">
+                <div className="success_np-slider -mx-[15px] max-[767px]:-mx-[10px]">
+                  {/* Tailwind: Success Card 01 */}
+                  <div className="succ_st-main mx-[15px] flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] max-[767px]:mx-[10px] max-[767px]:rounded-[15px] max-[767px]:p-5 max-[480px]:p-[18px_15px]">
+                    {/* Tailwind: Client Details */}
+                    <div className="det_ad-suc flex items-center justify-between">
+                      <div className="left-client-name flex items-center gap-3">
+                        <div className="ad_img-suc w-10 min-w-10">
+                          <img
+                            src="src/assets/images/images-4.jpg"
+                            alt="client-img"
+                            className="block h-10 w-10 rounded-full object-cover"
+                          />
+                        </div>
+                        <div className="ad_cnt-suc w-full">
+                          <h5 className="m-0 !font-['Clash_Display'] text-[20px] font-medium leading-[30px] text-white max-[480px]:text-[17px] max-[480px]:leading-[25px]">
+                            Meera N.
+                          </h5>
+                        </div>
+                      </div>
+                      {/* Tailwind: Google Icon */}
+                      <div className="google-icon">
+                        <img
+                          src="src/assets/images/google.svg"
+                          alt="Google"
+                          className="block h-auto w-auto"
+                        />
+                      </div>
+                    </div>
+                    {/* Tailwind: Rating */}
+                    <div className="rating-icon my-[14px] mb-[25px] flex items-center gap-[10px]">
+                      <ul className="star-list-icon m-0 flex list-none gap-[1px] p-0">
+                        <li>
+                          {" "}
+                          <img
+                            src="src/assets/images/star.svg"
+                            alt="star"
+                            className="block"
+                          />
+                        </li>
+                        <li>
+                          {" "}
+                          <img
+                            src="src/assets/images/star.svg"
+                            alt="star"
+                            className="block"
+                          />
+                        </li>
+                        <li>
+                          {" "}
+                          <img
+                            src="src/assets/images/star.svg"
+                            alt="star"
+                            className="block"
+                          />
+                        </li>
+                        <li>
+                          {" "}
+                          <img
+                            src="src/assets/images/star.svg"
+                            alt="star"
+                            className="block"
+                          />
+                        </li>
+                        <li>
+                          {" "}
+                          <img
+                            src="src/assets/images/star.svg"
+                            alt="star"
+                            className="block"
+                          />
+                        </li>
+                      </ul>
+                      <div className="blue-tick">
+                        <img
+                          src="src/assets/images/blue-tick.png"
+                          alt="Verified"
+                          className="block"
+                        />
+                      </div>
+                    </div>
+                    {/* Tailwind: Review Content */}
+                    <div className="img_cnt-suc">
+                      <div className="global_desc-col">
+                        <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-[rgba(255,255,255,0.8)] max-[480px]:text-[14px] max-[480px]:leading-[22px]">
+                          The platform that Techno Deviser developed along with
+                          us included geo-location capabilities, together with
+                          payment processing features and a strong admin control
+                          dashboard. Their support was excellent!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Tailwind: Success Card 02 */}
+                  <div className="succ_st-main mx-[15px] flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] max-[767px]:mx-[10px] max-[767px]:rounded-[15px] max-[767px]:p-5 max-[480px]:p-[18px_15px]">
+                    <div className="det_ad-suc flex items-center justify-between">
+                      <div className="left-client-name flex items-center gap-3">
+                        <div className="ad_img-suc w-10 min-w-10">
+                          <img
+                            src="src/assets/images/images-4.jpg"
+                            alt="client-img"
+                            className="block h-10 w-10 rounded-full object-cover"
+                          />
+                        </div>
+                        <div className="ad_cnt-suc w-full">
+                          <h5 className="m-0 !font-['Clash_Display'] text-[20px] font-medium leading-[30px] text-white max-[480px]:text-[17px]">
+                            Meera N.
+                          </h5>
+                        </div>
+                      </div>
+                      <div className="google-icon">
+                        <img
+                          src="src/assets/images/google.svg"
+                          alt="Google"
+                          className="block h-auto w-auto"
+                        />
+                      </div>
+                    </div>
+                    <div className="rating-icon my-[14px] mb-[25px] flex items-center gap-[10px]">
+                      <ul className="star-list-icon m-0 flex list-none gap-[1px] p-0">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <li key={star}>
+                            <img
+                              src="src/assets/images/star.svg"
+                              alt="star"
+                              className="block"
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="blue-tick">
+                        <img
+                          src="src/assets/images/blue-tick.png"
+                          alt="Verified"
+                          className="block"
+                        />
+                      </div>
+                    </div>
+                    <div className="img_cnt-suc">
+                      <div className="global_desc-col">
+                        <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-[rgba(255,255,255,0.8)] max-[480px]:text-[14px] max-[480px]:leading-[22px]">
+                          The platform that Techno Deviser developed along with
+                          us included geo-location capabilities, together with
+                          payment processing features and a strong admin control
+                          dashboard. Their support was excellent!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Tailwind: Success Card 03 */}
+                  <div className="succ_st-main mx-[15px] flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] max-[767px]:mx-[10px] max-[767px]:rounded-[15px] max-[767px]:p-5 max-[480px]:p-[18px_15px]">
+                    <div className="det_ad-suc flex items-center justify-between">
+                      <div className="left-client-name flex items-center gap-3">
+                        <div className="ad_img-suc w-10 min-w-10">
+                          <img
+                            src="src/assets/images/images-4.jpg"
+                            alt="client-img"
+                            className="block h-10 w-10 rounded-full object-cover"
+                          />
+                        </div>
+                        <div className="ad_cnt-suc w-full">
+                          <h5 className="m-0 !font-['Clash_Display'] text-[20px] font-medium leading-[30px] text-white">
+                            Meera N.
+                          </h5>
+                        </div>
+                      </div>
+                      <div className="google-icon">
+                        <img
+                          src="src/assets/images/google.svg"
+                          alt="Google"
+                          className="block h-auto w-auto"
+                        />
+                      </div>
+                    </div>
+                    <div className="rating-icon my-[14px] mb-[25px] flex items-center gap-[10px]">
+                      <ul className="star-list-icon m-0 flex list-none gap-[1px] p-0">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <li key={star}>
+                            <img
+                              src="src/assets/images/star.svg"
+                              alt="star"
+                              className="block"
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="blue-tick">
+                        <img
+                          src="src/assets/images/blue-tick.png"
+                          alt="Verified"
+                          className="block"
+                        />
+                      </div>
+                    </div>
+                    <div className="img_cnt-suc">
+                      <div className="global_desc-col">
+                        <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-[rgba(255,255,255,0.8)] max-[480px]:text-[14px] max-[480px]:leading-[22px]">
+                          The platform that Techno Deviser developed along with
+                          us included geo-location capabilities, together with
+                          payment processing features and a strong admin control
+                          dashboard. Their support was excellent!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tailwind: Success Card 04 */}
+                  <div className="succ_st-main mx-[15px] flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] max-[767px]:mx-[10px] max-[767px]:rounded-[15px] max-[767px]:p-5 max-[480px]:p-[18px_15px]">
+                    <div className="det_ad-suc flex items-center justify-between">
+                      <div className="left-client-name flex items-center gap-3">
+                        <div className="ad_img-suc w-10 min-w-10">
+                          <img
+                            src="src/assets/images/images-4.jpg"
+                            alt="client-img"
+                            className="block h-10 w-10 rounded-full object-cover"
+                          />
+                        </div>
+                        <div className="ad_cnt-suc w-full">
+                          <h5 className="m-0 !font-['Clash_Display'] text-[20px] font-medium leading-[30px] text-white">
+                            Meera N.
+                          </h5>
+                        </div>
+                      </div>
+
+                      <div className="google-icon">
+                        <img
+                          src="src/assets/images/google.svg"
+                          alt="Google"
+                          className="block h-auto w-auto"
+                        />
+                      </div>
+                    </div>
+                    <div className="rating-icon my-[14px] mb-[25px] flex items-center gap-[10px]">
+                      <ul className="star-list-icon m-0 flex list-none gap-[1px] p-0">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <li key={star}>
+                            <img
+                              src="src/assets/images/star.svg"
+                              alt="star"
+                              className="block"
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="blue-tick">
+                        <img
+                          src="src/assets/images/blue-tick.png"
+                          alt="Verified"
+                          className="block"
+                        />
+                      </div>
+                    </div>
+                    <div className="img_cnt-suc">
+                      <div className="global_desc-col">
+                        <p className="m-0 !font-['Clash_Display'] text-[16px] font-normal leading-6 text-[rgba(255,255,255,0.8)] max-[480px]:text-[14px] max-[480px]:leading-[22px]">
+                          The platform that Techno Deviser developed along with
+                          us included geo-location capabilities, together with
+                          payment processing features and a strong admin control
+                          dashboard. Their support was excellent!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {/* Tailwind: Slider Navigation */}
+                <div className="slider-nav mt-5 ml-[15px] flex justify-start gap-3 max-[767px]:ml-[10px]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* Help & guidance section start from here*/}
+      <section className="news_buy-faq-sec relative bg-white px-5 py-[50px]">
+        <div className="news_faq-outer-dv mx-auto max-w-[1820px] rounded-[40px] bg-[linear-gradient(177.63deg,#F2F8FF_1.94%,rgba(248,251,255,0)_97.97%)] px-5 pb-[30px] pt-[120px]">
+          <div className="container mx-auto w-full">
+            <div className="news_faq-inner-dv mx-auto flex w-full max-w-[1180px] flex-col gap-10">
+              {/* Tailwind: FAQ Heading */}
+              <div className="buysell_csp-title w-full">
+                <div className="subtitle_dv-wicon mb-[18px] flex items-center justify-center gap-3 max-[767px]:mb-3 max-[767px]:gap-2">
+                  <img
+                    src="src/assets/images/subtitle-img.svg"
+                    alt="subtitle Img"
+                    className="block w-[22px] max-[767px]:w-[18px]"
+                  />
+                  <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+                    {" "}
+                    Help Guidance{" "}
+                  </span>
+                  <img
+                    src="src/assets/images/subtitle-img.svg"
+                    alt="subtitle Img"
+                    className="block w-[22px] max-[767px]:w-[18px]"
+                  />
+                </div>
+                <h2 className="buysell_new-title m-0 text-center font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px] max-[767px]:text-[32px] max-[767px]:leading-[40px] max-[480px]:text-[28px] max-[480px]:leading-[36px]">
+                  Frequently Asked Questions
+                </h2>
+              </div>
+              {/* Tailwind: FAQ Accordion */}
+              <div className="accordion_faq-news flex flex-col gap-6">
+                {/* FAQ 01 */}
+                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
+                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
+                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
+                      Will the OLX clone scale with thousands of users?
+                    </h5>
+                    <span
+                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
+                      style={{
+                        backgroundImage:
+                          "url('src/assets/images/faq_down-arrow.svg')",
+                      }}
+                    />
+                  </div>
+                  <div className="accordion-item-body hidden">
+                    <div className="all_cnt-faq pb-6">
+                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
+                        The system provides a dependable solution for managing
+                        large numbers of users who access the platform.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {/* FAQ 02 */}
+                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
+                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
+                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
+                      What tech stack is used for the OLX clone?
+                    </h5>
+                    <span
+                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
+                      style={{
+                        backgroundImage:
+                          "url('src/assets/images/faq_down-arrow.svg')",
+                      }}
+                    />
+                  </div>
+                  <div className="accordion-item-body hidden">
+                    <div className="all_cnt-faq pb-6">
+                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
+                        The project depends on current tech frameworks,
+                        including React Native alongside Node.js and Laravel and
+                        MySQL for achieving high performance.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {/* FAQ 03 */}
+                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
+                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
+                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
+                      Is there a mobile app for the OLX clone?
+                    </h5>
+                    <span
+                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
+                      style={{
+                        backgroundImage:
+                          "url('src/assets/images/faq_down-arrow.svg')",
+                      }}
+                    />
+                  </div>
+                  <div className="accordion-item-body hidden">
+                    <div className="all_cnt-faq pb-6">
+                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
+                        The solution comes with dedicated mobile applications
+                        for both Android and iOS platforms that guarantee an
+                        optimal user interface.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {/* FAQ 04 */}
+                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
+                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
+                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
+                      Can the OLX clone be customized to my business needs?
+                    </h5>
+
+                    <span
+                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
+                      style={{
+                        backgroundImage:
+                          "url('src/assets/images/faq_down-arrow.svg')",
+                      }}
+                    />
+                  </div>
+                  <div className="accordion-item-body hidden">
+                    <div className="all_cnt-faq pb-6">
+                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
+                        Absolutely! Your business needs are the foundation for
+                        this app because it allows full customization.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {/* FAQ 05 */}
+                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
+                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
+                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
+                      Can I integrate additional payment gateways and services
+                      in the OLX clone?
+                    </h5>
+                    <span
+                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
+                      style={{
+                        backgroundImage:
+                          "url('src/assets/images/faq_down-arrow.svg')",
+                      }}
+                    />
+                  </div>
+                  <div className="accordion-item-body hidden">
+                    <div className="all_cnt-faq pb-6">
+                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
+                        Our company enables businesses to use multiple payment
+                        gateways as well as APIs and third-party services
+                        integrated into their systems.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {/* FAQ 06 */}
+                <div className="accordion-item border-0 border-b border-[#016BD2]/[0.15] last:border-0">
+                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-[767px]:gap-3 max-[767px]:pb-5">
+                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
+                      What services does This ’n That Digital offer?
+                    </h5>
+                    <span
+                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
+                      style={{
+                        backgroundImage:
+                          "url('src/assets/images/faq_down-arrow.svg')",
+                      }}
+                    />
+                  </div>
+                  <div className="accordion-item-body hidden">
+                    <div className="all_cnt-faq pb-6">
+                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
+                        The system provides multilingual support combined with
+                        multi-currency capabilities to serve a universal user
+                        base.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {/* FAQ 07 */}
+                <div className="accordion-item border-0 last:border-0">
+                  <div className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-0 max-[767px]:gap-3">
+                    <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] tracking-normal text-[#151515] max-[767px]:text-[18px] max-[767px]:leading-6 max-[480px]:text-[16px] max-[480px]:leading-[22px]">
+                      What services does This ’n That Digital offer?
+                    </h5>
+                    <span
+                      className="block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300"
+                      style={{
+                        backgroundImage:
+                          "url('src/assets/images/faq_down-arrow.svg')",
+                      }}
+                    />
+                  </div>
+                  <div className="accordion-item-body hidden">
+                    <div className="all_cnt-faq">
+                      <p className="m-0 font-['Clash_Display'] text-[16px] font-normal leading-6 text-[#717171]">
+                        Users of Techno Deviser receive a solution based on
+                        flexible scaling and security features with
+                        round-the-clock support and customizable services.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2002,6 +2740,5 @@ const [activeAccordion, setActiveAccordion] = useState(0);
     </>
   );
 };
-
 
 export default BuySell;
