@@ -61,20 +61,38 @@ body.menu-open::before {content:'';background-color: rgb(0 0 0 / 80%);position: 
 .success_np-slider button.slick-arrow.slick-prev { left: 0 !important; background: transparent; border: 1px solid rgba(226, 240, 255, 0.25) !important; }
 .success_np-slider button.slick-arrow.slick-next { background: transparent; border: 1px solid rgba(226, 240, 255, 0.25); right: calc(100% - 108px); }
 .success_np-slider .slick-list { padding-left: 0 !important; }
+.success_np-slider .slick-current + .slick-slide.slick-active { opacity: 0.5; }
+section { display: none; }
+.display-block {
+    display: block;
+}
 /*~~~~~~~~~~~~~~~~~~~~ Media Queries Start Here ~~~~~~~~~~~~~~~~~~~~*/
 @media (max-width: 1720px) {
   .logo-marquee-group { gap: 40px; padding-right: 40px; }
 .sc_challenge_sec { padding-left: 20px; }
 }
 
+@media (max-width: 1500px) {
+  .css_outer-dv{padding-left: 20px;}
+}
+
 @media (max-width: 1440px) {
   .logo-marquee-group { gap: 30px; padding-right: 30px; }
+  .main-slider-efrr .slick-slide,.success_slider-main .slick-slide{ margin: 0 10px; }
+.main-slider-efrr .slick-list,.success_slider-main .slick-list{ margin: 0 -10px; }
 }
 
 @media (max-width: 991px) {
 	.logo-marquee-group { gap: 20px; padding-right: 20px; } 
 	.glb_sc-hd br { display: none; }
 	.sol_growth-dv .growth_imgBox-dv:nth-child(2)::after { content: unset; }
+  .success_np-slider .slick-list { padding-left: 0px !important; }
+  .effr_sld-nv, .success_np-slider { padding-bottom: 60px; }
+  .success_np-slider button.slick-arrow.slick-next { right: calc(100% - 90px); }
+  .effr_sld-nv button.slick-arrow, .success_np-slider button.slick-arrow { width: 40px; height: 40px; }
+  /* .success_np-slider{padding-left: 20px;} */
+  .effr_sld-nv button.slick-arrow.slick-prev{ left: calc(50% - 45px); }
+  .effr_sld-nv button.slick-arrow.slick-next { right: calc(50% - 45px); }
 }
 
 @media (max-width: 767px) {
@@ -86,6 +104,12 @@ body.menu-open::before {content:'';background-color: rgb(0 0 0 / 80%);position: 
   .slider_rt-to-lt { gap: 25px; }
   .slider_rt-to-lt .img { width: 180px; }
   .slider_rt-to-lt .img img { height: 45px; }
+  .css_outer-dv{padding-left: 15px;}
+  .main-slider-efrr .slick-slide,.success_slider-main .slick-slide{ margin: 0 7.5px; }
+  .main-slider-efrr .slick-list,.success_slider-main .slick-list{ margin: 0 -7.5px; }
+  .success_np-slider{ padding-right: 15px;}
+  .effr_sld-nv, .success_np-slider { padding-bottom: 55px; }
+
   }
 
 @media (max-width: 480px) {

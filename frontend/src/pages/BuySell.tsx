@@ -80,7 +80,7 @@ const BuySell = () => {
     arrows: true,
     infinite: true,
     speed: 500,
-    autoplay: true,
+    autoplay: false,
     autoplaySpeed: 3000,
     slidesToShow: 3,
     slidesToScroll: 1,
@@ -121,15 +121,33 @@ const BuySell = () => {
 
     responsive: [
       {
-        breakpoint: 1199,
+        breakpoint: 1441,
         settings: {
-          slidesToShow: 2,
+          slidesToShow: 1,
         },
+      },
+      {
+        breakpoint: 1201,
+        settings: {
+        slidesToShow: 1,
+         centerPadding: '100px',
+        },
+        
+      },
+       {
+        breakpoint: 991,
+        settings: {
+        slidesToShow: 2,
+         centerPadding: '100px',
+        },
+        
       },
       {
         breakpoint: 767,
         settings: {
           slidesToShow: 1,
+       
+           centerPadding: '0px',
         },
       },
     ],
@@ -784,7 +802,7 @@ const BuySell = () => {
                   />
                 </div>
 
-                <h2 className="m-0 font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px]">
+                <h2 className=" buysell_new-title m-0  font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#000] max-xl:text-[48px] max-xl:leading-[60px] max-lg:text-[40px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] ">
                   We’ve Built{" "}
                   <span className="font-semibold text-[#21B5FF]">
                     100+ Classifieds
@@ -967,7 +985,7 @@ const BuySell = () => {
                   />
                 </div>
 
-                <h2 className="m-0 font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px]">
+                <h2 className=" buysell_new-title m-0  font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#000] max-xl:text-[48px] max-xl:leading-[60px] max-lg:text-[40px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] ">
                   What Will You Get with&nbsp;This{" "}
                   <span className="font-semibold text-[#21B5FF]">
                     OLX Clone
@@ -1655,7 +1673,7 @@ const BuySell = () => {
       <section className="relative bg-white px-[30px] pb-[120px] pt-[50px]">
         <div className="mx-auto max-w-[1520px]">
           <div className="flex flex-wrap items-center gap-[60px]">
-            <div className="flex w-[calc(50%-30px)] flex-col gap-5">
+            <div className="flex w-[calc(50%-30px)] flex-col gap-5 ">
               <div className="flex items-center gap-3">
                 <img
                   src="src/assets/images/subtitle-img.svg"
@@ -1787,39 +1805,41 @@ const BuySell = () => {
       </section>
 
       {/* From Setup to Success section start from here*/}
-      <section className="relative bg-white px-5">
-        <div className=" mx-auto max-w-[1820px] rounded-[40px] bg-gradient-to-b from-[#F2F8FF] to-[rgba(248,251,255,0)] px-5 pt-[120px] pb-[70px] ">
+      <section className="relative bg-white px-5 display-block max-sm:px-[15px]">
+        <div className=" mx-auto max-w-[1820px] rounded-[40px] bg-gradient-to-b from-[#F2F8FF] to-[rgba(248,251,255,0)] px-5 pt-[120px] pb-[70px] max-xl:rounded-[30px] max-xl:py-[100px_50px] max-lg:py-[90px_40px] max-lg:rounded-[20px] max-md:py-[70px_20px] max-sm:py-[50px_0px] max-sm:px-[15px] max-sm:rounded-[15px]">
           <div className=" mx-auto w-full max-w-[1440px] px-0">
-            <div className="flex flex-wrap gap-[50px]">
+            <div className="flex flex-wrap gap-[50px] max-xl:gap-[30px] max-lg:gap-[20px]">
               {/* Title Section */}
-              <div className="flex w-full gap-[50px]">
+              <div className="flex w-full gap-[50px] max-xl:gap-[30px] max-lg:gap-[20px] flex-wrap max-sm:gap-[15px]">
                 {/* Left Content */}
-                <div className="flex w-[calc(50%-25px)] flex-col gap-5">
+                <div className="flex w-[calc(50%-25px)] flex-col gap-5 max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:gap-[10px] max-sm:w-full">
                   {/* Subtitle */}
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 max-md:gap-[10px]">
                     <img
                       src="src/assets/images/subtitle-img.svg"
                       alt="subtitle Img"
+                      className="block w-[22px] max-md:w-[18px]"
                     />
-                    <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+                    <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000] max-md:text-[14px] max-md:leading-[20px]">
                       From Setup to Success
                     </span>
                     <img
                       src="src/assets/images/subtitle-img.svg"
                       alt="subtitle Img"
+                      className="block w-[22px] max-md:w-[18px]"
                     />
                   </div>
 
                   {/* Heading */}
-                  <h2 className="m-0 font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px]">
+                  <h2 className=" buysell_new-title m-0  font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#000] max-xl:text-[48px] max-xl:leading-[60px] max-lg:text-[40px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] ">
                     Launch Your Marketplace in{" "}
                     <span className="text-[#21B5FF]">3 Easy Steps</span>
                   </h2>
                 </div>
 
                 {/* Right Description */}
-                <div className="flex w-[calc(50%-25px)] items-center">
-                  <p className=" m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-[#717171] ">
+                <div className="flex w-[calc(50%-25px)] max-xl:w-[calc(50%-15px)] items-center max-lg:w-[calc(50%-10px)] max-sm:w-full">
+                  <p className=" m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-[#717171] max-md:text-[18px] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
                     Turn your app, web platform, and admin panel into a fully
                     functional live marketplace with fast deployment, expert
                     implementation, &amp; dedicated support every step of the
@@ -1829,14 +1849,14 @@ const BuySell = () => {
               </div>
 
               {/* Steps */}
-              <div className="flex w-full flex-wrap gap-[190px]">
+              <div className="flex w-full flex-wrap gap-[190px] max-lg:gap-[20px] max-sm:gap-[15px]">
                 {/* Step 01 */}
-                <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] ">
+                <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] max-lg:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-sm:p-[15px] max-sm:rounded-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                   <span className=" inline-block rounded-[300px] bg-gradient-to-r from-[#016BD2] to-[#19B3F3] px-5 py-[9px] font-['Golos_Text'] text-base font-medium leading-[19px] capitalize text-white ">
                     Step : 01
                   </span>
-                  <div className="mt-5 flex flex-col gap-3">
-                    <h6 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black ">
+                  <div className="mt-5 flex flex-col gap-3 max-md:mt-[15px]">
+                    <h6 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-md:text-[18px] max-md:leading-[26px]">
                       Purchase Script
                     </h6>
                     <p className=" m-0 !font-['Clash_Display'] text-base font-normal leading-6 text-black ">
@@ -1846,15 +1866,15 @@ const BuySell = () => {
                   </div>
 
                   {/* Arrow */}
-                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('src/assets/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat " />
+                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('src/assets/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
                 </div>
                 {/* Step 02 */}
-                <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] ">
+                <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] max-lg:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-sm:p-[15px] max-sm:rounded-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                   <span className=" inline-block rounded-[300px] bg-gradient-to-r from-[#016BD2] to-[#19B3F3] px-5 py-[9px] font-['Golos_Text'] text-base font-medium leading-[19px] capitalize text-white ">
                     Step : 02
                   </span>
-                  <div className="mt-5 flex flex-col gap-3">
-                    <h6 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black ">
+                  <div className="mt-5 flex flex-col gap-3 max-md:mt-[15px]">
+                    <h6 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-md:text-[18px] max-md:leading-[26px]">
                       Install &amp; Configure
                     </h6>
                     <p className=" m-0 !font-['Clash_Display'] text-base font-normal leading-6 text-black ">
@@ -1864,15 +1884,15 @@ const BuySell = () => {
                   </div>
 
                   {/* Arrow */}
-                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('src/assets/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat " />
+                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('src/assets/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
                 </div>
                 {/* Step 03 */}
-                <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] ">
+                <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] max-lg:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-sm:p-[15px] max-sm:rounded-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                   <span className=" inline-block rounded-[300px] bg-gradient-to-r from-[#016BD2] to-[#19B3F3] px-5 py-[9px] font-['Golos_Text'] text-base font-medium leading-[19px] capitalize text-white ">
                     Step : 03
                   </span>
-                  <div className="mt-5 flex flex-col gap-3">
-                    <h6 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black ">
+                  <div className="mt-5 flex flex-col gap-3 max-md:mt-[15px]">
+                    <h6 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 tracking-normal text-black max-md:text-[18px] max-md:leading-[26px]">
                       Publish App
                     </h6>
                     <p className=" m-0 !font-['Clash_Display'] text-base font-normal leading-6 text-black ">
@@ -1888,27 +1908,27 @@ const BuySell = () => {
       </section>
 
       {/* Management Core section start from here*/}
-      <section className="management_core-sec relative overflow-hidden bg-white px-5 py-20 max-[767px]:px-[15px] max-[767px]:py-[45px] max-[480px]:px-3 max-[480px]:py-10">
+      <section className="management_core-sec relative overflow-hidden bg-white px-5 py-[50px] display-block max-sm:px-[15px]">
         <div className="container mx-auto w-full max-w-[1520px]">
-          <div className="csp_inner-wrapper flex w-full flex-col gap-[50px] max-[1199px]:gap-10 max-[767px]:gap-[30px]">
+          <div className="csp_inner-wrapper flex w-full flex-col gap-[50px] max-xl:gap-[30px] max-lg:gap-[20px]">
             {/* Tailwind: Section Heading */}
             <div className="buysell_csp-title mx-auto w-full max-w-[1420px]">
-              <div className="subtitle_dv-wicon mb-[18px] flex items-center justify-center gap-3 max-[767px]:mb-3 max-[767px]:gap-2">
+              <div className="subtitle_dv-wicon mb-[18px] flex items-center justify-center gap-3 max-md:gap-[10px] max-md:mb-[10px]">
                 <img
                   src="src/assets/images/subtitle-img.svg"
                   alt="subtitle Img"
-                  className="block w-[22px] max-[767px]:w-[18px]"
+                  className="block w-[22px] max-md:w-[18px]"
                 />
-                <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+                <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000] max-md:text-[14px] max-md:leading-[20px]">
                   Management Core
                 </span>
                 <img
                   src="src/assets/images/subtitle-img.svg"
                   alt="subtitle Img"
-                  className="block w-[22px] max-[767px]:w-[18px]"
+                  className="block w-[22px] max-md:w-[18px]"
                 />
               </div>
-              <h2 className="buysell_new-title m-0 font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px] text-center">
+              <h2 className="buysell_new-title m-0 text-center font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[48px] max-xl:leading-[60px] max-lg:text-[40px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                 Effortlessly Manage &amp; Optimize Your&nbsp;OLX Clone with an{" "}
                 <span className="text-[#21B5FF]">
                   Advanced&nbsp;Admin Panel
@@ -1919,11 +1939,11 @@ const BuySell = () => {
             <div className="main-slider-efrr relative w-full">
               <Slider
                 {...managementSliderSettings}
-                className="effr_sld-nv -mx-[15px] max-[991px]:-mx-[10px] max-[480px]:-mx-[7px]"
+                className="effr_sld-nv "
               >
                 {/* Card 01 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Push Notifications &amp; Alerts
                   </h5>
                   <div className="w-full">
@@ -1942,8 +1962,8 @@ const BuySell = () => {
                   </div>
                 </div>
                 {/* Card 02 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Multi-Language &amp; Multi-Currency Support
                   </h5>
                   <div className="w-full">
@@ -1962,8 +1982,8 @@ const BuySell = () => {
                   </div>
                 </div>
                 {/* Card 03 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Ad Promotion &amp; Featured Listings
                   </h5>
                   <div className="w-full">
@@ -1981,8 +2001,8 @@ const BuySell = () => {
                   </div>
                 </div>
                 {/* Card 04 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Offer &amp; Discount Management
                   </h5>
                   <div className="w-full">
@@ -2000,8 +2020,8 @@ const BuySell = () => {
                   </div>
                 </div>
                 {/* Card 05 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Security &amp; Compliance Controls
                   </h5>
                   <div className="w-full">
@@ -2020,8 +2040,8 @@ const BuySell = () => {
                 </div>
 
                 {/* Card 06 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Listings &amp; Seller Management
                   </h5>
                   <div className="w-full">
@@ -2040,8 +2060,8 @@ const BuySell = () => {
                 </div>
 
                 {/* Card 07 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Comprehensive Dashboard
                   </h5>
                   <div className="w-full">
@@ -2060,8 +2080,8 @@ const BuySell = () => {
                 </div>
 
                 {/* Card 08 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     User Management
                   </h5>
                   <div className="w-full">
@@ -2079,8 +2099,8 @@ const BuySell = () => {
                   </div>
                 </div>
                 {/* Card 09 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Real-Time Activity Monitoring
                   </h5>
                   <div className="w-full">
@@ -2098,8 +2118,8 @@ const BuySell = () => {
                   </div>
                 </div>
                 {/* Card 10 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Revenue &amp; Earnings Management
                   </h5>
                   <div className="w-full">
@@ -2118,8 +2138,8 @@ const BuySell = () => {
                 </div>
 
                 {/* Card 11 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Advanced Analytics &amp; Reporting
                   </h5>
                   <div className="w-full">
@@ -2137,8 +2157,8 @@ const BuySell = () => {
                   </div>
                 </div>
                 {/* Card 12 */}
-                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px]">
-                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0]">
+                <div className="bg-[rgb(16_49_89_/_6%)] border-0 p-[30px_20px] !flex flex-col gap-5 rounded-[20px] max-md:gap-[15px] max-lg:p-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
+                  <h5 className="font-['Golos_Text'] not-italic font-semibold text-[20px] leading-[24px] text-black m-0 tracking-[0] max-sm:text-[18px] max-sm:leading-[26px]">
                     Custom Pricing &amp; Commission Setup
                   </h5>
                   <div className="w-full">
@@ -2165,38 +2185,40 @@ const BuySell = () => {
       </section>
 
       {/* Marketplace Ready section start from here*/}
-      <section className="relative bg-white px-5">
-        <div className=" relative mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-[url('src/assets/images/content.png')] bg-cover bg-[right_top] bg-no-repeat px-5 py-[120px] ">
+      <section className="relative bg-white px-5 display-block max-sm:px-[15px]">
+        <div className=" relative mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-[url('src/assets/images/content.png')] bg-cover bg-[right_top] bg-no-repeat px-5 py-[120px] max-xl:py-[100px] max-xl:rounded-[30px] max-lg:py-[90px] max-lg:rounded-[20px] max-md:py-[70px] max-sm:py-[50px] max-sm:px-[15px] max-sm:rounded-[15px]">
           <div className="mx-auto w-full max-w-[1440px] px-0">
-            <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-10 max-xl:gap-[30px] max-lg:gap-[20px]">
               {/* Marketplace Title */}
-              <div className="flex gap-[60px]">
+              <div className="flex gap-[60px] max-xl:gap-[30px] max-lg:gap-[20px] flex-wrap max-md:gap-[15px]">
                 {/* Left Column */}
-                <div className="flex w-[calc(50%-30px)] flex-col gap-5">
+                <div className="flex w-[calc(50%-30px)] flex-col gap-5 max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:gap-[10px] max-sm:w-full">
                   {/* Subtitle */}
                   <div className="flex items-center gap-3">
                     <img
                       src="src/assets/images/subtitle-img.svg"
                       alt="subtitle Img"
+                      className="block w-[22px] max-md:w-[18px]"
                     />
-                    <span className="font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-white">
+                    <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#fff] max-md:text-[14px] max-md:leading-[20px]">
                       {" "}
                       Marketplace Ready{" "}
                     </span>
                     <img
                       src="src/assets/images/subtitle-img.svg"
                       alt="subtitle Img"
+                       className="block w-[22px] max-md:w-[18px]"
                     />
                   </div>
                   {/* Heading */}
-                  <h2 className=" m-0 font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#fff] max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px] ">
+                  <h2 className=" buysell_new-title m-0  font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#fff] max-xl:text-[48px] max-xl:leading-[60px] max-lg:text-[40px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] ">
                     Build Your Marketplace{" "}
                     <span className="text-[#21B5FF]">with Confidence</span>
                   </h2>
                 </div>
                 {/* Right Column */}
-                <div className="w-[calc(50%-30px)] pl-[128px]">
-                  <p className=" m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-white opacity-80 ">
+                <div className="w-[calc(50%-30px)] pl-[128px] max-xl:pl-[0] max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-sm:w-full">
+                  <p className=" m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-white opacity-80 max-md:text-[18px] max-md:leading-[26px]">
                     From planning and development to launch and ongoing support,
                     we help you create a powerful, scalable classified
                     marketplace platform.
@@ -2205,21 +2227,21 @@ const BuySell = () => {
               </div>
 
               {/* Support Grid */}
-              <div className=" grid grid-cols-2 overflow-hidden rounded-[20px] border border-[rgba(255,255,255,0.08)] ">
+              <div className=" grid grid-cols-2 overflow-hidden rounded-[20px] border border-[rgba(255,255,255,0.08)] max-sm:grid-cols-1 max-sm:rounded-[15px]">
                 {/* Card 01 */}
-                <div className=" flex flex-col gap-[30px] border-b border-r border-[rgba(255,255,255,0.08)] p-10 text-white ">
+                <div className=" flex flex-col gap-[30px] border-b border-r border-[rgba(255,255,255,0.08)] p-10 text-white max-xl:p-[30px] max-lg:gap-[20px]  max-lg:p-[20px] max-sm:p-[15px] max-sm:gap-[15px]">
                   <div className="flex items-center justify-between">
-                    <span className=" font-['Clash_Display'] text-[32px] font-medium uppercase leading-[39px] text-white ">
+                    <span className=" font-['Clash_Display'] text-[32px] font-medium uppercase leading-[39px] text-white max-md:text-[24px] max-md:leading-[32px]">
                       01
                     </span>
                     <img
                       src="src/assets/images/tech-support1.svg"
                       alt="Technical Support"
-                      className="h-auto w-auto align-top"
+                      className="h-auto w-auto align-top max-md:h-[40px] max-md:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                     />
                   </div>
-                  <div className="flex flex-col gap-5">
-                    <h3 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 text-white ">
+                  <div className="flex flex-col gap-5 max-lg:gap-[15px]">
+                    <h3 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 text-white max-sm:text-[18px] max-sm:leading-[26px]">
                       Technical Support
                     </h3>
                     <p className=" m-0 !font-['Clash_Display'] text-base font-normal leading-6 text-white opacity-80 ">
@@ -2230,7 +2252,7 @@ const BuySell = () => {
                     </p>
                     <a
                       href="#"
-                      className=" inline-block w-max font-['Golos_Text'] text-[20px] font-semibold leading-6 capitalize text-[#21B5FF] underline decoration-1 underline-offset-2 transition-all duration-300 hover:text-white "
+                      className=" inline-block w-max font-['Golos_Text'] text-[20px] font-semibold leading-6 capitalize text-[#21B5FF] underline decoration-1 underline-offset-2 transition-all duration-300 hover:text-white max-md:text-[18px]"
                     >
                       {" "}
                       Contact Support{" "}
@@ -2239,19 +2261,19 @@ const BuySell = () => {
                 </div>
 
                 {/* Card 02 */}
-                <div className=" flex flex-col gap-[30px] border-b border-[rgba(255,255,255,0.08)] p-10 text-white ">
+                <div className=" flex flex-col gap-[30px] border-b border-[rgba(255,255,255,0.08)] p-10 text-white max-xl:p-[30px] max-lg:gap-[20px]  max-lg:p-[20px] max-sm:p-[15px] max-sm:gap-[15px]">
                   <div className="flex items-center justify-between">
-                    <span className=" font-['Clash_Display'] text-[32px] font-medium uppercase leading-[39px] text-white ">
+                    <span className=" font-['Clash_Display'] text-[32px] font-medium uppercase leading-[39px] text-white max-md:text-[24px] max-md:leading-[32px]">
                       02
                     </span>
                     <img
                       src="src/assets/images/tech-support2.svg"
                       alt="Setup Guide"
-                      className="h-auto w-auto align-top"
+                      className="h-auto w-auto align-top max-md:h-[40px] max-md:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                     />
                   </div>
-                  <div className="flex flex-col gap-5">
-                    <h3 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 text-white ">
+                  <div className="flex flex-col gap-5 max-lg:gap-[15px]">
+                    <h3 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 text-white max-sm:text-[18px] max-sm:leading-[26px]">
                       Setup &amp; Integration Guides
                     </h3>
 
@@ -2263,7 +2285,7 @@ const BuySell = () => {
                     </p>
                     <a
                       href="#"
-                      className=" inline-block w-max font-['Golos_Text'] text-[20px] font-semibold leading-6 capitalize text-[#21B5FF] underline decoration-1 underline-offset-2 transition-all duration-300 hover:text-white "
+                      className=" inline-block w-max font-['Golos_Text'] text-[20px] font-semibold leading-6 capitalize text-[#21B5FF] underline decoration-1 underline-offset-2 transition-all duration-300 hover:text-white max-md:text-[18px]"
                     >
                       {" "}
                       View Documentation{" "}
@@ -2271,20 +2293,20 @@ const BuySell = () => {
                   </div>
                 </div>
                 {/* Card 03 */}
-                <div className=" flex flex-col gap-[30px] border-r border-[rgba(255,255,255,0.08)] p-10 text-white ">
+                <div className=" flex flex-col gap-[30px] border-r border-[rgba(255,255,255,0.08)] p-10 text-white max-xl:p-[30px] max-lg:gap-[20px]  max-lg:p-[20px] max-sm:p-[15px] max-sm:border-b max-sm:border-[rgba(255,255,255,0.08)] max-sm:gap-[15px]">
                   <div className="flex items-center justify-between">
-                    <span className=" font-['Clash_Display'] text-[32px] font-medium uppercase leading-[39px] text-white ">
+                    <span className=" font-['Clash_Display'] text-[32px] font-medium uppercase leading-[39px] text-white max-md:text-[24px] max-md:leading-[32px] ">
                       03
                     </span>
                     <img
                       src="src/assets/images/tech-support3.svg"
                       alt="Installation"
-                      className="h-auto w-auto align-top"
+                      className="h-auto w-auto align-top max-md:h-[40px] max-md:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                     />
                   </div>
 
-                  <div className="flex flex-col gap-5">
-                    <h3 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 text-white ">
+                  <div className="flex flex-col gap-5 max-lg:gap-[15px]">
+                    <h3 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 text-white max-sm:text-[18px] max-sm:leading-[26px]">
                       Installation Service
                     </h3>
 
@@ -2296,7 +2318,7 @@ const BuySell = () => {
                     </p>
                     <a
                       href="#"
-                      className=" inline-block w-max font-['Golos_Text'] text-[20px] font-semibold leading-6 capitalize text-[#21B5FF] underline decoration-1 underline-offset-2 transition-all duration-300 hover:text-white "
+                      className=" inline-block w-max font-['Golos_Text'] text-[20px] font-semibold leading-6 capitalize text-[#21B5FF] underline decoration-1 underline-offset-2 transition-all duration-300 hover:text-white max-md:text-[18px]"
                     >
                       Request Installation
                     </a>
@@ -2304,20 +2326,20 @@ const BuySell = () => {
                 </div>
 
                 {/* Card 04 */}
-                <div className=" flex flex-col gap-[30px] p-10 text-white ">
+                <div className=" flex flex-col gap-[30px] p-10 text-white max-xl:p-[30px] max-lg:gap-[20px]  max-lg:p-[20px] max-sm:p-[15px] max-sm:gap-[15px]">
                   <div className="flex items-center justify-between">
-                    <span className=" font-['Clash_Display'] text-[32px] font-medium uppercase leading-[39px] text-white ">
+                    <span className=" font-['Clash_Display'] text-[32px] font-medium uppercase leading-[39px] text-white max-md:text-[24px] max-md:leading-[32px]">
                       04
                     </span>
                     <img
                       src="src/assets/images/tech-support4.svg"
                       alt="Custom Development"
-                      className="h-auto w-auto align-top"
+                      className="h-auto w-auto align-top max-md:h-[40px] max-md:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                     />
                   </div>
 
-                  <div className="flex flex-col gap-5">
-                    <h3 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 text-white ">
+                  <div className="flex flex-col gap-5 max-lg:gap-[15px]">
+                    <h3 className=" m-0 font-['Golos_Text'] text-[20px] font-semibold leading-6 text-white max-sm:text-[18px] max-sm:leading-[26px]">
                       Custom Development
                     </h3>
                     <p className=" m-0 !font-['Clash_Display'] text-base font-normal leading-6 text-white opacity-80 ">
@@ -2328,7 +2350,7 @@ const BuySell = () => {
                     </p>
                     <a
                       href="#"
-                      className=" inline-block w-max font-['Golos_Text'] text-[20px] font-semibold leading-6 capitalize text-[#21B5FF] underline decoration-1 underline-offset-2 transition-all duration-300 hover:text-white "
+                      className=" inline-block w-max font-['Golos_Text'] text-[20px] font-semibold leading-6 capitalize text-[#21B5FF] underline decoration-1 underline-offset-2 transition-all duration-300 hover:text-white max-md:text-[18px]"
                     >
                       {" "}
                       Discuss Your Project{" "}
@@ -2341,39 +2363,33 @@ const BuySell = () => {
         </div>
       </section>
       {/* Pay your way, with confidence section start from here*/}
-      <section className="relative bg-white px-5 py-[50px]">
-        <div className="mx-auto max-w-[1820px] rounded-[40px] bg-gradient-to-b from-[#F2F8FF] to-[rgba(248,251,255,0)] px-5 pt-[120px] pb-10">
+      <section className="relative bg-white px-5 py-[50px] display-block max-sm:px-[15px]">
+        <div className="mx-auto max-w-[1820px] rounded-[40px] bg-gradient-to-b from-[#F2F8FF] to-[rgba(248,251,255,0)] px-5 pt-[120px] pb-10 max-xl:rounded-[30px] max-xl:pt-[100px] max-lg:pt-[90px] max-lg:rounded-[20px] max-md:py-[70px_20px] max-sm:py-[50px_0px] max-sm:px-[15px] max-sm:rounded-[15px]">
           <div className="mx-auto w-full max-w-[1420px]">
-            <div className="flex flex-wrap items-center gap-[60px]">
-              <div className="w-[572px] max-w-full">
+            <div className="flex flex-wrap items-center gap-[60px] max-xl:gap-[30px] max-lg:gap-[20px]">
+              <div className="w-[572px] max-w-full max-lg:w-[calc(50%-10px)] max-sm:w-full">
                 <img
                   src="src/assets/images/pay-way-img.png"
                   alt="powered by img"
                   className="w-full object-contain align-top"
                 />
               </div>
-              <div className="flex w-[calc(100%-632px)] max-w-full flex-col gap-5">
-                <div className="flex items-center gap-3">
-                  <img
-                    src="src/assets/images/subtitle-img.svg"
-                    alt="subtitle Img"
-                  />
-                  <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+              <div className="flex w-[calc(100%-632px)] max-w-full flex-col gap-5 max-xl:w-[calc(100%-602px)] max-lg:w-[calc(50%-10px)] max-md:gap-[10px] max-sm:w-full">
+                <div className="flex items-center gap-3 max-md:gap-[10px]">
+                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle Img" className="block w-[22px] max-md:w-[18px]"/>
+                  <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000] max-md:text-[14px] max-md:leading-[20px]">
                     Pay your way, with confidence
                   </span>
-                  <img
-                    src="src/assets/images/subtitle-img.svg"
-                    alt="subtitle Img"
-                  />
+                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle Img" className="block w-[22px] max-md:w-[18px]"/>
                 </div>
 
-                <h2 className=" m-0 font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#000] max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px] ">
-                  Secure Payments with <br />
-                  <span className="text-[#21B5FF]">9+ Easy Options</span>
+                <h2 className=" buysell_new-title m-0  font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#000] max-xl:text-[48px] max-xl:leading-[60px] max-lg:text-[40px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] ">
+                  Secure Payments with 
+                  <span className="text-[#21B5FF]"> 9+ Easy Options</span>
                 </h2>
 
                 <div>
-                  <p className="m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-[#717171]">
+                  <p className="m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-[#717171] max-md:text-[18px] max-md:leading-[26px] max-md:my-[5px] max-sm:text-[16px] max-sm:leading-[24px]">
                     Enjoy secure, hassle-free payments with support for Stripe,
                     PhonePe, Razorpay, Paystack, Flutterwave, bank transfer,
                     cheque, cash, and more—with additional payment methods
@@ -2384,17 +2400,11 @@ const BuySell = () => {
                 <div className="m-0 flex">
                   <a
                     href="#"
-                    className="group flex items-center gap-[18px] rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold leading-[24px] capitalize text-[rgba(255,255,255,0.8)] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)]"
+                    className="group flex items-center gap-[18px] rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold leading-[24px] capitalize text-[rgba(255,255,255,0.8)] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)] max-lg:text-[18px] max-lg:leading-[26px] max-lg:gap-[10px] max-lg:pl-[20px] max-sm:text-[16px] max-sm:leading-[24px]" 
                   >
                     Explore Payment Options
-                    <span className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-white">
-                      <svg
-                        width="17"
-                        height="17"
-                        viewBox="0 0 17 17"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
+                    <span className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-white max-lg:h-[40px] max-lg:w-[40px] max-md:h-[35px] max-md:w-[35px] ">
+                      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" className="max-md:w-[15px] max-md:h-[15px]">
                         {" "}
                         <path
                           fillRule="evenodd"
@@ -2413,52 +2423,52 @@ const BuySell = () => {
       </section>
 
       {/* Client Success section start from here*/}
-      <section className="client_success-story-np buysell-client-sucess-story-sec relative bg-white px-5">
+      <section className="client_success-story-np buysell-client-sucess-story-sec relative bg-white px-5 display-block max-sm max-sm:px-[15px]">
         <div
-          className="css_outer-dv mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-cover bg-right-top bg-no-repeat py-[120px] pl-[calc((100%-1420px)/2)] max-[1199px]:px-[40px] max-[1199px]:py-[80px] max-[767px]:rounded-[25px] max-[767px]:px-[25px] max-[767px]:py-[60px] max-[480px]:px-5 max-[480px]:py-[45px]"
+          className="css_outer-dv mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-cover bg-right-top bg-no-repeat py-[120px] pl-[calc((100%-1420px)/2)] max-xl:py-[100px] max-xl:rounded-[30px]  max-lg:py-[90px] max-lg:rounded-[20px] max-md:py-[70px] max-sm:py-[50px] max-sm:px-[15px] max-sm:rounded-[15px]"
           style={{ backgroundImage: "url('src/assets/images/content.png')" }}
         >
           <div className="container w-full max-w-full">
-            <div className="css_inner-dv-col flex flex-wrap gap-10 max-[1199px]:gap-[30px]">
+            <div className="css_inner-dv-col flex flex-wrap gap-10 max-xl:gap-[30px] max-lg:gap-[20px]">
               {/* Tailwind: Left Content */}
-              <div className="tech-left-section flex w-[506px] flex-col gap-5 max-[1199px]:w-full max-[767px]:gap-[15px]">
+              <div className="tech-left-section flex w-[506px] flex-col gap-5 max-lg:w-[calc(50%-10px)]  max-md:w-full max-md:gap-[10px]">
                 {/* Tailwind: Section Subtitle */}
-                <div className="subtitle_dv-wicon flex items-center gap-3 max-[767px]:gap-2">
+                <div className="subtitle_dv-wicon flex items-center gap-3 max-[767px]:gap-2 max-md:gap-[10px]">
                   <img
                     src="src/assets/images/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="block w-[22px] max-[767px]:w-[18px]"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
-                  <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-white max-[767px]:text-[14px]">
+                  <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#fff] max-md:text-[14px] max-md:leading-[20px]">
                     {" "}
                     Client Success{" "}
                   </span>
                   <img
                     src="src/assets/images/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="block w-[22px] max-[767px]:w-[18px]"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
                 </div>
                 {/* Tailwind: Section Heading */}
-                <h2 className="buysell_new-title m-0 !font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-white max-[1399px]:text-[52px] max-[1399px]:leading-[64px] max-[1199px]:text-[48px] max-[1199px]:leading-[58px] max-[767px]:text-[40px] max-[767px]:leading-[50px] max-[480px]:text-[32px] max-[480px]:leading-[40px]">
+                <h2 className="buysell_new-title m-0  font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#fff] max-xl:text-[48px] max-xl:leading-[60px] max-lg:text-[40px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                   Success Stories from Our Clients
                 </h2>
                 {/* Tailwind: Description */}
-                <div className="global_desc-col mt-[10px]">
-                  <p className="m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-[rgba(255,255,255,0.8)] max-[767px]:text-[17px] max-[767px]:leading-[26px] max-[480px]:text-[15px] max-[480px]:leading-[23px]">
+                <div className="global_desc-col mt-[10px] max-xl:mt-[0px]">
+                  <p className="m-0 !font-['Clash_Display'] text-[20px] font-normal leading-[30px] text-[rgba(255,255,255,0.8)] max-md:text-[18px] max-md:leading-[26px] max-md:mt-[5px] max-sm:text-[16px] max-sm:leading-[24px]">
                     They’ve unlocked new opportunities and gained a competitive
                     advantage with our news app development services.
                   </p>
                 </div>
               </div>
               {/* Tailwind: Success Slider */}
-              <div className="success_slider-main w-[calc(100%-546px)]">
+              <div className="success_slider-main w-[calc(100%-546px)] max-xl:w-[calc(100%-536px)] max-lg:w-[calc(50%-10px)]  max-md:w-full">
                 <Slider
                   {...successSliderSettings}
-                  className="success_np-slider -mx-[15px] max-[767px]:-mx-[10px]"
+                  className="success_np-slider "
                 >
                   {/* Tailwind: Success Card 01 */}
-                  <div className="succ_st-main mx-[15px] flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] max-[767px]:mx-[10px] max-[767px]:rounded-[15px] max-[767px]:p-5 max-[480px]:p-[18px_15px] rounded-[20px]">
+                  <div className="succ_st-main  flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px]  rounded-[20px] max-sm:p-[15px] max-sm:rounded-[15px]">
                     {/* Tailwind: Client Details */}
                     <div className="det_ad-suc flex items-center justify-between">
                       <div className="left-client-name flex items-center gap-3">
@@ -2485,7 +2495,7 @@ const BuySell = () => {
                       </div>
                     </div>
                     {/* Tailwind: Rating */}
-                    <div className="rating-icon my-[14px] mb-[25px] flex items-center gap-[10px]">
+                    <div className="rating-icon my-[14px] mb-[25px] flex items-center gap-[10px] max-md:mt-[14px] max-md:mb-[20px]">
                       <ul className="star-list-icon m-0 flex list-none gap-[1px] p-0">
                         <li>
                           {" "}
@@ -2549,7 +2559,7 @@ const BuySell = () => {
                     </div>
                   </div>
                   {/* Tailwind: Success Card 02 */}
-                  <div className="succ_st-main mx-[15px] flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] max-[767px]:mx-[10px] max-[767px]:rounded-[15px] max-[767px]:p-5 max-[480px]:p-[18px_15px] rounded-[20px]">
+                  <div className="succ_st-main  flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] rounded-[20px] max-sm:p-[15px] max-sm:rounded-[15px]">
                     <div className="det_ad-suc flex items-center justify-between">
                       <div className="left-client-name flex items-center gap-3">
                         <div className="ad_img-suc w-10 min-w-10">
@@ -2605,7 +2615,7 @@ const BuySell = () => {
                     </div>
                   </div>
                   {/* Tailwind: Success Card 03 */}
-                  <div className="succ_st-main mx-[15px] flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] max-[767px]:mx-[10px] max-[767px]:rounded-[15px] max-[767px]:p-5 max-[480px]:p-[18px_15px] rounded-[20px]">
+                  <div className="succ_st-main  flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px]  rounded-[20px] max-sm:p-[15px] max-sm:rounded-[15px]">
                     <div className="det_ad-suc flex items-center justify-between">
                       <div className="left-client-name flex items-center gap-3">
                         <div className="ad_img-suc w-10 min-w-10">
@@ -2662,7 +2672,7 @@ const BuySell = () => {
                   </div>
 
                   {/* Tailwind: Success Card 04 */}
-                  <div className="succ_st-main mx-[15px] flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px] max-[767px]:mx-[10px] max-[767px]:rounded-[15px] max-[767px]:p-5 max-[480px]:p-[18px_15px] rounded-[20px]">
+                  <div className="succ_st-main  flex h-full flex-col justify-start gap-0 border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.05)] p-[30px_20px]  rounded-[20px] max-sm:p-[15px] max-sm:rounded-[15px]">
                     <div className="det_ad-suc flex items-center justify-between">
                       <div className="left-client-name flex items-center gap-3">
                         <div className="ad_img-suc w-10 min-w-10">
@@ -2727,34 +2737,34 @@ const BuySell = () => {
         </div>
       </section>
       {/* Help & guidance section start from here*/}
-      <section className="news_buy-faq-sec relative bg-white px-5 py-[50px]">
-        <div className="news_faq-outer-dv mx-auto max-w-[1820px] rounded-[40px] bg-[linear-gradient(177.63deg,#F2F8FF_1.94%,rgba(248,251,255,0)_97.97%)] px-5 pb-[30px] pt-[120px]">
-          <div className="container mx-auto w-full">
-            <div className="news_faq-inner-dv mx-auto flex w-full max-w-[1180px] flex-col gap-10">
+      <section className="news_buy-faq-sec relative bg-white px-5 py-[50px] display-block px-[15px]">
+        <div className="news_faq-outer-dv mx-auto max-w-[1820px] rounded-[40px] bg-[linear-gradient(177.63deg,#F2F8FF_1.94%,rgba(248,251,255,0)_97.97%)] px-5 pb-[30px] pt-[120px] max-xl:pt-[100px] max-xl:rounded-[30px] max-lg:pt-[90px] max-lg:rounded-[20px] max-md:pt-[70px] max-sm:pt-[50px] max-sm:px-[15px] max-sm:rounded-[15px] max-sm:pb-[0px]">
+          <div className="container mx-auto w-full max-sm:max-w-full">
+            <div className="news_faq-inner-dv mx-auto flex w-full max-w-[1180px] flex-col gap-10 max-xl:gap-[30px] max-sm:gap-[20px]">
               {/* Tailwind: FAQ Heading */}
               <div className="buysell_csp-title w-full">
-                <div className="subtitle_dv-wicon mb-[18px] flex items-center justify-center gap-3 max-[767px]:mb-3 max-[767px]:gap-2">
+                <div className="subtitle_dv-wicon mb-[18px] flex items-center justify-center gap-3 max-[767px]:mb-3 max-[767px]:gap-2 max-md:mb-[10px] max-md:gap-[10px]">
                   <img
                     src="src/assets/images/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="block w-[22px] max-[767px]:w-[18px]"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
-                  <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+                  <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black max-md:text-[14px] max-md:leading-[20px]">
                     {" "}
                     Help Guidance{" "}
                   </span>
                   <img
                     src="src/assets/images/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="block w-[22px] max-[767px]:w-[18px]"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
                 </div>
-                <h2 className="buysell_new-title m-0 text-center font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[50px] max-xl:leading-[62px] max-md:text-[40px] max-md:leading-[50px] max-[767px]:text-[32px] max-[767px]:leading-[40px] max-[480px]:text-[28px] max-[480px]:leading-[36px]">
+                <h2 className="buysell_new-title m-0 text-center font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-black max-xl:text-[48px] max-xl:leading-[60px] max-lg:text-[40px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
                   Frequently Asked Questions
                 </h2>
               </div>
               {/* Tailwind: FAQ Accordion */}
-              <div className="accordion_faq-news flex flex-col gap-6">
+              <div className="accordion_faq-news flex flex-col gap-6 max-md:gap-[20px] max-sm:gap-[15px]">
                 {faqData.map((faq, index) => (
                   <div
                     key={index}
@@ -2765,14 +2775,14 @@ const BuySell = () => {
                       onClick={() =>
                         setActiveFaq(activeFaq === index ? -1 : index)
                       }
-                      className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6"
+                      className="accordion-item-header flex cursor-pointer items-center justify-between gap-5 pb-6 max-md:pb-[20px] max-sm:pb-[15px]"
                     >
-                      <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] text-[#151515]">
+                      <h5 className="m-0 w-[calc(100%-60px)] font-['Clash_Display'] text-[20px] font-medium leading-[25px] text-[#151515] max-md:text-[18px]">
                         {faq.question}
                       </h5>
 
                       <span
-                        className={`block h-[10px] w-[19px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300 ${
+                        className={`block h-[10px] w-[18px] shrink-0 bg-contain bg-center bg-no-repeat transition-transform duration-300 ${
                           activeFaq === index ? "rotate-180" : ""
                         }`}
                         style={{
@@ -2786,11 +2796,11 @@ const BuySell = () => {
                     <div
                       className={`overflow-hidden transition-all duration-300 ${
                         activeFaq === index
-                          ? "max-h-[300px] opacity-100 pb-6"
+                          ? "max-h-[300px] opacity-100 pb-6 max-md:pb-[20px] max-sm:pb-[15px]"
                           : "max-h-0 opacity-0"
                       }`}
                     >
-                      <p className="m-0 font-['Clash_Display'] text-[16px] leading-6 text-[#717171]">
+                      <p className="m-0 !font-['Clash_Display'] text-[16px] leading-6 text-[#717171]">
                         {faq.answer}
                       </p>
                     </div>
