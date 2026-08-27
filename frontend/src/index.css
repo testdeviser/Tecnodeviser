@@ -62,7 +62,7 @@ body.menu-open::before {content:'';background-color: rgb(0 0 0 / 80%);position: 
 .success_np-slider button.slick-arrow.slick-next { background: transparent; border: 1px solid rgba(226, 240, 255, 0.25); right: calc(100% - 108px); }
 .success_np-slider .slick-list { padding-left: 0 !important; }
 .success_np-slider .slick-current + .slick-slide.slick-active { opacity: 0.5; }
-section { display: none; }
+
 .display-block {
     display: block;
 }
