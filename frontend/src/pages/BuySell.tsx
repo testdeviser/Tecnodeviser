@@ -73,7 +73,6 @@ const Counter = ({ end, duration = 1800 }) => {
 // BuySell Component
 const BuySell = () => {
   const [activeFeature, setActiveFeature] = useState(0);
-  const [activeAccordion, setActiveAccordion] = useState(0);
   const [activeFaq, setActiveFaq] = useState(0);
   const managementSliderSettings = {
     dots: false,
@@ -387,24 +386,24 @@ const BuySell = () => {
 
                       {/* Buttons */}
 
-                      <div className=" mt-10 flex flex-wrap items-center gap-5 max-lg:mt-8 max-sm:mt-6 max-sm:gap-3 " >
-                        <a href="#" className=" group flex items-center gap-[18px] rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold text-white transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)] max-lg:gap-[12px] max-lg:pl-[20px] max-lg:text-[18px] max-sm:text-[16px] " >
+                      <div className=" mt-10 flex flex-wrap items-center gap-5 max-lg:mt-8 max-sm:mt-6 max-sm:flex-nowrap max-sm:gap-3 max-xs:w-full max-xs:gap-2 " >
+                        <a href="#" className=" group flex shrink-0 items-center gap-[18px] whitespace-nowrap rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold text-white transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)] max-lg:gap-[12px] max-lg:pl-[20px] max-lg:text-[18px] max-sm:text-[16px] max-xs:flex-1 max-xs:justify-between max-xs:gap-[5px] max-xs:pl-[10px] max-xs:text-[13px] max-xs:leading-[16px] max-[374px]:whitespace-normal max-[374px]:text-[12px] " >
                           Book Free Demo
-                          <span className=" flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-white max-lg:h-[44px] max-lg:w-[44px] max-sm:h-[38px] max-sm:w-[38px] " >
-                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7231C0.155444 15.464 0.00653691 15.1161 0.000523683 14.7557C-0.00548954 14.3954 0.131884 14.0522 0.382424 13.8017L11.3273 2.85684L3.07879 2.72111C2.718 2.71509 2.3696 2.566 2.11023 2.30663C1.85086 2.04726 1.70177 1.69885 1.69574 1.33807C1.68972 0.977284 1.82727 0.633667 2.07813 0.382811C2.32898 0.131954 2.6726 -0.00559275 3.03339 0.000428067L14.5617 0.192814C14.7404 0.19557 14.918 0.233557 15.0843 0.304596C15.2506 0.375636 15.4023 0.478334 15.5308 0.606807C15.6592 0.73528 15.7619 0.887004 15.833 1.05329C15.904 1.21958 15.942 1.39716 15.9448 1.57586L16.1371 13.1042C16.1432 13.465 16.0056 13.8086 15.7548 14.0594C15.5039 14.3103 15.1603 14.4478 14.7995 14.4418C14.4387 14.4358 14.0903 14.2867 13.8309 14.0273C13.5716 13.768 13.4225 13.4196 13.4165 13.0588L13.2807 4.8103L2.33588 15.7551C2.08534 16.0057 1.74215 16.1431 1.38182 16.137C1.02149 16.131 0.673532 15.9821 0.414488 15.7231Z" fill="#18B1F2"></path> </svg>
+                          <span className=" flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-white max-lg:h-[44px] max-lg:w-[44px] max-sm:h-[38px] max-sm:w-[38px] max-xs:h-[28px] max-xs:w-[28px] " >
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" className="max-xs:h-[13px] max-xs:w-[13px]"> <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7231C0.155444 15.464 0.00653691 15.1161 0.000523683 14.7557C-0.00548954 14.3954 0.131884 14.0522 0.382424 13.8017L11.3273 2.85684L3.07879 2.72111C2.718 2.71509 2.3696 2.566 2.11023 2.30663C1.85086 2.04726 1.70177 1.69885 1.69574 1.33807C1.68972 0.977284 1.82727 0.633667 2.07813 0.382811C2.32898 0.131954 2.6726 -0.00559275 3.03339 0.000428067L14.5617 0.192814C14.7404 0.19557 14.918 0.233557 15.0843 0.304596C15.2506 0.375636 15.4023 0.478334 15.5308 0.606807C15.6592 0.73528 15.7619 0.887004 15.833 1.05329C15.904 1.21958 15.942 1.39716 15.9448 1.57586L16.1371 13.1042C16.1432 13.465 16.0056 13.8086 15.7548 14.0594C15.5039 14.3103 15.1603 14.4478 14.7995 14.4418C14.4387 14.4358 14.0903 14.2867 13.8309 14.0273C13.5716 13.768 13.4225 13.4196 13.4165 13.0588L13.2807 4.8103L2.33588 15.7551C2.08534 16.0057 1.74215 16.1431 1.38182 16.137C1.02149 16.131 0.673532 15.9821 0.414488 15.7231Z" fill="#18B1F2"></path> </svg>
                           </span>
                         </a>
 
-                        <a href="#" className=" group flex items-center gap-[18px] rounded-[300px] bg-[transparent] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold text-[#026fd4] border-1 border-[#026fd4] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)] hover:text-[#fff] max-lg:gap-[12px] max-lg:pl-[20px] max-lg:text-[18px] max-sm:text-[16px]" >
+                        <a href="#" className=" group flex shrink-0 items-center gap-[18px] whitespace-nowrap rounded-[300px] bg-[transparent] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold text-[#026fd4] border-1 border-[#026fd4] transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)] hover:text-[#fff] max-lg:gap-[12px] max-lg:pl-[20px] max-lg:text-[18px] max-sm:text-[16px] max-xs:flex-1 max-xs:justify-between max-xs:gap-[5px] max-xs:pl-[10px] max-xs:text-[13px] max-xs:leading-[16px] max-[374px]:whitespace-normal max-[374px]:text-[12px]" >
                           Buy Now
-                          <span className=" flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-[#026fd4] max-lg:h-[44px] max-lg:w-[44px] max-sm:h-[38px] max-sm:w-[38px] "><svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7228C0.155444 15.4638 0.00653685 15.1158 0.000523729 14.7555C-0.00548942 14.3952 0.131884 14.052 0.382424 13.8014L11.3273 2.8566L3.07879 2.72087C2.718 2.71485 2.3696 2.56575 2.11023 2.30638C1.85086 2.04701 1.70177 1.69861 1.69574 1.33782C1.68972 0.97704 1.82727 0.633423 2.07813 0.382566C2.32898 0.13171 2.6726 -0.00583704 3.03339 0.000183722L14.5617 0.19257C14.7404 0.195326 14.918 0.233313 15.0843 0.304352C15.2506 0.375392 15.4023 0.478089 15.5308 0.606562C15.6592 0.735035 15.7619 0.88676 15.833 1.05305C15.904 1.21933 15.942 1.39691 15.9448 1.57561L16.1371 13.1039C16.1432 13.4647 16.0056 13.8083 15.7548 14.0592C15.5039 14.3101 15.1603 14.4476 14.7995 14.4416C14.4387 14.4356 14.0903 14.2865 13.8309 14.0271C13.5716 13.7677 13.4225 13.4193 13.4165 13.0585L13.2807 4.81005L2.33588 15.7549C2.08534 16.0054 1.74215 16.1428 1.38182 16.1368C1.02149 16.1308 0.673532 15.9819 0.414488 15.7228Z" fill="white"></path> </svg> </span>
+                          <span className=" flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-[#026fd4] max-lg:h-[44px] max-lg:w-[44px] max-sm:h-[38px] max-sm:w-[38px] max-xs:h-[28px] max-xs:w-[28px] "><svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" className="max-xs:h-[13px] max-xs:w-[13px]"> <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7228C0.155444 15.4638 0.00653685 15.1158 0.000523729 14.7555C-0.00548942 14.3952 0.131884 14.052 0.382424 13.8014L11.3273 2.8566L3.07879 2.72087C2.718 2.71485 2.3696 2.56575 2.11023 2.30638C1.85086 2.04701 1.70177 1.69861 1.69574 1.33782C1.68972 0.97704 1.82727 0.633423 2.07813 0.382566C2.32898 0.13171 2.6726 -0.00583704 3.03339 0.000183722L14.5617 0.19257C14.7404 0.195326 14.918 0.233313 15.0843 0.304352C15.2506 0.375392 15.4023 0.478089 15.5308 0.606562C15.6592 0.735035 15.7619 0.88676 15.833 1.05305C15.904 1.21933 15.942 1.39691 15.9448 1.57561L16.1371 13.1039C16.1432 13.4647 16.0056 13.8083 15.7548 14.0592C15.5039 14.3101 15.1603 14.4476 14.7995 14.4416C14.4387 14.4356 14.0903 14.2865 13.8309 14.0271C13.5716 13.7677 13.4225 13.4193 13.4165 13.0585L13.2807 4.81005L2.33588 15.7549C2.08534 16.0054 1.74215 16.1428 1.38182 16.1368C1.02149 16.1308 0.673532 15.9819 0.414488 15.7228Z" fill="white"></path> </svg> </span>
                         </a>
                       </div>
                     </div>
 
                     {/* Right Image */}
 
-                    <div className="  relative flex items-end justify-end w-[570px] max-xxl:w-[500px] max-xl:w-[420px] max-lg:w-[340px] max-md:w-full max-md:justify-center " >
+                    <div className="  relative flex items-end justify-end w-[570px] max-xxl:w-[500px] max-xl:w-[420px] max-lg:w-[340px] max-md:w-full max-md:max-w-[480px] max-md:mx-auto max-md:justify-center max-sm:max-w-full " >
                       <img src={slide.image} alt="Marketplace" className=" h-full w-full object-contain object-bottom " />
                     </div>
                   </div>
@@ -604,11 +603,17 @@ const BuySell = () => {
                 ].map((item, index) => (
                   <div
                     key={index}
-                    className={`flex w-[calc(25%-30px)] flex-col gap-5 pr-3 max-lg:w-[calc(50%-15px)] max-md:w-full max-sm:gap-[15px] ${
-                      index < 3
-                        ? "border-r border-[rgb(255_255_255_/_14%)] max-lg:border-r-0 max-lg:border-b max-lg:pb-[30px] max-lg:pr-0 max-md:pb-5"
-                        : "pr-0"
-                    } ${index === 1 ? "max-lg:border-b-0 max-lg:pb-0 max-md:border-b max-md:pb-5" : ""}`}
+                    className={`flex w-[calc(25%-30px)] flex-col gap-5 border-[rgb(255_255_255_/_14%)] pr-3 max-lg:w-[calc(50%-15px)] max-lg:border-r-0 max-lg:pr-0 max-md:w-[calc(50%-10px)] max-sm:w-full max-sm:gap-[15px] ${
+                      index < 3 ? "border-r" : "pr-0"
+                    } ${
+                      /* below 1201 the only rule is under the first row */
+                      index === 0 || index === 1
+                        ? "max-lg:border-b max-lg:pb-[30px] max-md:pb-5"
+                        : ""
+                    } ${
+                      /* single column (<768): rule under each item except the last */
+                      index < 3 ? "max-sm:border-b max-sm:pb-5" : "max-sm:border-b-0 max-sm:pb-0"
+                    }`}
                   >
                     <img
                       src={item.icon}
@@ -636,8 +641,8 @@ const BuySell = () => {
       <section className="relative px-5 max-sm:px-[15px]">
         <div className="mx-auto max-w-[1820px] rounded-[40px] bg-[linear-gradient(177.63deg,#F2F8FF_1.94%,rgba(248,251,255,0)_97.97%)] px-5 py-[115px] max-xl:py-[100px] max-lg:py-[80px] max-md:py-[60px] max-sm:rounded-[25px] max-sm:px-[15px] max-sm:py-[50px]">
           <div className="mx-auto max-w-[1440px]">
-            <div className="flex items-start gap-[30px] max-lg:flex-col max-lg:gap-[30px] max-sm:gap-[20px]">
-              <div className="flex w-[calc(100%-790px)] flex-col gap-5 max-xl:w-[calc(100%-600px)] max-lg:w-full max-sm:gap-[15px]">
+            <div className="flex items-start gap-[30px] max-md:flex-col max-md:gap-[30px] max-sm:gap-[20px]">
+              <div className="flex w-[calc(100%-790px)] flex-col gap-5 max-xl:w-[calc(100%-600px)] max-lg:w-[calc(55%-15px)] max-md:w-full max-sm:gap-[15px]">
                 <div className="flex items-center gap-5">
                   <img
                     src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
@@ -700,7 +705,7 @@ const BuySell = () => {
                 </div>
               </div>
 
-              <div className="w-[760px] max-xl:w-[600px] max-lg:w-full">
+              <div className="w-[760px] max-xl:w-[600px] max-lg:w-[calc(45%-15px)] max-md:w-full max-md:max-w-[600px] max-md:mx-auto max-sm:max-w-full">
                 <img
                   src="/src/assets/images/you-know-imgg.png"
                   alt="growth_img"
@@ -745,9 +750,9 @@ const BuySell = () => {
             ].map((stat, index) => (
               <div
                 key={index}
-                className="flex w-[calc(25%-60px)] items-center gap-[20px] max-xl:w-[calc(25%-30px)] max-lg:w-[calc(50%-20px)] max-md:w-full max-sm:gap-[15px]"
+                className="flex w-[calc(25%-60px)] items-center gap-[20px] max-xl:w-[calc(25%-30px)] max-lg:w-[calc(50%-20px)] max-md:w-[calc(50%-15px)] max-sm:w-[calc(50%-10px)] max-sm:gap-[15px] max-xs:w-full"
               >
-                <div className="h-[90px] w-[90px] shrink-0 max-lg:h-[70px] max-lg:w-[70px] max-sm:h-[60px] max-sm:w-[60px]">
+                <div className="h-[90px] w-[90px] shrink-0 max-lg:h-[70px] max-lg:w-[70px] max-md:h-[60px] max-md:w-[60px] max-sm:h-[50px] max-sm:w-[50px]">
                   <img
                     src={stat.icon}
                     alt={stat.text}
@@ -756,19 +761,19 @@ const BuySell = () => {
                 </div>
 
                 <div
-                  className={`relative w-[calc(100%-110px)] max-lg:w-[calc(100%-90px)] max-sm:w-[calc(100%-75px)] ${
+                  className={`relative w-[calc(100%-110px)] max-lg:w-[calc(100%-90px)] max-md:w-[calc(100%-75px)] max-sm:w-[calc(100%-65px)] ${
                     index < 3
-                      ? "after:absolute after:right-[-40px] after:top-1/2 after:h-[64px] after:w-[1px] after:-translate-y-1/2 after:bg-[#E8E8E8] after:content-[''] max-xl:after:right-[-20px] max-lg:after:right-[-10px] max-md:after:hidden"
+                      ? "after:absolute after:right-[-40px] after:top-1/2 after:h-[64px] after:w-[1px] after:-translate-y-1/2 after:bg-[#E8E8E8] after:content-[''] max-xl:after:right-[-20px] max-md:after:right-[-15px] max-sm:after:right-[-10px] max-sm:after:h-[48px] max-xs:after:hidden"
                       : ""
                   } ${index === 1 ? "max-lg:after:hidden" : ""}`}
                 >
-                  <h4 className="mb-0 font-['Rajdhani'] text-[30px] font-semibold leading-[36px] text-black max-sm:text-[26px] max-sm:leading-[32px]">
+                  <h4 className="mb-0 font-['Rajdhani'] text-[30px] font-semibold leading-[36px] text-black max-md:text-[26px] max-md:leading-[32px] max-sm:text-[22px] max-sm:leading-[28px]">
                     <Counter end={stat.number} />
 
                     {stat.suffix}
                   </h4>
 
-                  <p className="mt-[4px] mb-0 font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-black">
+                  <p className="mt-[4px] mb-0 font-['Clash_Display'] text-[16px] font-normal leading-[24px] text-black max-sm:text-[14px] max-sm:leading-[20px]">
                     {stat.text}
                   </p>
                 </div>
@@ -782,8 +787,8 @@ const BuySell = () => {
       <section className="px-[20px] max-sm:px-[15px]">
         <div className="mx-auto max-w-[1820px] rounded-[40px] bg-[linear-gradient(357.63deg,rgba(244,249,255,0.6)_1.94%,rgba(248,251,255,0)_97.97%)] px-[20px] py-[120px] max-xl:rounded-[30px] max-xl:py-[100px] max-lg:rounded-[20px] max-lg:py-[90px] max-md:py-[70px] max-sm:rounded-[15px] max-sm:px-[15px] max-sm:py-[50px]">
           <div className="mx-auto w-full max-w-[1440px]">
-            <div className="flex flex-row-reverse items-center gap-[80px] max-xl:gap-[40px] max-lg:flex-col max-lg:gap-[30px] max-sm:gap-[20px]">
-              <div className="flex w-[calc(100%-730px)] flex-col gap-[20px] max-xl:w-[calc(100%-540px)] max-lg:w-full max-sm:gap-[15px]">
+            <div className="flex flex-row-reverse items-center gap-[80px] max-xl:gap-[40px] max-md:flex-col max-md:gap-[30px] max-sm:gap-[20px]">
+              <div className="flex w-[calc(100%-730px)] flex-col gap-[20px] max-xl:w-[calc(100%-540px)] max-lg:w-[calc(55%-20px)] max-md:w-full max-sm:gap-[15px]">
                 <div className="flex items-center gap-[20px]">
                   <img
                     src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
@@ -843,7 +848,7 @@ const BuySell = () => {
                 </div>
               </div>
 
-              <div className="w-[650px] max-xl:w-[500px] max-lg:w-full">
+              <div className="w-[650px] max-xl:w-[500px] max-lg:w-[calc(45%-20px)] max-md:w-full max-md:max-w-[600px] max-md:mx-auto max-sm:max-w-full">
                 <img
                   src="/src/assets/images/platform_deliver-img.png"
                   alt="growth_img"
@@ -860,8 +865,8 @@ const BuySell = () => {
         <div className="mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-[url('/src/assets/images/olx_bg-img.png')] bg-cover bg-right-top bg-no-repeat px-[20px] py-[120px] max-xl:rounded-[30px] max-xl:py-[100px] max-lg:rounded-[20px] max-lg:py-[90px] max-md:py-[70px] max-sm:rounded-[15px] max-sm:px-[15px] max-sm:py-[50px]">
           <div className="mx-auto w-full max-w-[1440px]">
             <div>
-              <div className="flex items-center justify-between gap-[50px] max-xl:gap-[30px] max-lg:flex-col max-lg:gap-[30px] max-sm:gap-[20px]">
-                <div className="flex flex-1 flex-col gap-5 max-lg:w-full max-sm:gap-[15px]">
+              <div className="flex items-center justify-between gap-[50px] max-xl:gap-[30px] max-md:flex-col max-md:gap-[30px] max-sm:gap-[20px]">
+                <div className="flex flex-1 flex-col gap-5 max-md:w-full max-sm:gap-[15px]">
                   <div className="flex items-center gap-[20px]">
                     <img
                       src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
@@ -895,7 +900,7 @@ const BuySell = () => {
                   </p>
                 </div>
 
-                <div className="w-[650px] shrink-0 max-xl:w-[500px] max-lg:w-full">
+                <div className="w-[650px] shrink-0 max-xl:w-[500px] max-lg:w-[420px] max-md:w-full max-md:max-w-[600px] max-md:mx-auto max-sm:max-w-full">
                   <img
                     src="/src/assets/images/dashboard-ryt.png"
                     alt="platform_img"
@@ -1138,7 +1143,7 @@ const BuySell = () => {
             <div className="every_feature-outer flex items-center gap-[30px] max-lg:flex-col max-lg:gap-[20px]">
               {/* Cards */}
 
-              <div className="every_lt-col flex w-[calc(100%-371px)] flex-wrap gap-[30px] max-xl:gap-[20px] max-lg:hidden">
+              <div className="every_lt-col flex w-[calc(100%-371px)] flex-wrap gap-[30px] max-xl:gap-[20px] max-lg:w-full max-lg:snap-x max-lg:snap-mandatory max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:scroll-smooth max-lg:pb-[15px] max-lg:[scrollbar-width:none] max-lg:[&::-webkit-scrollbar]:hidden">
                 {features.map((item, index) => (
                   <div
                     key={index}
@@ -1157,6 +1162,13 @@ const BuySell = () => {
                       duration-300
                       
                       max-xl:w-[calc(33.333%-13.33px)]
+                      max-lg:w-[320px]
+                      max-lg:shrink-0
+                      max-lg:snap-start
+                      max-md:w-[280px]
+                      max-sm:w-[260px]
+                      max-sm:px-[15px]
+                      max-sm:py-[20px]
                       
                       ${
                         activeFeature === index
@@ -1244,69 +1256,6 @@ const BuySell = () => {
                     "
                   />
                 </div>
-              </div>
-              {/* Mobile Accordion */}
-
-              <div className="accordion-container hidden w-full max-lg:block max-lg:mt-[10px]">
-                {features.map((item, index) => (
-                  <div
-                    key={index}
-                    className="accordion-Main border-b border-[#E2F0FF]"
-                  >
-                    <h4
-                      onClick={() =>
-                        setActiveAccordion(
-                          activeAccordion === index ? -1 : index,
-                        )
-                      }
-                      className="
-            m-0
-            cursor-pointer
-            py-[18px]
-            font-['Clash_Display']
-            text-[20px]
-            font-medium
-            leading-[24px]
-            text-black
-            "
-                    >
-                      {item.title}
-                    </h4>
-
-                    <div
-                      className={`
-            flex-col
-            gap-[15px]
-            pb-[20px]
-
-            ${activeAccordion === index ? "flex" : "hidden"}
-
-            `}
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="
-            h-auto
-            w-full
-            object-contain
-            "
-                      />
-
-                      <p
-                        className="
-            m-0
-            font-['Clash_Display']
-            text-[16px]
-            leading-[24px]
-            text-[rgba(0,0,0,0.8)]
-            "
-                      >
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
@@ -1478,7 +1427,7 @@ const BuySell = () => {
                 </div>
 
                 {/* Right Section */}
-                <div className="relative flex w-[calc(50%-15px)] shrink-0 items-start max-lg:w-full max-lg:pl-[80px] max-md:pl-[60px] max-sm:pl-0">
+                <div className="relative flex w-[calc(50%-15px)] shrink-0 items-start max-lg:w-full max-lg:max-w-[640px] max-lg:mx-auto max-lg:pl-[80px] max-md:pl-[60px] max-sm:max-w-full max-sm:pl-0">
                   {/* Main Image */}
                   <div className="relative z-10 w-full">
                     <img
@@ -1547,16 +1496,16 @@ const BuySell = () => {
               </div>
 
               {/* Revenue Grid */}
-              <div className=" grid grid-cols-1 gap-[30px] md:grid-cols-2 lg:grid-cols-6 max-lg:gap-[20px] max-sm:gap-[15px] ">
+              <div className=" grid grid-cols-2 gap-[30px] lg:grid-cols-6 max-lg:gap-[20px] max-sm:gap-[15px] max-xs:grid-cols-1 ">
                 {/* Premium Ad Listings */}
-                <div className=" rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 lg:row-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
+                <div className=" flex flex-col rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 lg:row-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
                     src="src/assets/images/boost-img1.jpg"
                     alt="Premium Ad Listings"
-                    className=" block h-auto w-full rounded-[20px] "
+                    className=" block h-auto w-full rounded-[20px] max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
-                  <div className="flex flex-col gap-5 px-5 pt-[30px] pb-5 max-sm:gap-[15px] max-sm:px-0 max-sm:pt-[20px] max-sm:pb-0">
-                    <h3 className=" font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-md:text-[24px] max-md:leading-[30px] ">
+                  <div className="flex flex-col gap-5 px-5 pt-[30px] pb-5 max-lg:gap-[15px] max-lg:px-0 max-lg:pt-[20px] max-lg:pb-0 max-sm:pt-[15px]">
+                    <h3 className=" font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-lg:text-[22px] max-lg:leading-[28px] max-sm:text-[19px] max-sm:leading-[26px] ">
                       Premium Ad Listings
                     </h3>
                     <p className=" !font-['Clash_Display'] m-0 text-[16px] font-normal leading-6 text-black/80 ">
@@ -1567,14 +1516,14 @@ const BuySell = () => {
                 </div>
 
                 {/* Subscription-Based Services */}
-                <div className=" flex flex-col gap-[30px] rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 md:flex-row md:items-center lg:col-span-4 max-lg:col-span-2 max-lg:gap-[20px] max-md:col-span-1 max-sm:rounded-[20px] max-sm:p-[15px] ">
+                <div className=" flex flex-col gap-[30px] rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:flex-row lg:items-center lg:col-span-4 max-lg:gap-[20px] max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
                     src="src/assets/images/boost-img2.jpg"
                     alt="Subscription-Based Services"
-                    className=" block h-auto w-full rounded-[20px] md:w-[370px] md:flex-shrink-0 max-md:max-h-[300px] max-md:object-cover "
+                    className=" block h-auto w-full rounded-[20px] lg:w-[370px] lg:flex-shrink-0 max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
-                  <div className=" flex w-full flex-col gap-5 md:w-[calc(100%-400px)] ">
-                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-md:text-[24px] max-md:leading-[30px] ">
+                  <div className=" flex w-full flex-col gap-5 lg:w-[calc(100%-400px)] ">
+                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-lg:text-[22px] max-lg:leading-[28px] max-sm:text-[19px] max-sm:leading-[26px] ">
                       Subscription-Based Services
                     </h3>
 
@@ -1586,15 +1535,15 @@ const BuySell = () => {
                 </div>
 
                 {/* Targeted Ads & Promotions */}
-                <div className=" rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
+                <div className=" flex flex-col rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
                     src="src/assets/images/boost-img3.jpg"
                     alt="Targeted Ads and Promotions"
-                    className=" block h-auto w-full rounded-[20px] "
+                    className=" block h-auto w-full rounded-[20px] max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
 
-                  <div className="flex flex-col gap-5 px-5 pt-[30px] pb-5 max-sm:gap-[15px] max-sm:px-0 max-sm:pt-[20px] max-sm:pb-0">
-                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-md:text-[24px] max-md:leading-[30px] ">
+                  <div className="flex flex-col gap-5 px-5 pt-[30px] pb-5 max-lg:gap-[15px] max-lg:px-0 max-lg:pt-[20px] max-lg:pb-0 max-sm:pt-[15px]">
+                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-lg:text-[22px] max-lg:leading-[28px] max-sm:text-[19px] max-sm:leading-[26px] ">
                       Targeted Ads &amp; Promotions
                     </h3>
                     <p className="!font-['Clash_Display'] m-0 text-[16px] font-normal leading-6 text-black/80 ">
@@ -1605,14 +1554,14 @@ const BuySell = () => {
                 </div>
 
                 {/* Transaction Commissions */}
-                <div className=" rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
+                <div className=" flex flex-col rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
                     src="src/assets/images/boost-img4.jpg"
                     alt="Transaction Commissions"
-                    className=" block h-auto w-full rounded-[20px] "
+                    className=" block h-auto w-full rounded-[20px] max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
-                  <div className="flex flex-col gap-5 px-5 pt-[30px] pb-5 max-sm:gap-[15px] max-sm:px-0 max-sm:pt-[20px] max-sm:pb-0">
-                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-md:text-[24px] max-md:leading-[30px] ">
+                  <div className="flex flex-col gap-5 px-5 pt-[30px] pb-5 max-lg:gap-[15px] max-lg:px-0 max-lg:pt-[20px] max-lg:pb-0 max-sm:pt-[15px]">
+                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-lg:text-[22px] max-lg:leading-[28px] max-sm:text-[19px] max-sm:leading-[26px] ">
                       Transaction Commissions
                     </h3>
 
@@ -1624,15 +1573,15 @@ const BuySell = () => {
                 </div>
 
                 {/* Loyalty & Referral Programs */}
-                <div className=" flex flex-col gap-[30px] rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 md:flex-row md:items-center lg:col-span-4 max-lg:col-span-2 max-lg:gap-[20px] max-md:col-span-1 max-sm:rounded-[20px] max-sm:p-[15px] ">
+                <div className=" flex flex-col gap-[30px] rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:flex-row lg:items-center lg:col-span-4 max-lg:gap-[20px] max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
                     src="src/assets/images/boost-img5.jpg"
                     alt="Loyalty and Referral Programs"
-                    className=" block h-auto w-full rounded-[20px] md:w-[350px] md:flex-shrink-0 max-md:max-h-[300px] max-md:object-cover "
+                    className=" block h-auto w-full rounded-[20px] lg:w-[350px] lg:flex-shrink-0 max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
 
-                  <div className=" flex w-full flex-col gap-5 md:w-[calc(100%-380px)] ">
-                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-md:text-[24px] max-md:leading-[30px] ">
+                  <div className=" flex w-full flex-col gap-5 lg:w-[calc(100%-380px)] ">
+                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-lg:text-[22px] max-lg:leading-[28px] max-sm:text-[19px] max-sm:leading-[26px] ">
                       Loyalty &amp; Referral Programs
                     </h3>
 
@@ -1645,14 +1594,14 @@ const BuySell = () => {
                 </div>
 
                 {/* In-App Purchases */}
-                <div className=" rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
+                <div className=" flex flex-col rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
                     src="src/assets/images/boost-img6.jpg"
                     alt="In-App Purchases"
-                    className=" block h-auto w-full rounded-[20px] "
+                    className=" block h-auto w-full rounded-[20px] max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
-                  <div className="flex flex-col gap-5 px-5 pt-[30px] pb-5 max-sm:gap-[15px] max-sm:px-0 max-sm:pt-[20px] max-sm:pb-0">
-                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-md:text-[24px] max-md:leading-[30px] ">
+                  <div className="flex flex-col gap-5 px-5 pt-[30px] pb-5 max-lg:gap-[15px] max-lg:px-0 max-lg:pt-[20px] max-lg:pb-0 max-sm:pt-[15px]">
+                    <h3 className="font-['Golos_Text'] m-0 text-[28px] font-semibold leading-[34px] tracking-normal text-black max-lg:text-[22px] max-lg:leading-[28px] max-sm:text-[19px] max-sm:leading-[26px] ">
                       In-App Purchases
                     </h3>
                     <p className="!font-['Clash_Display'] m-0 text-[16px] font-normal leading-6 text-black/80 ">
@@ -1672,7 +1621,7 @@ const BuySell = () => {
       <section className="relative bg-white px-[30px] pb-[120px] pt-[50px] max-xl:pb-[100px] max-lg:pb-[90px] max-md:pb-[70px] max-sm:px-[15px] max-sm:pb-[50px]">
         <div className="mx-auto max-w-[1520px]">
           <div className="flex flex-wrap items-center gap-[60px] max-xl:gap-[40px] max-lg:gap-[30px] max-sm:gap-[20px]">
-            <div className="flex w-[calc(50%-30px)] flex-col gap-5 max-xl:w-[calc(50%-20px)] max-lg:w-full max-sm:gap-[15px]">
+            <div className="flex w-[calc(50%-30px)] flex-col gap-5 max-xl:w-[calc(50%-20px)] max-lg:w-[calc(50%-20px)] max-md:w-full max-sm:gap-[15px]">
               <div className="flex items-center gap-3">
                 <img
                   src="src/assets/images/subtitle-img.svg"
@@ -1728,7 +1677,7 @@ const BuySell = () => {
               </div>
             </div>
 
-            <div className="w-[calc(50%-30px)] max-xl:w-[calc(50%-20px)] max-lg:w-full">
+            <div className="w-[calc(50%-30px)] max-xl:w-[calc(50%-20px)] max-lg:w-[calc(50%-20px)] max-md:w-full max-md:max-w-[600px] max-md:mx-auto max-sm:max-w-full">
               <img
                 src="src/assets/images/powered-by-img.png"
                 alt="powered by img"
