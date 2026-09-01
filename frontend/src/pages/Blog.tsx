@@ -8,113 +8,71 @@ const blogPosts = [
     image: "src/assets/images/pst-1.png",
     date: "February 8, 2024",
     title: "Why Deviser Shield Gives Website Owners Better Control",
-    category: "Web Development",
-    tags: ["WordPress", "Security"],
   },
   {
     id: 2,
     image: "src/assets/images/pst-2.png",
     date: "February 8, 2024",
     title: "Why Your Business Website Needs More Than Just Free Tools",
-    category: "Web Design",
-    tags: ["Website", "Design"],
   },
   {
     id: 3,
     image: "src/assets/images/pst-3.png",
     date: "February 8, 2024",
     title: "How Web Development Helps Businesses Grow Online",
-    category: "Web Development",
-    tags: ["React Development"],
   },
   {
     id: 4,
     image: "src/assets/images/pst-4.png",
     date: "February 8, 2024",
     title: "How AI Agents Will Change Business Websites in 2026",
-    category: "Artificial Intelligence",
-    tags: ["AI", "Automation"],
   },
   {
     id: 5,
     image: "src/assets/images/pst-5.png",
     date: "February 8, 2024",
     title: "Signs Your Business Needs a Website Redesign in 2026",
-    category: "UI/UX Design",
-    tags: ["Design"],
   },
   {
     id: 6,
     image: "src/assets/images/pst-6.png",
     date: "February 8, 2024",
     title: "Why AI Is Becoming Essential for Businesses",
-    category: "Artificial Intelligence",
-    tags: ["AI"],
   },
   {
     id: 7,
     image: "src/assets/images/pst-7.png",
     date: "February 8, 2024",
     title: "Why AI Is Becoming Essential for Businesses",
-    category: "Artificial Intelligence",
-    tags: ["AI"],
   },
   {
     id: 8,
     image: "src/assets/images/pst-8.png",
     date: "February 8, 2024",
-    title: "Why AI Is Becoming Essential for Businesses",
-    category: "Why Deviser Shield Gives Website Owners Better Control",
-    tags: ["AI"],
+    title: "Why Deviser Shield Gives Website Owners Better Control",
   },
-];
-
-const latestBlogs = [
-  ["pst-9.png", "What Google’s AI Announcements Mean for Businesses"],
-  ["pst-10.png", "Google Performance Max Campaigns in 2026"],
-  ["pst-11.png", "How Businesses Can Turn Conversations into Conversions"],
-  ["pst-12.png", "Why Every Business Needs an AI-Ready Website in 2026"],
-  ["pst-13.png", "AI tools help small businesses save time and gain leads"],
 ];
 
 const Blog = () => {
   const [searchTerm, setSearchTerm] = useState("");
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [activeTopic, setActiveTopic] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
   const blogsPerPage = 6;
 
-  const categories = [
-    "All",
-    ...new Set(blogPosts.map((item) => item.category)),
-  ];
+  const filteredBlogs = blogPosts.filter((blog) =>
+    blog.title.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
-  const topics = [
-    ...new Set(blogPosts.flatMap((item) => item.tags)),
-  ];
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredBlogs.length / blogsPerPage)
+  );
 
-  const filteredBlogs = blogPosts.filter((blog) => {
-    const searchMatch = blog.title
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
-
-    const categoryMatch =
-      activeCategory === "All" ||
-      blog.category === activeCategory;
-
-    const topicMatch =
-      !activeTopic ||
-      blog.tags.includes(activeTopic);
-
-    return searchMatch && categoryMatch && topicMatch;
-  });
-
-  const totalPages = Math.ceil(filteredBlogs.length / blogsPerPage);
+  const startIndex = (currentPage - 1) * blogsPerPage;
 
   const currentBlogs = filteredBlogs.slice(
-    (currentPage - 1) * blogsPerPage,
-    currentPage * blogsPerPage
+    startIndex,
+    startIndex + blogsPerPage
   );
 
   return (
@@ -126,16 +84,24 @@ const Blog = () => {
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="abt_outer-main flex items-end pr-[87px] gap-[74px] max-xxl:pr-0 max-xl:gap-7.5 max-lg:gap-5">
             <div className="abt_lft-section w-full pt-[84px] pb-[126px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">
-              <div className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px]">
-                <span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sn:leading-[14px]">
+              <div className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px] flex">
+                <span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sm:leading-[14px]">
                   Blog
                 </span>
               </div>
 
               <div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5 max-w-[1130px]">
-                <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center"> Insights, Ideas & Innovation That Drive Digital Growth </h1>
+                <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center">
+                  Insights, Ideas & Innovation That Drive Digital Growth
+                </h1>
+
                 <p className="font-['DM_Sans'] font-normal text-[20px] leading-[120%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] text-center">
-                  Stay ahead with expert insights on AI, website development, mobile applications, UI/UX design, digital marketing, emerging technologies, and business transformation. Our blog is designed to help entrepreneurs, startups, and enterprises make smarter technology decisions and stay competitive in an ever-evolving digital world.
+                  Stay ahead with expert insights on AI, website development,
+                  mobile applications, UI/UX design, digital marketing,
+                  emerging technologies, and business transformation. Our blog
+                  is designed to help entrepreneurs, startups, and enterprises
+                  make smarter technology decisions and stay competitive in an
+                  ever-evolving digital world.
                 </p>
               </div>
             </div>
@@ -144,90 +110,133 @@ const Blog = () => {
       </section>
       {/************* Hero Banner end *************/}
 
-      <section className="py-[100px]">
-        <div className="max-w-[1720px] px-5 mx-auto flex flex-wrap gap-10">
+      {/******* Blog section start from here ***********/}
+      <section className="py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
+        <div className="w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="flex flex-wrap gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px]">
 
-          <div className="w-[calc(100%-570px)]">
-            <div className="flex flex-wrap gap-10">
+            {/* LEFT SECTION */}
+            <div className="w-[calc(100%-570px)] max-xl:w-[calc(100%-480px)] max-lg:w-[calc(100%-370px)] max-md:w-[100%] max-md:order-2">
+              <div className="flex flex-wrap gap-[40px] max-xl:gap-[20px] max-sm:gap-[15px]">
 
-              {currentBlogs.length ? currentBlogs.map((blog) => (
-                <a key={blog.id} href="#" className="w-[calc(50%-20px)] group">
-                  <img
-                    src={blog.image}
-                    alt={blog.title}
-                    className="w-full aspect-[534/430] object-cover rounded-xl group-hover:scale-110 transition"
-                  />
+                {filteredBlogs.length > 0 ? (
+                  currentBlogs.map((blog) => (
+                    <a
+                      href="#"
+                      key={blog.id}
+                      className="w-[calc(50%-20px)] transition-all duration-300 ease-in-out group max-xl:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-xs:w-full"
+                    >
+                      <div className="overflow-hidden rounded-[12px] max-sm:rounded-[10px]">
+                        <img
+                          src={blog.image}
+                          alt={blog.title}
+                          className="w-full aspect-[534/430] object-cover transition-all duration-300 ease-in-out group-hover:scale-110"
+                        />
+                      </div>
 
-                  <div className="p-6 bg-white rounded-lg -mt-16 relative mx-5">
-                    <span>{blog.date}</span>
-                    <h5 className="text-xl mt-2">{blog.title}</h5>
+                      <div className="p-[24px] w-[calc(100%-48px)] mx-auto mt-[-73px] rounded-[8px] bg-white/80 backdrop-blur-[8px] flex flex-col gap-[8px] relative z-[1] max-xl:p-[20px] max-lg:w-[calc(100%-30px)] max-sm:p-[15px]">
+                        <span className="font-['Instrument_Sans'] font-medium text-[16px] leading-[140%] uppercase text-[#111] opacity-70 max-sm:text-[14px] max-sm:leading-[20px]">
+                          {blog.date}
+                        </span>
+
+                        <h5 className="font-['Instrument_Sans'] font-medium text-[24px] leading-[140%] capitalize text-[#111] transition-all duration-300 ease-in-out group-hover:text-[#217EB9] max-xl:text-[20px] max-xl:leading-[28px] max-sm:text-[16px] max-sm:leading-[24px]">
+                          {blog.title}
+                        </h5>
+                      </div>
+                    </a>
+                  ))
+                ) : (
+                  <div className="w-full py-10 text-center">
+                    <h3 className="text-[24px] font-semibold text-[#111]">
+                      No blogs found
+                    </h3>
+
+                    <p className="mt-2 text-[#111]/60">
+                      Try searching with another keyword.
+                    </p>
                   </div>
-                </a>
-              )) : (
-                <div className="w-full text-center py-10">
-                  No blogs found
-                </div>
-              )}
+                )}
+              </div>
 
-            </div>
-
-            <div className="flex justify-center gap-3 mt-12">
-              <button
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage(currentPage - 1)}
-              >
-                Prev
-              </button>
-
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-                <button
-                  key={page}
-                  onClick={() => setCurrentPage(page)}
-                  className={currentPage === page ? "bg-[#217EB9] text-white px-4" : "px-4"}
+              {/* PAGINATION */}
+              {filteredBlogs.length > 0 && (
+                <nav
+                  className="pagination-blog mt-12 max-xl:mt-[20px]"
+                  aria-label="Blog Pagination"
                 >
-                  {page}
-                </button>
-              ))}
+                  <ul className="flex justify-center gap-3 items-center flex-wrap">
 
-              <button
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage(currentPage + 1)}
-              >
-                Next
-              </button>
+                    <li>
+                      <button
+                        type="button"
+                        disabled={currentPage === 1}
+                        onClick={() =>
+                          setCurrentPage((prev) => Math.max(1, prev - 1))
+                        }
+                        className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#F1F1F1] disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        Prev
+                      </button>
+                    </li>
+
+                    {Array.from(
+                      { length: totalPages },
+                      (_, index) => index + 1
+                    ).map((page) => (
+                      <li key={page}>
+                        <button
+                          type="button"
+                          onClick={() => setCurrentPage(page)}
+                          className={`flex h-12 w-12 items-center justify-center rounded-lg border px-[10px] py-[13px] ${
+                            currentPage === page
+                              ? "bg-[#217EB9] text-white border-[#217EB9]"
+                              : "text-[#333333] border-[#F1F1F1]"
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      </li>
+                    ))}
+
+                    <li>
+                      <button
+                        type="button"
+                        disabled={currentPage === totalPages}
+                        onClick={() =>
+                          setCurrentPage((prev) =>
+                            Math.min(totalPages, prev + 1)
+                          )
+                        }
+                        className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#F1F1F1] disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        Next
+                      </button>
+                    </li>
+
+                  </ul>
+                </nav>
+              )}
             </div>
-          </div>
 
-          <aside className="w-[530px]">
+            {/* RIGHT SECTION */}
+            <div className="w-[530px] flex flex-col gap-[24px] max-xl:w-[450px] max-lg:w-[350px] max-lg:gap-[15px] max-md:w-[100%] max-md:order-1">
 
-            <input
-              type="search"
-              placeholder="Search blogs..."
-              value={searchTerm}
-              onChange={(e) => {
-                setSearchTerm(e.target.value);
-                setCurrentPage(1);
-              }}
-              className="w-full rounded-xl border p-5"
-            />
-
-            {/*<div className="mt-5 p-6 rounded-xl bg-[#217EB914]">
-              <h3 className="text-xl font-semibold mb-5">Categories</h3>
-
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  className="block mb-3"
-                  onClick={() => {
-                    setActiveCategory(cat);
+              {/* SEARCH */}
+              <div>
+                <input
+                  type="search"
+                  name="search"
+                  value={searchTerm}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
                     setCurrentPage(1);
                   }}
-                > 
-                  {cat}
-                </button>
-              ))}
-            </div> */}
-            {/* CATEGORIES */}
+                  placeholder="Search blogs..."
+                  className="w-full rounded-[16px] border-[0.5px] border-[rgba(33,126,185,0.24)] bg-white bg-[url('src/assets/images/search.svg')] bg-no-repeat bg-[position:center_right_24px] px-6 py-[18px] pr-[70px] font-['Instrument_Sans'] text-[20px] font-normal leading-[150%] text-[#111111] outline-none placeholder:text-[#111111] max-lg:text-[18px] max-lg:py-[12px] max-lg:px-[15px_60px] max-lg:bg-[position:center_right_15px] max-sm:py-[8px] max-sm:rounded-[10px]"
+                />
+              </div>
+
+              {/* CATEGORIES */}
               <div className="p-[24px] rounded-[16px] bg-[#217EB914] max-lg:p-[15px] max-sm:rounded-[10px]">
                 <h5 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111] pb-[20px] border-b border-[rgb(33_126_185_/_20%)] mb-[12px] max-lg:text-[20px] max-lg:leading-[28px] max-lg:pb-[15px]">
                   Categories
@@ -254,7 +263,9 @@ const Blog = () => {
                           href="#"
                           className="pl-[32px] flex items-center justify-between relative font-['Instrument_Sans'] font-normal text-[18px] leading-[150%] text-[#111] opacity-70 transition-all duration-300 ease-in-out hover:text-[#217EB9] hover:opacity-100 hover:font-medium group max-lg:text-[16px] max-lg:leading-[24px] max-sm:pl-[26px]"
                         >
-                          <span className="absolute left-0 top-[2px] w-[20px] h-[20px] bg-[url('/src/assets/images/arrow-in.svg')] bg-[length:20px_20px] bg-no-repeat transition-all duration-300 ease-in-out group-hover:left-[5px] group-hover:filter-[invert(38%)_sepia(70%)_saturate(1000%)_hue-rotate(165deg)_brightness(85%)_contrast(90%)] max-sm:w-[18px] max-sm:h-[18px] max-sm:bg-[length:18px_18px]" />
+                          <span
+                            className="absolute left-0 top-[2px] w-[20px] h-[20px] bg-[url('/src/assets/images/arrow-in.svg')] bg-[length:20px_20px] bg-no-repeat transition-all duration-300 ease-in-out group-hover:left-[5px] group-hover:[filter:invert(38%)_sepia(70%)_saturate(1000%)_hue-rotate(165deg)_brightness(85%)_contrast(90%)] max-sm:w-[18px] max-sm:h-[18px] max-sm:bg-[length:18px_18px]"
+                          />
 
                           <span>{name}</span>
                           <span>{number}</span>
@@ -265,41 +276,96 @@ const Blog = () => {
                 </div>
               </div>
 
-            <div className="mt-5 p-6 rounded-xl bg-[#217EB914]">
-              <h3 className="text-xl font-semibold mb-5">Popular Topics</h3>
+              {/* POPULAR TOPICS */}
+              <div className="p-[24px] rounded-[16px] bg-[#217EB914] flex flex-col gap-[20px] max-lg:p-[15px] max-lg:gap-[15px] max-sm:rounded-[10px]">
+                <h5 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111] max-lg:text-[20px] max-lg:leading-[28px]">
+                  Popular Topics
+                </h5>
 
-              {topics.map((topic) => (
-                <button
-                  key={topic}
-                  className="mr-3 mb-3 px-4 py-2 rounded-full bg-white"
-                  onClick={() => {
-                    setActiveTopic(topic);
-                    setCurrentPage(1);
-                  }}
-                >
-                  {topic}
-                </button>
-              ))}
-            </div>
+                <ul className="flex flex-wrap gap-x-[12px] gap-y-[16px] max-lg:gap-[10px]">
+                  {[
+                    "Mobile Apps",
+                    "UI/UX Design",
+                    "Cybersecurity",
+                    "SEO",
+                    "WordPress",
+                    "React Development",
+                    "Shopify Development",
+                    "Performance Optimization",
+                    "Business Automation",
+                    "Next.js",
+                    "Cloud Computing",
+                    "Digital Transformation",
+                  ].map((topic) => (
+                    <li key={topic} className="flex">
+                      <a
+                        href="#"
+                        className="font-['DM_Sans'] font-normal text-[14px] leading-[160%] text-center text-[#111] px-[16px] py-[4px] bg-[#217EB91F] rounded-[100px] transition-all duration-300 ease-in-out hover:bg-[#217EB9] hover:text-white max-lg:p-[4px_10px]"
+                      >
+                        {topic}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            <div className="mt-5 p-6 rounded-xl bg-[#217EB914]">
-              <h3 className="text-xl font-semibold mb-5">Latest Blogs</h3>
+              {/* LATEST BLOGS */}
+              <div className="p-[24px] rounded-[16px] bg-[#217EB914] max-lg:p-[15px] max-sm:rounded-[10px]">
+                <h5 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111] pb-[16px] border-b border-[rgb(33_126_185_/_20%)] mb-[16px] max-lg:text-[20px] max-lg:leading-[28px] max-lg:pb-[15px] max-lg:mb-[15px]">
+                  Latest Blogs
+                </h5>
 
-              {latestBlogs.map(([image, title]) => (
-                <div key={title} className="flex gap-4 mb-5">
-                  <img
-                    src={`src/assets/images/${image}`}
-                    className="w-24 h-20 object-cover rounded"
-                  />
-                  <h6>{title}</h6>
+                <div className="flex flex-col gap-[24px] max-lg:gap-[15px]">
+                  {[
+                    [
+                      "pst-9.png",
+                      "What Google’s AI Announcements Mean for Businesses",
+                    ],
+                    ["pst-10.png", "Google Performance Max Campaigns in 2026"],
+                    [
+                      "pst-11.png",
+                      "How Businesses Can Turn Conversations into Conversions",
+                    ],
+                    [
+                      "pst-12.png",
+                      "Why Every Business Needs an AI-Ready Website in 2026",
+                    ],
+                    [
+                      "pst-13.png",
+                      "AI tools help small businesses save time and gain leads",
+                    ],
+                  ].map(([image, title]) => (
+                    <a
+                      href="#"
+                      key={title}
+                      className="flex gap-[16px] transition-all duration-300 ease-in-out group"
+                    >
+                      <div className="w-[160px] overflow-hidden rounded-[8px] shrink-0 max-lg:w-[100px]">
+                        <img
+                          src={`src/assets/images/${image}`}
+                          alt="post"
+                          className="w-full h-full aspect-[160/116] object-cover transition-all duration-300 ease-in-out group-hover:scale-110"
+                        />
+                      </div>
+
+                      <div className="w-[calc(100%-176px)] py-[10px] flex flex-col justify-between max-lg:w-[calc(100%-116px)]">
+                        <h6 className="font-['Instrument_Sans'] font-medium text-[18px] leading-[150%] text-[#111] transition-all duration-300 ease-in-out group-hover:text-[#217EB9] max-lg:text-[16px] max-lg:leading-[24px] max-sm:leading-[20px] max-sm:text-[14px]">
+                          {title}
+                        </h6>
+
+                        <span className="font-['Instrument_Sans'] font-medium text-[16px] leading-[150%] underline text-[#217EB9] transition-all duration-300 ease-in-out group-hover:text-[#111] max-lg:text-[14px] max-lg:leading-[20px]">
+                          View Full Blog
+                        </span>
+                      </div>
+                    </a>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-
-          </aside>
-
+          </div>
         </div>
       </section>
+      {/******* Blog section end here ***********/}
 
       <Footer />
     </>
