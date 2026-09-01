@@ -156,11 +156,8 @@ const Footer = () => {
             {/* Copyright */}
             <div className="flex justify-between flex-wrap gap-5 max-md:gap-[10px] max-sm:justify-center">
                 <p className="text-white text-lg max-md:text-[16px] max-md:leading-[24px] max-sm:text-center">
-                    © 2026
-                    <a href="#" className="hover:text-[#217EB9]">
-                        Techno Deviser
-                    </a>
-                    . All Rights Reserved.
+                    © 2026 
+                    <a href="#" className="hover:text-[#217EB9]"> Techno Deviser</a>.  All Rights Reserved.
                 </p>
                 <ul className="flex flex-wrap max-sm:justify-center">
                     <li className=" relative pr-6 mr-6 max-md:pr-[8px] max-md:mr-[8px] after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-px after:h-full after:bg-white/30 last:pr-0 last:mr-0 last:after:hidden " >
