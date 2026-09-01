@@ -121,23 +121,28 @@ const Blog = () => {
     <>
       <Header />
 
+      {/************* Hero Banner *************/}
       <section className="abt-main-scn overflow-hidden relative bg-[#217EB9]/[3%]">
-        <div className="container w-full max-w-[1720px] px-5 mx-auto">
-          <div className="abt_lft-section py-[100px] flex flex-col items-center gap-5">
-            <span className="border border-[#01BDD0] rounded-full px-8 py-3">
-              Blog
-            </span>
-            <h1 className="text-center text-[64px] font-bold">
-              Insights, Ideas & Innovation That Drive Digital Growth
-            </h1>
-            <p className="max-w-[1000px] text-center">
-              Stay ahead with expert insights on AI, website development,
-              mobile applications, UI/UX design, digital marketing and
-              emerging technologies.
-            </p>
+        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="abt_outer-main flex items-end pr-[87px] gap-[74px] max-xxl:pr-0 max-xl:gap-7.5 max-lg:gap-5">
+            <div className="abt_lft-section w-full pt-[84px] pb-[126px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">
+              <div className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px]">
+                <span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sn:leading-[14px]">
+                  Blog
+                </span>
+              </div>
+
+              <div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5 max-w-[1130px]">
+                <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center"> Insights, Ideas & Innovation That Drive Digital Growth </h1>
+                <p className="font-['DM_Sans'] font-normal text-[20px] leading-[120%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] text-center">
+                  Stay ahead with expert insights on AI, website development, mobile applications, UI/UX design, digital marketing, emerging technologies, and business transformation. Our blog is designed to help entrepreneurs, startups, and enterprises make smarter technology decisions and stay competitive in an ever-evolving digital world.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+      {/************* Hero Banner end *************/}
 
       <section className="py-[100px]">
         <div className="max-w-[1720px] px-5 mx-auto flex flex-wrap gap-10">
