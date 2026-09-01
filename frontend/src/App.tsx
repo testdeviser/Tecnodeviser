@@ -8,6 +8,7 @@ import SingleService from "./pages/SingleService";
 import Products from "./pages/Products";
 import BuySell from "./pages/BuySell";
 import News from "./pages/News";
+import Blog from "./pages/Blog";
 
 
 
@@ -24,7 +25,7 @@ function App() {
 		{/* Products Page */}
         <Route path="/products" element={<Products />} />
         <Route path="/buysell" element={<BuySell />} />
-        <Route path="/news" element={<News />} />
+        <Route path="/blog" element={<Blog />} />
       </Routes>
     </BrowserRouter>
   );
