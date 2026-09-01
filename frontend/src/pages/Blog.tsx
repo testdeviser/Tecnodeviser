@@ -259,7 +259,7 @@ const Blog = () => {
                 </h5>
 
                 <div>
-                  <ul className="flex flex-col gap-[12px] max-sm:gap-[8px ]">
+                  <ul className="flex flex-col gap-[12px] max-sm:gap-[8px]">
                     {[
                       ["All", "(200)"],
                       ["Web Development", "(26)"],
@@ -277,9 +277,9 @@ const Blog = () => {
                       <li key={name}>
                         <a
                           href="#"
-                          className="pl-[32px] flex items-center justify-between relative font-['Instrument_Sans'] font-normal text-[18px] leading-[150%] text-[#111] opacity-70 transition-all duration-400 ease-in-out hover:text-[#217EB9] hover:opacity-100 hover:font-medium group max-lg:text-[16px] max-lg:leading-[24px] max-sm:pl-[26px]"
+                          className="pl-[32px] flex items-center justify-between relative font-['Instrument_Sans'] font-normal text-[18px] leading-[150%] text-[#111] opacity-70 transition-all duration-300 ease-in-out hover:text-[#217EB9] hover:opacity-100 hover:font-medium group max-lg:text-[16px] max-lg:leading-[24px] max-sm:pl-[26px]"
                         >
-                          <span className="absolute left-0 top-[2px] w-[20px] h-[20px] bg-[url('src/assets/images/arrow-in.svg')] bg-[length:20px] bg-no-repeat transition-all duration-400 ease-in-out group-hover:left-[5px] group-hover:invert-[38%] group-hover:sepia-[70%] group-hover:saturate-[1000%] group-hover:hue-rotate-[165deg] group-hover:brightness-[85%] group-hover:contrast-[90%] max-sm:bg-[length:18px] max-sm:w-[18px] h-[18px]" />
+                          <span className="absolute left-0 top-[2px] w-[20px] h-[20px] bg-[url('/src/assets/images/arrow-in.svg')] bg-[length:20px_20px] bg-no-repeat transition-all duration-300 ease-in-out group-hover:left-[5px] group-hover:filter-[invert(38%)_sepia(70%)_saturate(1000%)_hue-rotate(165deg)_brightness(85%)_contrast(90%)] max-sm:w-[18px] max-sm:h-[18px] max-sm:bg-[length:18px_18px]" />
 
                           <span>{name}</span>
                           <span>{number}</span>
