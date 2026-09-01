@@ -643,21 +643,21 @@ const BuySell = () => {
           <div className="mx-auto max-w-[1440px]">
             <div className="flex items-start gap-[30px] max-md:flex-col max-md:gap-[30px] max-sm:gap-[20px]">
               <div className="flex w-[calc(100%-790px)] flex-col gap-5 max-xl:w-[calc(100%-600px)] max-lg:w-[calc(55%-15px)] max-md:w-full max-sm:gap-[15px]">
-                <div className="flex items-center gap-5">
+                <div className="flex items-center gap-5 max-md:gap-[10px]">
                   <img
                     src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="h-5 w-5 object-contain"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
 
-                  <span className="text-center font-['DM_Sans',sans-serif] text-[16px] font-semibold uppercase leading-[21px] text-black">
+                  <span className="text-center font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000]k">
                     did you know
                   </span>
 
                   <img
                     src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="h-5 w-5 object-contain"
+                   className="block w-[22px] max-md:w-[18px]"
                   />
                 </div>
 
@@ -789,21 +789,21 @@ const BuySell = () => {
           <div className="mx-auto w-full max-w-[1440px]">
             <div className="flex flex-row-reverse items-center gap-[80px] max-xl:gap-[40px] max-md:flex-col max-md:gap-[30px] max-sm:gap-[20px]">
               <div className="flex w-[calc(100%-730px)] flex-col gap-[20px] max-xl:w-[calc(100%-540px)] max-lg:w-[calc(55%-20px)] max-md:w-full max-sm:gap-[15px]">
-                <div className="flex items-center gap-[20px]">
+                <div className="flex items-center gap-[20px] max-md:gap-[10px]">
                   <img
                     src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="h-[20px] w-[20px] object-contain"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
 
-                  <span className="font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+                  <span className="text-center font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000]">
                     100+ Platforms Delivered
                   </span>
 
                   <img
                     src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="h-[20px] w-[20px] object-contain"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
                 </div>
 
@@ -867,21 +867,21 @@ const BuySell = () => {
             <div>
               <div className="flex items-center justify-between gap-[50px] max-xl:gap-[30px] max-md:flex-col max-md:gap-[30px] max-sm:gap-[20px]">
                 <div className="flex flex-1 flex-col gap-5 max-md:w-full max-sm:gap-[15px]">
-                  <div className="flex items-center gap-[20px]">
+                  <div className="flex items-center gap-[20px] max-md:gap-[10px]">
                     <img
                       src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                       alt="subtitle Img"
-                      className="h-[20px] w-[20px] object-contain"
+                      className="block w-[22px] max-md:w-[18px]"
                     />
 
-                    <span className="font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-white">
+                    <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#fff] max-md:text-[14px] max-md:leading-[20px]">
                       Start Your Own Buy & Sell App
                     </span>
 
                     <img
                       src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                       alt="subtitle Img"
-                      className="h-[20px] w-[20px] object-contain"
+                      className="block w-[22px] max-md:w-[18px]"
                     />
                   </div>
 
@@ -972,21 +972,21 @@ const BuySell = () => {
             <div className="flex flex-col gap-[40px] max-lg:gap-[30px] max-sm:gap-[20px]">
               {/* Title */}
               <div className="flex flex-col items-center gap-[20px] text-center max-sm:gap-[15px]">
-                <div className="flex items-center gap-[20px]">
+                <div className="flex items-center gap-[20px] max-md:gap-[10px]">
                   <img
                     src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="h-[20px] w-[20px]"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
 
-                  <span className="font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-black">
+                  <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000] max-md:text-[14px] max-md:leading-[20px]">
                     Complete Solution Package
                   </span>
 
                   <img
                     src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="h-[20px] w-[20px]"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
                 </div>
 
@@ -1042,7 +1042,7 @@ const BuySell = () => {
                 ].map((card, index) => (
                   <div
                     key={index}
-                    className="flex w-[calc(25%-21px)] flex-col items-center justify-between gap-[20px] rounded-[20px] bg-[rgb(16_49_89_/_6%)] px-[20px] py-[30px] text-center max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-md:w-full max-sm:gap-[15px] max-sm:rounded-[15px] max-sm:p-[20px_15px]"
+                    className="flex w-[calc(25%-21px)] flex-col items-center justify-between gap-[20px] rounded-[20px] bg-[rgb(16_49_89_/_6%)] justify-center px-[20px] py-[30px] text-center max-xl:w-[calc(33.33%-18.66px)] max-lg:w-[calc(50%-10px)] max-md:w-full max-sm:gap-[15px] max-sm:rounded-[15px] max-sm:p-[20px_15px]"
                   >
                     <div className="flex flex-col gap-[20px]">
                       <div>
@@ -1105,21 +1105,21 @@ const BuySell = () => {
             {/* Title */}
 
             <div className="buysell_csp-title flex flex-col items-center gap-[20px] text-center max-sm:gap-[15px]">
-              <div className="subtitle_dv-wicon flex items-center gap-[20px]">
+              <div className="subtitle_dv-wicon flex items-center gap-[20px] max-md:gap-[10px]">
                 <img
                   src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                   alt="subtitle"
-                  className="h-[20px] w-[20px] object-contain"
+                  className="block w-[22px] max-md:w-[18px]"
                 />
 
-                <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+                <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000] max-md:text-[14px] max-md:leading-[20px]">
                   Powerful News Features
                 </span>
 
                 <img
                   src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
                   alt="subtitle"
-                  className="h-[20px] w-[20px] object-contain"
+                  className="block w-[22px] max-md:w-[18px]"
                 />
               </div>
 
@@ -1143,7 +1143,7 @@ const BuySell = () => {
             <div className="every_feature-outer flex items-center gap-[30px] max-lg:flex-col max-lg:gap-[20px]">
               {/* Cards */}
 
-              <div className="every_lt-col flex w-[calc(100%-371px)] flex-wrap gap-[30px] max-xl:gap-[20px] max-lg:w-full max-lg:snap-x max-lg:snap-mandatory max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:scroll-smooth max-lg:pb-[15px] max-lg:[scrollbar-width:none] max-lg:[&::-webkit-scrollbar]:hidden">
+              <div className="every_lt-col flex w-[calc(100%-371px)] flex-wrap gap-[30px] max-xl:gap-[20px] max-lg:w-full max-lg:snap-x max-lg:snap-mandatory max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:scroll-smooth max-lg:pb-[15px] max-lg:[scrollbar-width:none] max-lg:[&::-webkit-scrollbar]:hidden !max-sm:gap-[15px]">
                 {features.map((item, index) => (
                   <div
                     key={index}
@@ -1168,7 +1168,7 @@ const BuySell = () => {
                       max-md:w-[280px]
                       max-sm:w-[260px]
                       max-sm:px-[15px]
-                      max-sm:py-[20px]
+                      max-sm:py-[15px]
                       
                       ${
                         activeFeature === index
@@ -1274,21 +1274,21 @@ const BuySell = () => {
                 {/* Left Section */}
                 <div className="flex w-[calc(50%-15px)] flex-col gap-[20px] max-lg:w-full max-sm:gap-[15px]">
                   {/* Subtitle */}
-                  <div className="flex items-center gap-[20px]">
+                  <div className="flex items-center gap-[20px] max-md:gap-[10px]">
                     <img
                       src="src/assets/images/subtitle-img.svg"
                       alt="subtitle Img"
-                      className="h-[20px] w-[20px] object-contain"
+                      className="block w-[22px] max-md:w-[18px]"
                     />
 
-                    <span className="text-center font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-white">
+                    <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#fff] max-md:text-[14px] max-md:leading-[20px]">
                       Insight Hub
                     </span>
 
                     <img
                       src="src/assets/images/subtitle-img.svg"
                       alt="subtitle Img"
-                      className="h-[20px] w-[20px] object-contain"
+                      className="block w-[22px] max-md:w-[18px]"
                     />
                   </div>
 
@@ -1467,21 +1467,21 @@ const BuySell = () => {
           <div className="mx-auto max-w-[1420px]">
             <div className="flex flex-col gap-10 max-lg:gap-[30px] max-sm:gap-[20px]">
               {/* Section Title */}
-              <div className="flex flex-col items-center gap-5 text-center max-sm:gap-[15px]">
+              <div className="flex flex-col items-center gap-5 text-center max-sm:gap-[10px]">
                 {/* Subtitle */}
-                <div className="flex items-center justify-center gap-3">
+                <div className="flex items-center justify-center gap-3 max-md:gap-[10px]">
                   <img
                     src="src/assets/images/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="block h-auto w-auto"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
-                  <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+                  <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000] max-md:text-[14px] max-md:leading-[20px]">
                     Boost Your Revenue
                   </span>
                   <img
                     src="src/assets/images/subtitle-img.svg"
                     alt="subtitle Img"
-                    className="block h-auto w-auto"
+                    className="block w-[22px] max-md:w-[18px]"
                   />
                 </div>
 
@@ -1622,19 +1622,21 @@ const BuySell = () => {
         <div className="mx-auto max-w-[1520px]">
           <div className="flex flex-wrap items-center gap-[60px] max-xl:gap-[40px] max-lg:gap-[30px] max-sm:gap-[20px]">
             <div className="flex w-[calc(50%-30px)] flex-col gap-5 max-xl:w-[calc(50%-20px)] max-lg:w-[calc(50%-20px)] max-md:w-full max-sm:gap-[15px]">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 max-md:gap-[10px]">
                 <img
                   src="src/assets/images/subtitle-img.svg"
                   alt="subtitle Img"
+                  className="block w-[22px] max-md:w-[18px]"
                 />
 
-                <span className="!font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-black">
+                <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000] max-md:text-[14px] max-md:leading-[20px]">
                   Powered by Innovation
                 </span>
 
                 <img
                   src="src/assets/images/subtitle-img.svg"
                   alt="subtitle Img"
+                  className="block w-[22px] max-md:w-[18px]"
                 />
               </div>
 
@@ -1694,19 +1696,21 @@ const BuySell = () => {
           <div className="mx-auto">
             <div className="mx-auto flex max-w-[855px] flex-col gap-5 text-center max-sm:gap-[15px]">
               {/* Subtitle */}
-              <div className="flex items-center justify-center gap-3">
+              <div className="flex items-center justify-center gap-3 max-md:gap-[10px]">
                 <img
                   src="src/assets/images/subtitle-img.svg"
                   alt="subtitle Img"
+                  className="block w-[22px] max-md:w-[18px]"
                 />
 
-                <span className="font-['DM_Sans'] text-center text-[16px] font-semibold uppercase leading-[21px] text-white">
+                <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#fff] max-md:text-[14px] max-md:leading-[20px]">
                   #1 Classifieds Solution
                 </span>
 
                 <img
                   src="src/assets/images/subtitle-img.svg"
                   alt="subtitle Img"
+                  className="block w-[22px] max-md:w-[18px]"
                 />
               </div>
 
