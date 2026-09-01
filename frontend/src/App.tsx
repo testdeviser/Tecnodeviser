@@ -9,6 +9,7 @@ import Products from "./pages/Products";
 import BuySell from "./pages/BuySell";
 import News from "./pages/News";
 import Blog from "./pages/Blog";
+import Contact from "./pages/Contact";
 
 
 
@@ -26,6 +27,7 @@ function App() {
         <Route path="/products" element={<Products />} />
         <Route path="/buysell" element={<BuySell />} />
         <Route path="/blog" element={<Blog />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
     </BrowserRouter>
   );
