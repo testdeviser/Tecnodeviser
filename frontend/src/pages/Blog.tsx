@@ -52,53 +52,55 @@ const blogPosts = [
     title: "Why Deviser Shield Gives Website Owners Better Control",
   },
 ];
-const Blog = () => {
-   const [searchTerm, setSearchTerm] = useState("");
-const [currentPage, setCurrentPage] = useState(1);
 
-const blogsPerPage = 6;
+const Blog = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const blogsPerPage = 6;
 
   const filteredBlogs = blogPosts.filter((blog) =>
     blog.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
-  const totalPages = Math.ceil(
-  filteredBlogs.length / blogsPerPage
-);
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredBlogs.length / blogsPerPage)
+  );
 
-const startIndex =
-  (currentPage - 1) * blogsPerPage;
+  const startIndex = (currentPage - 1) * blogsPerPage;
 
+  const currentBlogs = filteredBlogs.slice(
+    startIndex,
+    startIndex + blogsPerPage
+  );
 
-const currentBlogs = filteredBlogs.slice(
-  startIndex,
-  startIndex + blogsPerPage
-);
   return (
     <>
       <Header />
+
       {/************* Hero Banner *************/}
       <section className="abt-main-scn overflow-hidden relative bg-[#217EB9]/[3%]">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="abt_outer-main flex items-end pr-[87px] gap-[74px] max-xxl:pr-0 max-xl:gap-7.5 max-lg:gap-5">
             <div className="abt_lft-section w-full pt-[84px] pb-[126px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">
               <div className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px] flex">
-                <span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sn:leading-[14px]">
+                <span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sm:leading-[14px]">
                   Blog
                 </span>
               </div>
 
               <div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5 max-w-[1130px]">
                 <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center">
-                  {" "}
-                  Insights, Ideas & Innovation That Drive Digital Growth{" "}
+                  Insights, Ideas & Innovation That Drive Digital Growth
                 </h1>
+
                 <p className="font-['DM_Sans'] font-normal text-[20px] leading-[120%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] text-center">
                   Stay ahead with expert insights on AI, website development,
-                  mobile applications, UI/UX design, digital marketing, emerging
-                  technologies, and business transformation. Our blog is
-                  designed to help entrepreneurs, startups, and enterprises make
-                  smarter technology decisions and stay competitive in an
+                  mobile applications, UI/UX design, digital marketing,
+                  emerging technologies, and business transformation. Our blog
+                  is designed to help entrepreneurs, startups, and enterprises
+                  make smarter technology decisions and stay competitive in an
                   ever-evolving digital world.
                 </p>
               </div>
@@ -107,149 +109,131 @@ const currentBlogs = filteredBlogs.slice(
         </div>
       </section>
       {/************* Hero Banner end *************/}
+
       {/******* Blog section start from here ***********/}
       <section className="py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
         <div className="w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="flex flex-wrap gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px]">
+
             {/* LEFT SECTION */}
             <div className="w-[calc(100%-570px)] max-xl:w-[calc(100%-480px)] max-lg:w-[calc(100%-370px)] max-md:w-[100%] max-md:order-2">
               <div className="flex flex-wrap gap-[40px] max-xl:gap-[20px] max-sm:gap-[15px]">
 
-  {filteredBlogs.length > 0 ? (
-    currentBlogs.map((blog) => (
-      <a
-        href="#"
-        key={blog.id}
-        className="w-[calc(50%-20px)] transition-all duration-300 ease-in-out group max-xl:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-xs:w-full"
-      >
-        <div className="overflow-hidden rounded-[12px] max-sm:rounded-[10px]">
-          <img
-            src={blog.image}
-            alt={blog.title}
-            className="w-full aspect-[534/430] object-cover transition-all duration-400 ease-in-out group-hover:scale-110"
-          />
-        </div>
+                {filteredBlogs.length > 0 ? (
+                  currentBlogs.map((blog) => (
+                    <a
+                      href="#"
+                      key={blog.id}
+                      className="w-[calc(50%-20px)] transition-all duration-300 ease-in-out group max-xl:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-xs:w-full"
+                    >
+                      <div className="overflow-hidden rounded-[12px] max-sm:rounded-[10px]">
+                        <img
+                          src={blog.image}
+                          alt={blog.title}
+                          className="w-full aspect-[534/430] object-cover transition-all duration-300 ease-in-out group-hover:scale-110"
+                        />
+                      </div>
 
-        <div className="p-[24px] w-[calc(100%-48px)] mx-auto mt-[-73px] rounded-[8px] bg-white/80 backdrop-blur-[8px] flex flex-col gap-[8px] relative z-[1] max-xl:p-[20px] max-lg:w-[calc(100%-30px)] max-sm:p-[15px]">
+                      <div className="p-[24px] w-[calc(100%-48px)] mx-auto mt-[-73px] rounded-[8px] bg-white/80 backdrop-blur-[8px] flex flex-col gap-[8px] relative z-[1] max-xl:p-[20px] max-lg:w-[calc(100%-30px)] max-sm:p-[15px]">
+                        <span className="font-['Instrument_Sans'] font-medium text-[16px] leading-[140%] uppercase text-[#111] opacity-70 max-sm:text-[14px] max-sm:leading-[20px]">
+                          {blog.date}
+                        </span>
 
-          <span className="font-['Instrument_Sans'] font-medium text-[16px] leading-[140%] uppercase text-[#111] opacity-70 max-sm:text-[14px] max-sm:leading-[20px]">
-            {blog.date}
-          </span>
+                        <h5 className="font-['Instrument_Sans'] font-medium text-[24px] leading-[140%] capitalize text-[#111] transition-all duration-300 ease-in-out group-hover:text-[#217EB9] max-xl:text-[20px] max-xl:leading-[28px] max-sm:text-[16px] max-sm:leading-[24px]">
+                          {blog.title}
+                        </h5>
+                      </div>
+                    </a>
+                  ))
+                ) : (
+                  <div className="w-full py-10 text-center">
+                    <h3 className="text-[24px] font-semibold text-[#111]">
+                      No blogs found
+                    </h3>
 
-          <h5 className="font-['Instrument_Sans'] font-medium text-[24px] leading-[140%] capitalize text-[#111] transition-all duration-400 ease-in-out group-hover:text-[#217EB9] max-xl:text-[20px] max-xl:leading-[28px] max-sm:text-[16px] max-sm:leading-[24px]">
-            {blog.title}
-          </h5>
+                    <p className="mt-2 text-[#111]/60">
+                      Try searching with another keyword.
+                    </p>
+                  </div>
+                )}
+              </div>
 
-        </div>
-      </a>
-    ))
-  ) : (
-    <div className="w-full py-10 text-center">
-      <h3 className="text-[24px] font-semibold text-[#111]">
-        No blogs found
-      </h3>
-
-      <p className="mt-2 text-[#111]/60">
-        Try searching with another keyword.
-      </p>
-    </div>
-  )}
-
-</div>
-               <nav 
-                className="pagination-blog mt-12 max-xl:mt-[20px]"
-                aria-label="Blog Pagination"
+              {/* PAGINATION */}
+              {filteredBlogs.length > 0 && (
+                <nav
+                  className="pagination-blog mt-12 max-xl:mt-[20px]"
+                  aria-label="Blog Pagination"
                 >
+                  <ul className="flex justify-center gap-3 items-center flex-wrap">
 
-                <ul className="flex justify-center gap-3 items-center">
+                    <li>
+                      <button
+                        type="button"
+                        disabled={currentPage === 1}
+                        onClick={() =>
+                          setCurrentPage((prev) => Math.max(1, prev - 1))
+                        }
+                        className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#F1F1F1] disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        Prev
+                      </button>
+                    </li>
 
+                    {Array.from(
+                      { length: totalPages },
+                      (_, index) => index + 1
+                    ).map((page) => (
+                      <li key={page}>
+                        <button
+                          type="button"
+                          onClick={() => setCurrentPage(page)}
+                          className={`flex h-12 w-12 items-center justify-center rounded-lg border px-[10px] py-[13px] ${
+                            currentPage === page
+                              ? "bg-[#217EB9] text-white border-[#217EB9]"
+                              : "text-[#333333] border-[#F1F1F1]"
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      </li>
+                    ))}
 
-                <li>
-                <button
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage(currentPage - 1)}
-                className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#F1F1F1]"
-                >
-                Prev
-                </button>
-                </li>
+                    <li>
+                      <button
+                        type="button"
+                        disabled={currentPage === totalPages}
+                        onClick={() =>
+                          setCurrentPage((prev) =>
+                            Math.min(totalPages, prev + 1)
+                          )
+                        }
+                        className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#F1F1F1] disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        Next
+                      </button>
+                    </li>
 
-
-                {
-                Array.from(
-                { length: totalPages },
-                (_, index) => index + 1
-                ).map((page)=>(
-
-                <li key={page}>
-
-                <button
-
-                onClick={() => setCurrentPage(page)}
-
-                className={`
-                flex h-12 w-12 items-center justify-center rounded-lg border px-[10px] py-[13px]
-                ${
-                currentPage === page
-                ?
-                "bg-[#217EB9] text-white"
-                :
-                "text-[#333333]"
-                }
-                `}
-
-                >
-
-                {page}
-
-                </button>
-
-                </li>
-
-                ))
-
-                }
-
-
-                <li>
-
-                <button
-
-                disabled={currentPage === totalPages}
-
-                onClick={() => setCurrentPage(currentPage + 1)}
-
-                className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#F1F1F1]"
-
-                >
-
-                Next
-
-                </button>
-
-                </li>
-
-
-                </ul>
-
+                  </ul>
                 </nav>
+              )}
             </div>
 
             {/* RIGHT SECTION */}
             <div className="w-[530px] flex flex-col gap-[24px] max-xl:w-[450px] max-lg:w-[350px] max-lg:gap-[15px] max-md:w-[100%] max-md:order-1">
+
               {/* SEARCH */}
               <div>
-                  <input
-                    type="search"
-                    name="search"
-                    value={searchTerm}
-                    onChange={(e) => {
-  setSearchTerm(e.target.value);
-  setCurrentPage(1);
-}}
-                    placeholder="Search blogs..."
-                    className="w-full rounded-[16px] border-[0.5px] border-[rgba(33,126,185,0.24)] bg-white bg-[url('src/assets/images/search.svg')] bg-no-repeat bg-[position:center_right_24px] px-6 py-[18px] pr-[70px] font-['Instrument_Sans'] text-[20px] font-normal leading-[150%] text-[#111111] outline-none placeholder:text-[#111111] max-lg:text-[18px] max-lg:py-[12px] max-lg:px-[15px_60px] max-lg:bg-[position:center_right_15px] max-sm:py-[8px] max-sm:rounded-[10px]"
-                  />
+                <input
+                  type="search"
+                  name="search"
+                  value={searchTerm}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  placeholder="Search blogs..."
+                  className="w-full rounded-[16px] border-[0.5px] border-[rgba(33,126,185,0.24)] bg-white bg-[url('src/assets/images/search.svg')] bg-no-repeat bg-[position:center_right_24px] px-6 py-[18px] pr-[70px] font-['Instrument_Sans'] text-[20px] font-normal leading-[150%] text-[#111111] outline-none placeholder:text-[#111111] max-lg:text-[18px] max-lg:py-[12px] max-lg:px-[15px_60px] max-lg:bg-[position:center_right_15px] max-sm:py-[8px] max-sm:rounded-[10px]"
+                />
               </div>
 
               {/* CATEGORIES */}
@@ -279,7 +263,9 @@ const currentBlogs = filteredBlogs.slice(
                           href="#"
                           className="pl-[32px] flex items-center justify-between relative font-['Instrument_Sans'] font-normal text-[18px] leading-[150%] text-[#111] opacity-70 transition-all duration-300 ease-in-out hover:text-[#217EB9] hover:opacity-100 hover:font-medium group max-lg:text-[16px] max-lg:leading-[24px] max-sm:pl-[26px]"
                         >
-                          <span className="absolute left-0 top-[2px] w-[20px] h-[20px] bg-[url('/src/assets/images/arrow-in.svg')] bg-[length:20px_20px] bg-no-repeat transition-all duration-300 ease-in-out group-hover:left-[5px] group-hover:filter-[invert(38%)_sepia(70%)_saturate(1000%)_hue-rotate(165deg)_brightness(85%)_contrast(90%)] max-sm:w-[18px] max-sm:h-[18px] max-sm:bg-[length:18px_18px]" />
+                          <span
+                            className="absolute left-0 top-[2px] w-[20px] h-[20px] bg-[url('/src/assets/images/arrow-in.svg')] bg-[length:20px_20px] bg-no-repeat transition-all duration-300 ease-in-out group-hover:left-[5px] group-hover:[filter:invert(38%)_sepia(70%)_saturate(1000%)_hue-rotate(165deg)_brightness(85%)_contrast(90%)] max-sm:w-[18px] max-sm:h-[18px] max-sm:bg-[length:18px_18px]"
+                          />
 
                           <span>{name}</span>
                           <span>{number}</span>
@@ -314,7 +300,7 @@ const currentBlogs = filteredBlogs.slice(
                     <li key={topic} className="flex">
                       <a
                         href="#"
-                        className="font-['DM_Sans'] font-normal text-[14px] leading-[160%] text-center text-[#111] px-[16px] py-[4px] bg-[#217EB91F] rounded-[100px] transition-all duration-400 ease-in-out hover:bg-[#217EB9] hover:text-white max-lg:p-[4px_10px]"
+                        className="font-['DM_Sans'] font-normal text-[14px] leading-[160%] text-center text-[#111] px-[16px] py-[4px] bg-[#217EB91F] rounded-[100px] transition-all duration-300 ease-in-out hover:bg-[#217EB9] hover:text-white max-lg:p-[4px_10px]"
                       >
                         {topic}
                       </a>
@@ -352,22 +338,22 @@ const currentBlogs = filteredBlogs.slice(
                     <a
                       href="#"
                       key={title}
-                      className="flex gap-[16px] transition-all duration-400 ease-in-out group"
+                      className="flex gap-[16px] transition-all duration-300 ease-in-out group"
                     >
                       <div className="w-[160px] overflow-hidden rounded-[8px] shrink-0 max-lg:w-[100px]">
                         <img
                           src={`src/assets/images/${image}`}
                           alt="post"
-                          className="w-full h-full aspect-[160/116] object-cover transition-all duration-400 ease-in-out group-hover:scale-110"
+                          className="w-full h-full aspect-[160/116] object-cover transition-all duration-300 ease-in-out group-hover:scale-110"
                         />
                       </div>
 
                       <div className="w-[calc(100%-176px)] py-[10px] flex flex-col justify-between max-lg:w-[calc(100%-116px)]">
-                        <h6 className="font-['Instrument_Sans'] font-medium text-[18px] leading-[150%] text-[#111] transition-all duration-400 ease-in-out group-hover:text-[#217EB9] max:lg-[16px] max-lg:leading-[24px] max-sm:leading-[20px] max-sm:text-[14px]">
+                        <h6 className="font-['Instrument_Sans'] font-medium text-[18px] leading-[150%] text-[#111] transition-all duration-300 ease-in-out group-hover:text-[#217EB9] max-lg:text-[16px] max-lg:leading-[24px] max-sm:leading-[20px] max-sm:text-[14px]">
                           {title}
                         </h6>
 
-                        <span className="font-['Instrument_Sans'] font-medium text-[16px] leading-[150%] underline text-[#217EB9] transition-all duration-400 ease-in-out group-hover:text-[#111] max-lg:text-[14px] max-lg:leading-[20px]">
+                        <span className="font-['Instrument_Sans'] font-medium text-[16px] leading-[150%] underline text-[#217EB9] transition-all duration-300 ease-in-out group-hover:text-[#111] max-lg:text-[14px] max-lg:leading-[20px]">
                           View Full Blog
                         </span>
                       </div>
@@ -380,6 +366,7 @@ const currentBlogs = filteredBlogs.slice(
         </div>
       </section>
       {/******* Blog section end here ***********/}
+
       <Footer />
     </>
   );
