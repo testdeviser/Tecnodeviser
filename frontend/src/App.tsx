@@ -11,7 +11,7 @@ import News from "./pages/News";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import Careers from "./pages/Careers";
-import BlogDetails from "./pages/BlogDetails";
+import TechnoSchool from "./pages/TechnoSchool";
 
 
 
@@ -31,7 +31,7 @@ function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
-        <Route path="/blog-details" element={<BlogDetails />} />
+        <Route path="/techno-school" element={<TechnoSchool />} />
       </Routes>
     </BrowserRouter>
   );

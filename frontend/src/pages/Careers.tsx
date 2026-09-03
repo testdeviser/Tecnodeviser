@@ -1,5 +1,36 @@
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
+import type { CSSProperties } from "react";
+
+import ellipseBs from "../assets/images/Ellipse_sec-1.png";
+import stepLine from "../assets/images/step_line-img.png";
+import lifeBanner from "../assets/images/life-banner.png";
+import lifeImage from "../assets/images/life.png";
+import enhancementIcon1 from "../assets/images/enha-1.svg";
+import enhancementIcon2 from "../assets/images/enha-2.svg";
+import enhancementIcon3 from "../assets/images/enha-3.svg";
+import enhancementIcon4 from "../assets/images/enha-4.svg";
+import successBackground from "../assets/images/our_success-bg.jpg";
+import centerLine from "../assets/images/center-horizontal-line.svg";
+import benefitIcon1 from "../assets/images/icon-new-1.svg";
+import benefitIcon2 from "../assets/images/icon-new-2.svg";
+import benefitIcon3 from "../assets/images/icon-new-3.svg";
+import benefitIcon4 from "../assets/images/icon-new-4.svg";
+import tickIcon from "../assets/images/tk.svg";
+import challengeImage from "../assets/images/robe-main-img.png";
+import valueIcon1 from "../assets/images/stay-img-1.svg";
+import valueIcon2 from "../assets/images/stay-img-2.svg";
+import valueIcon3 from "../assets/images/stay-img-3.svg";
+import valueIcon4 from "../assets/images/stay-img-4.svg";
+import valueIcon5 from "../assets/images/stay-img-5.svg";
+import valueIcon6 from "../assets/images/stay-img-6.svg";
+
+type ImageVariables = CSSProperties & {
+  "--line-bg"?: string;
+
+};
+
+
 
 const jobs = [
   {
@@ -19,6 +50,39 @@ const jobs = [
   },
   {
     title: "Web Designer - Fresher",
+  },
+];
+
+const steps = [
+  {
+    label: "Step-01",
+    title: "Apply",
+    description:
+      "Find a role that matches your skills and submit your application to get started.",
+  },
+  {
+    label: "Step-02",
+    title: "Connect",
+    description:
+      "If your experience is a good match, we’ll reach out to learn more about you.",
+  },
+  {
+    label: "Step-03",
+    title: "Meet the Team",
+    description:
+      "Meet your potential teammates and learn more about the role, team, and culture.",
+  },
+  {
+    label: "Step-04",
+    title: "Show Your Skills",
+    description:
+      "Complete a practical, creative, or technical assessment based on the role.",
+  },
+  {
+    label: "Step-05",
+    title: "Welcome Aboard",
+    description:
+      "If we’re a great match, we’ll make you an offer and prepare you for your journey.",
   },
 ];
 
@@ -124,12 +188,15 @@ const Careers = () => {
       {/*********  Current openings section end here *******/}
 
       {/***** life at techno section  start from here  *******/}
-      <section className="abt_our-success-sec relative bg-cover bg-top bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/src/assets/images/life-banner.png')] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:content-[''] before:backdrop-blur-[12px]">
+      <section
+        className="abt_our-success-sec relative bg-cover bg-top bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:content-[''] before:backdrop-blur-[12px]"
+        style={{ backgroundImage: `url(${lifeBanner})` }}
+      >
         <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
           <div className="relative flex gap-[60px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px] flex-wrap items-center">
             <div className="tech_life-left w-[calc(50%-30px)] max-xl:w-[calc(50%-15px)]  max-lg:w-[calc(50%-10px)] max-md:w-full">
               <img
-                src="src/assets/images/life.png"
+                src={lifeImage}
                 alt="life"
                 className="rounded-[24px] max-md:rounded-[20px] max-sm:rounded-[10px]"
               />
@@ -200,7 +267,7 @@ const Careers = () => {
                 <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   {" "}
                   <img
-                    src="src/assets/images/enha-1.svg"
+                    src={enhancementIcon1}
                     alt="icon"
                     className="h-full w-full"
                   />
@@ -222,7 +289,7 @@ const Careers = () => {
               <div className=" relative flex flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   <img
-                    src="src/assets/images/enha-2.svg"
+                    src={enhancementIcon2}
                     alt="icon"
                     className="h-full w-full"
                   />
@@ -244,7 +311,7 @@ const Careers = () => {
               <div className=" relative flex flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   <img
-                    src="src/assets/images/enha-3.svg"
+                    src={enhancementIcon3}
                     alt="icon"
                     className="h-full w-full"
                   />
@@ -267,7 +334,7 @@ const Careers = () => {
               <div className=" relative flex  flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   <img
-                    src="src/assets/images/enha-4.svg"
+                    src={enhancementIcon4}
                     alt="icon"
                     className="h-full w-full"
                   />
@@ -291,8 +358,40 @@ const Careers = () => {
         </div>
       </section>
       {/************* Why Our Services Are Different section End here *************/}
+
+      {/******* Steps main section start from here ********/}
+      <section className=" relative overflow-hidden bg-cover bg-center bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] " style={{ backgroundImage: `url(${ellipseBs})` }} >
+        <div className="mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
+          <div className="flex flex-col gap-[80px] max-xl:gap-[40px] max-lg:gap-[30px] max-sm:gap-[20px]">
+            {/* Title */}
+            <div className="mx-auto w-full max-w-[656px]">
+              <h2 className=" text-center font-instrument text-[52px] font-bold leading-[62px] text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] " >
+                A Simple, Transparent Hiring Process.
+              </h2>
+            </div>
+            {/* Steps */}
+            <div className=" relative grid grid-cols-5 gap-x-[70px] gap-y-[45px] before:absolute before:left-1/2 before:top-[22px] before:h-px before:w-screen before:-translate-x-1/2 before:bg-[image:var(--line-bg)] before:bg-[length:100%_100%] before:bg-center before:bg-no-repeat before:content-[''] max-2xl:gap-x-[40px] max-xl:gap-x-[25px] max-lg:grid-cols-3 max-lg:before:hidden max-md:grid-cols-2 max-sm:grid-cols-2 max-md:gap-[20px]  max-sm:gap-[15px_15px] max-xs:grid-cols-1" style={ { "--line-bg": `url(${stepLine})`, } as ImageVariables } >
+              {steps.map((step) => ( <div key={step.label} className=" relative z-[1] flex min-w-0 flex-col items-center gap-6 max-xl:gap-5 max-md:gap-[15px] " >
+                  {/* Step pill */}
+                  <div className="relative z-[2] inline-flex">
+                    <span className=" whitespace-nowrap rounded-full bg-[#E6F5FF] px-7 py-[10px] text-center font-instrument text-[22px] font-medium leading-[26px] capitalize text-[#217EB9] max-xl:px-5 max-xl:text-[20px] max-xl:leading-6 max-md:text-[18px] max-md:leading-[22px] max-sm:px-5 max-sm:py-[7px] max-sm:text-[16px] max-sm:leading-5 " > {step.label} </span>
+                  </div>
+                  {/* Step content */}
+                  <div className="flex w-full flex-col items-center gap-2 max-md:w-full">
+                    <h3 className=" font-instrument text-[24px] font-semibold leading-[31px] text-center text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-7 max-sm:text-[18px] max-sm:leading-[26px] " > {step.title} </h3>
+                    <p className=" max-w-[280px] text-center font-dm text-[18px] font-normal leading-[27px] text-[#111111] max-xl:text-[17px] max-xl:leading-[25px] max-md:w-full max-md:max-w-full max-sm:text-[16px] max-sm:leading-6 " >
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      {/********** Steps main section end here *******/}
       {/************* That Drive Our Success section Start here *************/}
-      <section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/src/assets/images/our_success-bg.jpg')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
+      <section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]" style={ { backgroundImage: `url(${successBackground})`, "--center-line-bg": `url(${centerLine})`, } as ImageVariables } >
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="abt_our-success-wrapper relative flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
             <div className="title_glb-div flex flex-wrap items-center gap-23.5  max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
@@ -310,11 +409,11 @@ const Careers = () => {
               </div>
             </div>
 
-            <div className="abt_growth-dv p-10 bg-[rgba(33,126,185,0.24)] border border-[rgba(33,126,185,0.24)] backdrop-blur-[16px] rounded-[24px] flex flex-wrap gap-y-[30px] gap-x-[78px] max-xl:p-5 max-xl:gap-x-[50px] max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]">
+            <div  className="abt_growth-dv p-10 bg-[rgba(33,126,185,0.24)] border border-[rgba(33,126,185,0.24)] backdrop-blur-[16px] rounded-[24px] flex flex-wrap gap-y-[30px] gap-x-[78px] max-xl:p-5 max-xl:gap-x-[50px] max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]" >
               <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
                 <img
                   className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
-                  src="/src/assets/images/icon-new-1.svg"
+                  src={benefitIcon1}
                   alt="innovation-growth-icon"
                 />
                 <div className="imgBox-title-desc flex flex-col gap-2">
@@ -329,10 +428,10 @@ const Careers = () => {
                 </div>
               </div>
 
-              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px]  after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-md:[&:nth-child(2)]:after:hidden max-xs:w-full">
+              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-md:[&:nth-child(2)]:after:hidden max-xs:w-full">
                 <img
                   className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
-                  src="/src/assets/images/icon-new-2.svg"
+                  src={benefitIcon2}
                   alt="quality-excellence-icon"
                 />
                 <div className="imgBox-title-desc flex flex-col gap-2">
@@ -350,7 +449,7 @@ const Careers = () => {
               <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
                 <img
                   className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
-                  src="/src/assets/images/icon-new-3.svg"
+                  src={benefitIcon3}
                   alt="integrity-icon"
                 />
                 <div className="imgBox-title-desc flex flex-col gap-2">
@@ -368,7 +467,7 @@ const Careers = () => {
               <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative last:after:content-[unset] max-xl:py-0 max-xl:gap-[15px] max-xl:w-[calc(25%-37.5px)] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full">
                 <img
                   className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
-                  src="/src/assets/images/icon-new-4.svg"
+                  src={benefitIcon4}
                   alt="partnership-icon"
                 />
                 <div className="imgBox-title-desc flex flex-col gap-2">
@@ -389,7 +488,10 @@ const Careers = () => {
       {/************* That Drive Our Success section End here *************/}
 
       {/************* next challenge section start from here  ***********/}
-      <section className="abt_why-choose-sec relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[#217EB9]/5">
+      <section
+        className="abt_why-choose-sec relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[#217EB9]/5"
+        style={{ "--tick-bg": `url(${tickIcon})` } as ImageVariables}
+      >
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="chlng_outer-section flex flex-wrap gap-[100px] items-center max-xl:gap-[30px] max-md:gap-[20px] max-md:justify-center">
             <div className="chlng_outer-lft w-[calc(100%-777px)] flex  flex-col gap-[32px] max-xl:w-[calc(100%-530px)] max-lg:gap-[20px] max-md:w-full">
@@ -398,7 +500,7 @@ const Careers = () => {
                   Your Next Challenge
                 </h2>
 
-                <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text[#111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
+                <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
                   Your work can lead in many directions. You could design
                   experiences, solve challenges, build systems, or help
                   businesses grow through innovation. From AI to creative
@@ -412,26 +514,26 @@ const Careers = () => {
                   What You Could Work On
                 </h5>
 
-                <ul className="flex flex-col gap-[12px]">
-                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tk.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none  max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
+                <ul className="flex flex-col gap-[12px] [&>li]: before:bg-[url('/src/assets/images/tick.svg')] ">
+                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
                     <strong>AI & Intelligent Technology — </strong>
                     Build AI-powered applications, automation solutions,
                     intelligent assistants, and data-driven systems.
                   </li>
 
-                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tk.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
+                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
                     <strong>Digital Products — </strong>
                     Design and develop websites, web applications, eCommerce
                     platforms, mobile apps, and SaaS products.
                   </li>
 
-                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tk.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
+                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
                     <strong>Creative Experiences — </strong>
                     Create interfaces, brands, visual systems, and digital
                     experiences that balance creativity with usability.
                   </li>
 
-                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tk.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
+                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
                     <strong>Engineering & Innovation — </strong>
                     Solve complex challenges, integrate systems, optimise
                     performance, and build scalable technology.
@@ -441,7 +543,7 @@ const Careers = () => {
             </div>
 
             <div className="chlng_outer-ryt w-[677px] max-xl:w-[500px]  max-md:w-full max-md:max-w-[600px]">
-              <img src="src/assets/images/robe-main-img.png" alt="img" />
+              <img src={challengeImage} alt="A team member working" />
             </div>
           </div>
         </div>
@@ -466,14 +568,14 @@ const Careers = () => {
                 </p>
               </div>
             </div>
-            <div className="success_main-section flex flex-wrap gap-[40px]">
-              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px]">
-                <div className="success_lft-section w-[64px]">
-                  <img src="src/assets/images/stay-img-1.svg" alt="stay" />
+            <div className="success_main-section flex flex-wrap gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
+              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-xl:rounded-[20px] max-lg:w-[calc(33.33%-13.33px)] max-lg:gap-[15px] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] max-sm:gap-[10px] max-sm:p-[15px] max-xs:w-full">
+                <div className="success_lft-section w-[64px] max-lg:w-[50px] max-sm:w-[40px]">
+                  <img src={valueIcon1} alt="Stay curious" />
                 </div>
 
-                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px]">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0">
+                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px] max-lg:w-[calc(100%-65px)] max-sm:w-[calc(100%-50px)]">
+                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Stay Curious
                   </h6>
                   <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
@@ -483,13 +585,13 @@ const Careers = () => {
                 </div>
               </div>
 
-              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px]">
-                <div className="success_lft-section w-[64px]">
-                  <img src="src/assets/images/stay-img-2.svg" alt="stay" />
+              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-xl:rounded-[20px] max-lg:w-[calc(33.33%-13.33px)] max-lg:gap-[15px] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] max-sm:gap-[10px] max-sm:p-[15px] max-xs:w-full">
+                <div className="success_lft-section w-[64px] max-lg:w-[50px] max-sm:w-[40px]">
+                  <img src={valueIcon2} alt="Think beyond the brief" />
                 </div>
 
-                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px]">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0">
+                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px] max-lg:w-[calc(100%-65px)] max-sm:w-[calc(100%-50px)]">
+                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Think Beyond the Brief
                   </h6>
                   <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
@@ -499,13 +601,13 @@ const Careers = () => {
                 </div>
               </div>
 
-              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px]">
-                <div className="success_lft-section w-[64px]">
-                  <img src="src/assets/images/stay-img-3.svg" alt="stay" />
+              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-xl:rounded-[20px] max-lg:w-[calc(33.33%-13.33px)] max-lg:gap-[15px] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] max-sm:gap-[10px] max-sm:p-[15px] max-xs:w-full">
+                <div className="success_lft-section w-[64px] max-lg:w-[50px] max-sm:w-[40px]">
+                  <img src={valueIcon3} alt="Build together" />
                 </div>
 
-                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px]">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0">
+                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px] max-lg:w-[calc(100%-65px)] max-sm:w-[calc(100%-50px)]">
+                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Build Together
                   </h6>
                   <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
@@ -515,13 +617,13 @@ const Careers = () => {
                 </div>
               </div>
 
-              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px]">
-                <div className="success_lft-section w-[64px]">
-                  <img src="src/assets/images/stay-img-4.svg" alt="stay" />
+              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-xl:rounded-[20px] max-lg:w-[calc(33.33%-13.33px)] max-lg:gap-[15px] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] max-sm:gap-[10px] max-sm:p-[15px] max-xs:w-full">
+                <div className="success_lft-section w-[64px] max-lg:w-[50px] max-sm:w-[40px]">
+                  <img src={valueIcon4} alt="Own the outcome" />
                 </div>
 
-                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px]">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0">
+                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px] max-lg:w-[calc(100%-65px)] max-sm:w-[calc(100%-50px)]">
+                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Own the Outcome
                   </h6>
                   <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
@@ -531,13 +633,13 @@ const Careers = () => {
                 </div>
               </div>
 
-              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px]">
-                <div className="success_lft-section w-[64px]">
-                  <img src="src/assets/images/stay-img-5.svg" alt="stay" />
+              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-xl:rounded-[20px] max-lg:w-[calc(33.33%-13.33px)] max-lg:gap-[15px] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] max-sm:gap-[10px] max-sm:p-[15px] max-xs:w-full">
+                <div className="success_lft-section w-[64px] max-lg:w-[50px] max-sm:w-[40px]">
+                  <img src={valueIcon5} alt="Keep it human" />
                 </div>
 
-                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px]">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0">
+                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px] max-lg:w-[calc(100%-65px)] max-sm:w-[calc(100%-50px)]">
+                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Keep It Human
                   </h6>
                   <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
@@ -546,14 +648,12 @@ const Careers = () => {
                   </p>
                 </div>
               </div>
-
-              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px]">
-                <div className="success_lft-section w-[64px]">
-                  <img src="src/assets/images/stay-img-6.svg" alt="stay" />
+              <div className="success-box-inn w-[calc(33.33%-26.66px)] p-[40px] rounded-[40px] border border-[#217EB91F] bg-[#217EB914] flex gap-[24px] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-xl:rounded-[20px] max-lg:w-[calc(33.33%-13.33px)] max-lg:gap-[15px] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] max-sm:gap-[10px] max-sm:p-[15px] max-xs:w-full">
+                <div className="success_lft-section w-[64px] max-lg:w-[50px] max-sm:w-[40px]">
+                  <img src={valueIcon6} alt="Improve every day" />
                 </div>
-
-                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px]">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0">
+                <div className="success_ryt-section w-[calc(100%-88px)] flex flex-col gap-[8px] max-lg:w-[calc(100%-65px)] max-sm:w-[calc(100%-50px)]">
+                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                     Improve Every Day
                   </h6>
                   <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
