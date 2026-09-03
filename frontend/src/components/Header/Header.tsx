@@ -13,7 +13,7 @@ const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
         { label: "About Us",     to: "/about" },
         { label: "Case Studies", to: "/case-studies" },
         { label: "Technologies", to: "#" },
-        { label: "Techno School",to: "#" },
+        { label: "Techno School",to: "/techno-school" },
         { label: "Services",     to: "/services" },
     ];
       useEffect(() => {
