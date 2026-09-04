@@ -284,6 +284,7 @@ const BlogDetails = () => {
                 </div>
             </div>
         </section>
+        
 
        {/**** Latest section start here ****/}
       <LatestNews />
