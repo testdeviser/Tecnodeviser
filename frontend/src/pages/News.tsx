@@ -5,7 +5,7 @@ const News = () => {
   return (
     <>
       <Header />
-    {/******* End-to-End News  section start from here*****/}
+
       
  
       <Footer />

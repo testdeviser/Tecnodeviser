@@ -13,6 +13,7 @@ import Contact from "./pages/Contact";
 import Careers from "./pages/Careers";
 import TechnoSchool from "./pages/TechnoSchool";
 import BlogDetails from "./pages/BlogDetails";
+import SeoPackages from "./pages/SeoPackages";
 
 
 
@@ -34,6 +35,7 @@ function App() {
         <Route path="/careers" element={<Careers />} />
         <Route path="/techno-school" element={<TechnoSchool />} />
         <Route path="/blog-details" element={<BlogDetails />} />
+        <Route path="/seo-packages" element={<SeoPackages />} />
       </Routes>
     </BrowserRouter>
   );
