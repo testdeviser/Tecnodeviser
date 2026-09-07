@@ -155,7 +155,7 @@ const features: Array<{
 ========================================================= */
 
 const CheckIcon = () => (
-  <span className="relative inline-flex h-[24px] w-[24px] shrink-0 ">
+  <span className="relative inline-flex h-[24px] w-[24px] shrink-0 max-sm:h-[20px] max-sm:w-[20px]">
     <img src="src/assets/images/tick.svg" alt="tick" />
   </span>
 );
@@ -351,7 +351,7 @@ const SeoPackages = () => {
         <div className="mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
 
           {/* Billing Cycle */}
-          <div className="mb-[54px] flex justify-center max-xl:mb-[30px]">
+          <div className="mb-[54px] flex justify-center max-xl:mb-[30px] max-sm:mb-[15px]">
             <div className="flex w-full max-w-[598px] gap-3 overflow-x-auto rounded-full bg-white p-3 shadow-[0_4px_18px_rgba(33,126,185,0.35)]  max-sm:gap-2 max-sm:p-2 flex-wrap max-sm:rounded-[10px]">
 
               {billingCycles.map((cycle) => (
@@ -359,7 +359,7 @@ const SeoPackages = () => {
                   key={cycle}
                   type="button"
                   onClick={() => setActiveCycle(cycle)}
-                  className={`h-[54px] min-w-[134px] flex-1 cursor-pointer whitespace-nowrap rounded-full px-5 font-['DM_Sans'] text-[16px] font-semibold transition-all duration-300 max-xl:h-[46px] max-xl:min-w-[100px] max-sm:px-4 max-sm:text-[14px] max-sm:h-[40px]  ${
+                  className={`h-[54px] min-w-[134px] flex-1 cursor-pointer whitespace-nowrap rounded-full px-5 font-['DM_Sans'] text-[16px] font-semibold transition-all duration-300 max-xl:h-[46px] max-xl:min-w-[100px] max-sm:px-4 max-sm:text-[14px] max-sm:h-[40px] max-xs:min-w-full ${
                     activeCycle === cycle
                       ? "bg-[#217EB9] text-white shadow-[0_4px_12px_rgba(33,126,185,0.25)]"
                       : "bg-[#217EB9]/[0.08] text-[#1988c6] hover:bg-[#217EB9]/15"
@@ -375,18 +375,18 @@ const SeoPackages = () => {
           {/* Table Horizontal Scroll */}
           <div className="overflow-x-auto pb-4 [scrollbar-color:#217EB9_#eaf5fa] [scrollbar-width:thin]">
 
-            <div className="min-w-[1680px] overflow-visible pt-[47px]">
+            <div className="min-w-[1680px] overflow-visible pt-[47px] max-sm:min-w-[1200px] ">
 
-              <div className="relative grid grid-cols-[441px_repeat(4,minmax(0,1fr))] overflow-visible rounded-[32px] border border-[#217EB9]/25 bg-white">
+              <div className="relative grid grid-cols-[441px_repeat(4,minmax(0,1fr))] overflow-visible rounded-[32px] border border-[#217EB9]/25 bg-white max-sm:grid-cols-[300px_repeat(4,minmax(0,1fr))]" >
 
                 {/* Top Left Empty Cell */}
-                <div className="h-[173px] rounded-tl-[32px] border-b border-r border-[#217EB9]/20 bg-white" />
+                <div className="h-[173px] rounded-tl-[32px] border-b border-r border-[#217EB9]/20 bg-white max-sm:h-[130px]" />
 
                 {/* Plans */}
                 {plans.map((plan, index) => (
                   <div
                     key={plan.name}
-                    className={`relative h-[173px] border-b border-r border-[#217EB9]/20 bg-[#217EB9]/[0.08] px-6 py-5 ${
+                    className={`relative h-[173px] border-b border-r border-[#217EB9]/20 bg-[#217EB9]/[0.08] px-6 py-5 max-sm:p-[15px] max-sm:h-[130px] ${
                       index === plans.length - 1
                         ? "rounded-tr-[32px] border-r-0"
                         : ""
@@ -399,9 +399,10 @@ const SeoPackages = () => {
 
                     {/* Popular Badge */}
                     {plan.popular && (
-                      <div className="absolute -left-px -right-px bottom-full flex h-[44px] items-center justify-center rounded-t-[24px] bg-[#268cc5] font-['DM_Sans'] text-[18px] font-medium text-white gap-[8px]">
-                        <img src="src/assets/images/tabs-icon.svg" alt="tabs-icon" />
-                        Most Popular
+                      <div className="shape-in-box absolute -left-px -right-px bottom-full flex h-[44px] items-center justify-center rounded-t-[24px] bg-[#217EB9] font-['DM_Sans'] text-[18px] font-medium text-white gap-[8px] max-sm:text-[16px] max-sm:leading-[24px]">
+                        <img src="src/assets/images/shape.svg" alt="shape" className="absolute left-0 bottom-[-20px]"/>
+                         <img src="/src/assets/images/tabs-icon.svg" alt="tabs-icon"  className="z-1"/>
+                        <span className="z-1">Most Popular</span>
                       </div>
                     )}
 
@@ -411,12 +412,12 @@ const SeoPackages = () => {
                     </span>
 
                     {/* Price */}
-                    <div className="mt-5 flex items-end gap-1 text-[#217EB9]">
+                    <div className="mt-5 flex items-end gap-1 text-[#217EB9] max-sm:mt-[10px]">
                       <span className="mb-1 font-['Instrument_Sans'] text-[24px] leading-[29px] font-bold">
                         Rs.
                       </span>
 
-                      <strong className="font-['Instrument_Sans'] text-[40px] leading-[120%] font-bold leading-none max-xl:text-[34px] max-xl:leading-[42px] max-lg:text-[28px] max-lg:leading-[36px]">
+                      <strong className="font-['Instrument_Sans'] text-[40px] leading-[120%] font-bold leading-none max-xl:text-[34px] max-xl:leading-[42px] max-lg:text-[28px] max-lg:leading-[36px] max-sm:text-[24px] max-sm:leading-[32px]">
                         {plan.rates[activeCycle]}
                       </strong>
 
@@ -426,7 +427,7 @@ const SeoPackages = () => {
                     </div>
 
                     {/* Billing Info */}
-                    <div className="mt-5 flex items-center justify-between gap-3 font-['DM_Sans'] text-[12px]">
+                    <div className="mt-5 flex items-center justify-between gap-3 font-['DM_Sans'] text-[12px] max-sm:mt-[10px]">
                       <span className="whitespace-nowrap font-medium text-[#278ec8]">
                         18% GST Extra
                       </span>
@@ -439,7 +440,7 @@ const SeoPackages = () => {
                 ))}
 
                 {/* Features Heading */}
-                <div className="flex h-[70px] items-center border-b border-r border-[#217EB9]/20 px-6 font-['Instrument_Sans'] text-[20px] font-bold text-[#111] leading:-[26px] max-lg:h-[60px] max-sm:text-[18px] max-leading-[26px]">
+                <div className="flex h-[70px] items-center border-b border-r border-[#217EB9]/20 px-6 font-['Instrument_Sans'] text-[20px] font-bold text-[#111] leading:-[26px] max-lg:h-[60px] max-sm:text-[18px] max-leading-[26px] max-sm:px-[15px] max-sm:h-[44px]">
                   FEATURES INCLUDED
                 </div>
 
@@ -447,7 +448,7 @@ const SeoPackages = () => {
                 {plans.map((plan, index) => (
                   <div
                     key={`${plan.name}-spacer`}
-                    className={`h-[70px] border-b border-r border-[#217EB9]/20 max-lg:h-[60px] ${
+                    className={`h-[70px] border-b border-r border-[#217EB9]/20 max-lg:h-[60px] max-sm:h-[44px] ${
                       index === plans.length - 1
                         ? "border-r-0"
                         : ""
@@ -468,7 +469,7 @@ const SeoPackages = () => {
 
                     {/* Feature Name */}
                     <div
-                      className={`flex min-h-[64px] items-center border-b border-r border-[#217EB9]/20 px-6 font-['DM_Sans'] text-[18px] font-medium leading-[26px] text-[#191919] max-lg:h-[60px] ${
+                      className={`flex min-h-[64px] items-center border-b border-r border-[#217EB9]/20 px-6 font-['DM_Sans'] text-[18px] font-medium leading-[26px] text-[#191919] max-lg:min-h-[60px] max-sm:px-[15px] max-sm:min-h-[55px] max-sm:text-[16px] max-sm:leading-[24px] ${
                         rowIndex % 2
                           ? "bg-[#217EB9]/[0.045]"
                           : "bg-white"
@@ -482,7 +483,7 @@ const SeoPackages = () => {
                       (value, columnIndex) => (
                         <div
                           key={`${feature.name}-${plans[columnIndex].name}`}
-                          className={`flex min-h-[64px] items-center justify-center border-b border-r border-[#217EB9]/20 px-4 text-center font-['DM_Sans'] text-[18px] font-medium text-[#252525] leading-[26px] max-lg:h-[60px] ${
+                          className={`flex min-h-[64px] items-center justify-center border-b border-r border-[#217EB9]/20 px-4 text-center font-['DM_Sans'] text-[18px] font-medium text-[#252525] leading-[26px] max-lg:min-h-[60px] max-sm:min-h-[55px] max-sm:text-[16px] max-sm:leading-[24px] ${
                             rowIndex % 2
                               ? "bg-[#217EB9]/[0.045]"
                               : "bg-white"
@@ -510,13 +511,13 @@ const SeoPackages = () => {
                 ))}
 
                 {/* Bottom Left Cell */}
-                <div className="h-[96px] rounded-bl-[32px] border-r border-[#217EB9]/20 bg-white max-lg:h-[80px]" />
+                <div className="h-[96px] rounded-bl-[32px] border-r border-[#217EB9]/20 bg-white max-lg:h-[80px] max-sm:h-[70px]" />
 
                 {/* Choose Plan Buttons */}
                 {plans.map((plan, index) => (
                   <div
                     key={`${plan.name}-button`}
-                    className={`flex h-[96px] items-center justify-center border-r border-[#217EB9]/20 bg-white max-lg:h-[80px] ${
+                    className={`flex h-[96px] items-center justify-center border-r border-[#217EB9]/20 bg-white max-lg:h-[80px] max-sm:h-[70px] ${
                       index === plans.length - 1
                         ? "rounded-br-[32px] border-r-0"
                         : ""
@@ -528,7 +529,7 @@ const SeoPackages = () => {
                   >
                     <button
                       type="button"
-                      className="inline-flex h-[51px] min-w-[170px] items-center cursor-pointer justify-center rounded-full border border-[#00BDD0] bg-white px-7 font-['DM_Sans'] text-[16px] font-semibold text-[#2288ee] transition-all duration-300 hover:bg-gradient-to-r hover:from-[#337bf0] hover:to-[#00bdd0] hover:text-white max-lg:h-[43px] max-lg:min-w-[150px]"
+                      className="inline-flex h-[51px] min-w-[170px] items-center cursor-pointer justify-center rounded-full border border-[#00BDD0] bg-white px-7 font-['DM_Sans'] text-[16px] font-semibold text-[#2288ee] transition-all duration-300 hover:bg-gradient-to-r hover:from-[#337bf0] hover:to-[#00bdd0] hover:text-white max-lg:h-[43px] max-lg:min-w-[150px] max-sm:h-[40px]"
                     >
                       Choose Plan
                     </button>
@@ -540,7 +541,7 @@ const SeoPackages = () => {
           </div>
 
           {/* Pricing Description */}
-          <p className="mx-auto mt-[36px] max-w-[1120px] text-center font-['DM_Sans'] text-[18px] leading-[160%] text-[#111]/70 max-xl:mt-[14px] max-sm:text-[16px] max-sm:leading-[24px]">
+          <p className="mx-auto mt-[36px] max-w-[1120px] text-center font-['DM_Sans'] text-[18px] leading-[160%] text-[#111]/70 max-xl:mt-[14px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:mt-[0]">
             Boost more customers and clients, drive more targeted traffic,
             and increase your Google keyword rankings with our professional
             SEO services that will help your business grow and succeed in

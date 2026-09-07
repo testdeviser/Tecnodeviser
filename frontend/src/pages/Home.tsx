@@ -238,7 +238,7 @@ const Home = () => {
           <img
             src={robotImg}
             alt="robot"
-            className=" w-full h-full object-cover "
+            className=" w-full h-full object-contain "
           />
         </div>
         <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px] ">
@@ -575,7 +575,7 @@ const Home = () => {
                   const isActive = activeCategory === category.value;
 
                   return (
-                    <button type="button" key={category.value} onClick={() => handleCategoryChange(category.value)} className={` w-full px-5 py-2 max-xl:px-4 text-left rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all duration-300 max-xl:text-[18px] max-xl:leading-[26px] max-lg:text-[16px] max-lg:leading-[24px] ${ isActive ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]" } `} >
+                    <button type="button" key={category.value} onClick={() => handleCategoryChange(category.value)} className={` w-full px-5 py-2 max-xl:px-4 text-left cursor-pointer rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all duration-300 max-xl:text-[18px] max-xl:leading-[26px] max-lg:text-[16px] max-lg:leading-[24px] ${ isActive ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]" } `} >
                       {category.label}
                     </button>
                   );
@@ -652,6 +652,7 @@ const Home = () => {
                   text-left
                   max-xl:grid-cols-[100px_1fr]
                   max-lg:grid-cols-[80px_1fr]
+                  cursor-pointer
                   ${
                     isActive
                       ? "border-[#217EB9] bg-[#217EB9]/20"
