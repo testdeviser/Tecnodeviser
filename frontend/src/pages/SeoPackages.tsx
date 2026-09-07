@@ -13,6 +13,153 @@ import {
   partnerLogo1, partnerLogo2, partnerLogo3, partnerLogo4, partnerLogo5, partnerLogo6,
 
 } from "../assets/images";
+
+
+/* =========================================================
+   SEO PRICING TYPES & DATA
+========================================================= */
+
+type BillingCycle = "Monthly" | "Quarterly" | "Half-Yearly" | "Yearly";
+
+type Plan = {
+  name: string;
+  rates: Record<BillingCycle, string>;
+  popular?: boolean;
+};
+
+const billingCycles: BillingCycle[] = [
+  "Monthly",
+  "Quarterly",
+  "Half-Yearly",
+  "Yearly",
+];
+
+const plans: Plan[] = [
+  {
+    name: "Bronze",
+    rates: {
+      Monthly: "12,000",
+      Quarterly: "11,400",
+      "Half-Yearly": "10,800",
+      Yearly: "10,200",
+    },
+  },
+  {
+    name: "Silver",
+    rates: {
+      Monthly: "20,000",
+      Quarterly: "19,000",
+      "Half-Yearly": "18,000",
+      Yearly: "17,000",
+    },
+    popular: true,
+  },
+  {
+    name: "Gold",
+    rates: {
+      Monthly: "30,000",
+      Quarterly: "28,500",
+      "Half-Yearly": "27,000",
+      Yearly: "25,500",
+    },
+  },
+  {
+    name: "Platinum",
+    rates: {
+      Monthly: "50,000",
+      Quarterly: "47,500",
+      "Half-Yearly": "45,000",
+      Yearly: "42,500",
+    },
+  },
+];
+
+const features: Array<{
+  name: string;
+  values: string[];
+}> = [
+  {
+    name: "Keywords",
+    values: [
+      "10 - 25 Keywords",
+      "25 - 50 Keywords",
+      "50 - 75 Keywords",
+      "Unlimited Keywords",
+    ],
+  },
+  {
+    name: "SEO Audit Report",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+  {
+    name: "Content Duplicacy Check",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+  {
+    name: "Competition Analysis",
+    values: ["no", "yes", "yes", "yes"],
+  },
+  {
+    name: "Initial Backlinks Analysis",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+  {
+    name: "Initial Rank Report",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+  {
+    name: "Sitemap Implementation (HTML & XML)",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+  {
+    name: "On-Page Optimization (Meta, Image, Content)",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+  {
+    name: "Off-Page Optimization (Social Bookmarking, Blog Submission)",
+    values: ["no", "yes", "yes", "yes"],
+  },
+  {
+    name: "W3C Validation",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+  {
+    name: "Robots-txt Implementation",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+  {
+    name: "Internal Web Page Linking",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+  {
+    name: "SEO Optimized Articles (Per Month)",
+    values: [
+      "3 - 5 Articles",
+      "5 - 8 Articles",
+      "8 - 12 Articles",
+      "yes",
+    ],
+  },
+  {
+    name: "Backlinks (Per Month)",
+    values: ["50 - 100", "100 - 200", "200 - 300", "300 - 500"],
+  },
+  {
+    name: "Monthly SEO Report",
+    values: ["yes", "yes", "yes", "yes"],
+  },
+];
+
+/* =========================================================
+   CHECK ICON
+========================================================= */
+
+const CheckIcon = () => (
+  <span className="relative inline-flex h-[24px] w-[24px] shrink-0 ">
+    <img src="src/assets/images/tick.svg" alt="tick" />
+  </span>
+);
+
 const faqData = [
   {
     question: "How Long Does It Take To See Results From SEO?",
@@ -47,12 +194,18 @@ const faqData = [
 ];
 
 const SeoPackages = () => {
-  // The first FAQ is open when the page loads.
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
+  const [activeCycle, setActiveCycle] =
+    useState<BillingCycle>("Monthly");
+
   const toggleFaq = (index: number) => {
-    setActiveFaq((currentIndex) => (currentIndex === index ? null : index));
+    setActiveFaq((currentIndex) =>
+      currentIndex === index ? null : index
+    );
   };
+
+  
 
   return (
     <>
@@ -192,11 +345,212 @@ const SeoPackages = () => {
 
       {/***** life at techno section  end here  *******/}
 
-      {/************* seo pack section start from here ********/}
-        <section className="relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
+       {/************* SEO PRICING TABLE SECTION *************/}
 
-        </section>
-      {/******** seo pack section end here**********/}
+      <section className="relative bg-white py-[120px] max-xl:py-[100px] max-lg:py-[80px] max-md:py-[60px] max-sm:py-[50px]">
+        <div className="mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
+
+          {/* Billing Cycle */}
+          <div className="mb-[54px] flex justify-center max-xl:mb-[30px]">
+            <div className="flex w-full max-w-[598px] gap-3 overflow-x-auto rounded-full bg-white p-3 shadow-[0_4px_18px_rgba(33,126,185,0.35)]  max-sm:gap-2 max-sm:p-2 flex-wrap max-sm:rounded-[10px]">
+
+              {billingCycles.map((cycle) => (
+                <button
+                  key={cycle}
+                  type="button"
+                  onClick={() => setActiveCycle(cycle)}
+                  className={`h-[54px] min-w-[134px] flex-1 cursor-pointer whitespace-nowrap rounded-full px-5 font-['DM_Sans'] text-[16px] font-semibold transition-all duration-300 max-xl:h-[46px] max-xl:min-w-[100px] max-sm:px-4 max-sm:text-[14px] max-sm:h-[40px]  ${
+                    activeCycle === cycle
+                      ? "bg-[#217EB9] text-white shadow-[0_4px_12px_rgba(33,126,185,0.25)]"
+                      : "bg-[#217EB9]/[0.08] text-[#1988c6] hover:bg-[#217EB9]/15"
+                  }`}
+                >
+                  {cycle}
+                </button>
+              ))}
+
+            </div>
+          </div>
+
+          {/* Table Horizontal Scroll */}
+          <div className="overflow-x-auto pb-4 [scrollbar-color:#217EB9_#eaf5fa] [scrollbar-width:thin]">
+
+            <div className="min-w-[1680px] overflow-visible pt-[47px]">
+
+              <div className="relative grid grid-cols-[441px_repeat(4,minmax(0,1fr))] overflow-visible rounded-[32px] border border-[#217EB9]/25 bg-white">
+
+                {/* Top Left Empty Cell */}
+                <div className="h-[173px] rounded-tl-[32px] border-b border-r border-[#217EB9]/20 bg-white" />
+
+                {/* Plans */}
+                {plans.map((plan, index) => (
+                  <div
+                    key={plan.name}
+                    className={`relative h-[173px] border-b border-r border-[#217EB9]/20 bg-[#217EB9]/[0.08] px-6 py-5 ${
+                      index === plans.length - 1
+                        ? "rounded-tr-[32px] border-r-0"
+                        : ""
+                    } ${
+                      plan.popular
+                        ? "border-x-[#217EB9]"
+                        : ""
+                    }`}
+                  >
+
+                    {/* Popular Badge */}
+                    {plan.popular && (
+                      <div className="absolute -left-px -right-px bottom-full flex h-[44px] items-center justify-center rounded-t-[24px] bg-[#268cc5] font-['DM_Sans'] text-[18px] font-medium text-white gap-[8px]">
+                        <img src="src/assets/images/tabs-icon.svg" alt="tabs-icon" />
+                        Most Popular
+                      </div>
+                    )}
+
+                    {/* Plan Name */}
+                    <span className="inline-flex h-[29px] items-center rounded-full bg-[#217EB9]/[0.08] px-[14px] font-['DM_Sans'] text-[14px] font-medium text-[#252525]">
+                      {plan.name}
+                    </span>
+
+                    {/* Price */}
+                    <div className="mt-5 flex items-end gap-1 text-[#217EB9]">
+                      <span className="mb-1 font-['Instrument_Sans'] text-[24px] leading-[29px] font-bold">
+                        Rs.
+                      </span>
+
+                      <strong className="font-['Instrument_Sans'] text-[40px] leading-[120%] font-bold leading-none max-xl:text-[34px] max-xl:leading-[42px] max-lg:text-[28px] max-lg:leading-[36px]">
+                        {plan.rates[activeCycle]}
+                      </strong>
+
+                      <span className="mb-[3px] font-['DM_Sans'] text-[15px] text-[#333]">
+                        / month
+                      </span>
+                    </div>
+
+                    {/* Billing Info */}
+                    <div className="mt-5 flex items-center justify-between gap-3 font-['DM_Sans'] text-[12px]">
+                      <span className="whitespace-nowrap font-medium text-[#278ec8]">
+                        18% GST Extra
+                      </span>
+
+                      <span className="whitespace-nowrap text-[#333]">
+                        Billed {activeCycle}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+
+                {/* Features Heading */}
+                <div className="flex h-[70px] items-center border-b border-r border-[#217EB9]/20 px-6 font-['Instrument_Sans'] text-[20px] font-bold text-[#111] leading:-[26px] max-lg:h-[60px] max-sm:text-[18px] max-leading-[26px]">
+                  FEATURES INCLUDED
+                </div>
+
+                {/* Feature Header Spacers */}
+                {plans.map((plan, index) => (
+                  <div
+                    key={`${plan.name}-spacer`}
+                    className={`h-[70px] border-b border-r border-[#217EB9]/20 max-lg:h-[60px] ${
+                      index === plans.length - 1
+                        ? "border-r-0"
+                        : ""
+                    } ${
+                      plan.popular
+                        ? "border-x-[#217EB9]"
+                        : ""
+                    }`}
+                  />
+                ))}
+
+                {/* Feature Rows */}
+                {features.map((feature, rowIndex) => (
+                  <div
+                    key={feature.name}
+                    className="contents"
+                  >
+
+                    {/* Feature Name */}
+                    <div
+                      className={`flex min-h-[64px] items-center border-b border-r border-[#217EB9]/20 px-6 font-['DM_Sans'] text-[18px] font-medium leading-[26px] text-[#191919] max-lg:h-[60px] ${
+                        rowIndex % 2
+                          ? "bg-[#217EB9]/[0.045]"
+                          : "bg-white"
+                      }`}
+                    >
+                      {feature.name}
+                    </div>
+
+                    {/* Feature Values */}
+                    {feature.values.map(
+                      (value, columnIndex) => (
+                        <div
+                          key={`${feature.name}-${plans[columnIndex].name}`}
+                          className={`flex min-h-[64px] items-center justify-center border-b border-r border-[#217EB9]/20 px-4 text-center font-['DM_Sans'] text-[18px] font-medium text-[#252525] leading-[26px] max-lg:h-[60px] ${
+                            rowIndex % 2
+                              ? "bg-[#217EB9]/[0.045]"
+                              : "bg-white"
+                          } ${
+                            columnIndex === plans.length - 1
+                              ? "border-r-0"
+                              : ""
+                          } ${
+                            plans[columnIndex].popular
+                              ? "border-x-[#217EB9]"
+                              : ""
+                          }`}
+                        >
+                          {value === "yes" ? (
+                            <CheckIcon />
+                          ) : value === "no" ? (
+                            "--"
+                          ) : (
+                            value
+                          )}
+                        </div>
+                      )
+                    )}
+                  </div>
+                ))}
+
+                {/* Bottom Left Cell */}
+                <div className="h-[96px] rounded-bl-[32px] border-r border-[#217EB9]/20 bg-white max-lg:h-[80px]" />
+
+                {/* Choose Plan Buttons */}
+                {plans.map((plan, index) => (
+                  <div
+                    key={`${plan.name}-button`}
+                    className={`flex h-[96px] items-center justify-center border-r border-[#217EB9]/20 bg-white max-lg:h-[80px] ${
+                      index === plans.length - 1
+                        ? "rounded-br-[32px] border-r-0"
+                        : ""
+                    } ${
+                      plan.popular
+                        ? "border-x-[#217EB9]"
+                        : ""
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      className="inline-flex h-[51px] min-w-[170px] items-center cursor-pointer justify-center rounded-full border border-[#00BDD0] bg-white px-7 font-['DM_Sans'] text-[16px] font-semibold text-[#2288ee] transition-all duration-300 hover:bg-gradient-to-r hover:from-[#337bf0] hover:to-[#00bdd0] hover:text-white max-lg:h-[43px] max-lg:min-w-[150px]"
+                    >
+                      Choose Plan
+                    </button>
+                  </div>
+                ))}
+
+              </div>
+            </div>
+          </div>
+
+          {/* Pricing Description */}
+          <p className="mx-auto mt-[36px] max-w-[1120px] text-center font-['DM_Sans'] text-[18px] leading-[160%] text-[#111]/70 max-xl:mt-[14px] max-sm:text-[16px] max-sm:leading-[24px]">
+            Boost more customers and clients, drive more targeted traffic,
+            and increase your Google keyword rankings with our professional
+            SEO services that will help your business grow and succeed in
+            the world wide web environment.
+          </p>
+
+        </div>
+      </section>
+
+      {/************* SEO PRICING TABLE SECTION END *************/}
       	
 		{/************* That Drive Our Success section Start here *************/}
 		<section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/src/assets/images/cta.png')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
