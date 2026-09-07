@@ -187,7 +187,7 @@ const Blog = () => {
                         <button
                           type="button"
                           onClick={() => setCurrentPage(page)}
-                          className={`flex h-12 w-12 items-center justify-center rounded-lg border px-[10px] py-[13px] ${
+                          className={`flex h-12 w-12 items-center justify-center rounded-lg border px-[10px] py-[13px] cursor-pointer ${
                             currentPage === page
                               ? "bg-[#217EB9] text-white border-[#217EB9]"
                               : "text-[#333333] border-[#F1F1F1]"
