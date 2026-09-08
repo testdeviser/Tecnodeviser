@@ -114,43 +114,43 @@ const About = () => {
 						</div>
 					</div>
 			
-					<div className="wc_img-ct-dv flex flex-wrap items-center gap-10 max-xl:gap-7.5 max-lg:gap-5 max-sm:gap-[15px]">
+					<div className="wc_img-ct-dv flex flex-wrap gap-10 max-xl:gap-7.5 max-lg:gap-5 max-sm:gap-[15px]">
 						<div className="wc_img-dv-lt flex gap-10 w-[calc(50%-20px)] max-xl:w-[calc(50%-15px)] max-xl:gap-7.5 max-lg:gap-5 max-md:w-full max-sm:gap-[15px]">
-							<img className="wc_first-img w-[calc(100%-342px)] rounded-[16px] align-top object-cover max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:aspect-[1/1.2] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px]" src="/src/assets/images/why_choose-img1.jpg" alt="why_choose-img1"/>
-							<img className="wc_sec-img w-[302px] rounded-[16px] align-top object-cover max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:aspect-[1/1.2] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px]" src="/src/assets/images/why_choose-img2.jpg" alt="why_choose-img2" />
+							<img className="wc_first-img w-[calc(100%-342px)] rounded-[16px] align-top object-cover max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:aspect-[1/1.2] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] aspect-[478/635]" src="/src/assets/images/why_choose-img1.jpg" alt="why_choose-img1"/>
+							<img className="wc_sec-img w-[302px] rounded-[16px] align-top object-cover max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:aspect-[1/1.2] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] aspect-[302/635]" src="/src/assets/images/why_choose-img2.jpg" alt="why_choose-img2" />
 						</div>
 						
 						<div className="wc_ct-dv-rt w-[calc(50%-20px)] max-xl:w-[calc(50%-15px)] max-md:w-full">
-							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/src/assets/images/line-img.png')] after:bg-no-repeat after:bg-contain first:before:content-[''] first:before:absolute first:before:top-0 first:before:left-0 first:before:w-full first:before:h-[1px] first:before:bg-[url('/src/assets/images/line-img.png')] first:before:bg-no-repeat first:before:bg-contain">	
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">AI-Powered Innovation</h6>
+							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/src/assets/images/line-img.png')] after:bg-no-repeat after:bg-contain first:before:content-[''] first:before:absolute first:before:top-0 first:before:left-0 first:before:w-full first:before:h-[1px]  first:before:bg-no-repeat first:before:bg-contain pt-[0]">	
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">AI-Powered Innovation</h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">We integrate artificial intelligence across strategy, design, development, testing, and optimization to deliver faster, smarter, and more efficient digital solutions.</p>
 								</div>
 							</div>
 
 							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/src/assets/images/line-img.png')] after:bg-no-repeat after:bg-contain">
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">Business-Driven Strategy</h6>
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Business-Driven Strategy</h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">Every solution is built around your business goals, customer needs, and long-term growth, ensuring technology creates real value.</p>
 								</div>
 							</div>
 							
-							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/src/assets/images/line-img.png')] after:bg-no-repeat after:bg-contain">
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">Human-Centered Experiences </h6>
+							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/src/assets/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Human-Centered Experiences </h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">We craft intuitive, accessible, and engaging digital products that combine exceptional user experiences with measurable business results.</p>
 								</div>
 							</div>
 
-							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/src/assets/images/line-img.png')] after:bg-no-repeat after:bg-contain">
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">Future-Ready Technology</h6>
+							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/src/assets/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Future-Ready Technology</h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">Using modern frameworks, scalable architectures, and industry best practices, we build secure, high-performance solutions that are ready for tomorrow.</p>
 								</div>
 							</div>
 
-							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/src/assets/images/line-img.png')] after:bg-no-repeat after:bg-contain">
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">Trusted Long-Term Partnership</h6>
+							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-no-repeat after:bg-contain pb-[0]">
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Trusted Long-Term Partnership</h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">From planning to post-launch support, we work as an extension of your team, providing continuous improvements, transparent communication, and strategic guidance. </p>
 								</div>

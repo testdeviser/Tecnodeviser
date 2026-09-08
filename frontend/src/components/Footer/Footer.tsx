@@ -113,7 +113,7 @@ const Footer = () => {
                     </ul>
                 </div>
                 {/* Company */}
-                <div className="relative w-[calc(14%-129px)] max-xxl:w-[calc(14%-45px)] max-xs:w-[calc(40%-15px)] max-lg:w-[calc(17%-45px)]  max-sm:w-[calc(50%-30px)] max-md:w-[calc(33.33%-40px)] flex flex-col gap-3 after:absolute after:right-[-86px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-xxl:after:right-[-22px] max-xs:after:right-[-10px]">
+                <div className="relative w-[calc(15%-129px)] max-xxl:w-[calc(14%-45px)] max-xs:w-[calc(40%-15px)] max-lg:w-[calc(17%-45px)]  max-sm:w-[calc(50%-30px)] max-md:w-[calc(33.33%-40px)] flex flex-col gap-3 after:absolute after:right-[-86px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-xxl:after:right-[-22px] max-xs:after:right-[-10px]">
                     <h6 className="text-white text-xl font-medium max-md:text-[18px] max-md:leading-[26px]">
                         Company
                     </h6>
@@ -128,7 +128,7 @@ const Footer = () => {
                     </ul>
                 </div>
                 {/* Services */}
-                <div className=" w-[calc(21%-129px)] max-sm:before:hidden max-xs:w-[calc(60%-15px)] max-xxl:w-[calc(21%-45px)] max-sm:w-[calc(50%-30px)] max-lg:w-[calc(22%-45px)] max-md:w-[calc(33.33%-40px)]  relative flex flex-col gap-3 after:absolute after:right-[-86px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-xxl:after:right-[-22px] max-sm:after:hidden ">
+                <div className=" w-[calc(20%-129px)] max-sm:before:hidden max-xs:w-[calc(60%-15px)] max-xxl:w-[calc(21%-45px)] max-sm:w-[calc(50%-30px)] max-lg:w-[calc(22%-45px)] max-md:w-[calc(33.33%-40px)]  relative flex flex-col gap-3 after:absolute after:right-[-86px] after:top-0 after:w-px after:h-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.32)_50%,rgba(255,255,255,0)_100%)] max-xxl:after:right-[-22px] max-sm:after:hidden ">
                     <h6 className="text-white text-xl font-medium max-md:text-[18px] max-md:leading-[26px]">
                         Services
                     </h6>

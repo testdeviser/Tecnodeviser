@@ -108,7 +108,7 @@ const Services = () => {
                     <li key={tab.label} className="w-[calc(25%-12px)] max-xl:w-[calc(25%-11.25px)] max-lg:w-[calc(33.33%-10px)] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                       <button
                         onClick={() => setActiveTab(index)}
-                        className={`flex w-full items-center gap-3 rounded-lg border px-5 py-3 text-left font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] transition-colors duration-200 max-xl:text-[16px] max-md:text-[15px] max-sm:text-[14px] h-full max-sm:p-[5px] max-sm:rounded-[5px]
+                        className={`flex w-full cursor-pointer items-center gap-3 rounded-lg border px-5 py-3 text-left font-['Instrument_Sans'] text-[18px] font-normal leading-[130%] transition-colors duration-200 max-xl:text-[16px] max-md:text-[15px] max-sm:text-[14px] h-full max-sm:p-[5px] max-sm:rounded-[5px]
                           ${isActive
                             ? "border-[#217eb94d] bg-[#217eb94d] text-white"
                             : "border-[#217EB952] bg-[#217EB914] text-white hover:bg-[#217EB930] hover:border-[#217EB980]"

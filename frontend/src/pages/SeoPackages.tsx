@@ -10,10 +10,13 @@ const Slider = (SliderLib as any).default ?? SliderLib;
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import {
-  partnerLogo1, partnerLogo2, partnerLogo3, partnerLogo4, partnerLogo5, partnerLogo6,
-
+  partnerLogo1,
+  partnerLogo2,
+  partnerLogo3,
+  partnerLogo4,
+  partnerLogo5,
+  partnerLogo6,
 } from "../assets/images";
-
 
 /* =========================================================
    SEO PRICING TYPES & DATA
@@ -133,12 +136,7 @@ const features: Array<{
   },
   {
     name: "SEO Optimized Articles (Per Month)",
-    values: [
-      "3 - 5 Articles",
-      "5 - 8 Articles",
-      "8 - 12 Articles",
-      "yes",
-    ],
+    values: ["3 - 5 Articles", "5 - 8 Articles", "8 - 12 Articles", "yes"],
   },
   {
     name: "Backlinks (Per Month)",
@@ -196,16 +194,11 @@ const faqData = [
 const SeoPackages = () => {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
-  const [activeCycle, setActiveCycle] =
-    useState<BillingCycle>("Monthly");
+  const [activeCycle, setActiveCycle] = useState<BillingCycle>("Monthly");
 
   const toggleFaq = (index: number) => {
-    setActiveFaq((currentIndex) =>
-      currentIndex === index ? null : index
-    );
+    setActiveFaq((currentIndex) => (currentIndex === index ? null : index));
   };
-
-  
 
   return (
     <>
@@ -345,15 +338,13 @@ const SeoPackages = () => {
 
       {/***** life at techno section  end here  *******/}
 
-       {/************* SEO PRICING TABLE SECTION *************/}
+      {/************* SEO PRICING TABLE SECTION *************/}
 
       <section className="relative bg-white py-[120px] max-xl:py-[100px] max-lg:py-[80px] max-md:py-[60px] max-sm:py-[50px]">
         <div className="mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
-
           {/* Billing Cycle */}
           <div className="mb-[54px] flex justify-center max-xl:mb-[30px] max-sm:mb-[15px]">
             <div className="flex w-full max-w-[598px] gap-3 overflow-x-auto rounded-full bg-white p-3 shadow-[0_4px_18px_rgba(33,126,185,0.35)]  max-sm:gap-2 max-sm:p-2 flex-wrap max-sm:rounded-[10px]">
-
               {billingCycles.map((cycle) => (
                 <button
                   key={cycle}
@@ -368,17 +359,13 @@ const SeoPackages = () => {
                   {cycle}
                 </button>
               ))}
-
             </div>
           </div>
 
           {/* Table Horizontal Scroll */}
           <div className="overflow-x-auto pb-4 [scrollbar-color:#217EB9_#eaf5fa] [scrollbar-width:thin]">
-
             <div className="min-w-[1680px] overflow-visible pt-[47px] max-sm:min-w-[1200px] ">
-
-              <div className="relative grid grid-cols-[441px_repeat(4,minmax(0,1fr))] overflow-visible rounded-[32px] border border-[#217EB9]/25 bg-white max-sm:grid-cols-[300px_repeat(4,minmax(0,1fr))]" >
-
+              <div className="relative grid grid-cols-[441px_repeat(4,minmax(0,1fr))] overflow-visible rounded-[32px] border border-[#217EB9]/25 bg-white max-sm:grid-cols-[300px_repeat(4,minmax(0,1fr))]">
                 {/* Top Left Empty Cell */}
                 <div className="h-[173px] rounded-tl-[32px] border-b border-r border-[#217EB9]/20 bg-white max-sm:h-[130px]" />
 
@@ -386,22 +373,30 @@ const SeoPackages = () => {
                 {plans.map((plan, index) => (
                   <div
                     key={plan.name}
-                    className={`relative h-[173px] border-b border-r border-[#217EB9]/20 bg-[#217EB9]/[0.08] px-6 py-5 max-sm:p-[15px] max-sm:h-[130px] ${
-                      index === plans.length - 1
-                        ? "rounded-tr-[32px] border-r-0"
-                        : ""
-                    } ${
-                      plan.popular
-                        ? "border-x-[#217EB9]"
-                        : ""
-                    }`}
-                  >
+                    className={`relative h-[173px] border-b border-r border-[#217EB9]/20 bg-[#217EB9]/[0.08] px-6 py-5 max-sm:p-[15px] max-sm:h-[130px]
 
+        ${index === 0 ? "border-r-[#217EB9]" : ""}
+
+        ${index === plans.length - 1 ? "rounded-tr-[32px] border-r-0" : ""}
+
+        ${plan.popular ? "border-x-[#217EB9]" : ""}
+      `}
+                  >
                     {/* Popular Badge */}
                     {plan.popular && (
                       <div className="shape-in-box absolute -left-px -right-px bottom-full flex h-[44px] items-center justify-center rounded-t-[24px] bg-[#217EB9] font-['DM_Sans'] text-[18px] font-medium text-white gap-[8px] max-sm:text-[16px] max-sm:leading-[24px]">
-                        <img src="src/assets/images/shape.svg" alt="shape" className="absolute left-0 bottom-[-20px]"/>
-                         <img src="/src/assets/images/tabs-icon.svg" alt="tabs-icon"  className="z-1"/>
+                        <img
+                          src="src/assets/images/shape.svg"
+                          alt="shape"
+                          className="absolute left-0 bottom-[-20px]"
+                        />
+
+                        <img
+                          src="/src/assets/images/tabs-icon.svg"
+                          alt="tabs-icon"
+                          className="z-1"
+                        />
+
                         <span className="z-1">Most Popular</span>
                       </div>
                     )}
@@ -448,65 +443,54 @@ const SeoPackages = () => {
                 {plans.map((plan, index) => (
                   <div
                     key={`${plan.name}-spacer`}
-                    className={`h-[70px] border-b border-r border-[#217EB9]/20 max-lg:h-[60px] max-sm:h-[44px] ${
-                      index === plans.length - 1
-                        ? "border-r-0"
-                        : ""
-                    } ${
-                      plan.popular
-                        ? "border-x-[#217EB9]"
-                        : ""
-                    }`}
+                    className={`h-[70px] border-b border-r border-[#217EB9]/20 max-lg:h-[60px] max-sm:h-[44px]
+
+        ${index === 0 ? "border-r-[#217EB9]" : ""}
+
+        ${index === plans.length - 1 ? "border-r-0" : ""}
+
+        ${plan.popular ? "border-x-[#217EB9]" : ""}
+      `}
                   />
                 ))}
 
                 {/* Feature Rows */}
                 {features.map((feature, rowIndex) => (
-                  <div
-                    key={feature.name}
-                    className="contents"
-                  >
-
+                  <div key={feature.name} className="contents">
                     {/* Feature Name */}
                     <div
-                      className={`flex min-h-[64px] items-center border-b border-r border-[#217EB9]/20 px-6 font-['DM_Sans'] text-[18px] font-medium leading-[26px] text-[#191919] max-lg:min-h-[60px] max-sm:px-[15px] max-sm:min-h-[55px] max-sm:text-[16px] max-sm:leading-[24px] ${
-                        rowIndex % 2
-                          ? "bg-[#217EB9]/[0.045]"
-                          : "bg-white"
-                      }`}
+                      className={`flex min-h-[64px] items-center border-b border-r border-[#217EB9]/20 px-6 font-['DM_Sans'] text-[18px] font-medium leading-[26px] text-[#191919] max-lg:min-h-[60px] max-sm:px-[15px] max-sm:min-h-[55px] max-sm:text-[16px] max-sm:leading-[24px]
+
+          ${rowIndex % 2 ? "bg-[#217EB9]/[0.045]" : "bg-white"}
+        `}
                     >
                       {feature.name}
                     </div>
 
                     {/* Feature Values */}
-                    {feature.values.map(
-                      (value, columnIndex) => (
-                        <div
-                          key={`${feature.name}-${plans[columnIndex].name}`}
-                          className={`flex min-h-[64px] items-center justify-center border-b border-r border-[#217EB9]/20 px-4 text-center font-['DM_Sans'] text-[18px] font-medium text-[#252525] leading-[26px] max-lg:min-h-[60px] max-sm:min-h-[55px] max-sm:text-[16px] max-sm:leading-[24px] ${
-                            rowIndex % 2
-                              ? "bg-[#217EB9]/[0.045]"
-                              : "bg-white"
-                          } ${
-                            columnIndex === plans.length - 1
-                              ? "border-r-0"
-                              : ""
-                          } ${
-                            plans[columnIndex].popular
-                              ? "border-x-[#217EB9]"
-                              : ""
-                          }`}
-                        >
-                          {value === "yes" ? (
-                            <CheckIcon />
-                          ) : value === "no" ? (
-                            "--"
-                          ) : (
-                            value
-                          )}
-                        </div>
-                      )
-                    )}
+                    {feature.values.map((value, columnIndex) => (
+                      <div
+                        key={`${feature.name}-${plans[columnIndex].name}`}
+                        className={`flex min-h-[64px] items-center justify-center border-b border-r border-[#217EB9]/20 px-4 text-center font-['DM_Sans'] text-[18px] font-medium text-[#252525] leading-[26px] max-lg:min-h-[60px] max-sm:min-h-[55px] max-sm:text-[16px] max-sm:leading-[24px]
+
+            ${rowIndex % 2 ? "bg-[#217EB9]/[0.045]" : "bg-white"}
+
+            ${columnIndex === 0 ? "border-r-[#217EB9]" : ""}
+
+            ${columnIndex === plans.length - 1 ? "border-r-0" : ""}
+
+            ${plans[columnIndex].popular ? "border-x-[#217EB9]" : ""}
+          `}
+                      >
+                        {value === "yes" ? (
+                          <CheckIcon />
+                        ) : value === "no" ? (
+                          "--"
+                        ) : (
+                          value
+                        )}
+                      </div>
+                    ))}
                   </div>
                 ))}
 
@@ -517,15 +501,14 @@ const SeoPackages = () => {
                 {plans.map((plan, index) => (
                   <div
                     key={`${plan.name}-button`}
-                    className={`flex h-[96px] items-center justify-center border-r border-[#217EB9]/20 bg-white max-lg:h-[80px] max-sm:h-[70px] ${
-                      index === plans.length - 1
-                        ? "rounded-br-[32px] border-r-0"
-                        : ""
-                    } ${
-                      plan.popular
-                        ? "border-x-[#217EB9]"
-                        : ""
-                    }`}
+                    className={`flex h-[96px] items-center justify-center border-r border-[#217EB9]/20 bg-white max-lg:h-[80px] max-sm:h-[70px]
+
+        ${index === 0 ? "border-r-[#217EB9]" : ""}
+
+        ${index === plans.length - 1 ? "rounded-br-[32px] border-r-0" : ""}
+
+        ${plan.popular ? "border-x-[#217EB9]" : ""}
+      `}
                   >
                     <button
                       type="button"
@@ -535,86 +518,123 @@ const SeoPackages = () => {
                     </button>
                   </div>
                 ))}
-
               </div>
             </div>
           </div>
 
           {/* Pricing Description */}
           <p className="mx-auto mt-[36px] max-w-[1120px] text-center font-['DM_Sans'] text-[18px] leading-[160%] text-[#111]/70 max-xl:mt-[14px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:mt-[0]">
-            Boost more customers and clients, drive more targeted traffic,
-            and increase your Google keyword rankings with our professional
-            SEO services that will help your business grow and succeed in
-            the world wide web environment.
+            Boost more customers and clients, drive more targeted traffic, and
+            increase your Google keyword rankings with our professional SEO
+            services that will help your business grow and succeed in the world
+            wide web environment.
           </p>
-
         </div>
       </section>
 
       {/************* SEO PRICING TABLE SECTION END *************/}
-      	
-		{/************* That Drive Our Success section Start here *************/}
-		<section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/src/assets/images/cta.png')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
-			<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
-				<div className="abt_our-success-wrapper relative flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
-          <div className="pln_main-section flex items-center flex-col gap-[16px] max-md:gap-[10px]" >
+
+      {/************* That Drive Our Success section Start here *************/}
+      <section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/src/assets/images/cta.png')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
+        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="abt_our-success-wrapper relative flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
+            <div className="pln_main-section flex items-center flex-col gap-[16px] max-md:gap-[10px]">
               <h2 className="glb_sc-hd font-['Instrument_Sans'] text-center font-bold text-[52px] leading-[62px] capitalize text-[#fff] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] max-md:max-w-full">
                 For Any Plan Customization
               </h2>
-               <p className="font-['DM_Sans'] font-normal text-[18px]  text-center  leading-[29px] text-[#fff] opacity-100 border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] ">
-                 If you need any changes to the plans, feel free to contact us. We will adjust our SEO services to fit your business needs. Get in touch today for a custom plan!
-                </p>
-                <a href="#contact" class=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] mt-[20px] max-md:mt-[10px]"> Contact Us </a>
-          </div>
+              <p className="font-['DM_Sans'] font-normal text-[18px]  text-center  leading-[29px] text-[#fff] opacity-100 border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] ">
+                If you need any changes to the plans, feel free to contact us.
+                We will adjust our SEO services to fit your business needs. Get
+                in touch today for a custom plan!
+              </p>
+              <a
+                href="#contact"
+                class=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] mt-[20px] max-md:mt-[10px]"
+              >
+                {" "}
+                Contact Us{" "}
+              </a>
+            </div>
 
-					<div className="trusted_by-growing flex flex-col gap-8 mt-8 max-xl:mt-2">
-						<div className="bordered-title-wrapper flex items-center justify-center gap-5 max-lg:gap-2.5">
-							<div className="line flex-1 h-[1px] bg-white opacity-[0.12]"></div>
-							<h2 className="font-['Instrument_Sans'] font-bold text-[36px] leading-[44px] text-center text-white m-0 max-lg:text-[32px] max-lg:leading-[40px] max-md:text-[28px] max-md:leading-[36px]  max-sm:text-[24px] max-sm:leading-[32px]">More than 500 businesses are using our SEO services.</h2>
-							<div className="line flex-1 h-[1px] bg-white opacity-[0.12]"></div>
-						</div>
-						<div className="trusted_partners-dv">
-							<Slider
-								dots={false}
-								infinite={true}
-								arrows={false}
-								speed={300}
-								autoplay={true}
-								autoplaySpeed={2000}
-								slidesToShow={6}
-								slidesToScroll={1}
-								responsive={[
-									{
-										breakpoint: 1441,
-										settings: { slidesToShow: 5, slidesToScroll: 1, infinite: true, dots: false },
-									},
-									{
-										breakpoint: 1201,
-										settings: { slidesToShow: 4, slidesToScroll: 1 },
-									},
-									{
-										breakpoint: 768,
-										settings: { slidesToShow: 3, slidesToScroll: 1 },
-									},
-									{
-										breakpoint: 480,
-										settings: { slidesToShow: 2, slidesToScroll: 1 },
-									}
-								]}
-							>
-								<div className="trusted_slide-item"><div><img src={partnerLogo1} alt="Partner logo 1" /></div></div>
-								<div className="trusted_slide-item"><div><img src={partnerLogo2} alt="Partner logo 2" /></div></div>
-								<div className="trusted_slide-item"><div><img src={partnerLogo3} alt="Partner logo 3" /></div></div>
-								<div className="trusted_slide-item"><div><img src={partnerLogo4} alt="Partner logo 4" /></div></div>
-								<div className="trusted_slide-item"><div><img src={partnerLogo5} alt="Partner logo 5" /></div></div>
-								<div className="trusted_slide-item"><div><img src={partnerLogo6} alt="Partner logo 6" /></div></div>
-							</Slider>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		{/************* That Drive Our Success section End here *************/}
+            <div className="trusted_by-growing flex flex-col gap-8 mt-8 max-xl:mt-2">
+              <div className="bordered-title-wrapper flex items-center justify-center gap-5 max-lg:gap-2.5">
+                <div className="line flex-1 h-[1px] bg-white opacity-[0.12]"></div>
+                <h2 className="font-['Instrument_Sans'] font-bold text-[36px] leading-[44px] text-center text-white m-0 max-lg:text-[32px] max-lg:leading-[40px] max-md:text-[28px] max-md:leading-[36px]  max-sm:text-[24px] max-sm:leading-[32px]">
+                  More than 500 businesses are using our SEO services.
+                </h2>
+                <div className="line flex-1 h-[1px] bg-white opacity-[0.12]"></div>
+              </div>
+              <div className="trusted_partners-dv">
+                <Slider
+                  dots={false}
+                  infinite={true}
+                  arrows={false}
+                  speed={300}
+                  autoplay={true}
+                  autoplaySpeed={2000}
+                  slidesToShow={6}
+                  slidesToScroll={1}
+                  responsive={[
+                    {
+                      breakpoint: 1441,
+                      settings: {
+                        slidesToShow: 5,
+                        slidesToScroll: 1,
+                        infinite: true,
+                        dots: false,
+                      },
+                    },
+                    {
+                      breakpoint: 1201,
+                      settings: { slidesToShow: 4, slidesToScroll: 1 },
+                    },
+                    {
+                      breakpoint: 768,
+                      settings: { slidesToShow: 3, slidesToScroll: 1 },
+                    },
+                    {
+                      breakpoint: 480,
+                      settings: { slidesToShow: 2, slidesToScroll: 1 },
+                    },
+                  ]}
+                >
+                  <div className="trusted_slide-item">
+                    <div>
+                      <img src={partnerLogo1} alt="Partner logo 1" />
+                    </div>
+                  </div>
+                  <div className="trusted_slide-item">
+                    <div>
+                      <img src={partnerLogo2} alt="Partner logo 2" />
+                    </div>
+                  </div>
+                  <div className="trusted_slide-item">
+                    <div>
+                      <img src={partnerLogo3} alt="Partner logo 3" />
+                    </div>
+                  </div>
+                  <div className="trusted_slide-item">
+                    <div>
+                      <img src={partnerLogo4} alt="Partner logo 4" />
+                    </div>
+                  </div>
+                  <div className="trusted_slide-item">
+                    <div>
+                      <img src={partnerLogo5} alt="Partner logo 5" />
+                    </div>
+                  </div>
+                  <div className="trusted_slide-item">
+                    <div>
+                      <img src={partnerLogo6} alt="Partner logo 6" />
+                    </div>
+                  </div>
+                </Slider>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/************* That Drive Our Success section End here *************/}
 
       {/**** Businesses Grow start here *************/}
       <ReviewSlider />
@@ -711,93 +731,101 @@ const SeoPackages = () => {
       {/* faq section start */}
       <section className="abt_why-choose-sec relative bg-white py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
-             <div className="flex flex-wrap gap-[68px] max-xl:gap-[30px] max-lg:gap-[20px]">
-          {/* Left content */}
-          <div className="flex flex-col justify-between w-[510px] max-xl:w-[450px] max-lg:w-[400px] max-md:w-full">
-            <div>
-              <h2 className="glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-[#111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] max-md:max-w-full"> Frequently <br /> Asked Questions </h2>
+          <div className="flex flex-wrap gap-[68px] max-xl:gap-[30px] max-lg:gap-[20px]">
+            {/* Left content */}
+            <div className="flex flex-col justify-between w-[510px] max-xl:w-[450px] max-lg:w-[400px] max-md:w-full">
+              <div>
+                <h2 className="glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-[#111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] max-md:max-w-full">
+                  {" "}
+                  Frequently <br /> Asked Questions{" "}
+                </h2>
 
-              <p className="mt-5 max-w-[500px] text-[18px] leading-[1.7] text-[#111111]/70 max-lg:mt-[15px] max-md:max-w-full max-md:mt-[10px] max-sm:text-[16px] max-sm:leading-[24px]">
-                Get quick answers to common questions about SEO packages,
-                pricing, and support. Need help? Our team is here.
-              </p>
-            </div>
-            <div className="mt-12 rounded-2xl bg-[#217EB9]/[0.08] p-7 lg:mt-[20px] max-lg:p-[20px] max-md:mt-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-              <h3 className="text-[28px] font-semibold leading-tight text-[#111111] max-xl:text-[24px] max-xl:leading-[32px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                Still Have Question?
-              </h3>
-              <p className="mt-3 max-w-[440px] text-[18px] leading-[1.65] text-[#111111]/70 max-md:max-w-full max-sm:text-[16px] max-sm:leading-[24px] max-sm:mt-[10px]">
-                If you didn't find the answer you were looking for, our team is
-                ready to assist you personally.
-              </p>
-              <a href="#contact" className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] mt-[20px]" > Contact Us </a>
-            </div>
-          </div>
-
-          {/* FAQ accordion */}
-          <div className="self-start rounded-2xl bg-[#217EB9]/[0.04] px-[44px] py-[20px] w-[calc(100%-578px)] max-xl:w-[calc(100%-480px)] max-xl:py-[10px] max-xl:px-[30px] max-lg:px-[20px] max-lg:w-[calc(100%-420px)] max-md:w-full max-sm:px-[15px] max-sm:py-[5px] max-sm:rounded-[10px]">
-            {faqData.map((faq, index) => {
-              const isOpen = activeFaq === index;
-
-              return (
-                <div
-                  key={faq.question}
-                  className={`faq-item ${
-                    index !== faqData.length - 1
-                      ? "border-b border-[#217EB9]/30"
-                      : ""
-                  }`}
+                <p className="mt-5 max-w-[500px] text-[18px] leading-[1.7] text-[#111111]/70 max-lg:mt-[15px] max-md:max-w-full max-md:mt-[10px] max-sm:text-[16px] max-sm:leading-[24px]">
+                  Get quick answers to common questions about SEO packages,
+                  pricing, and support. Need help? Our team is here.
+                </p>
+              </div>
+              <div className="mt-12 rounded-2xl bg-[#217EB9]/[0.08] p-7 lg:mt-[20px] max-lg:p-[20px] max-md:mt-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
+                <h3 className="text-[28px] font-semibold leading-tight text-[#111111] max-xl:text-[24px] max-xl:leading-[32px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+                  Still Have Question?
+                </h3>
+                <p className="mt-3 max-w-[440px] text-[18px] leading-[1.65] text-[#111111]/70 max-md:max-w-full max-sm:text-[16px] max-sm:leading-[24px] max-sm:mt-[10px]">
+                  If you didn't find the answer you were looking for, our team
+                  is ready to assist you personally.
+                </p>
+                <a
+                  href="#contact"
+                  className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] mt-[20px]"
                 >
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left max-xl:py-[20px] max-lg:py-[10px] cursor-pointer"
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-answer-${index}`}
-                    onClick={() => toggleFaq(index)}
-                  >
-                    <span className="font-medium leading-snug text-[#111111] text-[22px] leading-[30px] max-xl:text-[20px] max-xl:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px] ">
-                      {faq.question}
-                    </span>
+                  {" "}
+                  Contact Us{" "}
+                </a>
+              </div>
+            </div>
 
-                    <svg
-                      className={`size-6 shrink-0 transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M5 9L12 16L19 9"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
+            {/* FAQ accordion */}
+            <div className="self-start rounded-2xl bg-[#217EB9]/[0.04] px-[44px] py-[20px] w-[calc(100%-578px)] max-xl:w-[calc(100%-480px)] max-xl:py-[10px] max-xl:px-[30px] max-lg:px-[20px] max-lg:w-[calc(100%-420px)] max-md:w-full max-sm:px-[15px] max-sm:py-[5px] max-sm:rounded-[10px]">
+              {faqData.map((faq, index) => {
+                const isOpen = activeFaq === index;
 
+                return (
                   <div
-                    id={`faq-answer-${index}`}
-                    className={`grid transition-all duration-300 ease-in-out ${
-                      isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
+                    key={faq.question}
+                    className={`faq-item ${
+                      index !== faqData.length - 1
+                        ? "border-b border-[#217EB9]/30"
+                        : ""
                     }`}
                   >
-                    <div className="overflow-hidden">
-                      <p className="max-w-[920px] pb-6 text-[18px] leading-[29px] text-[#111111]/70 max-lg:pb-[10px] max-sm:text-[16px] max-sm:leading-[24px]">
-                        {faq.answer}
-                      </p>
+                    <button
+                      type="button"
+                      className="flex w-full items-center justify-between gap-6 py-6 text-left max-xl:py-[20px] max-lg:py-[10px] cursor-pointer"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${index}`}
+                      onClick={() => toggleFaq(index)}
+                    >
+                      <span className="font-medium leading-snug text-[#111111] text-[22px] leading-[30px] max-xl:text-[20px] max-xl:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px] ">
+                        {faq.question}
+                      </span>
+
+                      <svg
+                        className={`size-6 shrink-0 transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M5 9L12 16L19 9"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
+
+                    <div
+                      id={`faq-answer-${index}`}
+                      className={`grid transition-all duration-300 ease-in-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="max-w-[920px] pb-6 text-[18px] leading-[29px] text-[#111111]/70 max-lg:pb-[10px] max-sm:text-[16px] max-sm:leading-[24px]">
+                          {faq.answer}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
-        </div>
-       
       </section>
 
       <Footer />
