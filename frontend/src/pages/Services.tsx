@@ -64,7 +64,7 @@ const Services = () => {
                   AI-Powered Digital Services That Help Businesses Grow
                 </h1>
                 <p className="font-['DM_Sans'] font-normal text-[20px] leading-[120%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] text-center">
-                  At TechnoDeviser, we deliver more than websites and
+                  At TechnoDeviser, we deliver more than s and
                   applications—we create intelligent digital solutions that
                   solve real business challenges. By combining strategy,
                   creativity, modern technologies, and AI-powered workflows, we
