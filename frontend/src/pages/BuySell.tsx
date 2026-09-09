@@ -11,6 +11,32 @@ const Slider = (SliderLib as any).default ?? SliderLib;
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
+
+
+// Add class on body
+function updateBgClass() {
+    if (window.location.pathname === "/buysell") {
+        document.body.classList.add("bg-remove_class");
+    } else {
+        document.body.classList.remove("bg-remove_class");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", updateBgClass);
+
+// Browser back/forward
+window.addEventListener("popstate", updateBgClass);
+
+// Link/navigation detect
+document.addEventListener("click", function () {
+    setTimeout(updateBgClass, 100);
+});
+
+// Add class on body
+
+
+
+
 // Counter Component
 const Counter = ({ end, duration = 1800 }) => {
   const [count, setCount] = useState(0);

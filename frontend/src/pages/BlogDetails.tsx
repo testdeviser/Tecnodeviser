@@ -43,7 +43,7 @@
         <Header />
     
         {/************* Hero Banner *************/}
-        <section className="abt-main-scn overflow-hidden relative bg-[#217EB9]/[3%]">
+        <section className="abt-main-scn overflow-hidden relative">
             <div className="container w-full max-w-[900px] px-5 mx-auto max-sm:px-[15px]">
             <div className="abt_outer-main flex items-end  gap-[74px] max-xl:gap-7.5 max-lg:gap-5">
                 <div className="abt_lft-section w-full pt-[135px] pb-[135px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">            
@@ -60,7 +60,7 @@
             </div>
         </section>
         {/************* Hero Banner end *************/}
-        <section className="blog_single-sec relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[0px]">
+        <section className="blog_single-sec relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[0px] bg-[#fff]">
                 <div className="container mx-auto max-w-[1720px] px-5 max-sm:px-[15px]">
                     <div className="main_div-blogSg flex flex-wrap gap-9 max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
                         <div className="lf_div-sgBlog flex w-[calc(100%_-_426px)] flex-col gap-9 max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px] max-xl:w-[calc(100%_-_330px)] max-md:w-full max-md:order-1">
