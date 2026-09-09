@@ -227,12 +227,13 @@ const Home = () => {
   };
 
   return (
-    <div>
+    <div className="before-cl-main overflow-hidden">
+
       <Header />
       {/************* Banner  Section start from here  ************/}
       <section className=" relative pt-[52px] pb-[100px] overflow-hidden  max-xl:pb-[90px] max-lg:pb-[70px] max-sm:pb-[50px]  max-sm:pt-[50px] ">
         {/* Glow Background */}
-        <div className=" absolute top-[-130px] left-1/2 -translate-x-1/2 w-full h-[980px] bg-[#217EB9]/10 blur-[150px] z-0 " />
+       
         {/* Robot Image */}
         <div className=" w-[620px] h-[600px] max-xxl:w-[550px] max-xxl:h-[530px] max-xl:w-[500px] max-xl:h-[480px] absolute left-1/2 bottom-0 -translate-x-1/2 p-[24px_24px_0_24px] bg-[#217EB9]/10 rounded-t-full z-0 max-xl:opacity-20 max-md:w-[450px] max-md:h-[430px]">
           <img
@@ -247,7 +248,7 @@ const Home = () => {
             <div className=" flex items-center gap-[30px] flex-wrap max-sm:gap-[15px]" >
               {/* LEFT */}{" "}
               <div className=" w-[calc(100%-652px)] max-lg:w-[calc(50%-15px)] max-sm:w-full">
-                <h1 className=" max-w-[815px] font-instrument font-bold text-[72px] leading-[120%] text-[#111111] max-xxl:text-[60px] max-xl:text-[48px] max-lg:text-[40px] max-md:text-[36px] max-sm:text-[32px] ">
+                <h1 className=" max-w-[830px] font-instrument font-bold text-[72px] leading-[120%] text-[#111111] max-xxl:text-[60px] max-xl:text-[48px] max-lg:text-[40px] max-md:text-[36px] max-sm:text-[32px] ">
                   {" "}
                   Building the Future with AI-Powered Digital Solutions{" "}
                 </h1>
@@ -604,8 +605,8 @@ const Home = () => {
                 </div>
 
                 {/* CONTENT */}
-                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px] max-xl:p-[20px] max-lg:gap-[15px]">
-                  <div className="max-w-[320px] flex flex-col gap-2 max-md:max-w-full">
+                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px] max-xl:p-[20px] max-lg:gap-[15px] items-center">
+                  <div className="max-w-[380px] flex flex-col gap-2 max-md:max-w-full">
                     <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white max-xl:text-[26px] max-xl:leading-[34px] max-lg:text-[22px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[28px]">
                       {activeProject.title}
                     </h2>

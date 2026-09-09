@@ -6,6 +6,7 @@ import buysell from "../assets/images/buysell.png";
 import news from "../assets/images/news.png";
 import astrology from "../assets/images/astrology.jpg";
 
+
 interface Product {
   id: number;
   title: string;
@@ -102,7 +103,7 @@ const Products = () => {
     <>
       <Header />
 
-      <section className="bg-white py-[80px_120px] max-md:py-[50px] max-xl:py-[80px_100px] max-lg:py-[70px] max-sm:py-[50px] devtest">
+      <section className=" py-[80px_120px] max-md:py-[50px] max-xl:py-[80px_100px] max-lg:py-[70px] max-sm:py-[50px] devtest">
         <div className="mx-auto w-full max-w-[1440px] px-[20px] max-sm:px-[15px]">
 
           {/* TITLE */}
@@ -143,7 +144,7 @@ const Products = () => {
           </div>
 
           {/* MAIN AREA */}
-          <div className="mt-[15px] flex gap-[30px] border-t border-[#f1f1f1] pt-[50px] max-md:block max-lg:gap-[20px] max-lg:pt-[25px] max-sm:pt-[15px]">
+          <div className="mt-[15px] flex gap-[30px] border-t border-[#ddd]  pt-[50px] max-md:block max-lg:gap-[20px] max-lg:pt-[25px] max-sm:pt-[15px]">
 
             {/* DESKTOP FILTER */}
             <aside className="flex w-[350px] shrink-0 flex-col gap-[15px] max-lg:w-[280px] max-md:w-full max-md:pb-[20px] max-sm:pb-[15px]">
@@ -158,7 +159,7 @@ const Products = () => {
               />
 
               {/* CATEGORY */}
-              <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#f1f1f1] p-[20px] max-lg:p-[15px] max-lg:gap-[15px] max-md:hidden">
+              <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#ddd] p-[20px] max-lg:p-[15px] max-lg:gap-[15px] max-md:hidden">
 
                 <h3 className="m-0 text-[24px] font-normal leading-[32px] text-black">
                   Category&apos;s

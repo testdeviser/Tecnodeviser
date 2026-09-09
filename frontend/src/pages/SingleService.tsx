@@ -85,7 +85,7 @@ const SingleService = () => {
       <Header />
 
       {/************* Hero Banner *************/}
-      <section className="abt-main-scn overflow-hidden relative bg-[#217EB9]/[3%] ">
+      <section className="abt-main-scn overflow-hidden relative ">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="abt_outer-main flex items-end gap-[74px] max-xl:gap-7.5 max-lg:gap-5">
             <div className="abt_lft-section w-full pt-[84px] pb-[126px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">
@@ -112,7 +112,7 @@ const SingleService = () => {
       {/************* Hero Banner end *************/}
 
       {/* ************* Why Section ************* */}
-      <section className="why_outer-main py-[120px_60px] max-xl:py-[100px_60px] max-lg:py-[90px_60px] max-md:py-[70px_60px] max-sm:py-[50px_60px]">
+      <section className="why_outer-main py-[120px_60px] max-xl:py-[100px_60px] max-lg:py-[90px_60px] max-md:py-[70px_60px] max-sm:py-[50px_60px] bg-[#fff]">
         <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px] ">
           <div className="flex flex-wrap items-center gap-[63px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:w-full max-lg:justify-center">
             {/* Left Section */}

@@ -185,7 +185,7 @@ const TechnoSchool = () => {
       <Header />
 
       {/* ================= HERO BANNER ================= */}
-      <section className="abt-main-scn relative overflow-hidden bg-[#217EB9]/[3%]">
+      <section className="abt-main-scn relative overflow-hidden">
         <div className="container mx-auto w-full max-w-[785px] px-5 max-sm:px-[15px]">
           <div className="abt_outer-main flex items-end gap-[74px] max-xl:gap-7.5 max-lg:gap-5">
             <div className="abt_lft-section flex w-full flex-col items-center gap-5 pt-[84px] pb-[126px] max-lg:pt-[50px] max-lg:pb-[50px] max-md:w-full max-md:gap-[10px] max-md:pt-[30px] max-md:pb-[50px]">

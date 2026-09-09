@@ -91,7 +91,7 @@ const Careers = () => {
     <>
       <Header />
       {/************* Hero Banner *************/}
-      <section className="abt-main-scn overflow-hidden relative bg-[#217EB9]/[3%]">
+      <section className="abt-main-scn overflow-hidden relative">
         <div className="container w-full max-w-[690px] px-5 mx-auto max-sm:px-[15px]">
           <div className="abt_outer-main flex items-end  gap-[74px] max-xl:gap-7.5 max-lg:gap-5">
             <div className="abt_lft-section w-full pt-[84px] pb-[126px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">
