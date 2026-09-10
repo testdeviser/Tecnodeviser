@@ -64,10 +64,10 @@ const Contact = () => {
                     </h6>
 
                     <a
-                      href="tel:1234567890"
+                      href="tel:+918699449777"
                       className="font-['DM_Sans'] text-[18px] font-normal leading-[150%] text-[#111111] opacity-70 transition-all duration-300 ease-in-out hover:opacity-100 max-md:text-[16px] max-md:leading-[24px]"
                     >
-                      +123-456-7890
+                       +918699449777
                     </a>
                   </div>
                 </div>
@@ -148,7 +148,7 @@ const Contact = () => {
               {/* Social Icons */}
               <div className="flex flex-wrap gap-[12px] max-lg:gap-[10px] max-sm:gap-[8px]">
                 <a
-                  href="https://www.facebook.com/"
+                  href="https://www.facebook.com/technodeviser/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
@@ -161,7 +161,7 @@ const Contact = () => {
                 </a>
 
                 <a
-                  href="https://www.linkedin.com/"
+                  href="https://www.linkedin.com/company/technodeviser/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
@@ -174,7 +174,7 @@ const Contact = () => {
                 </a>
 
                 <a
-                  href="https://www.behance.net/"
+                 href="https://www.behance.net/techno-deviser/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
@@ -187,7 +187,7 @@ const Contact = () => {
                 </a>
 
                 <a
-                  href="https://www.instagram.com/"
+                  href="https://www.instagram.com/technodeviser/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
@@ -200,7 +200,7 @@ const Contact = () => {
                 </a>
 
                 <a
-                  href="https://dribbble.com/"
+                  href="https://dribbble.com/TechnoDeviser/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"

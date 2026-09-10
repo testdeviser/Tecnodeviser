@@ -10,25 +10,68 @@ import ProcessSteps from "../components/ProcessSteps/ProcessSteps.tsx";
 
 // Shared images
 import {
-  partnerLogo1, partnerLogo2, partnerLogo3, partnerLogo4, partnerLogo5, partnerLogo6,
-  goalIcon1, goalIcon2, goalIcon3, goalIcon4,
+  partnerLogo1,
+  partnerLogo2,
+  partnerLogo3,
+  partnerLogo4,
+  partnerLogo5,
+  partnerLogo6,
+  goalIcon1,
+  goalIcon2,
+  goalIcon3,
+  goalIcon4,
 } from "../assets/images";
 
 // Home-specific images
 import {
-  robotImg, futureBg, userImg,
-  robImg, quoteImg, groupImg,
-  logo1, logo2, logo3, logo4, logo5, logo6, logo7, logo8, logo9,
-  ellipseBg, logoAll, leftFade, rightFade,
-  goalBg, servicesBg, arrow,
-  image1, image2, image3, image4, image5, image6, image7, image8,
-  imgMask1, imgMask2, imgMask3, imgMask4, imgMask5, imgMask6, imgMask7, imgMask8,
-  PortfolioOption, projectImg1, projectImg2, projectImg3, projectImg4,
-  ellipseBs, stepLine,
+  robotImg,
+  futureBg,
+  userImg,
+  robImg,
+  quoteImg,
+  groupImg,
+  logo1,
+  logo2,
+  logo3,
+  logo4,
+  logo5,
+  logo6,
+  logo7,
+  logo8,
+  logo9,
+  ellipseBg,
+  logoAll,
+  leftFade,
+  rightFade,
+  goalBg,
+  servicesBg,
+  arrow,
+  image1,
+  image2,
+  image3,
+  image4,
+  image5,
+  image6,
+  image7,
+  image8,
+  imgMask1,
+  imgMask2,
+  imgMask3,
+  imgMask4,
+  imgMask5,
+  imgMask6,
+  imgMask7,
+  imgMask8,
+  PortfolioOption,
+  projectImg1,
+  projectImg2,
+  projectImg3,
+  projectImg4,
+  ellipseBs,
+  stepLine,
 } from "../assets/images/home.images";
 
 const Home = () => {
-
   const logoupdate = [
     partnerLogo1,
     partnerLogo2,
@@ -228,12 +271,11 @@ const Home = () => {
 
   return (
     <div className="before-cl-main overflow-hidden">
-
       <Header />
       {/************* Banner  Section start from here  ************/}
       <section className=" relative pt-[52px] pb-[100px] overflow-hidden  max-xl:pb-[90px] max-lg:pb-[70px] max-sm:pb-[50px]  max-sm:pt-[50px] ">
         {/* Glow Background */}
-       
+
         {/* Robot Image */}
         <div className=" w-[620px] h-[600px] max-xxl:w-[550px] max-xxl:h-[530px] max-xl:w-[500px] max-xl:h-[480px] absolute left-1/2 bottom-0 -translate-x-1/2 p-[24px_24px_0_24px] bg-[#217EB9]/10 rounded-t-full z-0 max-xl:opacity-20 max-md:w-[450px] max-md:h-[430px]">
           <img
@@ -245,7 +287,7 @@ const Home = () => {
         <div className=" max-w-[1720px] mx-auto px-5  max-sm:px-[15px] ">
           <div className=" flex flex-col gap-[33px] relative z-10 max-lg:gap-[30px] max-md:gap-[20px] max-sm:gap-[15px]">
             {/* TOP SECTION */}{" "}
-            <div className=" flex items-center gap-[30px] flex-wrap max-sm:gap-[15px]" >
+            <div className=" flex items-center gap-[30px] flex-wrap max-sm:gap-[15px]">
               {/* LEFT */}{" "}
               <div className=" w-[calc(100%-652px)] max-lg:w-[calc(50%-15px)] max-sm:w-full">
                 <h1 className=" max-w-[830px] font-instrument font-bold text-[72px] leading-[120%] text-[#111111] max-xxl:text-[60px] max-xl:text-[48px] max-lg:text-[40px] max-md:text-[36px] max-sm:text-[32px] ">
@@ -304,7 +346,12 @@ const Home = () => {
                 </div>
                 {/* Projects */}
                 <div className=" p-[36px] rounded-lg bg-white/50 flex flex-col gap-[12px]  max-lg:p-[20px]  max-sm:rounded-[10px] max-sm:p-[15px] max-sm:gap-[10px]">
-                  <Counter end={200} suffix="+" duration={2500} className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]" />
+                  <Counter
+                    end={200}
+                    suffix="+"
+                    duration={2500}
+                    className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]"
+                  />
                   <h6 className=" font-dm font-normal text-[22px] leading-[110%] text-[#111111] max-lg:text-[20px] max-md:text-[18px] max-sm:text-[16px] ">
                     {" "}
                     Projects Delivered{" "}
@@ -326,7 +373,8 @@ const Home = () => {
                 </p>
                 <a
                   href="#"
-                  className=" px-6 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]" >
+                  className=" px-6 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]"
+                >
                   {" "}
                   Start Your Project{" "}
                 </a>
@@ -338,49 +386,45 @@ const Home = () => {
       {/************* Banner  Section end here  ************/}
 
       {/************* MRQ Logo Section start from here ************/}
-<section className="logo-marquee-section relative bg-white py-[64px] overflow-hidden max-xxl:py-[40px] max-xl:py-[30px] max-md:py-[20px]">
+      <section className="logo-marquee-section relative bg-white py-[64px] overflow-hidden max-xxl:py-[40px] max-xl:py-[30px] max-md:py-[20px]">
+        <div className="logo-marquee-track">
+          {/* First logo group */}
+          <div className="logo-marquee-group max-xxl:gap-[30px]">
+            {logoupdate.map((logo, index) => (
+              <div
+                key={`logo-first-${index}`}
+                className="w-[254px] h-[108px] flex-shrink-0 max-md:w-[180px] max-md:h-[80px]"
+              >
+                <img
+                  src={logo}
+                  alt={`Client logo ${index + 1}`}
+                  className="w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0"
+                />
+              </div>
+            ))}
+          </div>
 
-  <div className="logo-marquee-track">
-
-    {/* First logo group */}
-    <div className="logo-marquee-group max-xxl:gap-[30px]">
-      {logoupdate.map((logo, index) => (
-        <div
-          key={`logo-first-${index}`}
-          className="w-[254px] h-[108px] flex-shrink-0 max-md:w-[180px] max-md:h-[80px]" 
-        >
-          <img
-            src={logo}
-            alt={`Client logo ${index + 1}`}
-            className="w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0"
-          />
+          {/* Duplicate logo group for infinite scrolling */}
+          <div
+            className="logo-marquee-group  max-xxl:gap-[30px]"
+            aria-hidden="true"
+          >
+            {logoupdate.map((logo, index) => (
+              <div
+                key={`logo-second-${index}`}
+                className="w-[254px] h-[108px] flex-shrink-0 max-md:w-[180px] max-md:h-[80px]"
+              >
+                <img
+                  src={logo}
+                  alt=""
+                  className="w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0"
+                />
+              </div>
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
-
-    {/* Duplicate logo group for infinite scrolling */}
-    <div
-      className="logo-marquee-group  max-xxl:gap-[30px]"
-      aria-hidden="true"
-    >
-      {logoupdate.map((logo, index) => (
-        <div
-          key={`logo-second-${index}`}
-          className="w-[254px] h-[108px] flex-shrink-0 max-md:w-[180px] max-md:h-[80px]"
-        >
-          <img
-            src={logo}
-            alt=""
-            className="w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0"
-          />
-        </div>
-      ))}
-    </div>
-
-  </div>
-
-</section>
-{/************* MRQ Logo Section end here ************/}
+      </section>
+      {/************* MRQ Logo Section end here ************/}
 
       {/*************  Partnering section start from here ************/}
       <section className=" relative py-[120px] overflow-hidden  max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
@@ -424,7 +468,11 @@ const Home = () => {
               {/* Main Image */}
               <div>
                 {" "}
-                <img src={groupImg} alt="group" className=" rounded-2xl  max-sm:rounded-[10px]" />
+                <img
+                  src={groupImg}
+                  alt="group"
+                  className=" rounded-2xl  max-sm:rounded-[10px]"
+                />
               </div>
             </div>
             {/* RIGHT SECTION */}
@@ -457,7 +505,6 @@ const Home = () => {
                     {" "}
                     specialists in design, development, marketing & AI{" "}
                   </h6>
-                  
                 </div>
                 <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-sm:text-[16px] max-sm:leading-[24px] ">
                   {" "}
@@ -506,13 +553,22 @@ const Home = () => {
               </div>
             </div>
             {/* BOXES */}
-            <div className=" flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] max-lg:gap-x-[20px] max-sm:gap-[15px] justify-center">
+            <div className="flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] justify-center max-[992px]:flex-nowrap max-[992px]:justify-start max-[992px]:gap-x-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]:pb-[14px] max-[992px]:pr-[20px] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-[768px]:gap-x-[15px] max-[768px]:pr-[15px] max-md:w-[calc(100%_+_20px)] max-sm:w-[calc(100%_+_15px)]">
               {services.map((item, index) => (
                 <a
                   key={index}
                   href="#"
-                  className=" relative w-[calc(25%_-_30px)] rounded-xl overflow-hidden group max-xl:w-[calc(25%_-_22.5px)] max-lg:w-[calc(33.33%_-_13.33px)] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full max-sm:rounded-[10px]"
-                  style={{ WebkitMaskImage: window.innerWidth <= 767 ? "none" : `url(${item.mask})`, maskImage: window.innerWidth <= 767 ? "none" : `url(${item.mask})`, WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "100% 100%", maskSize: "100% 100%", }}
+                  className="relative w-[calc(25%_-_30px)] rounded-xl overflow-hidden group max-xl:w-[calc(25%_-_22.5px)] max-[992px]:box-border max-[992px]:w-[46%] max-[992px]:min-w-[46%] max-[992px]:shrink-0 max-[992px]:snap-start max-[768px]:w-[60%] max-[768px]:min-w-[60%] max-sm:rounded-[10px] max-xs:w-[86%] max-xs:min-w-[86%]"
+                  style={{
+                    WebkitMaskImage:
+                      window.innerWidth <= 768 ? "none" : `url(${item.mask})`,
+                    maskImage:
+                      window.innerWidth <= 768 ? "none" : `url(${item.mask})`,
+                    WebkitMaskRepeat: "no-repeat",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskSize: "100% 100%",
+                    maskSize: "100% 100%",
+                  }}
                 >
                   <img
                     src={item.img}
@@ -522,7 +578,10 @@ const Home = () => {
                   <div className=" absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-[#111] transition-all duration-500 group-hover:bg-gradient-to-b group-hover:from-transparent group-hover:via-[#0080be]/70 group-hover:to-[#111]" />
                   <div className=" absolute bottom-[44px] left-1/2 -translate-x-1/2 w-[calc(100%_-_48px)] z-10 flex flex-col gap-5  max-xl:gap-[20px]  max-lg:w-[calc(100%_-_48px)] max-sm:gap-[15px] max-sm:w-[calc(100%_-_30px)]">
                     <div className=" w-[52px] h-[52px] rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center border border-transparent transition-all duration-300 group-hover:bg-[#217EB9] group-hover:border-white max-xl:w-[40px] max-xl:h-[40px] max-sm:w-[30px] max-sm:h-[30px]">
-                      <img src={arrow} className="w-5 h-5 max-xl:w-4 max-xl:w-4 max-sm:w-3 max-sm:w-3"/>
+                      <img
+                        src={arrow}
+                        className="w-5 h-5 max-xl:w-4 max-xl:w-4 max-sm:w-3 max-sm:w-3"
+                      />
                     </div>
                     <div className=" flex flex-col gap-1 ">
                       <h3 className=" font-instrument font-semibold text-[28px] leading-[36px] text-white  max-xl:text-[22px] max-xl:leading-[30px] max-lg:text-[18px] max-lg:leading-[26px]">
@@ -549,7 +608,10 @@ const Home = () => {
       {/************* Innovative AI End *************/}
 
       {/******** Building AI-Powered section start from here ************/}
-      <section className="relative py-[120px] bg-cover bg-center bg-no-repeat max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]" style={{ backgroundImage: `url(${PortfolioOption})`, }} >
+      <section
+        className="relative py-[120px] bg-cover bg-center bg-no-repeat max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
+        style={{ backgroundImage: `url(${PortfolioOption})` }}
+      >
         <div className="relative max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
           <div className="flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
             {/* TOP SECTION */}
@@ -569,14 +631,27 @@ const Home = () => {
             </div>
 
             {/* PROJECT GRID */}
-            <div className="grid grid-cols-1 grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start max-xl:gap-[30px] max-xl:grid-cols-[250px_minmax(0,1fr)_300px] max-lg:grid-cols-[220px_minmax(0,1fr)_270px] max-lg:gap-[20px] max-md:grid-cols-1">
+            <div className="grid grid-cols-1 grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start max-xl:gap-[30px] max-xl:grid-cols-[250px_minmax(0,1fr)_300px] max-[992px]:grid-cols-1 max-[992px]:gap-[20px]">
               {/* LEFT CATEGORY TABS */}
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 max-xl:gap-[15px]  max-lg:gap-[10px] max-sm:p-[15px] max-sm:rounded-[10px]">
+              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 max-xl:gap-[15px] max-[992px]:flex-row max-[992px]:gap-[10px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-4 max-[992px]:p-[10px] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-sm:p-[5px] max-md:rounded-[10px] max-sm:rounded-[5px]">
                 {projectCategories.map((category) => {
                   const isActive = activeCategory === category.value;
 
                   return (
-                    <button type="button" key={category.value} onClick={() => handleCategoryChange(category.value)} className={` w-full px-5 py-2 max-xl:px-4 text-left cursor-pointer rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all duration-300 max-xl:text-[18px] max-xl:leading-[26px] max-lg:text-[16px] max-lg:leading-[24px] ${ isActive ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]" } `} >
+                    <button
+                      type="button"
+                      key={category.value}
+                      onClick={(event) => {
+                        handleCategoryChange(category.value);
+                        if (window.innerWidth <= 992)
+                          event.currentTarget.scrollIntoView({
+                            behavior: "smooth",
+                            block: "nearest",
+                            inline: "center",
+                          });
+                      }}
+                      className={` w-full px-5 py-2 max-xl:px-4 text-left cursor-pointer rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all duration-300 max-xl:text-[18px] max-xl:leading-[26px] max-[992px]:w-auto max-[992px]:shrink-0 max-[992px]:snap-center max-[992px]:snap-always max-[992px]:whitespace-nowrap max-[992px]:border max-[992px]:text-center max-[992px]:text-[16px] max-[992px]:leading-[24px] max-[768px]:px-[12px] max-[768px]:py-[8px] max-[768px]:text-[14px] max-[768px]:leading-[20px] ${isActive ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]"} `}
+                    >
                       {category.label}
                     </button>
                   );
@@ -605,7 +680,7 @@ const Home = () => {
                 </div>
 
                 {/* CONTENT */}
-                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px] max-xl:p-[20px] max-lg:gap-[15px] items-center">
+                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px] max-xl:p-[20px] max-lg:gap-[15px] items-center max-sm:p-[15px]">
                   <div className="max-w-[380px] flex flex-col gap-2 max-md:max-w-full">
                     <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white max-xl:text-[26px] max-xl:leading-[34px] max-lg:text-[22px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[28px]">
                       {activeProject.title}
@@ -631,15 +706,24 @@ const Home = () => {
 
               {/* RIGHT PROJECT TABS */}
               <div className="flex flex-col gap-4">
-                {filteredProjects.slice(0, 4).map((project) => {
-                  const isActive = activeProject.id === project.id;
+                <div className="contents max-[992px]:grid max-[992px]:grid-flow-col max-[992px]:auto-cols-[46%] max-[992px]:items-stretch max-[992px]:gap-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]:pb-[14px] max-[992px]:pr-[0] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-[768px]:auto-cols-[100%] max-[768px]:gap-[15px] max-[768px]:pr-[00px] max-[768px]:pb-[0]">
+                  {filteredProjects.slice(0, 4).map((project) => {
+                    const isActive = activeProject.id === project.id;
 
-                  return (
-                    <button
-                      type="button"
-                      key={project.id}
-                      onClick={() => handleProjectChange(project.id)}
-                      className={`
+                    return (
+                      <button
+                        type="button"
+                        key={project.id}
+                        onClick={(event) => {
+                          handleProjectChange(project.id);
+                          if (window.innerWidth <= 992)
+                            event.currentTarget.scrollIntoView({
+                              behavior: "smooth",
+                              block: "nearest",
+                              inline: "start",
+                            });
+                        }}
+                        className={`
                   grid
                   grid-cols-[151px_1fr]
                   gap-4
@@ -653,6 +737,13 @@ const Home = () => {
                   text-left
                   max-xl:grid-cols-[100px_1fr]
                   max-lg:grid-cols-[80px_1fr]
+                  max-[992px]:box-border
+                  max-[992px]:w-full
+                  max-[992px]:h-full
+                  max-[992px]:min-w-0
+                  max-[992px]:overflow-hidden
+                  max-[992px]:snap-start
+                  max-[992px]:snap-always
                   cursor-pointer
                   ${
                     isActive
@@ -660,35 +751,36 @@ const Home = () => {
                       : "border-white/10 hover:border-[#217EB9]"
                   }
                 `}
-                    >
-                      <img
-                        src={project.img}
-                        alt={project.title}
-                        className="w-[151px] h-[117px] object-cover rounded max-xl:w-[100px] max-xl:h-[80px] max-lg:w-[80px] max-lg:h-[60px]"
-                      />
+                      >
+                        <img
+                          src={project.img}
+                          alt={project.title}
+                          className="w-[151px] h-[117px] shrink-0 object-cover rounded max-xl:w-[100px] max-xl:h-[80px] max-lg:w-[80px] max-lg:h-[60px]"
+                        />
 
-                      <span className="flex flex-col gap-2 max-lg:gap-[2px]">
-                        <span className="font-instrument font-semibold text-[24px] leading-[29px] text-white  max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                          {project.title}
+                        <span className="min-w-0 flex flex-col gap-2 max-lg:gap-[2px]">
+                          <span className="break-words font-instrument font-semibold text-[24px] leading-[29px] text-white  max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+                            {project.title}
+                          </span>
+
+                          <span className="font-dm text-[16px] text-white max-lg:text-[14px]">
+                            {project.sub}
+                          </span>
                         </span>
+                      </button>
+                    );
+                  })}
 
-                        <span className="font-dm text-[16px] text-white max-lg:text-[14px]">
-                          {project.sub}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-
-                {filteredProjects.length === 0 && (
-                  <p className="text-white font-dm">
-                    No projects found in this category.
-                  </p>
-                )}
+                  {filteredProjects.length === 0 && (
+                    <p className="text-white font-dm max-[992px]:col-span-full">
+                      No projects found in this category.
+                    </p>
+                  )}
+                </div>
 
                 <a
                   href="#"
-                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] max-lg:py-2 max-sm:text-[16px] max-lg:mt-[10px]"
+                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] max-lg:py-2 max-sm:text-[16px] max-lg:mt-0 max-[992px]:max-w-full max-[992px]:self-start max-[992px]:whitespace-nowrap"
                 >
                   View All Projects
                 </a>
@@ -740,7 +832,7 @@ const Home = () => {
                     <img
                       src={item.icon}
                       alt="icon"
-                      className=" w-[72px] h-[72px] max-xl:w-[60px] max-xl:h-[60px] max-md:w-[50px] max-md:h-[50px] max-sm:w-[40px] max-sm:h-[40px]" 
+                      className=" w-[72px] h-[72px] max-xl:w-[60px] max-xl:h-[60px] max-md:w-[50px] max-md:h-[50px] max-sm:w-[40px] max-sm:h-[40px]"
                     />{" "}
                   </div>
                   <div className=" flex flex-col gap-2 ">

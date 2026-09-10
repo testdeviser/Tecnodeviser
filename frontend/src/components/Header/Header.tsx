@@ -8,17 +8,54 @@ import openImg from "../../assets/images/open.svg";
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
+type SubmenuItem = {
+  label: string;
+  to: string;
+  description?: string;
+};
+
+type MenuItem = {
+  label: string;
+  to: string;
+  children?: SubmenuItem[];
+};
+
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(
+    null,
+  );
 
-  const menuItems: { label: string; to: string }[] = [
+  /*
+   * Add a `children` array to any menu item that needs a submenu.
+   * Remove the `children` array when a submenu is not required.
+   */
+  const menuItems: MenuItem[] = [
     { label: "Home", to: "/" },
     { label: "About Us", to: "/about" },
     { label: "Case Studies", to: "/case-studies" },
     { label: "Technologies", to: "#" },
     { label: "Techno School", to: "/techno-school" },
-    { label: "Services", to: "/services" },
+    {
+      label: "Services",
+      to: "/services",
+      children: [
+        {
+          label: "Website Design Development",
+          to: "/services/website-design-development",
+        },
+      ],
+    },
   ];
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setOpenMobileSubmenu(null);
+  };
+
+  const toggleMobileSubmenu = (label: string) => {
+    setOpenMobileSubmenu((current) => (current === label ? null : label));
+  };
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -34,7 +71,7 @@ const Header = () => {
 
   return (
     <header className="relative z-[99] py-6 max-xl:py-[20px] max-sm:py-[15px]">
-      <div className="mx-auto max-w-[1680px] px-5 max-sm:px-[15px]">
+      <div className="mx-auto max-w-[1720px] px-5 max-sm:px-[15px]">
         <div className="flex items-center justify-between gap-5">
           {/* Logo */}
           <div className="flex w-[183px] max-xl:w-[150px]">
@@ -47,29 +84,87 @@ const Header = () => {
           <div className="flex items-center gap-[72px] max-xl:gap-[20px]">
             {/* Desktop Menu */}
             <nav className="rounded-[100px] bg-white max-lg:hidden">
-              <ul className="flex list-none items-center gap-[5px] p-3">
-                {menuItems.map((item) => (
-                  <li key={item.to} className="flex">
-                    <NavLink
-                      to={item.to}
-                      end={item.to === "/"}
-                      className={({ isActive }) =>
-                        [
-                          "rounded-full px-6 py-2 text-[20px] font-normal leading-[160%]",
-                          "transition-all duration-300",
-                          "max-xxl:px-[12px] max-xxl:py-[6px]",
-                          "max-xxl:text-[18px] max-xxl:leading-[120%]",
-                          "max-xl:text-[16px]",
-                          isActive && item.to !== "#"
-                            ? "active bg-[#eef6fb] text-[#111111]"
-                            : "text-[#111111]/80 hover:bg-[#eef6fb] hover:text-[#111111]",
-                        ].join(" ")
-                      }
+              <ul className="flex list-none items-center gap-[5px] p-3 max-xl:p-[6px]">
+                {menuItems.map((item) => {
+                  const hasSubmenu = Boolean(item.children?.length);
+
+                  return (
+                    <li
+                      key={item.label}
+                      className="group relative flex items-center"
                     >
-                      {item.label}
-                    </NavLink>
-                  </li>
-                ))}
+                      <NavLink
+                        to={item.to}
+                        end={item.to === "/"}
+                        className={({ isActive }) =>
+                          [
+                            "rounded-full px-6 py-2 text-[20px] font-normal leading-[160%]",
+                            "transition-all duration-300",
+                            "max-xxl:px-[12px] max-xxl:py-[10px]",
+                            "max-xxl:text-[18px] max-xxl:leading-[120%]",
+                            "max-xl:text-[16px]",
+                            hasSubmenu ? "pr-8 max-xxl:pr-8" : "",
+                            isActive && item.to !== "#"
+                              ? "active bg-[#eef6fb] text-[#111111]"
+                              : "text-[#111111]/80 hover:bg-[#eef6fb] hover:text-[#111111]",
+                          ].join(" ")
+                        }
+                      >
+                        {item.label}
+                      </NavLink>
+
+                      {hasSubmenu && (
+                        <>
+                          <span
+                            className="pointer-events-none absolute right-3 flex text-[#111111]/70 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180 max-xxl:right-2"
+                            aria-hidden="true"
+                          >
+                            <svg
+                              width="16"
+                              height="16"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              className="mt-[4px]"
+                            >
+                              <path
+                                d="M3 5L7 9L11 5"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </span>
+
+                          <div className="invisible absolute left-0 top-full z-[100] w-[300px] translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                            <div className="overflow-hidden rounded-xl border border-[#217EB9]/15 bg-white p-2 shadow-[0_12px_35px_rgba(17,17,17,0.12)]">
+                              <ul className="flex list-none flex-col gap-1 p-0">
+                                {item.children?.map((child) => (
+                                  <li key={child.to}>
+                                    <NavLink
+                                      to={child.to}
+                                      className={({ isActive }) =>
+                                        [
+                                          "block rounded-lg px-4 py-2.5 text-[16px] font-normal leading-[22px] transition-all duration-200",
+                                          isActive
+                                            ? "bg-[#eef6fb] text-[#217EB9]"
+                                            : "text-[#111111] hover:bg-[#eef6fb] hover:text-[#217EB9]",
+                                        ].join(" ")
+                                      }
+                                    >
+                                      {child.label}
+                                    </NavLink>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
 
@@ -88,9 +183,11 @@ const Header = () => {
               <ul className="flex items-center gap-3 max-xl:gap-[5px]">
                 <li>
                   <a
-                    href="#"
+                    href="https://www.linkedin.com/company/technodeviser?originalSubdomain=in"
                     aria-label="LinkedIn"
                     className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <img
                       src={linkedin}
@@ -102,9 +199,11 @@ const Header = () => {
 
                 <li>
                   <a
-                    href="#"
+                    href="https://www.instagram.com/technodeviser/"
                     aria-label="Instagram"
                     className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
+                      target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <img
                       src={instagram}
@@ -116,9 +215,12 @@ const Header = () => {
 
                 <li>
                   <a
-                    href="#"
+                    href="https://www.facebook.com/technodeviser/"
                     aria-label="Facebook"
                     className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
+                      target="_blank"
+                    rel="noopener noreferrer"
+                    
                   >
                     <img
                       src={facebook}
@@ -148,7 +250,7 @@ const Header = () => {
         className={`fixed inset-0 z-[9998] bg-black/40 transition-all duration-[400ms] lg:hidden ${
           isMobileMenuOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
-        onClick={() => setIsMobileMenuOpen(false)}
+        onClick={closeMobileMenu}
         aria-hidden="true"
       />
 
@@ -162,7 +264,7 @@ const Header = () => {
           {/* Logo and Close Icon */}
           <div className="flex items-center justify-between">
             <div className="w-[150px]">
-              <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>
+              <Link to="/" onClick={closeMobileMenu}>
                 <img src={logo} alt="logo" />
               </Link>
             </div>
@@ -171,7 +273,7 @@ const Header = () => {
               type="button"
               aria-label="Close mobile menu"
               className="hidden cursor-pointer border-0 bg-transparent p-0 max-lg:block"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
             >
               <img src={openImg} alt="" />
             </button>
@@ -179,28 +281,107 @@ const Header = () => {
 
           {/* Mobile Navigation */}
           <nav className="block lg:hidden">
-            <ul className="flex list-none flex-col items-start gap-[15px] p-0">
-              {menuItems.map((item) => (
-                <li key={item.to} className="flex">
-                  <NavLink
-                    to={item.to}
-                    end={item.to === "/"}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={({ isActive }) =>
-                      [
-                        "bg-transparent p-0",
-                        "text-[18px] font-normal leading-[26px]",
-                        "transition-all duration-300",
-                        isActive
-                          ? "active text-[#217EB9]"
-                          : "text-[#111111]/80 hover:text-[#217EB9]",
-                      ].join(" ")
-                    }
+            <ul className="flex list-none flex-col gap-2 p-0">
+              {menuItems.map((item) => {
+                const hasSubmenu = Boolean(item.children?.length);
+                const isSubmenuOpen = openMobileSubmenu === item.label;
+
+                return (
+                  <li
+                    key={item.label}
+                    className="w-full border-b border-[#111111]/10 pb-2 last:border-b-0"
                   >
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
+                    <div className="flex w-full items-center justify-between">
+                      <NavLink
+                        to={item.to}
+                        end={item.to === "/"}
+                        onClick={closeMobileMenu}
+                        className={({ isActive }) =>
+                          [
+                            "flex-1 bg-transparent py-2 pr-3",
+                            "text-[18px] font-normal leading-[26px]",
+                            "transition-all duration-300",
+                            isActive && item.to !== "#"
+                              ? "active text-[#217EB9]"
+                              : "text-[#111111]/80 hover:text-[#217EB9]",
+                          ].join(" ")
+                        }
+                      >
+                        {item.label}
+                      </NavLink>
+
+                      {hasSubmenu && (
+                        <button
+                          type="button"
+                          aria-label={`${isSubmenuOpen ? "Close" : "Open"} ${item.label} submenu`}
+                          aria-expanded={isSubmenuOpen}
+                          onClick={() => toggleMobileSubmenu(item.label)}
+                          className={`flex h-[35px] w-[35px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#217EB9]/20 bg-[#eef6fb] text-[#217EB9] transition-transform duration-300 ${
+                            isSubmenuOpen ? "rotate-180" : ""
+                          }`}
+                        >
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 18 18"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M4 7L9 12L14 7"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </button>
+                      )}
+                    </div>
+
+                    {hasSubmenu && (
+                      <div
+                        className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ${
+                          isSubmenuOpen
+                            ? "grid-rows-[1fr] opacity-100"
+                            : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="min-h-0 overflow-hidden pl-3">
+                          <ul className="mt-1 flex list-none flex-col gap-1 border-l-2 border-[#217EB9]/25 pl-3">
+                            {item.children?.map((child) => (
+                              <li key={child.to}>
+                                <NavLink
+                                  to={child.to}
+                                  onClick={closeMobileMenu}
+                                  className={({ isActive }) =>
+                                    [
+                                      "flex flex-col gap-0.5 rounded-lg px-3 py-2 transition-all duration-300",
+                                      isActive
+                                        ? "bg-[#eef6fb] text-[#217EB9]"
+                                        : "text-[#111111]/75 hover:bg-[#eef6fb] hover:text-[#217EB9]",
+                                    ].join(" ")
+                                  }
+                                >
+                                  <span className="text-[16px] font-medium leading-[22px]">
+                                    {child.label}
+                                  </span>
+
+                                  {child.description && (
+                                    <span className="text-[13px] font-normal leading-[18px] text-[#111111]/55">
+                                      {child.description}
+                                    </span>
+                                  )}
+                                </NavLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -254,7 +435,7 @@ const Header = () => {
             <div className="flex">
               <Link
                 to="/contact"
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px] max-lg:py-[9px] max-lg:text-[16px] max-lg:leading-[24px]"
               >
                 Contact Us

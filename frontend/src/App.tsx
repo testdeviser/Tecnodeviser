@@ -14,6 +14,9 @@ import Careers from "./pages/Careers";
 import TechnoSchool from "./pages/TechnoSchool";
 import BlogDetails from "./pages/BlogDetails";
 import SeoPackages from "./pages/SeoPackages";
+import TermsandConditions from "./pages/TermsandConditions";
+import RefundPolicy from "./pages/RefundPolicy";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 
 
@@ -36,6 +39,9 @@ function App() {
         <Route path="/techno-school" element={<TechnoSchool />} />
         <Route path="/blog-details" element={<BlogDetails />} />
         <Route path="/seo-packages" element={<SeoPackages />} />
+        <Route path="/terms-and-conditions" element={<TermsandConditions />} />
+        <Route path="/refund-policy" element={<RefundPolicy />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       </Routes>
     </BrowserRouter>
   );

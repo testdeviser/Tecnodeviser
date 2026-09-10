@@ -53,7 +53,7 @@ const Footer = () => {
                         </p>
                     </div>
                 </a>
-                <a href="tel:+123-456-7890" className=" relative flex items-center max-xs:w-full max-xs:justify-start justify-center max-sm:w-[calc(50%-7.5px)] gap-4 w-[calc(33.33%-13.33px)] max-lg:w-[calc(30%-13.33px)] max-md:gap-[10px] max-md:w-[calc(30%-13.33px)] " >
+                <a href="tel:+918699449777" className=" relative flex items-center max-xs:w-full max-xs:justify-start justify-center max-sm:w-[calc(50%-7.5px)] gap-4 w-[calc(33.33%-13.33px)] max-lg:w-[calc(30%-13.33px)] max-md:gap-[10px] max-md:w-[calc(30%-13.33px)] " >
                     <span className="block absolute left-0 h-[84px] w-px bg-white/30 max-sm:hidden">
                     </span>
                     <img src={phoneIcon} alt="phone" className="w-11 h-11 max-xl:w-[30px] max-xl:h-[30px] max-md:w-[25px] max-md:h-[25px]" />
@@ -62,7 +62,7 @@ const Footer = () => {
                             Call
                         </h6>
                         <p className="text-white text-lg max-xl:text-[16px] max-xl:leading-[24px]">
-                            +123-456-7890
+                            +918699449777
                         </p>
                     </div>
                     <span className="block absolute right-0 h-[84px] w-px bg-white/30 max-sm:hidden">
@@ -96,19 +96,19 @@ const Footer = () => {
                     </p>
                     <ul className="relative flex gap-3 mt-4 after:absolute max-md:mt-[0px] max-sm:gap-[8px]">
                         <li>
-                            <a href="#" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={fbIcon} alt="Facebook" className="w-7 h-7 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
+                            <a href="https://www.facebook.com/technodeviser/" target="_blank" rel="noopener noreferrer" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={fbIcon} alt="Facebook" className="w-7 h-7 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
                         </li>
                         <li>
-                            <a href="#" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={linkedinIcon} alt="LinkedIn" className="w-6 h-6 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
+                            <a href="https://www.linkedin.com/company/technodeviser/" target="_blank" rel="noopener noreferrer" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={linkedinIcon} alt="LinkedIn" className="w-6 h-6 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
                         </li>
                         <li>
-                            <a href="#" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={beIcon} alt="Behance" className="w-6 h-6 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
+                            <a href="https://www.behance.net/techno-deviser/" target="_blank" rel="noopener noreferrer" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={beIcon} alt="Behance" className="w-6 h-6 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
                         </li>
                         <li>
-                            <a href="#" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={instagramIcon} alt="Instagram" className="w-6 h-6 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
+                            <a href="https://www.instagram.com/technodeviser/" target="_blank" rel="noopener noreferrer" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={instagramIcon} alt="Instagram" className="w-6 h-6 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
                         </li>
                         <li>
-                            <a href="#" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={ball} alt="YouTube" className="w-6 h-6 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
+                            <a href="https://dribbble.com/TechnoDeviser/" target="_blank" rel="noopener noreferrer" className="w-11 h-11 max-lg:w-[35px] max-lg:h-[35px] rounded-full bg-[#217EB9] hover:bg-[#306C88] flex items-center justify-center transition-all" > <img src={ball} alt="YouTube" className="w-6 h-6 max-lg:w-[20px] max-lg:h-[20px]" /> </a>
                         </li>
                     </ul>
                 </div>
@@ -157,17 +157,17 @@ const Footer = () => {
             <div className="flex justify-between flex-wrap gap-5 max-md:gap-[10px] max-sm:justify-center">
                 <p className="text-white text-lg max-md:text-[16px] max-md:leading-[24px] max-sm:text-center">
                     © 2026 
-                    <a href="#" className="hover:text-[#217EB9]"> Techno Deviser</a>.  All Rights Reserved.
+                    <a href="/" className="hover:text-[#217EB9]"> Techno Deviser</a>.  All Rights Reserved.
                 </p>
                 <ul className="flex flex-wrap max-sm:justify-center">
                     <li className=" relative pr-6 mr-6 max-md:pr-[8px] max-md:mr-[8px] after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-px after:h-full after:bg-white/30 last:pr-0 last:mr-0 last:after:hidden " >
-                        <a href="#" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Terms & Conditions </a>
+                        <a href="/terms-and-conditions" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Terms & Conditions </a>
                     </li>
                     <li className=" relative pr-6 mr-6 max-md:pr-[8px] max-md:mr-[8px] after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-px after:h-full after:bg-white/30 last:pr-0 last:mr-0 last:after:hidden " >
-                        <a href="#" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Refund Policy </a>
+                        <a href="/refund-policy" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Refund Policy </a>
                     </li>
                     <li className=" relative pr-6 mr-6 max-md:pr-[8px] max-md:mr-[8px] last:pr-0 last:mr-0 last:after:hidden " >
-                        <a href="#" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Privacy Policies </a>
+                        <a href="/privacy-policy" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Privacy Policies </a>
                     </li>
                 </ul>
             </div>
