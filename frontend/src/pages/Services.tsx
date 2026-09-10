@@ -45,6 +45,19 @@ const Services = () => {
   const [activeTab, setActiveTab] = useState(0);
   const activeService = serviceTabs[activeTab];
 
+  // Set a separate icon path for each service tab here.
+  // Keep the icon order the same as the serviceTabs order.
+  const serviceTabIcons = [
+    new URL("../assets/images/tab-1.svg", import.meta.url).href,
+    new URL("../assets/images/sv-tab-2.svg", import.meta.url).href,
+    new URL("../assets/images/sv-tab-3.svg", import.meta.url).href,
+    new URL("../assets/images/sv-tab-4.svg", import.meta.url).href,
+    new URL("../assets/images/sv-tab-5.svg", import.meta.url).href,
+    new URL("../assets/images/sv-tab-6.svg", import.meta.url).href,
+    new URL("../assets/images/sv-tab-7.svg", import.meta.url).href,
+    new URL("../assets/images/sv-tab-8.svg", import.meta.url).href,
+  ];
+
   return (
     <div>
       <Header />
@@ -117,7 +130,7 @@ const Services = () => {
                         role="tab"
                       >
                         <img
-                          src={tab.icon}
+                          src={serviceTabIcons[index]}
                           alt=""
                           className="h-10 w-10 shrink-0 max-xl:h-9 max-xl:w-9"
                         />

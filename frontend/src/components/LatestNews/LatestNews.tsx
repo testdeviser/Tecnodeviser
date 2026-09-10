@@ -1,57 +1,116 @@
-import { latestNewsImg1, latestNewsImg2, latestNewsImg3 } from "../../assets/images";
+import {
+  latestNewsImg1,
+  latestNewsImg2,
+  latestNewsImg3,
+} from "../../assets/images";
 
-const latestNews = [
-  { image: latestNewsImg1, category: "Business",   title: "Latest technology trends" },
-  { image: latestNewsImg2, category: "Technology", title: "Digital solutions for modern business" },
-  { image: latestNewsImg3, category: "Marketing",  title: "Grow your business with smart ideas" },
+import blogAbsImg from "../../assets/images/blog_abs-img.png";
+
+interface NewsItem {
+  image: string;
+  category: string;
+  title: string;
+  link: string;
+}
+
+const latestNews: NewsItem[] = [
+  {
+    image: latestNewsImg1,
+    category: "Business",
+    title: "Latest technology trends",
+    link: "#",
+  },
+  {
+    image: latestNewsImg2,
+    category: "Technology",
+    title: "Digital solutions for modern business",
+    link: "#",
+  },
+  {
+    image: latestNewsImg3,
+    category: "Marketing",
+    title: "Grow your business with smart ideas",
+    link: "#",
+  },
 ];
 
 const LatestNews = () => {
   return (
-    <section className="relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
-		<div className="news_abs-shape absolute bottom-0 left-0 right-0 mx-auto z-0">
-			<img className="w-full h-full object-cover" src="/src/assets/images/blog_abs-img.png" alt="blog_abs-img" />
-		</div>
-      <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
-        <div className=" relative flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
+    <section className="relative overflow-hidden py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
+      {/* Background shape */}
+      <div className="news_abs-shape pointer-events-none absolute inset-x-0 bottom-0 z-0 mx-auto">
+        <img
+          src={blogAbsImg}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover"
+        />
+      </div>
 
+      <div className="container relative z-10 mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
+        <div className="flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
+          {/* Heading section */}
           <div className="flex flex-wrap items-center gap-[282px] max-xxl:gap-[60px] max-lg:gap-[30px] max-sm:gap-[15px]">
             <div className="w-[calc(100%_-_1022px)] max-xxl:w-[calc(100%_-_710px)] max-lg:w-[calc(50%-15px)] max-sm:w-full">
-              <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
-                Check out latest news update & articles
+              <h2 className="font-instrument text-[52px] font-bold capitalize leading-[62px] text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
+                Check out latest news updates & articles
               </h2>
             </div>
-            <div className="w-[740px] flex flex-col gap-5 max-xxl:w-[650px] max-lg:w-[calc(50%-15px)] max-sm:w-full">
-              <p className="font-dm font-normal text-[18px] leading-[29px] text-[#111111] pl-[14px] border-l-2 border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
-                Stay ahead of the curve with expert insights on technology, digital innovation, and industry trends — curated to help you make smarter decisions and grow your business.
+
+            <div className="flex w-[740px] flex-col gap-5 max-xxl:w-[650px] max-lg:w-[calc(50%-15px)] max-sm:w-full">
+              <p className="border-l-2 border-[#217EB9] pl-[14px] font-dm text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
+                Stay ahead of the curve with expert insights on technology,
+                digital innovation, and industry trends, curated to help you
+                make smarter decisions and grow your business.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-[39px] max-xl:gap-[30px] max-lg:gap-[20px] justify-center max-sm:gap-[15px]">
+          {/* News cards */}
+          <div className="flex flex-wrap justify-center gap-[39px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
             {latestNews.map((item, index) => (
-              <div key={`${item.title}-${index}`} className="w-[calc(33.33%_-_26px)] max-xl:w-[calc(33.33%_-_20px)] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:w-full">
-                <a href="#" className="block relative group transition-all duration-500">
+              <article
+                key={`${item.title}-${index}`}
+                className="w-[calc(33.333%_-_26px)] max-xl:w-[calc(33.333%_-_20px)] max-lg:w-[calc(33.333%_-_13.34px)] max-md:w-[calc(50%_-_10px)] max-sm:w-full"
+              >
+                <a
+                  href={item.link}
+                  className="group relative block h-full transition-all duration-500"
+                >
+                  {/* Card image */}
                   <div className="overflow-hidden rounded-xl max-sm:rounded-[10px]">
-                    <img src={item.image} alt={item.title} className="w-full aspect-[534/450] object-cover transition-all duration-500 group-hover:scale-110" />
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="aspect-[534/450] w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
                   </div>
-                  <div className="p-6 bg-white/80 backdrop-blur-[8px] rounded-lg w-[calc(100%_-_48px)] mx-auto -mt-[73px] relative flex flex-col gap-2 max-lg:p-[15px]">
-                    <span className="font-instrument font-medium text-[16px] leading-[22px] uppercase text-[#111111]/70 max-lg:text-[14px]">{item.category}</span>
-                    <h4 className="font-instrument font-medium text-[24px] leading-[34px] capitalize text-[#111111] transition-all duration-500 group-hover:text-[#217EB9] max-xl:text-[22px] max-xl:leading-[30px] max-lg:text-[20px] max-lg:leading-[28px] max-md:text-[18px] max-md:leading-[26px]">
+
+                  {/* Card content */}
+                  <div className="relative mx-auto -mt-[73px] flex min-h-[135px] w-[calc(100%_-_48px)] flex-col gap-2 rounded-lg bg-white/80 p-6 backdrop-blur-[8px] max-lg:min-h-[120px] max-lg:p-[15px] max-sm:w-[calc(100%_-_30px)]">
+                    <span className="font-instrument text-[16px] font-medium uppercase leading-[22px] text-[#111111]/70 max-lg:text-[14px]">
+                      {item.category}
+                    </span>
+
+                    <h3 className="font-instrument text-[24px] font-medium capitalize leading-[34px] text-[#111111] transition-colors duration-500 group-hover:text-[#217EB9] max-xl:text-[22px] max-xl:leading-[30px] max-lg:text-[20px] max-lg:leading-[28px] max-md:text-[18px] max-md:leading-[26px]">
                       {item.title}
-                    </h4>
+                    </h3>
                   </div>
                 </a>
-              </div>
+              </article>
             ))}
           </div>
 
-          <div className="flex justify-center w-full">
-            <a href="#" className="py-2 max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] font-instrument font-medium text-[20px] leading-[30px] text-white text-center px-8 py-3 rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-sm:leading-[24px]  max-xl:py-[10.5px] max-lg:py-[8.5px] max-sm:py-[8px] max-sm:px-[20px]">
+          {/* Explore button */}
+          <div className="flex w-full justify-center">
+            <a
+              href="#"
+              className="rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-8 py-3 text-center font-instrument text-[20px] font-medium leading-[30px] text-white transition-all duration-300 hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:py-[10.5px] max-lg:py-[8.5px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:px-5 max-sm:py-2 max-sm:text-[16px] max-sm:leading-[24px]"
+            >
               Explore More Blogs
             </a>
           </div>
-
         </div>
       </div>
     </section>

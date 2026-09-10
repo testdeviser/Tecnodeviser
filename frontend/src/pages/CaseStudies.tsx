@@ -69,7 +69,7 @@ const CaseStudies = () => {
 
 					<div className="abt_ryt-section relative z-[1] w-[690px] rounded-full flex items-center justify-center pt-[30px] px-[108px] max-xl:w-[600px] max-lg:w-[calc(50%-10px)] max-md:hidden"> 
 						<div className="absolute top-0 left-1/2 w-[690px] h-[690px] max-xl:w-[600px] max-xl:h-[600px] max-lg:w-[470px] max-lg:h-[470px] bg-gradient-to-b from-[#0080BE] to-[rgba(0,128,190,0)] z-0 opacity-10 rounded-[500px] -translate-x-1/2"></div>
-						 <img src={caseBanner} alt="About TechnoDeviser" className="w-full h-full object-contain align-top aspect-[474/510]" />
+						 <img src={caseBanner} alt="About TechnoDeviser" className="w-full h-full object-cover align-top aspect-[474/510]" />
 					</div>
 				</div>
 			</div>
