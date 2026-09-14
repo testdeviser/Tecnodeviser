@@ -30,13 +30,13 @@ const RefundPolicy = () => {
               should be handled with fairness and Customer satisfaction while
               dealing with it as soon as possible. We encourage you to read this
               policy, see your rights, and the process we undertake if you
-              demand a refund or cancellation. Don’t hesitate to use our support
+              demand a refund or cancellation. Don't hesitate to use our support
               team if you have questions or need additional explanation.{" "}
             </p>
-            <h5 class="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
+            <h5 className="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
               Cancellation Policy
             </h5>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               1. Request Submission
             </h6>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
@@ -47,7 +47,7 @@ const RefundPolicy = () => {
               accepted and approved provided that they have received
               confirmation from the concerned department.{" "}
             </p>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               2. Timeframe for Cancellations:
             </h6>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
@@ -63,7 +63,7 @@ const RefundPolicy = () => {
               project work is started with the client.{" "}
             </p>
 
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               3. Third-Party Services:
             </h6>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
@@ -75,7 +75,7 @@ const RefundPolicy = () => {
               parties.{" "}
             </p>
 
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               4. Special Conditions:
             </h6>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
@@ -93,7 +93,7 @@ const RefundPolicy = () => {
               delivered have been defined as no collectable and
               non-contact.{" "}
             </p>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               5. Notice Period for Long-Term Contracts:
             </h6>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
@@ -104,7 +104,7 @@ const RefundPolicy = () => {
               transition process when transferring a project from one phase to
               another.{" "}
             </p>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               6. Changes to Cancellation Requests:{" "}
             </h6>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
@@ -113,20 +113,20 @@ const RefundPolicy = () => {
               soon as possible. If at any point we are cancelled, additional
               charges may be incurred to reinstate the project.{" "}
             </p>
-            <h5 class="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
+            <h5 className="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
               Refund Policy
             </h5>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               1. Non-Refundable Services for Completed or Ongoing Work:{" "}
             </h6>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
               {" "}
-              If you cancel services you’ve paid for and agreed to receive from
+              If you cancel services you've paid for and agreed to receive from
               us, we usually do not issue refunds. This applies to situations
               where work has commenced on a project delivery or for services
               that have been totally or partially completed.{" "}
             </p>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               2. Monthly Payment Terms for Subscription-Based Services:{" "}
             </h6>
             <ul className="flex flex-col gap-[20px] w-full max-sm:gap-[15px]">
@@ -149,7 +149,7 @@ const RefundPolicy = () => {
                 </span>
               </li>
             </ul>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               3. Policy for White-Label Digital Marketing and Development
               Services:{" "}
             </h6>
@@ -161,7 +161,7 @@ const RefundPolicy = () => {
               pursuant to the provisions herein if you are dissatisfied with the
               range of products sold by this website.{" "}
             </p>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               4. Refund Policy for Prepaid Services and Projects:{" "}
             </h6>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
@@ -173,14 +173,14 @@ const RefundPolicy = () => {
               any administrative charges, cost of set up and other such
               non-refundable costs.{" "}
             </p>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
              5. Exceptional Circumstances for Refunds in Case of Delays or Errors:{" "}
             </h6>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
               {" "}
-              In very special cases, therefore, where, for instance, Techno Deviser’s internal mechanisms have caused a delay in the services offered then the customer may be partly or fully refunded depending on the assessment of the situation.{" "}
+              In very special cases, therefore, where, for instance, Techno Deviser's internal mechanisms have caused a delay in the services offered then the customer may be partly or fully refunded depending on the assessment of the situation.{" "}
             </p>
-             <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+             <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
               6. Disputes and Mediation for Resolving Refund-Related Issues:{" "}
             </h6>
             <ul className="flex flex-col gap-[20px] w-full max-sm:gap-[15px]">
@@ -198,7 +198,7 @@ const RefundPolicy = () => {
                 </span>
               </li>
             </ul>
-            <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+            <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
              7. Refund Processing Timelines and Credit Methods:{" "}
             </h6>
             <ul className="flex flex-col gap-[20px] w-full max-sm:gap-[15px]">
@@ -216,21 +216,21 @@ const RefundPolicy = () => {
                 </span>
               </li>
             </ul>
-             <h5 class="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
+             <h5 className="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
               Refund Limitations for Consultation and Third-Party Services:
             </h5>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
               {" "}
               No reimbursement for meeting and consultation fees, session for initial assessment of the project strategies, or any third-party software products, online services, or applications used during the project duration{" "}
             </p>
-             <h5 class="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
+             <h5 className="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
               Contact Us for Help and Support
             </h5>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
               {" "}
-             If you need any help, further information, or clarification concerning our company’s policies of refund and cancellation, kindly contact our friendly staff at the support service or the billing division. It is our responsibility to respond to your complaints appropriately regarding Techno Deviser to make your experience as smooth, fast and satisfactory as possible. We ensure that by having a competent team of professionals to assist and guide you through the process of addressing all the challenges you may encounter.{" "}
+             If you need any help, further information, or clarification concerning our company's policies of refund and cancellation, kindly contact our friendly staff at the support service or the billing division. It is our responsibility to respond to your complaints appropriately regarding Techno Deviser to make your experience as smooth, fast and satisfactory as possible. We ensure that by having a competent team of professionals to assist and guide you through the process of addressing all the challenges you may encounter.{" "}
             </p>
-             <h5 class="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
+             <h5 className="font-['Instrument_Sans'] font-medium text-[36px] leading-[43px] capitalize text-[#111] m-0 mb-[4px] max-xl:text-[28px] max-xl:leading-[36px] max-lg:text-[24px] max-lg:leading-[29px]  max-sm:text-[20px] max-sm:leading-[26px]">
              Feedback and Suggestions
             </h5>
             <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">

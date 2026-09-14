@@ -13,8 +13,17 @@ import goalIcon2 from "../assets/images/Icon_goal-2.svg";
 import goalIcon3 from "../assets/images/Icon_goal-3.svg";
 import goalIcon4 from "../assets/images/Icon_goal-4.svg";
 import goalBg from "../assets/images/goal_bg-sec.jpg";
-import ellipseBs from "../assets/images/Ellipse_sec-1.png";
-import stepLine from "../assets/images/step_line-img.png";
+import tickSvg from "../assets/images/tick.svg";
+import enha1 from "../assets/images/enha-1.svg";
+import enha2 from "../assets/images/enha-2.svg";
+import enha3 from "../assets/images/enha-3.svg";
+import enha4 from "../assets/images/enha-4.svg";
+import serviceIcon1 from "../assets/images/icon-1.svg";
+import serviceIcon2 from "../assets/images/icon-2.svg";
+import serviceIcon3 from "../assets/images/icon-3.svg";
+import serviceIcon4 from "../assets/images/icon-4.svg";
+import serviceIcon5 from "../assets/images/icon-5.svg";
+import serviceIcon6 from "../assets/images/icon-6.svg";
 
 const goals = [
   {
@@ -92,7 +101,7 @@ const Services = () => {
       {/************* Hero Banner end *************/}
 
       {/****** Everything You Need section start from here **********/}
-      <section className=" diti_main-outer relative z-0  py-[120px] bg-[url('/src/assets/images/Services-bg.png')] bg-center bg-no-repeat bg-cover max-xl:py-[100px]">
+      <section className=" diti_main-outer relative z-0  py-[120px] bg-[url('/tecno-new/images/Services-bg.png')] bg-center bg-no-repeat bg-cover max-xl:py-[100px]">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="diti_outer-inn z-50 relative">
             <div className="title_glb-div flex-title-desc flex flex-wrap items-center gap-[94px] max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
@@ -178,7 +187,7 @@ const Services = () => {
                           className="flex items-start gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-sm:text-[16px] max-sm:leading-[24px max-sm:gap-[8px]"
                         >
                           <img
-                            src="/src/assets/images/tick.svg"
+                            src={tickSvg}
                             alt=""
                             className="mt-1 h-5 w-5 shrink-0"
                           />
@@ -193,7 +202,7 @@ const Services = () => {
                           className="flex items-start gap-3 font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white max-sm:text-[16px] max-sm:leading-[24px max-sm:gap-[8px]"
                         >
                           <img
-                            src="/src/assets/images/tick.svg"
+                            src={tickSvg}
                             alt=""
                             className="mt-1 h-5 w-5 shrink-0"
                           />
@@ -240,7 +249,7 @@ const Services = () => {
                 <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   {" "}
                   <img
-                    src="src/assets/images/enha-1.svg"
+                    src={enha1}
                     alt="icon"
                     className="h-full w-full"
                   />
@@ -261,7 +270,7 @@ const Services = () => {
               <div className=" relative flex flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   <img
-                    src="src/assets/images/enha-2.svg"
+                    src={enha2}
                     alt="icon"
                     className="h-full w-full"
                   />
@@ -283,7 +292,7 @@ const Services = () => {
               <div className=" relative flex flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   <img
-                    src="src/assets/images/enha-3.svg"
+                    src={enha3}
                     alt="icon"
                     className="h-full w-full"
                   />
@@ -305,7 +314,7 @@ const Services = () => {
               <div className=" relative flex  flex-col gap-[12px] p-[20px] w-[calc(25%-30px)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-[linear-gradient(to_bottom,transparent_0%,rgba(33,126,185,0.1)_15%,rgba(33,126,185,0.3)_45%,rgba(33,126,185,0.45)_55%,rgba(33,126,185,0.1)_85%,transparent_100%)] before:content-[''] max-xl:w-[calc(25%-15px)] max-lg:w-[calc(50%-10px)] max-sm:p-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="h-[64px] w-[64px] max-lg:h-[40px] max-lg:w-[40px]">
                   <img
-                    src="src/assets/images/enha-4.svg"
+                    src={enha4}
                     alt="icon"
                     className="h-full w-full"
                   />
@@ -414,7 +423,7 @@ const Services = () => {
             <div className="flex flex-wrap gap-10 max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
               <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
-                  src="/src/assets/images/icon-1.svg"
+                  src={serviceIcon1}
                   alt="icon"
                   className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
@@ -432,7 +441,7 @@ const Services = () => {
 
               <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
-                  src="/src/assets/images/icon-2.svg"
+                  src={serviceIcon2}
                   alt="icon"
                   className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
@@ -451,7 +460,7 @@ const Services = () => {
 
               <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
-                  src="/src/assets/images/icon-3.svg"
+                  src={serviceIcon3}
                   alt="icon"
                   className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
@@ -470,7 +479,7 @@ const Services = () => {
 
               <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
-                  src="/src/assets/images/icon-4.svg"
+                  src={serviceIcon4}
                   alt="icon"
                   className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
@@ -489,7 +498,7 @@ const Services = () => {
 
               <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
-                  src="/src/assets/images/icon-5.svg"
+                  src={serviceIcon5}
                   alt="icon"
                   className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />
@@ -507,7 +516,7 @@ const Services = () => {
 
               <div className="flex flex-col items-center gap-5 rounded-2xl bg-[#217EB9]/[0.04] px-10 py-6 w-[calc(33.33%-26.66px)] max-xl:w-[calc(33.33%-20px)] max-xl:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px] max-xs:w-full">
                 <img
-                  src="/src/assets/images/icon-6.svg"
+                  src={serviceIcon6}
                   alt="icon"
                   className="h-16 w-16 max-xl:h-[40px] max-xl:w-[40px]"
                 />

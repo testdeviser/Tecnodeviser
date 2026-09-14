@@ -7,7 +7,6 @@ import {
   wordpressIcon,
   webflowIcon,
   reactIcon,
-  photoshopIcon,
   shopifyIcon,
   tickIcon,
 } from "../assets/images/caseStudies.images";

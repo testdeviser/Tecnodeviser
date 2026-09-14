@@ -67,8 +67,6 @@ import {
   projectImg2,
   projectImg3,
   projectImg4,
-  ellipseBs,
-  stepLine,
 } from "../assets/images/home.images";
 
 const Home = () => {

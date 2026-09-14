@@ -3,6 +3,9 @@ import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import LatestNews from "../components/LatestNews/LatestNews.tsx";
 import { caseStudies, tickIcon } from "../data/caseStudies.data";
+import singleCaseImg from "../assets/images/single-case-img.png";
+import overviewImg from "../assets/images/p_overview-img.png";
+import challengeImg from "../assets/images/the-challenge-img.png";
 
 const SingleCaseStudy = () => {
   const { id } = useParams<{ id: string }>();
@@ -65,7 +68,7 @@ const SingleCaseStudy = () => {
 
 					<div className="abt_ryt-section relative z-[1] w-[690px] rounded-full flex items-center justify-center pt-[30px] max-xl:w-[600px] max-lg:w-[calc(50%-10px)] max-md:hidden"> 
 						<div className="absolute top-0 left-1/2 w-[690px] h-[690px] max-xl:w-[600px] max-xl:h-[600px] max-lg:w-[470px] max-lg:h-[470px] bg-gradient-to-b from-[#0080BE] to-[rgba(0,128,190,0)] z-0 opacity-10 rounded-[500px] -translate-x-1/2"></div>
-						 <img src="/src/assets/images/single-case-img.png" alt={study.title} className="w-[600px] h-[480px] object-contain align-top max-lg:w-[450px] max-lg:h-[350px]" />
+						 <img src={singleCaseImg} alt={study.title} className="w-[600px] h-[480px] object-contain align-top max-lg:w-[450px] max-lg:h-[350px]" />
 					</div>
 				</div>
 			</div>
@@ -82,7 +85,7 @@ const SingleCaseStudy = () => {
 
             {/* Left – screens */}
             <div className="single_po-lt-col w-[calc(50%-25px)] max-xl:w-[calc(50%-15px)] max-lg:w-[calc(45%-10px)] max-md:w-full">
-				<img src="/src/assets/images/p_overview-img.png" alt={`${study.title} screens`} className="w-full object-contain"/>
+				<img src={overviewImg} alt={`${study.title} screens`} className="w-full object-contain"/>
             </div>
 
             {/* Right – content */}
@@ -120,14 +123,14 @@ const SingleCaseStudy = () => {
       {/************ Project Overview End ************/}
 
       {/************ The Challenge ************/}
-      <section className="sc_challenge_sec relative bg-no-repeat bg-cover bg-[position:center_left] bg-[url('/src/assets/images/the_challenge-bg.jpg')] overflow-hidden bg-[#0d1117] pl-[calc((100%-1680px)/2)] max-md:!pl-0">
+      <section className="sc_challenge_sec relative bg-no-repeat bg-cover bg-[position:center_left] bg-[url('/tecno-new/images/the_challenge-bg.jpg')] overflow-hidden bg-[#0d1117] pl-[calc((100%-1680px)/2)] max-md:!pl-0">
 			<div className="sc_challenge_outer-dv">
 				<div className="sc_inner-cp flex flex-wrap gap-5">
 					{/* Left – content */}
 					<div className="w-[calc(45%-10px)] flex flex-col gap-8 max-lg:w-[calc(50%-10px)] max-md:w-full justify-center py-[50px] max-md:px-[20px] max-md:pb-0 max-lg:gap-5">
 						<div className="title_glb-div flex flex-col gap-5 max-lg:gap-4 max-md:gap-[15px]">
 							<h2 className="glb_sc-hd font-['Instrument_Sans'] not-italic font-bold text-[52px] leading-[62px] capitalize text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">The Challenge</h2>
-							<div classname="global_white-desc-dv flex flex-col gap-3">
+						<div className="global_white-desc-dv flex flex-col gap-3">
 								<p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-white/80 m-0 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">{study.challengeSubtitle}</p>
 							</div>
 						</div>
@@ -154,7 +157,7 @@ const SingleCaseStudy = () => {
 
 					{/* Right – mockup */}
 					<div className="w-[calc(55%-10px)] max-lg:w-[calc(50%-10px)] max-md:w-full justify-center flex">
-						<img src="/src/assets/images/the-challenge-img.png" alt={`${study.title} challenge`} className="w-full object-cover h-full"/>
+						<img src={challengeImg} alt={`${study.title} challenge`} className="w-full object-cover h-full"/>
 					</div>
 				</div>
 			</div>
@@ -178,7 +181,7 @@ const SingleCaseStudy = () => {
 					{/* Cards */}
 					<div className="sol_growth-dv p-10 bg-[rgba(33,126,185,0.08)] rounded-[24px] flex flex-wrap gap-y-[30px] gap-x-[78px] max-xl:p-5 max-xl:gap-x-[50px] max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]">
 						{study.solutions.map((sol, i) => (
-							<div key={i} className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/src/assets/images/brand_line-hz.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
+							<div key={i} className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/brand_line-hz.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
 								<div className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]">
 									<img src={sol.icon} alt={sol.title} className="w-full h-full object-contain"/>
 								</div>

@@ -48,7 +48,7 @@ const ProcessSteps = () => {
             className="relative flex flex-wrap gap-[91px] max-xl:gap-[30px] max-sm:gap-[15px] max-sm:gap-y-[20px] before:content-[''] max-md:before:content-none max-md:after:content-none before:absolute before:top-[22.5px] before:right-full before:w-screen before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat before:bg-[length:100%_100%] before:bg-center before:z-[1] after:content-[''] after:absolute after:top-[22.5px] after:left-full after:w-screen after:h-[1px] after:bg-[image:var(--line-bg)] after:bg-no-repeat after:bg-[length:100%_100%] after:bg-center after:z-[1]"
             style={{ "--line-bg": `url(${stepLine})` } as React.CSSProperties}
           >
-            {steps.map((step, index) => (
+            {steps.map((step, _index) => (
               <div
                 key={step.label}
                 className="relative flex flex-col items-center gap-6 max-xl:gap-[20px] max-sm:gap-[15px] w-[calc(25%-68.25px)] max-xl:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-sm:w-[calc(50%-7.5px)] max-xs:w-full before:h-[1px] before:bg-[image:var(--line-bg)] before:bg-no-repeat max-md:before:content-none before:content-[''] before:absolute before:top-[22.5px] before:right-0 before:w-[calc(100%+91px)] max-xl:before:w-[calc(100%+30px)]"

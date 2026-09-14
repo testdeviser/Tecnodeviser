@@ -5,6 +5,51 @@ import Footer from "../components/Footer/Footer";
 import acwaPower from "../assets/images/01-acwa-power-copy@3x.webp";
 import viking from "../assets/images/01-viking-copy@3x.webp";
 import ucsf from "../assets/images/01-university-of-california-san-francisco-logo-copy@3x.webp";
+import bannerImg from "../assets/images/banner-img.png";
+import subtitleImg from "../assets/images/subtitle-img.svg";
+import olxBgImg from "../assets/images/olx_bg-img.png";
+import applicationIcon from "../assets/images/Application.svg";
+import chatIcon from "../assets/images/Chat.svg";
+import buyIcon from "../assets/images/Buy.svg";
+import managementIcon from "../assets/images/Management.svg";
+import youKnowImg from "../assets/images/you-know-imgg.png";
+import userIcon1 from "../assets/images/user-icon1.svg";
+import userIcon2 from "../assets/images/user-icon2.svg";
+import userIcon3 from "../assets/images/user-icon3.svg";
+import userIcon4 from "../assets/images/user-icon4.svg";
+import platformImg from "../assets/images/platform_deliver-img.png";
+import dashboardImg from "../assets/images/dashboard-ryt.png";
+import adminIcon1 from "../assets/images/admin-icon1.svg";
+import adminIcon2 from "../assets/images/admin-icon2.svg";
+import customerApp1 from "../assets/images/customer_app1.png";
+import customerApp2 from "../assets/images/customer_app2.png";
+import customerApp3 from "../assets/images/customer_app3.png";
+import customerApp4 from "../assets/images/customer_app4.png";
+import shapeImg1 from "../assets/images/shape-img1.png";
+import clickChange1 from "../assets/images/click-change-img1.png";
+import clickChange2 from "../assets/images/click-change-img2.png";
+import clickChange3 from "../assets/images/click-change-img3.png";
+import clickChange4 from "../assets/images/click-change-img4.png";
+import clickChange5 from "../assets/images/click-change-img5.png";
+import clickChange6 from "../assets/images/click-change-img6.png";
+import clickChange7 from "../assets/images/click-change-img7.png";
+import clickChange8 from "../assets/images/click-change-img8.png";
+import clickChange9 from "../assets/images/click-change-img9.png";
+import clickChange10 from "../assets/images/click-change-img10.png";
+import clickChange11 from "../assets/images/click-change-img11.png";
+import clickChange12 from "../assets/images/click-change-img12.png";
+import blueListIcon from "../assets/images/blue-list-icon.svg";
+import boost1 from "../assets/images/boost-img1.jpg";
+import boost2 from "../assets/images/boost-img2.jpg";
+import boost3 from "../assets/images/boost-img3.jpg";
+import boost4 from "../assets/images/boost-img4.jpg";
+import boost5 from "../assets/images/boost-img5.jpg";
+import boost6 from "../assets/images/boost-img6.jpg";
+import poweredByImg from "../assets/images/powered-by-img.png";
+import classifiedSolutions from "../assets/images/classified-solutions.jpg";
+import insightMainImg from "../assets/images/insight-sec-main-img.png";
+import insightGirlImg from "../assets/images/insight-girl-img.png";
+import insightCircle from "../assets/images/insight-circle-shape.png";
 import SliderLib from "react-slick";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const Slider = (SliderLib as any).default ?? SliderLib;
@@ -38,10 +83,10 @@ document.addEventListener("click", function () {
 
 
 // Counter Component
-const Counter = ({ end, duration = 1800 }) => {
+const Counter = ({ end, duration = 1800 }: { end: number; duration?: number }) => {
   const [count, setCount] = useState(0);
 
-  const counterRef = useRef(null);
+  const counterRef = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
@@ -49,7 +94,7 @@ const Counter = ({ end, duration = 1800 }) => {
 
     if (!element) return;
 
-    let animationFrame;
+    let animationFrame: number;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -58,7 +103,7 @@ const Counter = ({ end, duration = 1800 }) => {
 
           const startTime = performance.now();
 
-          const animate = (currentTime) => {
+          const animate = (currentTime: number) => {
             const progress = Math.min((currentTime - startTime) / duration, 1);
 
             const easeOut = 1 - Math.pow(1 - progress, 3);
@@ -183,84 +228,84 @@ const BuySell = () => {
       title: "Effortless Listing & Selling",
       description:
         "Users must handle easy posting and advertisement management through flexible listing solutions.",
-      image: "src/assets/images/click-change-img1.png",
+      image: clickChange1,
     },
 
     {
       title: "Live Chat & Call Support",
       description:
         "Platform users need to have immediate communication tools for buyers to interact with sellers.",
-      image: "src/assets/images/click-change-img2.png",
+      image: clickChange2,
     },
 
     {
       title: "Smart Search & Filters",
       description:
         "The system produces search results by implementing sophisticated search functionality along with category tools.",
-      image: "src/assets/images/click-change-img3.png",
+      image: clickChange3,
     },
 
     {
       title: "Instant Buy & Sell Requests",
       description:
         "Users can instantly start connecting by using quick inquiry options through a single touch.",
-      image: "src/assets/images/click-change-img4.png",
+      image: clickChange4,
     },
 
     {
       title: "Advanced Data Security",
       description:
         "The system maintains safe merchandise transactions through encryption methods combined with fraud detection.",
-      image: "src/assets/images/click-change-img5.png",
+      image: clickChange5,
     },
 
     {
       title: "Verified Reviews & Ratings",
       description:
         "Users can base their decisions on authentic feedback from the platform.",
-      image: "src/assets/images/click-change-img6.png",
+      image: clickChange6,
     },
 
     {
       title: "Timely Notifications & Alerts",
       description:
         "Users need to receive automatic alerts about new listings alongside their messages and current offers.",
-      image: "src/assets/images/click-change-img7.png",
+      image: clickChange7,
     },
 
     {
       title: "Flexible Subscription Plans",
       description:
         "The platform provides high-profile ads together with special commercial privileges for sellers.",
-      image: "src/assets/images/click-change-img8.png",
+      image: clickChange8,
     },
 
     {
       title: "Personalized Recommendations",
       description:
         "Recommend specific items that align with what users previously bought.",
-      image: "src/assets/images/click-change-img9.png",
+      image: clickChange9,
     },
 
     {
       title: "Insightful Blogs & Articles",
       description:
         "The platform provides market knowledge together with buying and selling recommendations.",
-      image: "src/assets/images/click-change-img10.png",
+      image: clickChange10,
     },
 
     {
       title: "Customizable UI & Dark Mode",
       description:
         "Enhance user experience with theme customization and dark mode support.",
-      image: "src/assets/images/click-change-img11.png",
+      image: clickChange11,
     },
 
     {
       title: "Multi-Language & Currency Support",
       description:
         "Allow users to browse in their selected language and transact in multiple currencies.",
-      image: "src/assets/images/click-change-img12.png",
+      image: clickChange12,
     },
   ];
 
@@ -303,7 +348,7 @@ const BuySell = () => {
     },
   ];
 
-  const heroSliderRef = useRef(null);
+  const heroSliderRef = useRef<{ slickPrev: () => void; slickNext: () => void } | null>(null);
 
   const [heroCurrent, setHeroCurrent] = useState(1);
 
@@ -318,7 +363,7 @@ const BuySell = () => {
     slidesToShow: 1,
     slidesToScroll: 1,
 
-    beforeChange: (oldIndex, newIndex) => {
+    beforeChange: (_oldIndex: number, newIndex: number) => {
       setHeroCurrent(newIndex + 1);
     },
   };
@@ -337,7 +382,7 @@ const BuySell = () => {
       description:
         "Build a fully customized buy & sell classified platform with our pre-built OLX clone—ready in less than 30 days!",
 
-      image: "src/assets/images/banner-img.png",
+      image: bannerImg,
     },
 
     {
@@ -353,7 +398,7 @@ const BuySell = () => {
       description:
         "Launch a powerful marketplace solution with advanced features, seamless user experience, and complete customization.",
 
-      image: "src/assets/images/banner-img.png",
+      image: bannerImg,
     },
 
     {
@@ -369,7 +414,7 @@ const BuySell = () => {
       description:
         "Create a scalable OLX-style platform with modern technology, secure transactions, and flexible features.",
 
-      image: "src/assets/images/banner-img.png",
+      image: bannerImg,
     },
   ];
 
@@ -390,12 +435,12 @@ const BuySell = () => {
                       {/* Subtitle */}
 
                       <div className=" flex items-center gap-3 text-black max-sm:gap-2 " >
-                        <img src="src/assets/images/subtitle-img.svg" alt="subtitle" className="h-auto w-auto" />
+                        <img src={subtitleImg} alt="subtitle" className="h-auto w-auto" />
 
                         <span className=" font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] max-md:text-[14px] max-md:leading-[20px] max-sm:text-[13px] " >
                           {slide.subtitle}
                         </span>
-                        <img src="src/assets/images/subtitle-img.svg" alt="subtitle" className="h-auto w-auto" />
+                        <img src={subtitleImg} alt="subtitle" className="h-auto w-auto" />
                       </div>
 
                       {/* Heading */}
@@ -440,7 +485,7 @@ const BuySell = () => {
             {/* Navigation */}
 
             <div className=" absolute bottom-[60px] left-1/2 z-20 flex -translate-x-1/2 items-center rounded-full border border-white bg-white/10 shadow-[0px_4px_10px_0px_rgba(1,107,210,0.1)] backdrop-blur-sm max-lg:bottom-[30px] max-md:bottom-[15px] " >
-              <button onClick={() => heroSliderRef.current.slickPrev()} className=" px-5 py-[15px] max-sm:px-4 max-sm:py-[10px] " >
+              <button onClick={() => heroSliderRef.current?.slickPrev()} className=" px-5 py-[15px] max-sm:px-4 max-sm:py-[10px] " >
                 <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg" > <path d="M7.13395 11.91L6.07295 12.97L0.29395 7.193C0.200796 7.10043 0.126867 6.99036 0.0764193 6.86911C0.0259713 6.74786 0 6.61783 0 6.4865C0 6.35517 0.0259713 6.22514 0.0764193 6.10389C0.126867 5.98264 0.200796 5.87257 0.29395 5.78L6.07295 0L7.13295 1.06L1.70895 6.485L7.13395 11.91Z" fill="black" ></path> </svg>
               </button>
 
@@ -449,7 +494,7 @@ const BuySell = () => {
                 <span>/</span>
                 <span>{heroSlides.length}</span>
               </div>
-              <button onClick={() => heroSliderRef.current.slickNext()} className=" px-5 py-[15px] max-sm:px-4 max-sm:py-[10px] " >
+              <button onClick={() => heroSliderRef.current?.slickNext()} className=" px-5 py-[15px] max-sm:px-4 max-sm:py-[10px] " >
                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<path d="M0.000815392 1.05997L1.06182 -2.86102e-05L6.84082 5.77697C6.93397 5.86954 7.0079 5.97961 7.05835 6.10086C7.10879 6.22212 7.13477 6.35214 7.13477 6.48347C7.13477 6.6148 7.10879 6.74483 7.05835 6.86608C7.0079 6.98733 6.93397 7.0974 6.84082 7.18997L1.06182 12.97L0.00181532 11.91L5.42582 6.48497L0.000815392 1.05997Z" fill="black"></path>
 						</svg>
@@ -556,7 +601,7 @@ const BuySell = () => {
         <div
           className="mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-cover bg-right-top bg-no-repeat px-5 py-[120px] max-xl:rounded-[30px] max-xl:py-[100px] max-lg:rounded-[20px] max-lg:py-[90px] max-md:py-[70px] max-sm:rounded-[15px] max-sm:px-[15px] max-sm:py-[50px]"
           style={{
-            backgroundImage: "url('/src/assets/images/olx_bg-img.png')",
+            backgroundImage: `url(${olxBgImg})`,
           }}
         >
           <div className="mx-auto max-w-[1420px]">
@@ -565,7 +610,7 @@ const BuySell = () => {
                 <div className="flex w-[calc(100%-534px)] flex-col gap-5 max-xl:w-[calc(100%-450px)] max-lg:w-full">
                   <div className="flex items-center gap-5">
                     <img
-                      src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                       className="h-5 w-5 object-contain"
                     />
@@ -575,7 +620,7 @@ const BuySell = () => {
                     </span>
 
                     <img
-                      src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                       className="h-5 w-5 object-contain"
                     />
@@ -603,25 +648,25 @@ const BuySell = () => {
               <div className="flex flex-wrap gap-10 rounded-[20px] bg-[rgb(255_255_255_/_5%)] p-[30px] max-lg:gap-[30px] max-md:gap-5 max-md:p-5 max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[15px]">
                 {[
                   {
-                    icon: "/src/assets/images/Application.svg",
+                    icon: applicationIcon,
                     title: "Application & Website",
                     description:
                       "Modern, responsive and user-friendly platform for buyers and sellers.",
                   },
                   {
-                    icon: "/src/assets/images/Chat.svg",
+                    icon: chatIcon,
                     title: "Integrated Chat System",
                     description:
                       "Real-time messaging & negotiation between buyers and sellers.",
                   },
                   {
-                    icon: "/src/assets/images/Buy.svg",
+                    icon: buyIcon,
                     title: "Buy & Sell Listings",
                     description:
                       "Powerful listing system to post, manage & discover products easily.",
                   },
                   {
-                    icon: "/src/assets/images/Management.svg",
+                    icon: managementIcon,
                     title: "Management Dashboard",
                     description:
                       "Advanced admin dashboard to manage users, listings, and transactions.",
@@ -671,7 +716,7 @@ const BuySell = () => {
               <div className="flex w-[calc(100%-790px)] flex-col gap-5 max-xl:w-[calc(100%-600px)] max-lg:w-[calc(55%-15px)] max-md:w-full max-sm:gap-[15px]">
                 <div className="flex items-center gap-5 max-md:gap-[10px]">
                   <img
-                    src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -681,7 +726,7 @@ const BuySell = () => {
                   </span>
 
                   <img
-                    src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                    className="block w-[22px] max-md:w-[18px]"
                   />
@@ -733,7 +778,7 @@ const BuySell = () => {
 
               <div className="w-[760px] max-xl:w-[600px] max-lg:w-[calc(45%-15px)] max-md:w-full max-md:max-w-[600px] max-md:mx-auto max-sm:max-w-full">
                 <img
-                  src="/src/assets/images/you-know-imgg.png"
+                  src={youKnowImg}
                   alt="growth_img"
                   className="h-auto w-full object-contain"
                 />
@@ -750,25 +795,25 @@ const BuySell = () => {
           <div className="-mt-[115px] flex flex-wrap gap-[80px] rounded-[20px] bg-white p-[30px] shadow-[0px_4px_64px_rgba(33,181,255,0.1)] max-xl:-mt-[90px] max-xl:gap-[40px] max-lg:-mt-[70px] max-md:-mt-[50px] max-md:gap-[30px] max-sm:-mt-[35px] max-sm:gap-[20px] max-sm:rounded-[15px] max-sm:p-[20px]">
             {[
               {
-                icon: "/src/assets/images/user-icon1.svg",
+                icon: userIcon1,
                 number: 200,
                 suffix: "M+",
                 text: "Monthly Active Users",
               },
               {
-                icon: "/src/assets/images/user-icon2.svg",
+                icon: userIcon2,
                 number: 150,
                 suffix: "+",
                 text: "Countries Covered",
               },
               {
-                icon: "/src/assets/images/user-icon3.svg",
+                icon: userIcon3,
                 number: 100,
                 suffix: "M+",
                 text: "Monthly New Items Posted",
               },
               {
-                icon: "/src/assets/images/user-icon4.svg",
+                icon: userIcon4,
                 number: 100,
                 suffix: "+",
                 text: "Languages Available In",
@@ -817,7 +862,7 @@ const BuySell = () => {
               <div className="flex w-[calc(100%-730px)] flex-col gap-[20px] max-xl:w-[calc(100%-540px)] max-lg:w-[calc(55%-20px)] max-md:w-full max-sm:gap-[15px]">
                 <div className="flex items-center gap-[20px] max-md:gap-[10px]">
                   <img
-                    src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -827,7 +872,7 @@ const BuySell = () => {
                   </span>
 
                   <img
-                    src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -876,7 +921,7 @@ const BuySell = () => {
 
               <div className="w-[650px] max-xl:w-[500px] max-lg:w-[calc(45%-20px)] max-md:w-full max-md:max-w-[600px] max-md:mx-auto max-sm:max-w-full">
                 <img
-                  src="/src/assets/images/platform_deliver-img.png"
+                  src={platformImg}
                   alt="growth_img"
                   className="h-auto w-full"
                 />
@@ -888,14 +933,16 @@ const BuySell = () => {
 
       {/* Start Your Own Buy & Sell App  start */}
       <section className="px-[20px] py-0 max-sm:px-[15px]">
-        <div className="mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-[url('/src/assets/images/olx_bg-img.png')] bg-cover bg-right-top bg-no-repeat px-[20px] py-[120px] max-xl:rounded-[30px] max-xl:py-[100px] max-lg:rounded-[20px] max-lg:py-[90px] max-md:py-[70px] max-sm:rounded-[15px] max-sm:px-[15px] max-sm:py-[50px]">
+        <div className="mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-cover bg-right-top bg-no-repeat px-[20px] py-[120px] max-xl:rounded-[30px] max-xl:py-[100px] max-lg:rounded-[20px] max-lg:py-[90px] max-md:py-[70px] max-sm:rounded-[15px] max-sm:px-[15px] max-sm:py-[50px]"
+          style={{ backgroundImage: `url(${olxBgImg})` }}
+        >
           <div className="mx-auto w-full max-w-[1440px]">
             <div>
               <div className="flex items-center justify-between gap-[50px] max-xl:gap-[30px] max-md:flex-col max-md:gap-[30px] max-sm:gap-[20px]">
                 <div className="flex flex-1 flex-col gap-5 max-md:w-full max-sm:gap-[15px]">
                   <div className="flex items-center gap-[20px] max-md:gap-[10px]">
                     <img
-                      src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                       className="block w-[22px] max-md:w-[18px]"
                     />
@@ -905,7 +952,7 @@ const BuySell = () => {
                     </span>
 
                     <img
-                      src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                       className="block w-[22px] max-md:w-[18px]"
                     />
@@ -928,7 +975,7 @@ const BuySell = () => {
 
                 <div className="w-[650px] shrink-0 max-xl:w-[500px] max-lg:w-[420px] max-md:w-full max-md:max-w-[600px] max-md:mx-auto max-sm:max-w-full">
                   <img
-                    src="/src/assets/images/dashboard-ryt.png"
+                    src={dashboardImg}
                     alt="platform_img"
                     className="h-auto w-full object-contain"
                   />
@@ -941,7 +988,7 @@ const BuySell = () => {
                   <div className="shrink-0">
                     <div className="flex h-[70px] w-[70px] items-center justify-center rounded-[16px] bg-[#E0EDFD] max-sm:h-[56px] max-sm:w-[56px] max-sm:rounded-[12px]">
                       <img
-                        src="/src/assets/images/admin-icon1.svg"
+                        src={adminIcon1}
                         alt="application-website_icon"
                         className="h-[40px] w-[47px] object-contain"
                       />
@@ -966,7 +1013,7 @@ const BuySell = () => {
                   <div className="shrink-0">
                     <div className="flex h-[70px] w-[70px] items-center justify-center rounded-[16px] bg-[#E0EDFD] max-sm:h-[56px] max-sm:w-[56px] max-sm:rounded-[12px]">
                       <img
-                        src="/src/assets/images/admin-icon2.svg"
+                        src={adminIcon2}
                         alt="admin-dashboard_icon"
                         className="h-[40px] w-[47px] object-contain"
                       />
@@ -1000,7 +1047,7 @@ const BuySell = () => {
               <div className="flex flex-col items-center gap-[20px] text-center max-sm:gap-[15px]">
                 <div className="flex items-center gap-[20px] max-md:gap-[10px]">
                   <img
-                    src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -1010,7 +1057,7 @@ const BuySell = () => {
                   </span>
 
                   <img
-                    src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -1038,28 +1085,28 @@ const BuySell = () => {
               <div className="flex flex-wrap gap-[28px] max-lg:gap-[20px] max-sm:gap-[15px]">
                 {[
                   {
-                    image: "src/assets/images/customer_app1.png",
+                    image: customerApp1,
                     alt: "Customer App (Android)",
                     title: "Customer App (Android)",
                     description:
                       "Browse, post and manage ads on a native Android app.",
                   },
                   {
-                    image: "src/assets/images/customer_app2.png",
+                    image: customerApp2,
                     alt: "Customer App (iOS)",
                     title: "Customer App (iOS)",
                     description:
                       "Browse, post and manage ads on a native iOS app.",
                   },
                   {
-                    image: "src/assets/images/customer_app3.png",
+                    image: customerApp3,
                     alt: "Website",
                     title: "Website",
                     description:
                       "Classifieds website featuring user registration, search, and seller profiles.",
                   },
                   {
-                    image: "src/assets/images/customer_app4.png",
+                    image: customerApp4,
                     alt: "Admin Panel",
                     title: "Admin Panel",
                     description:
@@ -1133,7 +1180,7 @@ const BuySell = () => {
             <div className="buysell_csp-title flex flex-col items-center gap-[20px] text-center max-sm:gap-[15px]">
               <div className="subtitle_dv-wicon flex items-center gap-[20px] max-md:gap-[10px]">
                 <img
-                  src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                  src={subtitleImg}
                   alt="subtitle"
                   className="block w-[22px] max-md:w-[18px]"
                 />
@@ -1143,7 +1190,7 @@ const BuySell = () => {
                 </span>
 
                 <img
-                  src="https://technodeviser.com/my-content/uploads/2026/07/subtitle-img.svg"
+                  src={subtitleImg}
                   alt="subtitle"
                   className="block w-[22px] max-md:w-[18px]"
                 />
@@ -1262,7 +1309,7 @@ const BuySell = () => {
               <div className="fetch_img-particularDiv relative w-[341px] shrink-0 max-lg:hidden">
                 <div className="shape_abs-img pointer-events-none absolute right-[-86px] top-[-93px] z-0">
                   <img
-                    src="src/assets/images/shape-img1.png"
+                    src={shapeImg1}
                     alt="shape"
                     className="h-[276px] w-[274px] object-contain"
                   />
@@ -1302,7 +1349,7 @@ const BuySell = () => {
                   {/* Subtitle */}
                   <div className="flex items-center gap-[20px] max-md:gap-[10px]">
                     <img
-                      src="src/assets/images/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                       className="block w-[22px] max-md:w-[18px]"
                     />
@@ -1312,7 +1359,7 @@ const BuySell = () => {
                     </span>
 
                     <img
-                      src="src/assets/images/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                       className="block w-[22px] max-md:w-[18px]"
                     />
@@ -1332,7 +1379,7 @@ const BuySell = () => {
                       {/* List Item 1 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1344,7 +1391,7 @@ const BuySell = () => {
                       {/* List Item 2 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1356,7 +1403,7 @@ const BuySell = () => {
                       {/* List Item 3 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1368,7 +1415,7 @@ const BuySell = () => {
                       {/* List Item 4 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1380,7 +1427,7 @@ const BuySell = () => {
                       {/* List Item 5 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1392,7 +1439,7 @@ const BuySell = () => {
                       {/* List Item 6 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1404,7 +1451,7 @@ const BuySell = () => {
                       {/* List Item 7 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1416,7 +1463,7 @@ const BuySell = () => {
                       {/* List Item 8 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1428,7 +1475,7 @@ const BuySell = () => {
                       {/* List Item 9 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1440,7 +1487,7 @@ const BuySell = () => {
                       {/* List Item 10 */}
                       <li className="flex items-center gap-[12px]">
                         <img
-                          src="src/assets/images/blue-list-icon.svg"
+                          src={blueListIcon}
                           alt="blue list icon"
                           className="h-[20px] w-[20px] shrink-0 object-contain"
                         />
@@ -1457,7 +1504,7 @@ const BuySell = () => {
                   {/* Main Image */}
                   <div className="relative z-10 w-full">
                     <img
-                      src="src/assets/images/insight-sec-main-img.png"
+                      src={insightMainImg}
                       alt="insight-sec-main-img"
                       className="h-auto w-full object-contain"
                     />
@@ -1465,7 +1512,7 @@ const BuySell = () => {
                     {/* Girl Image */}
                     <div className="absolute bottom-[-36px] left-[-80px] z-20 h-[438px] w-[300px] max-xl:h-auto max-xl:w-[240px] max-lg:left-[-60px] max-lg:w-[200px] max-md:left-[-40px] max-md:w-[160px] max-sm:hidden">
                       <img
-                        src="src/assets/images/insight-girl-img.png"
+                        src={insightGirlImg}
                         alt="insight girl img"
                         className="h-auto w-full object-contain"
                       />
@@ -1475,7 +1522,7 @@ const BuySell = () => {
                   {/* Circle Shape */}
                   <div className="absolute top-[-25px] left-0 max-lg:hidden">
                     <img
-                      src="src/assets/images/insight-circle-shape.png"
+                    src={insightCircle}
                       alt="insight circle shape"
                       className="h-auto w-full object-contain"
                     />
@@ -1497,7 +1544,7 @@ const BuySell = () => {
                 {/* Subtitle */}
                 <div className="flex items-center justify-center gap-3 max-md:gap-[10px]">
                   <img
-                    src="src/assets/images/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -1505,7 +1552,7 @@ const BuySell = () => {
                     Boost Your Revenue
                   </span>
                   <img
-                    src="src/assets/images/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -1526,7 +1573,7 @@ const BuySell = () => {
                 {/* Premium Ad Listings */}
                 <div className=" flex flex-col rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 lg:row-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
-                    src="src/assets/images/boost-img1.jpg"
+                    src={boost1}
                     alt="Premium Ad Listings"
                     className=" block h-auto w-full rounded-[20px] max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
@@ -1544,7 +1591,7 @@ const BuySell = () => {
                 {/* Subscription-Based Services */}
                 <div className=" flex flex-col gap-[30px] rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:flex-row lg:items-center lg:col-span-4 max-lg:gap-[20px] max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
-                    src="src/assets/images/boost-img2.jpg"
+                    src={boost2}
                     alt="Subscription-Based Services"
                     className=" block h-auto w-full rounded-[20px] lg:w-[370px] lg:flex-shrink-0 max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
@@ -1563,7 +1610,7 @@ const BuySell = () => {
                 {/* Targeted Ads & Promotions */}
                 <div className=" flex flex-col rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
-                    src="src/assets/images/boost-img3.jpg"
+                    src={boost3}
                     alt="Targeted Ads and Promotions"
                     className=" block h-auto w-full rounded-[20px] max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
@@ -1582,7 +1629,7 @@ const BuySell = () => {
                 {/* Transaction Commissions */}
                 <div className=" flex flex-col rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
-                    src="src/assets/images/boost-img4.jpg"
+                    src={boost4}
                     alt="Transaction Commissions"
                     className=" block h-auto w-full rounded-[20px] max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
@@ -1601,7 +1648,7 @@ const BuySell = () => {
                 {/* Loyalty & Referral Programs */}
                 <div className=" flex flex-col gap-[30px] rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:flex-row lg:items-center lg:col-span-4 max-lg:gap-[20px] max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
-                    src="src/assets/images/boost-img5.jpg"
+                    src={boost5}
                     alt="Loyalty and Referral Programs"
                     className=" block h-auto w-full rounded-[20px] lg:w-[350px] lg:flex-shrink-0 max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
@@ -1622,7 +1669,7 @@ const BuySell = () => {
                 {/* In-App Purchases */}
                 <div className=" flex flex-col rounded-[30px] border border-[#1031591A] bg-[#1031590A] p-5 lg:col-span-2 max-sm:rounded-[20px] max-sm:p-[15px] ">
                   <img
-                    src="src/assets/images/boost-img6.jpg"
+                    src={boost6}
                     alt="In-App Purchases"
                     className=" block h-auto w-full rounded-[20px] max-lg:aspect-[16/10] max-lg:h-auto max-lg:object-cover "
                   />
@@ -1650,7 +1697,7 @@ const BuySell = () => {
             <div className="flex w-[calc(50%-30px)] flex-col gap-5 max-xl:w-[calc(50%-20px)] max-lg:w-[calc(50%-20px)] max-md:w-full max-sm:gap-[15px]">
               <div className="flex items-center gap-3 max-md:gap-[10px]">
                 <img
-                  src="src/assets/images/subtitle-img.svg"
+                  src={subtitleImg}
                   alt="subtitle Img"
                   className="block w-[22px] max-md:w-[18px]"
                 />
@@ -1660,7 +1707,7 @@ const BuySell = () => {
                 </span>
 
                 <img
-                  src="src/assets/images/subtitle-img.svg"
+                  src={subtitleImg}
                   alt="subtitle Img"
                   className="block w-[22px] max-md:w-[18px]"
                 />
@@ -1707,7 +1754,7 @@ const BuySell = () => {
 
             <div className="w-[calc(50%-30px)] max-xl:w-[calc(50%-20px)] max-lg:w-[calc(50%-20px)] max-md:w-full max-md:max-w-[600px] max-md:mx-auto max-sm:max-w-full">
               <img
-                src="src/assets/images/powered-by-img.png"
+                src={poweredByImg}
                 alt="powered by img"
                 className="w-full object-contain align-top"
               />
@@ -1718,13 +1765,13 @@ const BuySell = () => {
 
       {/* #1 Classifieds Solution section start from here*/}
       <section className="bg-white px-5 pb-[50px] max-sm:px-[15px]">
-        <div className="relative mx-auto max-w-[1820px] rounded-[40px] bg-[url('src/assets/images/classified-solutions.jpg')] bg-cover bg-center bg-no-repeat px-5 py-[120px] max-xl:rounded-[30px] max-xl:py-[100px] max-lg:rounded-[20px] max-lg:py-[90px] max-md:py-[70px] max-sm:rounded-[15px] max-sm:px-[15px] max-sm:py-[50px]">
+        <div className="relative mx-auto max-w-[1820px] rounded-[40px] bg-cover bg-center bg-no-repeat px-5 py-[120px] max-xl:rounded-[30px] max-xl:py-[100px] max-lg:rounded-[20px] max-lg:py-[90px] max-md:py-[70px] max-sm:rounded-[15px] max-sm:px-[15px] max-sm:py-[50px]" style={{ backgroundImage: `url(${classifiedSolutions})` }}>
           <div className="mx-auto">
             <div className="mx-auto flex max-w-[855px] flex-col gap-5 text-center max-sm:gap-[15px]">
               {/* Subtitle */}
               <div className="flex items-center justify-center gap-3 max-md:gap-[10px]">
                 <img
-                  src="src/assets/images/subtitle-img.svg"
+                  src={subtitleImg}
                   alt="subtitle Img"
                   className="block w-[22px] max-md:w-[18px]"
                 />
@@ -1734,7 +1781,7 @@ const BuySell = () => {
                 </span>
 
                 <img
-                  src="src/assets/images/subtitle-img.svg"
+                  src={subtitleImg}
                   alt="subtitle Img"
                   className="block w-[22px] max-md:w-[18px]"
                 />
@@ -1791,7 +1838,7 @@ const BuySell = () => {
                   {/* Subtitle */}
                   <div className="flex items-center gap-3 max-md:gap-[10px]">
                     <img
-                      src="src/assets/images/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                       className="block w-[22px] max-md:w-[18px]"
                     />
@@ -1799,7 +1846,7 @@ const BuySell = () => {
                       From Setup to Success
                     </span>
                     <img
-                      src="src/assets/images/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                       className="block w-[22px] max-md:w-[18px]"
                     />
@@ -1841,7 +1888,7 @@ const BuySell = () => {
                   </div>
 
                   {/* Arrow */}
-                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('src/assets/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
+                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('/tecno-new/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
                 </div>
                 {/* Step 02 */}
                 <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] max-lg:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-sm:p-[15px] max-sm:rounded-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
@@ -1859,7 +1906,7 @@ const BuySell = () => {
                   </div>
 
                   {/* Arrow */}
-                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('src/assets/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
+                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('/tecno-new/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
                 </div>
                 {/* Step 03 */}
                 <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] max-lg:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-sm:p-[15px] max-sm:rounded-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
@@ -1890,7 +1937,7 @@ const BuySell = () => {
             <div className="buysell_csp-title mx-auto w-full max-w-[1420px]">
               <div className="subtitle_dv-wicon mb-[18px] flex items-center justify-center gap-3 max-md:gap-[10px] max-md:mb-[10px]">
                 <img
-                  src="src/assets/images/subtitle-img.svg"
+                  src={subtitleImg}
                   alt="subtitle Img"
                   className="block w-[22px] max-md:w-[18px]"
                 />
@@ -1898,7 +1945,7 @@ const BuySell = () => {
                   Management Core
                 </span>
                 <img
-                  src="src/assets/images/subtitle-img.svg"
+                  src={subtitleImg}
                   alt="subtitle Img"
                   className="block w-[22px] max-md:w-[18px]"
                 />
@@ -1923,7 +1970,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash10.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash10.png`}
                       alt="Push Notifications & Alerts"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -1943,7 +1990,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash11.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash11.png`}
                       alt="Multi-Language & Multi-Currency Support"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -1963,7 +2010,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash12.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash12.png`}
                       alt="Ad Promotion & Featured Listings"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -1982,7 +2029,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash1.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash1.png`}
                       alt="Offer & Discount Management"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -2001,7 +2048,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash2.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash2.png`}
                       alt="Security & Compliance Controls"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -2021,7 +2068,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash3.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash3.png`}
                       alt="Listings & Seller Management"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -2041,7 +2088,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash4.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash4.png`}
                       alt="Comprehensive Dashboard"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -2061,7 +2108,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash5.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash5.png`}
                       alt="User Management"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -2080,7 +2127,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash6.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash6.png`}
                       alt="Real-Time Activity Monitoring"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -2099,7 +2146,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash7.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash7.png`}
                       alt="Revenue & Earnings Management"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -2119,7 +2166,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash8.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash8.png`}
                       alt="Advanced Analytics & Reporting"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -2138,7 +2185,7 @@ const BuySell = () => {
                   </h5>
                   <div className="w-full">
                     <img
-                      src="src/assets/images/new_dash9.png"
+                      src={`${import.meta.env.BASE_URL}images/new_dash9.png`}
                       alt="Custom Pricing & Commission Setup"
                       className="block aspect-[447/195] w-full rounded-[20px] object-cover max-[767px]:rounded-[14px]"
                     />
@@ -2161,7 +2208,7 @@ const BuySell = () => {
 
       {/* Marketplace Ready section start from here*/}
       <section className="relative bg-white px-5 display-block max-sm:px-[15px]">
-        <div className=" relative mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-[url('src/assets/images/content.png')] bg-cover bg-[right_top] bg-no-repeat px-5 py-[120px] max-xl:py-[100px] max-xl:rounded-[30px] max-lg:py-[90px] max-lg:rounded-[20px] max-md:py-[70px] max-sm:py-[50px] max-sm:px-[15px] max-sm:rounded-[15px]">
+        <div className=" relative mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-[url('/tecno-new/images/content.png')] bg-cover bg-[right_top] bg-no-repeat px-5 py-[120px] max-xl:py-[100px] max-xl:rounded-[30px] max-lg:py-[90px] max-lg:rounded-[20px] max-md:py-[70px] max-sm:py-[50px] max-sm:px-[15px] max-sm:rounded-[15px]">
           <div className="mx-auto w-full max-w-[1440px] px-0">
             <div className="flex flex-col gap-10 max-xl:gap-[30px] max-lg:gap-[20px]">
               {/* Marketplace Title */}
@@ -2171,7 +2218,7 @@ const BuySell = () => {
                   {/* Subtitle */}
                   <div className="flex items-center gap-3">
                     <img
-                      src="src/assets/images/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                       className="block w-[22px] max-md:w-[18px]"
                     />
@@ -2180,7 +2227,7 @@ const BuySell = () => {
                       Marketplace Ready{" "}
                     </span>
                     <img
-                      src="src/assets/images/subtitle-img.svg"
+                      src={subtitleImg}
                       alt="subtitle Img"
                        className="block w-[22px] max-md:w-[18px]"
                     />
@@ -2210,7 +2257,7 @@ const BuySell = () => {
                       01
                     </span>
                     <img
-                      src="src/assets/images/tech-support1.svg"
+                      src={`${import.meta.env.BASE_URL}images/tech-support1.svg`}
                       alt="Technical Support"
                       className="h-auto w-auto align-top max-md:h-[40px] max-md:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                     />
@@ -2242,7 +2289,7 @@ const BuySell = () => {
                       02
                     </span>
                     <img
-                      src="src/assets/images/tech-support2.svg"
+                      src={`${import.meta.env.BASE_URL}images/tech-support2.svg`}
                       alt="Setup Guide"
                       className="h-auto w-auto align-top max-md:h-[40px] max-md:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                     />
@@ -2274,7 +2321,7 @@ const BuySell = () => {
                       03
                     </span>
                     <img
-                      src="src/assets/images/tech-support3.svg"
+                      src={`${import.meta.env.BASE_URL}images/tech-support3.svg`}
                       alt="Installation"
                       className="h-auto w-auto align-top max-md:h-[40px] max-md:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                     />
@@ -2307,7 +2354,7 @@ const BuySell = () => {
                       04
                     </span>
                     <img
-                      src="src/assets/images/tech-support4.svg"
+                      src={`${import.meta.env.BASE_URL}images/tech-support4.svg`}
                       alt="Custom Development"
                       className="h-auto w-auto align-top max-md:h-[40px] max-md:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                     />
@@ -2344,18 +2391,18 @@ const BuySell = () => {
             <div className="flex flex-wrap items-center gap-[60px] max-xl:gap-[30px] max-lg:gap-[20px]">
               <div className="w-[572px] max-w-full max-lg:w-[calc(50%-10px)] max-sm:w-full">
                 <img
-                  src="src/assets/images/pay-way-img.png"
+                  src={poweredByImg}
                   alt="powered by img"
                   className="w-full object-contain align-top"
                 />
               </div>
               <div className="flex w-[calc(100%-632px)] max-w-full flex-col gap-5 max-xl:w-[calc(100%-602px)] max-lg:w-[calc(50%-10px)] max-md:gap-[10px] max-sm:w-full">
                 <div className="flex items-center gap-3 max-md:gap-[10px]">
-                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle Img" className="block w-[22px] max-md:w-[18px]"/>
+                  <img src={`${import.meta.env.BASE_URL}images/subtitle-img.svg`} alt="subtitle Img" className="block w-[22px] max-md:w-[18px]"/>
                   <span className="!font-['DM_Sans'] text-[16px] font-semibold uppercase leading-[21px] text-[#000] max-md:text-[14px] max-md:leading-[20px]">
                     Pay your way, with confidence
                   </span>
-                  <img src="src/assets/images/subtitle-img.svg" alt="subtitle Img" className="block w-[22px] max-md:w-[18px]"/>
+                  <img src={`${import.meta.env.BASE_URL}images/subtitle-img.svg`} alt="subtitle Img" className="block w-[22px] max-md:w-[18px]"/>
                 </div>
 
                 <h2 className=" buysell_new-title m-0  font-['Clash_Display'] text-[60px] font-medium leading-[74px] text-[#000] max-xl:text-[48px] max-xl:leading-[60px] max-lg:text-[40px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] ">
@@ -2401,7 +2448,7 @@ const BuySell = () => {
       <section className="client_success-story-np buysell-client-sucess-story-sec relative bg-white px-5 display-block max-sm:px-[15px]">
         <div
           className="css_outer-dv mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-cover bg-right-top bg-no-repeat py-[120px] pl-[calc((100%-1420px)/2)] max-xl:py-[100px] max-xl:rounded-[30px]  max-lg:py-[90px] max-lg:rounded-[20px] max-md:py-[70px] max-sm:py-[50px] max-sm:px-[15px] max-sm:rounded-[15px]"
-          style={{ backgroundImage: "url('src/assets/images/content.png')" }}
+                  style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/content.png)` }}
         >
           <div className="container w-full max-w-full">
             <div className="css_inner-dv-col flex flex-wrap gap-10 max-xl:gap-[30px] max-lg:gap-[20px]">
@@ -2410,7 +2457,7 @@ const BuySell = () => {
                 {/* Tailwind: Section Subtitle */}
                 <div className="subtitle_dv-wicon flex items-center gap-3 max-[767px]:gap-2 max-md:gap-[10px]">
                   <img
-                    src="src/assets/images/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -2419,7 +2466,7 @@ const BuySell = () => {
                     Client Success{" "}
                   </span>
                   <img
-                    src="src/assets/images/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -2449,7 +2496,7 @@ const BuySell = () => {
                       <div className="left-client-name flex items-center gap-3">
                         <div className="ad_img-suc w-10 min-w-10">
                           <img
-                            src="src/assets/images/images-4.jpg"
+                            src={`${import.meta.env.BASE_URL}images/images-4.jpg`}
                             alt="client-img"
                             className="block h-10 w-10 rounded-full object-cover"
                           />
@@ -2463,7 +2510,7 @@ const BuySell = () => {
                       {/* Tailwind: Google Icon */}
                       <div className="google-icon">
                         <img
-                          src="src/assets/images/google.svg"
+                          src={`${import.meta.env.BASE_URL}images/google.svg`}
                           alt="Google"
                           className="block h-auto w-auto"
                         />
@@ -2475,7 +2522,7 @@ const BuySell = () => {
                         <li>
                           {" "}
                           <img
-                            src="src/assets/images/star.svg"
+                            src={`${import.meta.env.BASE_URL}images/star.svg`}
                             alt="star"
                             className="block"
                           />
@@ -2483,7 +2530,7 @@ const BuySell = () => {
                         <li>
                           {" "}
                           <img
-                            src="src/assets/images/star.svg"
+                            src={`${import.meta.env.BASE_URL}images/star.svg`}
                             alt="star"
                             className="block"
                           />
@@ -2491,7 +2538,7 @@ const BuySell = () => {
                         <li>
                           {" "}
                           <img
-                            src="src/assets/images/star.svg"
+                            src={`${import.meta.env.BASE_URL}images/star.svg`}
                             alt="star"
                             className="block"
                           />
@@ -2499,7 +2546,7 @@ const BuySell = () => {
                         <li>
                           {" "}
                           <img
-                            src="src/assets/images/star.svg"
+                            src={`${import.meta.env.BASE_URL}images/star.svg`}
                             alt="star"
                             className="block"
                           />
@@ -2507,7 +2554,7 @@ const BuySell = () => {
                         <li>
                           {" "}
                           <img
-                            src="src/assets/images/star.svg"
+                            src={`${import.meta.env.BASE_URL}images/star.svg`}
                             alt="star"
                             className="block"
                           />
@@ -2515,7 +2562,7 @@ const BuySell = () => {
                       </ul>
                       <div className="blue-tick">
                         <img
-                          src="src/assets/images/blue-tick.png"
+                          src={`${import.meta.env.BASE_URL}images/blue-tick.png`}
                           alt="Verified"
                           className="block"
                         />
@@ -2539,7 +2586,7 @@ const BuySell = () => {
                       <div className="left-client-name flex items-center gap-3">
                         <div className="ad_img-suc w-10 min-w-10">
                           <img
-                            src="src/assets/images/images-4.jpg"
+                            src={`${import.meta.env.BASE_URL}images/images-4.jpg`}
                             alt="client-img"
                             className="block h-10 w-10 rounded-full object-cover"
                           />
@@ -2552,7 +2599,7 @@ const BuySell = () => {
                       </div>
                       <div className="google-icon">
                         <img
-                          src="src/assets/images/google.svg"
+                          src={`${import.meta.env.BASE_URL}images/google.svg`}
                           alt="Google"
                           className="block h-auto w-auto"
                         />
@@ -2563,7 +2610,7 @@ const BuySell = () => {
                         {[1, 2, 3, 4, 5].map((star) => (
                           <li key={star}>
                             <img
-                              src="src/assets/images/star.svg"
+                              src={`${import.meta.env.BASE_URL}images/star.svg`}
                               alt="star"
                               className="block"
                             />
@@ -2572,7 +2619,7 @@ const BuySell = () => {
                       </ul>
                       <div className="blue-tick">
                         <img
-                          src="src/assets/images/blue-tick.png"
+                          src={`${import.meta.env.BASE_URL}images/blue-tick.png`}
                           alt="Verified"
                           className="block"
                         />
@@ -2595,7 +2642,7 @@ const BuySell = () => {
                       <div className="left-client-name flex items-center gap-3">
                         <div className="ad_img-suc w-10 min-w-10">
                           <img
-                            src="src/assets/images/images-4.jpg"
+                            src={`${import.meta.env.BASE_URL}images/images-4.jpg`}
                             alt="client-img"
                             className="block h-10 w-10 rounded-full object-cover"
                           />
@@ -2608,7 +2655,7 @@ const BuySell = () => {
                       </div>
                       <div className="google-icon">
                         <img
-                          src="src/assets/images/google.svg"
+                          src={`${import.meta.env.BASE_URL}images/google.svg`}
                           alt="Google"
                           className="block h-auto w-auto"
                         />
@@ -2619,7 +2666,7 @@ const BuySell = () => {
                         {[1, 2, 3, 4, 5].map((star) => (
                           <li key={star}>
                             <img
-                              src="src/assets/images/star.svg"
+                              src={`${import.meta.env.BASE_URL}images/star.svg`}
                               alt="star"
                               className="block"
                             />
@@ -2628,7 +2675,7 @@ const BuySell = () => {
                       </ul>
                       <div className="blue-tick">
                         <img
-                          src="src/assets/images/blue-tick.png"
+                          src={`${import.meta.env.BASE_URL}images/blue-tick.png`}
                           alt="Verified"
                           className="block"
                         />
@@ -2652,7 +2699,7 @@ const BuySell = () => {
                       <div className="left-client-name flex items-center gap-3">
                         <div className="ad_img-suc w-10 min-w-10">
                           <img
-                            src="src/assets/images/images-4.jpg"
+                            src={`${import.meta.env.BASE_URL}images/images-4.jpg`}
                             alt="client-img"
                             className="block h-10 w-10 rounded-full object-cover"
                           />
@@ -2666,7 +2713,7 @@ const BuySell = () => {
 
                       <div className="google-icon">
                         <img
-                          src="src/assets/images/google.svg"
+                          src={`${import.meta.env.BASE_URL}images/google.svg`}
                           alt="Google"
                           className="block h-auto w-auto"
                         />
@@ -2677,7 +2724,7 @@ const BuySell = () => {
                         {[1, 2, 3, 4, 5].map((star) => (
                           <li key={star}>
                             <img
-                              src="src/assets/images/star.svg"
+                              src={`${import.meta.env.BASE_URL}images/star.svg`}
                               alt="star"
                               className="block"
                             />
@@ -2686,7 +2733,7 @@ const BuySell = () => {
                       </ul>
                       <div className="blue-tick">
                         <img
-                          src="src/assets/images/blue-tick.png"
+                          src={`${import.meta.env.BASE_URL}images/blue-tick.png`}
                           alt="Verified"
                           className="block"
                         />
@@ -2720,7 +2767,7 @@ const BuySell = () => {
               <div className="buysell_csp-title w-full">
                 <div className="subtitle_dv-wicon mb-[18px] flex items-center justify-center gap-3 max-[767px]:mb-3 max-[767px]:gap-2 max-md:mb-[10px] max-md:gap-[10px]">
                   <img
-                    src="src/assets/images/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -2729,7 +2776,7 @@ const BuySell = () => {
                     Help Guidance{" "}
                   </span>
                   <img
-                    src="src/assets/images/subtitle-img.svg"
+                    src={subtitleImg}
                     alt="subtitle Img"
                     className="block w-[22px] max-md:w-[18px]"
                   />
@@ -2761,8 +2808,7 @@ const BuySell = () => {
                           activeFaq === index ? "rotate-180" : ""
                         }`}
                         style={{
-                          backgroundImage:
-                            "url('/src/assets/images/faq_down-arrow.svg')",
+                          backgroundImage: "url('/tecno-new/images/faq_down-arrow.svg')"
                         }}
                       />
                     </div>

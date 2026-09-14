@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import footerBg from "../../assets/images/Footer_bg-img.jpg";
 import footerText from "../../assets/images/ft_bg-im.png";
 import emailIcon from "../../assets/images/icn_ft-tp-2.svg";
@@ -157,17 +158,17 @@ const Footer = () => {
             <div className="flex justify-between flex-wrap gap-5 max-md:gap-[10px] max-sm:justify-center">
                 <p className="text-white text-lg max-md:text-[16px] max-md:leading-[24px] max-sm:text-center">
                     © 2026 
-                    <a href="/" className="hover:text-[#217EB9]"> Techno Deviser</a>.  All Rights Reserved.
+                    <Link to="/" className="hover:text-[#217EB9]"> Techno Deviser</Link>.  All Rights Reserved.
                 </p>
                 <ul className="flex flex-wrap max-sm:justify-center">
                     <li className=" relative pr-6 mr-6 max-md:pr-[8px] max-md:mr-[8px] after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-px after:h-full after:bg-white/30 last:pr-0 last:mr-0 last:after:hidden " >
-                        <a href="/terms-and-conditions" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Terms & Conditions </a>
+                        <Link to="/terms-and-conditions" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Terms & Conditions </Link>
                     </li>
                     <li className=" relative pr-6 mr-6 max-md:pr-[8px] max-md:mr-[8px] after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-px after:h-full after:bg-white/30 last:pr-0 last:mr-0 last:after:hidden " >
-                        <a href="/refund-policy" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Refund Policy </a>
+                        <Link to="/refund-policy" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Refund Policy </Link>
                     </li>
                     <li className=" relative pr-6 mr-6 max-md:pr-[8px] max-md:mr-[8px] last:pr-0 last:mr-0 last:after:hidden " >
-                        <a href="/privacy-policy" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Privacy Policies </a>
+                        <Link to="/privacy-policy" className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] " > Privacy Policies </Link>
                     </li>
                 </ul>
             </div>

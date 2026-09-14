@@ -410,7 +410,7 @@ const Careers = () => {
             </div>
 
             <div  className="abt_growth-dv p-10 bg-[rgba(33,126,185,0.24)] border border-[rgba(33,126,185,0.24)] backdrop-blur-[16px] rounded-[24px] flex flex-wrap gap-y-[30px] gap-x-[78px] max-xl:p-5 max-xl:gap-x-[50px] max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]" >
-              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
+              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
                 <img
                   className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
                   src={benefitIcon1}
@@ -428,7 +428,7 @@ const Careers = () => {
                 </div>
               </div>
 
-              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-md:[&:nth-child(2)]:after:hidden max-xs:w-full">
+              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-md:[&:nth-child(2)]:after:hidden max-xs:w-full">
                 <img
                   className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
                   src={benefitIcon2}
@@ -446,7 +446,7 @@ const Careers = () => {
                 </div>
               </div>
 
-              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
+              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
                 <img
                   className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
                   src={benefitIcon3}
@@ -514,26 +514,26 @@ const Careers = () => {
                   What You Could Work On
                 </h5>
 
-                <ul className="flex flex-col gap-[12px] [&>li]: before:bg-[url('/src/assets/images/tick.svg')] ">
-                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
+                <ul className="flex flex-col gap-[12px] [&>li]: before:bg-[url('/tecno-new/images/tick.svg')] ">
+                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
                     <strong>AI & Intelligent Technology — </strong>
                     Build AI-powered applications, automation solutions,
                     intelligent assistants, and data-driven systems.
                   </li>
 
-                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
+                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
                     <strong>Digital Products — </strong>
                     Design and develop websites, web applications, eCommerce
                     platforms, mobile apps, and SaaS products.
                   </li>
 
-                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
+                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
                     <strong>Creative Experiences — </strong>
                     Create interfaces, brands, visual systems, and digital
                     experiences that balance creativity with usability.
                   </li>
 
-                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/src/assets/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
+                  <li className="p-[0_0_12px] pl-[40px] border-b border-[#217EB91F] font-['Instrument_Sans'] font-normal text-[18px] leading-[160%] text-[#111111] relative before:absolute before:top-0 before:left-0 before:w-[28px] before:h-[34px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:28px] before:bg-no-repeat first:pt-0 last:pb-0 last:border-none max-lg:before:bg-[length:22px] max-lg:pl-[32px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:before:bg-[length:22px]">
                     <strong>Engineering & Innovation — </strong>
                     Solve complex challenges, integrate systems, optimise
                     performance, and build scalable technology.
