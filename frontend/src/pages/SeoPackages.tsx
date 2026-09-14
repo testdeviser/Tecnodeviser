@@ -3,6 +3,10 @@ import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import lifeBanner from "../assets/images/content-new.png";
 import privacyImg from "../assets/images/privacy.png";
+import tickSvg from "../assets/images/tick.svg";
+import shapeSvg from "../assets/images/shape.svg";
+import tabsIcon from "../assets/images/tabs-icon.svg";
+import securImg from "../assets/images/secur-img.png";
 import ReviewSlider from "../components/ReviewSlider/ReviewSlider";
 import SliderLib from "react-slick";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -154,7 +158,7 @@ const features: Array<{
 
 const CheckIcon = () => (
   <span className="relative inline-flex h-[24px] w-[24px] shrink-0 max-sm:h-[20px] max-sm:w-[20px]">
-    <img src="src/assets/images/tick.svg" alt="tick" />
+    <img src={tickSvg} alt="tick" />
   </span>
 );
 
@@ -262,7 +266,7 @@ const SeoPackages = () => {
               <div className="w-[calc(50%-20px)] p-[24px] rounded-[12px] flex gap-[18px] bg-[rgba(0,128,190,0.24)] border border-[rgba(0,128,190,0.16)] backdrop-blur-[18px] max-xl:p-[20px] max-xl:w-[calc(50%-10px)] max-xl:gap-[10px] max-lg:p-[15px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="w-[32px] h-[32px] shrink-0 max-xl:w-[24px] max-xl:h-[24px] max-md:w-[20px] max-md:h-[20px] max-md:mt-[3px]">
                   <img
-                    src="/src/assets/images/tick.svg"
+                    src={tickSvg}
                     alt="icon"
                     className="w-full h-full"
                   />
@@ -280,7 +284,7 @@ const SeoPackages = () => {
               <div className="w-[calc(50%-20px)] p-[24px] rounded-[12px] flex gap-[18px] bg-[rgba(0,128,190,0.24)] border border-[rgba(0,128,190,0.16)] backdrop-blur-[18px] max-xl:p-[20px] max-xl:w-[calc(50%-10px)] max-xl:gap-[10px] max-lg:p-[15px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="w-[32px] h-[32px] shrink-0 max-xl:w-[24px] max-xl:h-[24px] max-md:w-[20px] max-md:h-[20px] max-md:mt-[3px]">
                   <img
-                    src="/src/assets/images/tick.svg"
+                    src={tickSvg}
                     alt="icon"
                     className="w-full h-full"
                   />
@@ -298,7 +302,7 @@ const SeoPackages = () => {
               <div className="w-[calc(50%-20px)] p-[24px] rounded-[12px] flex gap-[18px] bg-[rgba(0,128,190,0.24)] border border-[rgba(0,128,190,0.16)] backdrop-blur-[18px] max-xl:p-[20px] max-xl:w-[calc(50%-10px)] max-xl:gap-[10px] max-lg:p-[15px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="w-[32px] h-[32px] shrink-0 max-xl:w-[24px] max-xl:h-[24px] max-md:w-[20px] max-md:h-[20px] max-md:mt-[3px]">
                   <img
-                    src="/src/assets/images/tick.svg"
+                    src={tickSvg}
                     alt="icon"
                     className="w-full h-full"
                   />
@@ -316,7 +320,7 @@ const SeoPackages = () => {
               <div className="w-[calc(50%-20px)] p-[24px] rounded-[12px] flex gap-[18px] bg-[rgba(0,128,190,0.24)] border border-[rgba(0,128,190,0.16)] backdrop-blur-[18px] max-xl:p-[20px] max-xl:w-[calc(50%-10px)] max-xl:gap-[10px] max-lg:p-[15px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
                 <div className="w-[32px] h-[32px] shrink-0 max-xl:w-[24px] max-xl:h-[24px] max-md:w-[20px] max-md:h-[20px] max-md:mt-[3px]">
                   <img
-                    src="/src/assets/images/tick.svg"
+                    src={tickSvg}
                     alt="icon"
                     className="w-full h-full"
                   />
@@ -386,13 +390,13 @@ const SeoPackages = () => {
                     {plan.popular && (
                       <div className="shape-in-box absolute -left-px -right-px bottom-full flex h-[44px] items-center justify-center rounded-t-[24px] bg-[#217EB9] font-['DM_Sans'] text-[18px] font-medium text-white gap-[8px] max-sm:text-[16px] max-sm:leading-[24px]">
                         <img
-                          src="src/assets/images/shape.svg"
+                          src={shapeSvg}
                           alt="shape"
                           className="absolute left-0 bottom-[-20px]"
                         />
 
                         <img
-                          src="/src/assets/images/tabs-icon.svg"
+                          src={tabsIcon}
                           alt="tabs-icon"
                           className="z-1"
                         />
@@ -535,7 +539,7 @@ const SeoPackages = () => {
       {/************* SEO PRICING TABLE SECTION END *************/}
 
       {/************* That Drive Our Success section Start here *************/}
-      <section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/src/assets/images/cta.png')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
+      <section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/tecno-new/images/cta.png')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="abt_our-success-wrapper relative flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
             <div className="pln_main-section flex items-center flex-col gap-[16px] max-md:gap-[10px]">
@@ -549,7 +553,7 @@ const SeoPackages = () => {
               </p>
               <a
                 href="#contact"
-                class=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] mt-[20px] max-md:mt-[10px]"
+                className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] mt-[20px] max-md:mt-[10px]"
               >
                 {" "}
                 Contact Us{" "}
@@ -718,7 +722,7 @@ const SeoPackages = () => {
             {/* Right Section */}
             <div className="w-[500px] max-xxl:w-[450px] max-md:w-full max-md:max-w-[500px]">
               <img
-                src="/src/assets/images/secur-img.png"
+                src={securImg}
                 alt="img"
                 className="h-auto w-full"
               />

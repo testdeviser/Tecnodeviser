@@ -10,6 +10,9 @@ plugins:[
     tailwindcss()
 ],
 
+// Base path for subfolder deployment at /tecno-new
+base: "/tecno-new/",
+
 optimizeDeps: {
   include: ["react-slick"],
 },
@@ -18,6 +21,7 @@ build: {
     include: [/react-slick/, /node_modules/],
     transformMixedEsModules: true,
   },
+  outDir: "dist",
 },
 
   server: {

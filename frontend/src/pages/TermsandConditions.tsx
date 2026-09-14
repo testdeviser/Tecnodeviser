@@ -107,9 +107,9 @@ const TermsandConditions = () => {
                     </span>
                   </li>
                 </ul>
-              <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">Contact Us</h6>
+              <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">Contact Us</h6>
               <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] "> {" "}If you have any questions or concerns about these Terms and Conditions, please contact us at:{" "} </p>
-              <h6 class="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">Techno Deviser</h6>
+              <h6 className="font-instrument font-semibold text-[24px] leading-[31px] text-left text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">Techno Deviser</h6>
                       <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] "> {" "}Mohali <br/><a href="mailto:info@technodeviser.com">info@technodeviser.com</a>{" "} 
                 </p>
                 <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] "> {" "}By using our website and services, you acknowledge that you have read, understood, and agreed to these Terms and Conditions.{" "} 

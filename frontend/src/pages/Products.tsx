@@ -5,6 +5,9 @@ import Footer from "../components/Footer/Footer.tsx";
 import buysell from "../assets/images/buysell.png";
 import news from "../assets/images/news.png";
 import astrology from "../assets/images/astrology.jpg";
+import globeIcon from "../assets/images/globe2.png";
+import googlePlayIcon from "../assets/images/googleplay_logo_icon_147281.webp";
+import appleIcon from "../assets/images/apple-logo.png";
 
 
 interface Product {
@@ -120,7 +123,7 @@ const Products = () => {
             <button
               type="button"
               onClick={() => setFilterOpen(true)}
-              className="hidden rounded-[5px] border border-black bg-white px-[20px] py-[11px] pr-[50px] text-[18px] font-normal leading-[24px] text-black capitalize bg-[url('../src/assets/images/filter-svgrepo-com-1.svg')] bg-[length:21px] bg-[position:center_right_20px] bg-no-repeat max-md:block max-sm:h-[44px] max-sm:py-0" >
+              className="hidden rounded-[5px] border border-black bg-white px-[20px] py-[11px] pr-[50px] text-[18px] font-normal leading-[24px] text-black capitalize bg-[url('/tecno-new/images/filter-svgrepo-com-1.svg')] bg-[length:21px] bg-[position:center_right_20px] bg-no-repeat max-md:block max-sm:h-[44px] max-sm:py-0" >
               Filter
             </button>
 
@@ -133,7 +136,7 @@ const Products = () => {
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[26px] text-black outline-none [appearance:none] [background-image:url('../src/assets/images/down-arrow.png')] [background-size:12px] [background-position:right_15px_center] [background-repeat:no-repeat] max-sm:h-[44px] max-sm:py-[0]"
+                className="rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[26px] text-black outline-none [appearance:none] [background-image:url('/tecno-new/images/down-arrow.png')] [background-size:12px] [background-position:right_15px_center] [background-repeat:no-repeat] max-sm:h-[44px] max-sm:py-[0]"
               >
                 <option value="">Select Filter</option>
                 <option value="low">Price: Low To High</option>
@@ -155,7 +158,7 @@ const Products = () => {
                 placeholder="Search products..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('https://technodeviser.com/my-content/uploads/2026/05/search-svgrepo-com.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none max-sm:h-[44px]"
+                className="m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('/tecno-new/images/search.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none max-sm:h-[44px]"
               />
 
               {/* CATEGORY */}
@@ -204,15 +207,15 @@ const Products = () => {
                         <div className=" absolute inset-0 z-[5] flex items-center justify-center gap-[20px] bg-black/45 opacity-0 invisible transition-all duration-300 ease-in-out group-hover:visible group-hover:opacity-100 " >
                           {/* WEBSITE */}
                           <a href="https://technodeviser.com/buysell/#scrolling-section" target="_blank" rel="noopener noreferrer" className=" flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110 " >
-                            <img src="/src/assets/images/globe2.png" alt="Website" className="h-full w-full object-contain !transform-none" />
+                            <img src={globeIcon} alt="Website" className="h-full w-full object-contain !transform-none" />
                           </a>
                           {/* GOOGLE PLAY */}
                           <a href="https://play.google.com/store/apps?hl=en_IN" target="_blank" rel="noopener noreferrer" className=" flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110 " >
-                            <img src="/src/assets/images/googleplay_logo_icon_147281.webp" alt="Google Play Store" className="h-full w-full object-contain !transform-none" />
+                            <img src={googlePlayIcon} alt="Google Play Store" className="h-full w-full object-contain !transform-none" />
                           </a>
                           {/* APPLE APP STORE */}
                           <a href="https://www.apple.com/in/app-store/" target="_blank" rel="noopener noreferrer" className=" flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110 " >
-                           <img src="/src/assets/images/apple-logo.png" alt="Apple App Store" className="h-full w-full object-contain !transform-none" />
+                           <img src={appleIcon} alt="Apple App Store" className="h-full w-full object-contain !transform-none" />
                           </a>
                         </div>
                       </div>

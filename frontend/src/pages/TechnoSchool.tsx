@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
@@ -360,7 +361,7 @@ const TechnoSchool = () => {
             {/* Benefits */}
             <div className="abt_growth-dv flex flex-wrap gap-x-[78px] gap-y-[30px] rounded-[24px] border border-[rgba(33,126,185,0.24)] bg-[rgba(33,126,185,0.24)] p-10 backdrop-blur-[16px] max-xl:gap-x-[50px] max-xl:p-5 max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]">
               {/* BOX 1 */}
-              <div className=" growth_imgBox-dv relative flex w-[calc(25%-58.5px)] flex-col gap-[23px] py-[25px] text-center after:absolute after:right-[-38.5px] after:top-0 after:h-full after:w-[1px] after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-contain after:bg-center after:bg-no-repeat after:content-[''] max-xl:w-[calc(25%-37.5px)] max-xl:gap-[15px] max-xl:py-0 max-xl:after:right-[-25px] max-lg:w-[calc(25%-22.5px)] max-lg:after:right-[-15px] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none " >
+              <div className=" growth_imgBox-dv relative flex w-[calc(25%-58.5px)] flex-col gap-[23px] py-[25px] text-center after:absolute after:right-[-38.5px] after:top-0 after:h-full after:w-[1px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-contain after:bg-center after:bg-no-repeat after:content-[''] max-xl:w-[calc(25%-37.5px)] max-xl:gap-[15px] max-xl:py-0 max-xl:after:right-[-25px] max-lg:w-[calc(25%-22.5px)] max-lg:after:right-[-15px] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none " >
                 <img
                   className="mx-auto h-[64px] w-[64px] object-contain max-md:h-[50px] max-md:w-[50px]"
                   src={benefitIcon1}
@@ -380,7 +381,7 @@ const TechnoSchool = () => {
               </div>
 
               {/* BOX 2 */}
-              <div className=" growth_imgBox-dv relative flex w-[calc(25%-58.5px)] flex-col gap-[23px] py-[25px] text-center after:absolute after:right-[-38.5px] after:top-0 after:h-full after:w-[1px] after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-contain after:bg-center after:bg-no-repeat after:content-[''] max-xl:w-[calc(25%-37.5px)] max-xl:gap-[15px] max-xl:py-0 max-xl:after:right-[-25px] max-lg:w-[calc(25%-22.5px)] max-lg:after:right-[-15px] max-md:w-[calc(50%-15px)] max-md:[&:nth-child(2)]:after:hidden max-xs:w-full " >
+              <div className=" growth_imgBox-dv relative flex w-[calc(25%-58.5px)] flex-col gap-[23px] py-[25px] text-center after:absolute after:right-[-38.5px] after:top-0 after:h-full after:w-[1px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-contain after:bg-center after:bg-no-repeat after:content-[''] max-xl:w-[calc(25%-37.5px)] max-xl:gap-[15px] max-xl:py-0 max-xl:after:right-[-25px] max-lg:w-[calc(25%-22.5px)] max-lg:after:right-[-15px] max-md:w-[calc(50%-15px)] max-md:[&:nth-child(2)]:after:hidden max-xs:w-full " >
                 <img
                   className="mx-auto h-[64px] w-[64px] object-contain max-md:h-[50px] max-md:w-[50px]"
                   src={benefitIcon2}
@@ -400,7 +401,7 @@ const TechnoSchool = () => {
               </div>
 
               {/* BOX 3 */}
-              <div className=" growth_imgBox-dv relative flex w-[calc(25%-58.5px)] flex-col gap-[23px] py-[25px] text-center after:absolute after:right-[-38.5px] after:top-0 after:h-full after:w-[1px] after:bg-[url('/src/assets/images/center-horizontal-line.svg')] after:bg-contain after:bg-center after:bg-no-repeat after:content-[''] max-xl:w-[calc(25%-37.5px)] max-xl:gap-[15px] max-xl:py-0 max-xl:after:right-[-25px] max-lg:w-[calc(25%-22.5px)] max-lg:after:right-[-15px] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none " >
+              <div className=" growth_imgBox-dv relative flex w-[calc(25%-58.5px)] flex-col gap-[23px] py-[25px] text-center after:absolute after:right-[-38.5px] after:top-0 after:h-full after:w-[1px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-contain after:bg-center after:bg-no-repeat after:content-[''] max-xl:w-[calc(25%-37.5px)] max-xl:gap-[15px] max-xl:py-0 max-xl:after:right-[-25px] max-lg:w-[calc(25%-22.5px)] max-lg:after:right-[-15px] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none " >
                 <img
                   className="mx-auto h-[64px] w-[64px] object-contain max-md:h-[50px] max-md:w-[50px]"
                   src={benefitIcon3}
@@ -460,7 +461,7 @@ const TechnoSchool = () => {
             </div>
 
             {/* Steps */}
-            <div className=" relative grid grid-cols-5 gap-x-[70px] gap-y-[45px] before:absolute before:left-1/2 before:top-[22px] before:h-px before:w-screen before:-translate-x-1/2 before:bg-[url('/src/assets/images/step_line-img.png')] before:bg-[length:100%_100%] before:bg-center before:bg-no-repeat before:content-[''] max-2xl:gap-x-[40px] max-xl:gap-x-[25px] max-lg:grid-cols-3 max-lg:before:hidden max-md:grid-cols-2 max-md:gap-[20px] max-sm:grid-cols-2 max-sm:gap-[15px] max-xs:grid-cols-1 " style={ { "--line-bg": `url(${centerLine})`, } as ImageVariables } >
+            <div className=" relative grid grid-cols-5 gap-x-[70px] gap-y-[45px] before:absolute before:left-1/2 before:top-[22px] before:h-px before:w-screen before:-translate-x-1/2 before:bg-[url('/tecno-new/images/step_line-img.png')] before:bg-[length:100%_100%] before:bg-center before:bg-no-repeat before:content-[''] max-2xl:gap-x-[40px] max-xl:gap-x-[25px] max-lg:grid-cols-3 max-lg:before:hidden max-md:grid-cols-2 max-md:gap-[20px] max-sm:grid-cols-2 max-sm:gap-[15px] max-xs:grid-cols-1 " style={ { "--line-bg": `url(${centerLine})`, } as ImageVariables } >
               {steps.map((step) => (
                 <div
                   key={step.label}

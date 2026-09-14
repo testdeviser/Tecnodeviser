@@ -7,7 +7,6 @@ import Services from "./pages/Services";
 import SingleService from "./pages/SingleService";
 import Products from "./pages/Products";
 import BuySell from "./pages/BuySell";
-import News from "./pages/News";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import Careers from "./pages/Careers";
@@ -22,7 +21,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/tecno-new">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

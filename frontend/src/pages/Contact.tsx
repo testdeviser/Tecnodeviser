@@ -1,6 +1,14 @@
-import { useState } from "react";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
+import callIcon from "../assets/images/call-us.svg";
+import mailIcon from "../assets/images/mail.svg";
+import locationIcon from "../assets/images/location.svg";
+import timeIcon from "../assets/images/time.svg";
+import facebookIcon from "../assets/images/facebook.svg";
+import linkedinNewIcon from "../assets/images/linkedin-new.svg";
+import behanceIcon from "../assets/images/behance.svg";
+import instaNewIcon from "../assets/images/insta-new.svg";
+import dribbleIcon from "../assets/images/dribble.svg";
 
 const Contact = () => {
   return (
@@ -38,7 +46,7 @@ const Contact = () => {
       {/************* Hero Banner end *************/}
 
       {/* contact section start from here */}
-      <section className="abt_our-success-sec relative bg-cover bg-top bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/src/assets/images/ContactForm.png')] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:content-[''] before:backdrop-blur-[12px]">
+      <section className="abt_our-success-sec relative bg-cover bg-top bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/tecno-new/images/ContactForm.png')] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:content-[''] before:backdrop-blur-[12px]">
         <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
           <div className="relative flex gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px] flex-wrap">
             {/* Left Section */}
@@ -52,7 +60,7 @@ const Contact = () => {
                 <div className="flex w-1/2 gap-[12px] max-lg:w-full max-sm:gap-[10px]">
                   <div className="h-[40px] w-[40px] shrink-0 max-sm:h-[35px] max-sm:w-[35px]">
                     <img
-                      src="/src/assets/images/call-us.svg"
+                      src={callIcon}
                       alt="icon"
                       className="h-full w-full"
                     />
@@ -76,7 +84,7 @@ const Contact = () => {
                 <div className="flex w-1/2 gap-[12px] max-lg:w-full max-sm:gap-[10px]">
                   <div className="h-[40px] w-[40px] shrink-0 max-sm:h-[35px] max-sm:w-[35px]">
                     <img
-                      src="/src/assets/images/mail.svg"
+                      src={mailIcon}
                       alt="icon"
                       className="h-full w-full"
                     />
@@ -100,7 +108,7 @@ const Contact = () => {
                 <div className="flex w-full gap-[12px] max-sm:gap-[10px]">
                   <div className="h-[40px] w-[40px] shrink-0 max-sm:h-[35px] max-sm:w-[35px]">
                     <img
-                      src="/src/assets/images/location.svg"
+                      src={locationIcon}
                       alt="icon"
                       className="h-full w-full"
                     />
@@ -127,7 +135,7 @@ const Contact = () => {
                 <div className="flex w-full gap-[12px] max-sm:gap-[10px]">
                   <div className="h-[40px] w-[40px] shrink-0 max-sm:h-[35px] max-sm:w-[35px]">
                     <img
-                      src="/src/assets/images/time.svg"
+                      src={timeIcon}
                       alt="icon"
                       className="h-full w-full"
                     />
@@ -154,7 +162,7 @@ const Contact = () => {
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                 >
                   <img
-                    src="/src/assets/images/facebook.svg"
+                    src={facebookIcon}
                     alt="Facebook"
                     className="h-full w-full"
                   />
@@ -167,7 +175,7 @@ const Contact = () => {
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                 >
                   <img
-                    src="/src/assets/images/linkedin-new.svg"
+                    src={linkedinNewIcon}
                     alt="LinkedIn"
                     className="h-full w-full"
                   />
@@ -180,7 +188,7 @@ const Contact = () => {
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                 >
                   <img
-                    src="/src/assets/images/behance.svg"
+                    src={behanceIcon}
                     alt="Behance"
                     className="h-full w-full"
                   />
@@ -193,7 +201,7 @@ const Contact = () => {
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                 >
                   <img
-                    src="/src/assets/images/insta-new.svg"
+                    src={instaNewIcon}
                     alt="Instagram"
                     className="h-full w-full"
                   />
@@ -206,7 +214,7 @@ const Contact = () => {
                   className="h-[44px] w-[44px] max-lg:h-[40px] max-lg:w-[40px] max-sm:h-[35px] max-sm:w-[35px]"
                 >
                   <img
-                    src="/src/assets/images/dribble.svg"
+                    src={dribbleIcon}
                     alt="Dribbble"
                     className="h-full w-full"
                   />
@@ -280,7 +288,7 @@ const Contact = () => {
                 {/* Message */}
                 <textarea
                   name="message"
-                  rows="6"
+                  rows={6}
                   placeholder="Write a message..."
                   required
                   className="w-full resize-none rounded-[8px] border border-cyan-900/70 bg-[#0d2633]/80 px-[20px] py-3 font-['DM_Sans'] text-[18px] font-normal leading-[140%] text-white outline-none transition placeholder:text-gray-300 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 max-lg:h-[150px] max-md:text-[16px] max-md:leading-[24px]  max-md:px-[15px] max-sm:h-[120px]"

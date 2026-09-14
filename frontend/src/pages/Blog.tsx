@@ -5,49 +5,49 @@ import Footer from "../components/Footer/Footer";
 const blogPosts = [
   {
     id: 1,
-    image: "src/assets/images/pst-1.png",
+    image: "/tecno-new/images/pst-1.png",
     date: "February 8, 2024",
     title: "Why Deviser Shield Gives Website Owners Better Control",
   },
   {
     id: 2,
-    image: "src/assets/images/pst-2.png",
+    image: "/tecno-new/images/pst-2.png",
     date: "February 8, 2024",
     title: "Why Your Business Website Needs More Than Just Free Tools",
   },
   {
     id: 3,
-    image: "src/assets/images/pst-3.png",
+    image: "/tecno-new/images/pst-3.png",
     date: "February 8, 2024",
     title: "How Web Development Helps Businesses Grow Online",
   },
   {
     id: 4,
-    image: "src/assets/images/pst-4.png",
+    image: "/tecno-new/images/pst-4.png",
     date: "February 8, 2024",
     title: "How AI Agents Will Change Business Websites in 2026",
   },
   {
     id: 5,
-    image: "src/assets/images/pst-5.png",
+    image: "/tecno-new/images/pst-5.png",
     date: "February 8, 2024",
     title: "Signs Your Business Needs a Website Redesign in 2026",
   },
   {
     id: 6,
-    image: "src/assets/images/pst-6.png",
+    image: "/tecno-new/images/pst-6.png",
     date: "February 8, 2024",
     title: "Why AI Is Becoming Essential for Businesses",
   },
   {
     id: 7,
-    image: "src/assets/images/pst-7.png",
+    image: "/tecno-new/images/pst-7.png",
     date: "February 8, 2024",
     title: "Why AI Is Becoming Essential for Businesses",
   },
   {
     id: 8,
-    image: "src/assets/images/pst-8.png",
+    image: "/tecno-new/images/pst-8.png",
     date: "February 8, 2024",
     title: "Why Deviser Shield Gives Website Owners Better Control",
   },
@@ -232,7 +232,7 @@ const Blog = () => {
                     setCurrentPage(1);
                   }}
                   placeholder="Search blogs..."
-                  className="w-full rounded-[16px] border-[0.5px] border-[rgba(33,126,185,0.24)] bg-white bg-[url('src/assets/images/search.svg')] bg-no-repeat bg-[position:center_right_24px] px-6 py-[18px] pr-[70px] font-['Instrument_Sans'] text-[20px] font-normal leading-[150%] text-[#111111] outline-none placeholder:text-[#111111] max-lg:text-[18px] max-lg:py-[12px] max-lg:px-[15px_60px] max-lg:bg-[position:center_right_15px] max-sm:py-[8px] max-sm:rounded-[10px]"
+                  className="w-full rounded-[16px] border-[0.5px] border-[rgba(33,126,185,0.24)] bg-white bg-[url('/tecno-new/images/search.svg')] bg-no-repeat bg-[position:center_right_24px] px-6 py-[18px] pr-[70px] font-['Instrument_Sans'] text-[20px] font-normal leading-[150%] text-[#111111] outline-none placeholder:text-[#111111] max-lg:text-[18px] max-lg:py-[12px] max-lg:px-[15px_60px] max-lg:bg-[position:center_right_15px] max-sm:py-[8px] max-sm:rounded-[10px]"
                 />
               </div>
 
@@ -264,7 +264,7 @@ const Blog = () => {
                           className="pl-[32px] flex items-center justify-between relative font-['Instrument_Sans'] font-normal text-[18px] leading-[150%] text-[#111] opacity-70 transition-all duration-300 ease-in-out hover:text-[#217EB9] hover:opacity-100 hover:font-medium group max-lg:text-[16px] max-lg:leading-[24px] max-sm:pl-[26px]"
                         >
                           <span
-                            className="absolute left-0 top-[2px] w-[20px] h-[20px] bg-[url('/src/assets/images/arrow-in.svg')] bg-[length:20px_20px] bg-no-repeat transition-all duration-300 ease-in-out group-hover:left-[5px] group-hover:[filter:invert(38%)_sepia(70%)_saturate(1000%)_hue-rotate(165deg)_brightness(85%)_contrast(90%)] max-sm:w-[18px] max-sm:h-[18px] max-sm:bg-[length:18px_18px]"
+                            className="absolute left-0 top-[2px] w-[20px] h-[20px] bg-[url('/tecno-new/images/arrow-in.svg')] bg-[length:20px_20px] bg-no-repeat transition-all duration-300 ease-in-out group-hover:left-[5px] group-hover:[filter:invert(38%)_sepia(70%)_saturate(1000%)_hue-rotate(165deg)_brightness(85%)_contrast(90%)] max-sm:w-[18px] max-sm:h-[18px] max-sm:bg-[length:18px_18px]"
                           />
 
                           <span>{name}</span>
@@ -342,7 +342,7 @@ const Blog = () => {
                     >
                       <div className="w-[160px] overflow-hidden rounded-[8px] shrink-0 max-lg:w-[100px]">
                         <img
-                          src={`src/assets/images/${image}`}
+                          src={`/tecno-new/images/${image}`}
                           alt="post"
                           className="w-full h-full aspect-[160/116] object-cover transition-all duration-300 ease-in-out group-hover:scale-110"
                         />

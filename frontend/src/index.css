@@ -54,7 +54,7 @@ body.menu-open::before {content:'';background-color: rgb(0 0 0 / 80%);position: 
 .main-slider-efrr .slick-list,.success_slider-main .slick-list{ margin: 0 -15px; }
 .effr_sld-nv button.slick-arrow,.success_np-slider button.slick-arrow{ position: absolute; bottom: 0 !important; left: unset; top: unset; display: flex !important; align-items: center; justify-content: center; background: #fff; border-radius: 50%; transition: 0.4s ease all; width: 48px; height: 48px; border: 1px solid #E2F0FF; transform: unset; }
 .effr_sld-nv,.success_np-slider { padding-bottom: 78px; }
-.effr_sld-nv button.slick-arrow::before,.success_np-slider button.slick-arrow::before{ content: ''; background-image: url('src/assets/images/slidr_prev-arrow.svg'); width: 15px; height: 15px; background-size: 15px; background-repeat: no-repeat; }
+.effr_sld-nv button.slick-arrow::before,.success_np-slider button.slick-arrow::before{ content: ''; background-image: url('/tecno-new/images/slidr_prev-arrow.svg'); width: 15px; height: 15px; background-size: 15px; background-repeat: no-repeat; }
 .effr_sld-nv button.slick-arrow.slick-prev,.success_np-slider button.slick-arrow.slick-prev{ left: calc(50% - 53px); }
 .effr_sld-nv button.slick-arrow.slick-next,.success_np-slider button.slick-arrow.slick-next{ right: calc(50% - 53px); }
 .effr_sld-nv button.slick-arrow.slick-next::before,.success_np-slider button.slick-arrow.slick-next::before{ transform: rotate(180deg); }
