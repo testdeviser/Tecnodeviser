@@ -53,7 +53,7 @@ const LatestNews = () => {
           <div className="flex flex-wrap items-center gap-[282px] max-xxl:gap-[60px] max-lg:gap-[30px] max-sm:gap-[15px]">
             <div className="w-[calc(100%_-_1022px)] max-xxl:w-[calc(100%_-_710px)] max-lg:w-[calc(50%-15px)] max-sm:w-full">
               <h2 className="font-instrument text-[52px] font-bold capitalize leading-[62px] text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
-                Check out latest news updates & articles
+                Check out latest news updates &amp; articles
               </h2>
             </div>
 
@@ -66,29 +66,35 @@ const LatestNews = () => {
             </div>
           </div>
 
-          {/* News cards */}
-          <div className="flex flex-wrap justify-center gap-[39px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
+          {/* 
+            News cards
+
+            Above 992px:
+            - Three-column wrapping layout
+            - Cards remain centered
+
+            At 992px and below:
+            - Single horizontal row
+            - Cards do not wrap
+            - Horizontal scrolling enabled
+          */}
+          <div className=" flex flex-wrap justify-center gap-[39px] max-xl:gap-[30px] max-[992px]:flex-nowrap max-[992px]:justify-start max-[992px]:gap-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:scroll-smooth max-[992px]:overscroll-x-contain max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:pb-[15px] max-sm:gap-[15px] max-md:w-[calc(100%+20px)] max-md:pr-[20px] max-sm:w-[calc(100%+15px)] max-sm:pr-[15px]" >
             {latestNews.map((item, index) => (
               <article
                 key={`${item.title}-${index}`}
-                className="w-[calc(33.333%_-_26px)] max-xl:w-[calc(33.333%_-_20px)] max-lg:w-[calc(33.333%_-_13.34px)] max-md:w-[calc(50%_-_10px)] max-sm:w-full"
-              >
+                className=" w-[calc(33.333%_-_26px)] max-xl:w-[calc(33.333%_-_20px)] max-[992px]:w-[380px] max-[992px]:shrink-0 max-[992px]:snap-start max-md:w-[340px] max-sm:w-[85vw] max-sm:max-w-[300px] " >
                 <a
                   href={item.link}
                   className="group relative block h-full transition-all duration-500"
                 >
                   {/* Card image */}
                   <div className="overflow-hidden rounded-xl max-sm:rounded-[10px]">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      loading="lazy"
-                      className="aspect-[534/450] w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
+                    <img src={item.image} alt={item.title} loading="lazy" className=" aspect-[534/450] w-full object-cover transition-transform duration-500 group-hover:scale-110 " />
                   </div>
 
                   {/* Card content */}
-                  <div className="relative mx-auto -mt-[73px] flex min-h-[135px] w-[calc(100%_-_48px)] flex-col gap-2 rounded-lg bg-white/80 p-6 backdrop-blur-[8px] max-lg:min-h-[120px] max-lg:p-[15px] max-sm:w-[calc(100%_-_30px)]">
+                  <div
+                    className=" relative mx-auto -mt-[73px] flex min-h-[135px] w-[calc(100%_-_48px)] flex-col gap-2 rounded-lg bg-white/80 p-6 backdrop-blur-[8px] max-lg:min-h-[120px] max-lg:p-[15px] max-sm:w-[calc(100%_-_30px)] " >
                     <span className="font-instrument text-[16px] font-medium uppercase leading-[22px] text-[#111111]/70 max-lg:text-[14px]">
                       {item.category}
                     </span>
