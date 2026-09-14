@@ -32,7 +32,7 @@ const productData: Product[] = [
     discount: "50% OFF",
     sales: 543,
     image: buysell,
-    url: "https://technodeviser.com/buysell/",
+    url: "/buysell",
   },
   {
     id: 2,
@@ -43,7 +43,8 @@ const productData: Product[] = [
     discount: "50% OFF",
     sales: 546,
     image: news,
-    url: "https://technodeviser.com/news/",
+    // url: "https://technodeviser.com/news/",
+      url: "#",
   },
   {
     id: 3,
@@ -52,7 +53,8 @@ const productData: Product[] = [
     price: 13000,
     sales: 545,
     image: astrology,
-    url: "https://technodeviser.com/astrology/",
+    // url: "https://technodeviser.com/astrology/",
+      url: "#",
   },
 ];
 
@@ -107,7 +109,7 @@ const Products = () => {
       <Header />
 
       <section className=" py-[80px_120px] max-md:py-[50px] max-xl:py-[80px_100px] max-lg:py-[70px] max-sm:py-[50px] devtest">
-        <div className="mx-auto w-full max-w-[1440px] px-[20px] max-sm:px-[15px]">
+        <div className="mx-auto w-full max-w-[1440px] px-[40px] max-sm:px-[15px] max-lg:px-[20px]">
 
           {/* TITLE */}
           <div className="mb-[50px] text-center max-xl:mb-[35px] max-lg:mb-[25px]">

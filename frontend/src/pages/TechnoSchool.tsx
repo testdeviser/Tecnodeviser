@@ -79,6 +79,7 @@ const courses = [
     icons: [learn1, learn2, learn3, learn4, learn5],
     duration: "3 Months",
     price: "₹20,000",
+    link: "#",
   },
   {
     title: "Web Development",
@@ -87,6 +88,7 @@ const courses = [
     icons: [learn6, learn7, learn8, learn9, learn10],
     duration: "6 Months",
     price: "₹35,000",
+    link: "#",
   },
   {
     title: "Web Designing",
@@ -95,6 +97,7 @@ const courses = [
     icons: [learn11, learn12, learn13, learn14, learn15],
     duration: "6 Months",
     price: "₹35,000",
+    link: "#",
   },
   {
     title: "QA Testing",
@@ -103,6 +106,7 @@ const courses = [
     icons: [learn16, learn17, learn18, learn19, learn20],
     duration: "3 Months",
     price: "₹20,000",
+    link: "#",
   },
   {
     title: "Full Stack Development",
@@ -111,6 +115,7 @@ const courses = [
     icons: [learn21, learn22, learn23, learn24, learn25],
     duration: "6 Months",
     price: "₹45,000",
+    link: "#",
   },
   {
     title: "Mobile App Development",
@@ -119,6 +124,7 @@ const courses = [
     icons: [learn26, learn27, learn28, learn29, learn30],
     duration: "6 Months",
     price: "₹50,000",
+    link: "#",
   },
   {
     title: "Complete PPC",
@@ -127,6 +133,7 @@ const courses = [
     icons: [learn31, learn32, learn33, learn34, learn35],
     duration: "3 Months",
     price: "₹20,000",
+    link: "#",
   },
   {
     title: "UI/UX & Graphic Design",
@@ -135,6 +142,7 @@ const courses = [
     icons: [learn36, learn37, learn38, learn39, learn40],
     duration: "6 Months",
     price: "₹35,000",
+    link: "#",
   },
   {
     title: "AI Tools Course",
@@ -143,6 +151,7 @@ const courses = [
     icons: [learn41, learn42, learn43, learn44, learn45],
     duration: "2 Months",
     price: "₹20,000",
+    link: "#",
   },
 ];
 
@@ -300,7 +309,7 @@ const TechnoSchool = () => {
             </div>
 
             {/* BUTTON */}
-            <a href="#" className=" rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px] " > Explore Course </a>
+            <a  href={course.link} className=" rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px] " > Explore Course </a>
 
           </div>
 

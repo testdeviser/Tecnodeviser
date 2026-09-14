@@ -31,12 +31,9 @@ const Header = () => {
    * Remove the `children` array when a submenu is not required.
    */
   const menuItems: MenuItem[] = [
-    { label: "Home", to: "/" },
-    { label: "About Us", to: "/about" },
+
     { label: "Case Studies", to: "/case-studies" },
-    { label: "Technologies", to: "#" },
-    { label: "Techno School", to: "/techno-school" },
-    {
+     {
       label: "Services",
       to: "/services",
       children: [
@@ -46,6 +43,9 @@ const Header = () => {
         },
       ],
     },
+    { label: "Technologies", to: "#" },
+    { label: "Techno School", to: "/techno-school" },
+   
   ];
 
   const closeMobileMenu = () => {
@@ -79,10 +79,6 @@ const Header = () => {
               <img src={logo} alt="logo" />
             </Link>
           </div>
-
-          {/* Right Section */}
-          <div className="flex items-center gap-[72px] max-xl:gap-[20px]">
-            {/* Desktop Menu */}
             <nav className="rounded-[100px] bg-white max-lg:hidden">
               <ul className="flex list-none items-center gap-[5px] p-3 max-xl:p-[6px]">
                 {menuItems.map((item) => {
@@ -167,6 +163,10 @@ const Header = () => {
                 })}
               </ul>
             </nav>
+          {/* Right Section */}
+          <div className="flex items-center gap-[72px] max-xl:gap-[20px]">
+            {/* Desktop Menu */}
+          
 
             {/* Mobile Menu Open Button */}
             <button
@@ -390,9 +390,11 @@ const Header = () => {
             <ul className="flex items-center gap-3 max-xl:gap-[5px]">
               <li>
                 <a
-                  href="#"
+                  href="https://www.linkedin.com/company/technodeviser?originalSubdomain=in"
                   aria-label="LinkedIn"
                   className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
+                   target="_blank"
+                    rel="noopener noreferrer"
                 >
                   <img
                     src={linkedin}
@@ -404,9 +406,11 @@ const Header = () => {
 
               <li>
                 <a
-                  href="#"
+                  href="https://www.instagram.com/technodeviser/"
                   aria-label="Instagram"
                   className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
+                   target="_blank"
+                    rel="noopener noreferrer"
                 >
                   <img
                     src={instagram}
@@ -418,9 +422,11 @@ const Header = () => {
 
               <li>
                 <a
-                  href="#"
+                  href="https://www.facebook.com/technodeviser/"
                   aria-label="Facebook"
                   className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
+                   target="_blank"
+                    rel="noopener noreferrer"
                 >
                   <img
                     src={facebook}

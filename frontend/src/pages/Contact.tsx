@@ -298,7 +298,7 @@ const Contact = () => {
                 <div className="w-full pt-[12px] text-center max-sm:pt-[0]">
                   <button
                     type="submit"
-                    className="w-full max-w-[260px] cursor-pointer rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 px-10 py-3 font-['Instrument_Sans'] text-[20px] font-medium leading-[150%] text-white transition hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/20 max-lg:py-[10px] max-md:max-w-[180px] max-sm:text-[16px] max-sm:leading-[24px]"
+                    className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] cursor-pointer"
                   >
                     Submit
                   </button>
