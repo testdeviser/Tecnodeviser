@@ -84,41 +84,49 @@ const Home = () => {
       img: image1,
       title: "Future-Ready Website Design & Development",
       mask: imgMask1,
+      link: "/services/website-design-development",
     },
     {
       img: image2,
       title: "UI/UX & Graphics",
       mask: imgMask2,
+      link: "#",
     },
     {
       img: image3,
       title: "SEO & Digital Growth",
       mask: imgMask3,
+      link: "#",
     },
     {
       img: image4,
       title: "AI Social Media Marketing",
       mask: imgMask4,
+      link: "#",
     },
     {
       img: image5,
       title: "Pay-Per-Click (PPC) Advertising",
       mask: imgMask5,
+      link: "#",
     },
     {
       img: image6,
       title: "Web Hosting & Maintenance",
       mask: imgMask6,
+      link: "/web-hosting-maintenance",
     },
     {
       img: image7,
       title: "Social Media Management",
       mask: imgMask7,
+      link: "#",
     },
     {
       img: image8,
       title: "Data Analysis & Business Consulting",
       mask: imgMask8,
+      link: "#",
     },
   ];
 
@@ -370,7 +378,7 @@ const Home = () => {
                   goals into measurable digital growth.{" "}
                 </p>
                 <a
-                  href="#"
+                  href="/case-studies"
                   className=" px-6 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]"
                 >
                   {" "}
@@ -513,7 +521,7 @@ const Home = () => {
                 </p>
               </div>
               <a
-                href="#"
+                href="/about"
                 className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px]"
               >
                 {" "}
@@ -552,10 +560,10 @@ const Home = () => {
             </div>
             {/* BOXES */}
             <div className="flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] justify-center max-[992px]:flex-nowrap max-[992px]:justify-start max-[992px]:gap-x-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]:pb-[14px] max-[992px]:pr-[20px] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-[768px]:gap-x-[15px] max-[768px]:pr-[15px] max-md:w-[calc(100%_+_20px)] max-sm:w-[calc(100%_+_15px)]">
-              {services.map((item, index) => (
+              {services.map((item) => (
                 <a
-                  key={index}
-                  href="#"
+                  key={item.link}
+                  href={item.link}
                   className="relative w-[calc(25%_-_30px)] rounded-xl overflow-hidden group max-xl:w-[calc(25%_-_22.5px)] max-[992px]:box-border max-[992px]:w-[46%] max-[992px]:min-w-[46%] max-[992px]:shrink-0 max-[992px]:snap-start max-[768px]:w-[60%] max-[768px]:min-w-[60%] max-sm:rounded-[10px] max-xs:w-[86%] max-xs:min-w-[86%]"
                   style={{
                     WebkitMaskImage:
@@ -570,26 +578,29 @@ const Home = () => {
                 >
                   <img
                     src={item.img}
-                    className=" w-full aspect-[390/485] object-cover transition-all duration-500 group-hover:scale-110 "
+                    alt={item.title}
+                    className="w-full aspect-[390/485] object-cover transition-all duration-500 group-hover:scale-110"
                   />
-                  {/* Overlay */}
-                  <div className=" absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-[#111] transition-all duration-500 group-hover:bg-gradient-to-b group-hover:from-transparent group-hover:via-[#0080be]/70 group-hover:to-[#111]" />
-                  <div className=" absolute bottom-[44px] left-1/2 -translate-x-1/2 w-[calc(100%_-_48px)] z-10 flex flex-col gap-5  max-xl:gap-[20px]  max-lg:w-[calc(100%_-_48px)] max-sm:gap-[15px] max-sm:w-[calc(100%_-_30px)]">
-                    <div className=" w-[52px] h-[52px] rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center border border-transparent transition-all duration-300 group-hover:bg-[#217EB9] group-hover:border-white max-xl:w-[40px] max-xl:h-[40px] max-sm:w-[30px] max-sm:h-[30px]">
+
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-[#111] transition-all duration-500 group-hover:bg-gradient-to-b group-hover:from-transparent group-hover:via-[#0080be]/70 group-hover:to-[#111]" />
+
+                  <div className="absolute bottom-[44px] left-1/2 -translate-x-1/2 w-[calc(100%_-_48px)] z-10 flex flex-col gap-5 max-xl:gap-[20px] max-lg:w-[calc(100%_-_48px)] max-sm:gap-[15px] max-sm:w-[calc(100%_-_30px)]">
+                    <div className="w-[52px] h-[52px] rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center border border-transparent transition-all duration-300 group-hover:bg-[#217EB9] group-hover:border-white max-xl:w-[40px] max-xl:h-[40px] max-sm:w-[30px] max-sm:h-[30px]">
                       <img
                         src={arrow}
-                        className="w-5 h-5 max-xl:w-4 max-xl:w-4 max-sm:w-3 max-sm:w-3"
+                        alt=""
+                        className="w-5 h-5 max-xl:w-4 max-xl:h-4 max-sm:w-3 max-sm:h-3"
                       />
                     </div>
-                    <div className=" flex flex-col gap-1 ">
-                      <h3 className=" font-instrument font-semibold text-[28px] leading-[36px] text-white  max-xl:text-[22px] max-xl:leading-[30px] max-lg:text-[18px] max-lg:leading-[26px]">
-                        {" "}
-                        {item.title}{" "}
+
+                    <div className="flex flex-col gap-1">
+                      <h3 className="font-instrument font-semibold text-[28px] leading-[36px] text-white max-xl:text-[22px] max-xl:leading-[30px] max-lg:text-[18px] max-lg:leading-[26px]">
+                        {item.title}
                       </h3>
-                      <p className=" font-dm text-[18px] leading-[29px] text-white opacity-0 hidden transition-all duration-300 group-hover:block group-hover:opacity-100  max-xl:text-[16px] max-xl:leading-[24px]">
-                        {" "}
+
+                      <p className="font-dm text-[18px] leading-[29px] text-white opacity-0 hidden transition-all duration-300 group-hover:block group-hover:opacity-100 max-xl:text-[16px] max-xl:leading-[24px]">
                         We simplify journeys into intuitive experiences using AI
-                        and usability testing for effortless interfaces.{" "}
+                        and usability testing for effortless interfaces.
                       </p>
                     </div>
                   </div>
@@ -777,7 +788,7 @@ const Home = () => {
                 </div>
 
                 <a
-                  href="#"
+                  href="/case-studies"
                   className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] max-lg:py-2 max-sm:text-[16px] max-lg:mt-0 max-[992px]:max-w-full max-[992px]:self-start max-[992px]:whitespace-nowrap"
                 >
                   View All Projects

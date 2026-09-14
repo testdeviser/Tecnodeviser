@@ -38,7 +38,7 @@ const LatestNews = () => {
   return (
     <section className="relative overflow-hidden py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
       {/* Background shape */}
-      <div className="news_abs-shape pointer-events-none absolute inset-x-0 bottom-0 z-0 mx-auto">
+      <div className="news_abs-shape pointer-events-none absolute inset-x-0 bottom-0 z-0 mx-auto top-[0]">
         <img
           src={blogAbsImg}
           alt=""
@@ -111,7 +111,7 @@ const LatestNews = () => {
           {/* Explore button */}
           <div className="flex w-full justify-center">
             <a
-              href="#"
+              href="/blog"
               className="rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-8 py-3 text-center font-instrument text-[20px] font-medium leading-[30px] text-white transition-all duration-300 hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:py-[10.5px] max-lg:py-[8.5px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:px-5 max-sm:py-2 max-sm:text-[16px] max-sm:leading-[24px]"
             >
               Explore More Blogs

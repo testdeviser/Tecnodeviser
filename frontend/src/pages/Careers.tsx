@@ -27,29 +27,31 @@ import valueIcon6 from "../assets/images/stay-img-6.svg";
 
 type ImageVariables = CSSProperties & {
   "--line-bg"?: string;
-
 };
-
-
-
 const jobs = [
   {
     title: "PPC Executive",
+    link: "#",
   },
   {
     title: "Software",
+    link: "#",
   },
   {
     title: "Shopify Developer",
+    link: "#",
   },
   {
     title: "Web Developer - PHP Fresher",
+    link: "#",
   },
   {
     title: "Web Designer - Fresher",
+    link: "#",
   },
   {
     title: "Web Designer - Fresher",
+    link: "#",
   },
 ];
 
@@ -138,9 +140,9 @@ const Careers = () => {
               </div>
             </div>
             <div className="flex flex-wrap gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
-              {jobs.map((job, index) => (
+              {jobs.map((job) => (
                 <div
-                  key={index}
+                  key={job.link}
                   className="w-[calc(33.33%-26.66px)] rounded-[24px] bg-[#217EB914] px-[24px] pb-[40px] flex flex-col gap-[32px] items-center max-xl:w-[calc(33.33%-20px)] max-xl:gap-[20px] max-xl:px-[20px] max-xl:pb-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-md:rounded-[20px] max-sm:w-full max-sm:gap-[15px] max-sm:rounded-[10px]"
                 >
                   <span className="px-[32px] py-[12px] bg-[#217EB9] rounded-b-[16px] font-['Instrument_Sans'] font-semibold text-[22px] leading-[27px] text-center text-white max-xl:px-[20px] max-xl:text-[20px] max-lg:text-[18px] max-lg:leading-[26px] max-lg:p-[10px_15px] max-md:text-[16px] max-md:leading-[24px] max-sm:py-[5px] max-sm:rounded-[0_0_10px_10px]">
@@ -164,17 +166,13 @@ const Careers = () => {
 
                     <p className="font-['DM_Sans'] font-normal text-[18px] leading-[160%] text-center text-[rgba(17,17,17,0.8)] max-sm:text-[16px] max-sm:leading-[24px]">
                       Techno Deviser seeks a{" "}
-                      <strong className="text-[#111111]">PPC Executive</strong>{" "}
-                      to manage campaigns on{" "}
-                      <strong className="text-[#111111]">
-                        Google, Meta, LinkedIn, and more.
-                      </strong>{" "}
-                      You will drive traffic, generate leads, and achieve goals.
+                      <strong className="text-[#111111]">{job.title}</strong> to
+                      manage campaigns and help us achieve our business goals.
                     </p>
                   </div>
 
                   <a
-                    href="#"
+                    href={job.link}
                     className="font-['Instrument_Sans'] font-medium text-[18px] leading-[150%] text-center bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text text-transparent px-[31px] py-[11px] border border-[#01BDD0] rounded-full transition-all duration-300 ease-in-out hover:bg-[#217EB9] hover:text-white hover:bg-clip-border hover:border-[#217EB9] max-lg:p-[7px_20px] max-sm:text-[16px]"
                   >
                     Apply Now
@@ -360,26 +358,42 @@ const Careers = () => {
       {/************* Why Our Services Are Different section End here *************/}
 
       {/******* Steps main section start from here ********/}
-      <section className=" relative overflow-hidden bg-cover bg-center bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] " style={{ backgroundImage: `url(${ellipseBs})` }} >
+      <section
+        className=" relative overflow-hidden bg-cover bg-center bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] "
+        style={{ backgroundImage: `url(${ellipseBs})` }}
+      >
         <div className="mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
           <div className="flex flex-col gap-[80px] max-xl:gap-[40px] max-lg:gap-[30px] max-sm:gap-[20px]">
             {/* Title */}
             <div className="mx-auto w-full max-w-[656px]">
-              <h2 className=" text-center font-instrument text-[52px] font-bold leading-[62px] text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] " >
+              <h2 className=" text-center font-instrument text-[52px] font-bold leading-[62px] text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] ">
                 A Simple, Transparent Hiring Process.
               </h2>
             </div>
             {/* Steps */}
-            <div className=" relative grid grid-cols-5 gap-x-[70px] gap-y-[45px] before:absolute before:left-1/2 before:top-[22px] before:h-px before:w-screen before:-translate-x-1/2 before:bg-[image:var(--line-bg)] before:bg-[length:100%_100%] before:bg-center before:bg-no-repeat before:content-[''] max-2xl:gap-x-[40px] max-xl:gap-x-[25px] max-lg:grid-cols-3 max-lg:before:hidden max-md:grid-cols-2 max-sm:grid-cols-2 max-md:gap-[20px]  max-sm:gap-[15px_15px] max-xs:grid-cols-1" style={ { "--line-bg": `url(${stepLine})`, } as ImageVariables } >
-              {steps.map((step) => ( <div key={step.label} className=" relative z-[1] flex min-w-0 flex-col items-center gap-6 max-xl:gap-5 max-md:gap-[15px] " >
+            <div
+              className=" relative grid grid-cols-5 gap-x-[70px] gap-y-[45px] before:absolute before:left-1/2 before:top-[22px] before:h-px before:w-screen before:-translate-x-1/2 before:bg-[image:var(--line-bg)] before:bg-[length:100%_100%] before:bg-center before:bg-no-repeat before:content-[''] max-2xl:gap-x-[40px] max-xl:gap-x-[25px] max-lg:grid-cols-3 max-lg:before:hidden max-md:grid-cols-2 max-sm:grid-cols-2 max-md:gap-[20px]  max-sm:gap-[15px_15px] max-xs:grid-cols-1"
+              style={{ "--line-bg": `url(${stepLine})` } as ImageVariables}
+            >
+              {steps.map((step) => (
+                <div
+                  key={step.label}
+                  className=" relative z-[1] flex min-w-0 flex-col items-center gap-6 max-xl:gap-5 max-md:gap-[15px] "
+                >
                   {/* Step pill */}
                   <div className="relative z-[2] inline-flex">
-                    <span className=" whitespace-nowrap rounded-full bg-[#E6F5FF] px-7 py-[10px] text-center font-instrument text-[22px] font-medium leading-[26px] capitalize text-[#217EB9] max-xl:px-5 max-xl:text-[20px] max-xl:leading-6 max-md:text-[18px] max-md:leading-[22px] max-sm:px-5 max-sm:py-[7px] max-sm:text-[16px] max-sm:leading-5 " > {step.label} </span>
+                    <span className=" whitespace-nowrap rounded-full bg-[#E6F5FF] px-7 py-[10px] text-center font-instrument text-[22px] font-medium leading-[26px] capitalize text-[#217EB9] max-xl:px-5 max-xl:text-[20px] max-xl:leading-6 max-md:text-[18px] max-md:leading-[22px] max-sm:px-5 max-sm:py-[7px] max-sm:text-[16px] max-sm:leading-5 ">
+                      {" "}
+                      {step.label}{" "}
+                    </span>
                   </div>
                   {/* Step content */}
                   <div className="flex w-full flex-col items-center gap-2 max-md:w-full">
-                    <h3 className=" font-instrument text-[24px] font-semibold leading-[31px] text-center text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-7 max-sm:text-[18px] max-sm:leading-[26px] " > {step.title} </h3>
-                    <p className=" max-w-[280px] text-center font-dm text-[18px] font-normal leading-[27px] text-[#111111] max-xl:text-[17px] max-xl:leading-[25px] max-md:w-full max-md:max-w-full max-sm:text-[16px] max-sm:leading-6 " >
+                    <h3 className=" font-instrument text-[24px] font-semibold leading-[31px] text-center text-[#111111] max-xl:text-[22px] max-xl:leading-[30px] max-md:text-[20px] max-md:leading-7 max-sm:text-[18px] max-sm:leading-[26px] ">
+                      {" "}
+                      {step.title}{" "}
+                    </h3>
+                    <p className=" max-w-[280px] text-center font-dm text-[18px] font-normal leading-[27px] text-[#111111] max-xl:text-[17px] max-xl:leading-[25px] max-md:w-full max-md:max-w-full max-sm:text-[16px] max-sm:leading-6 ">
                       {step.description}
                     </p>
                   </div>
@@ -391,7 +405,15 @@ const Careers = () => {
       </section>
       {/********** Steps main section end here *******/}
       {/************* That Drive Our Success section Start here *************/}
-      <section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]" style={ { backgroundImage: `url(${successBackground})`, "--center-line-bg": `url(${centerLine})`, } as ImageVariables } >
+      <section
+        className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]"
+        style={
+          {
+            backgroundImage: `url(${successBackground})`,
+            "--center-line-bg": `url(${centerLine})`,
+          } as ImageVariables
+        }
+      >
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="abt_our-success-wrapper relative flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
             <div className="title_glb-div flex flex-wrap items-center gap-23.5  max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
@@ -409,7 +431,7 @@ const Careers = () => {
               </div>
             </div>
 
-            <div  className="abt_growth-dv p-10 bg-[rgba(33,126,185,0.24)] border border-[rgba(33,126,185,0.24)] backdrop-blur-[16px] rounded-[24px] flex flex-wrap gap-y-[30px] gap-x-[78px] max-xl:p-5 max-xl:gap-x-[50px] max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]" >
+            <div className="abt_growth-dv p-10 bg-[rgba(33,126,185,0.24)] border border-[rgba(33,126,185,0.24)] backdrop-blur-[16px] rounded-[24px] flex flex-wrap gap-y-[30px] gap-x-[78px] max-xl:p-5 max-xl:gap-x-[50px] max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]">
               <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
                 <img
                   className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"

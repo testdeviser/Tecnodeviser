@@ -458,7 +458,7 @@ const BuySell = () => {
                       {/* Buttons */}
 
                       <div className=" mt-10 flex flex-wrap items-center gap-5 max-lg:mt-8 max-sm:mt-6 max-sm:flex-nowrap max-sm:gap-3 max-xs:w-full max-xs:gap-2 " >
-                        <a href="#" className=" group flex shrink-0 items-center gap-[18px] whitespace-nowrap rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold text-white transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)] max-lg:gap-[12px] max-lg:pl-[20px] max-lg:text-[18px] max-sm:text-[16px] max-xs:flex-1 max-xs:justify-between max-xs:gap-[5px] max-xs:pl-[10px] max-xs:text-[13px] max-xs:leading-[16px] max-[374px]:whitespace-normal max-[374px]:text-[12px] " >
+                        <a href="#product-demo" className=" group flex shrink-0 items-center gap-[18px] whitespace-nowrap rounded-[300px] bg-[linear-gradient(90deg,#016BD2_0%,#19B3F3_100%)] px-[5px] py-[5px] pl-[30px] font-['Golos_Text'] text-[20px] font-semibold text-white transition-all duration-[400ms] ease-in-out hover:bg-[linear-gradient(-90deg,#016BD2_0%,#19B3F3_100%)] max-lg:gap-[12px] max-lg:pl-[20px] max-lg:text-[18px] max-sm:text-[16px] max-xs:flex-1 max-xs:justify-between max-xs:gap-[5px] max-xs:pl-[10px] max-xs:text-[13px] max-xs:leading-[16px] max-[374px]:whitespace-normal max-[374px]:text-[12px] " >
                           Book Free Demo
                           <span className=" flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-white max-lg:h-[44px] max-lg:w-[44px] max-sm:h-[38px] max-sm:w-[38px] max-xs:h-[28px] max-xs:w-[28px] " >
                             <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" className="max-xs:h-[13px] max-xs:w-[13px]"> <path fillRule="evenodd" clipRule="evenodd" d="M0.414488 15.7231C0.155444 15.464 0.00653691 15.1161 0.000523683 14.7557C-0.00548954 14.3954 0.131884 14.0522 0.382424 13.8017L11.3273 2.85684L3.07879 2.72111C2.718 2.71509 2.3696 2.566 2.11023 2.30663C1.85086 2.04726 1.70177 1.69885 1.69574 1.33807C1.68972 0.977284 1.82727 0.633667 2.07813 0.382811C2.32898 0.131954 2.6726 -0.00559275 3.03339 0.000428067L14.5617 0.192814C14.7404 0.19557 14.918 0.233557 15.0843 0.304596C15.2506 0.375636 15.4023 0.478334 15.5308 0.606807C15.6592 0.73528 15.7619 0.887004 15.833 1.05329C15.904 1.21958 15.942 1.39716 15.9448 1.57586L16.1371 13.1042C16.1432 13.465 16.0056 13.8086 15.7548 14.0594C15.5039 14.3103 15.1603 14.4478 14.7995 14.4418C14.4387 14.4358 14.0903 14.2867 13.8309 14.0273C13.5716 13.768 13.4225 13.4196 13.4165 13.0588L13.2807 4.8103L2.33588 15.7551C2.08534 16.0057 1.74215 16.1431 1.38182 16.137C1.02149 16.131 0.673532 15.9821 0.414488 15.7231Z" fill="#18B1F2"></path> </svg>
@@ -1039,7 +1039,7 @@ const BuySell = () => {
       </section>
 
       {/* Complete Solution Package  start from here*/}
-      <section className="relative bg-white px-[20px] py-[50px] pb-[70px] max-sm:px-[15px]">
+      <section className="relative bg-white px-[20px] py-[50px] pb-[70px] max-sm:px-[15px]" id="product-demo">
         <div className="mx-auto max-w-[1820px] rounded-[40px] bg-[linear-gradient(177.63deg,#F2F8FF_1.94%,rgba(248,251,255,0)_97.97%)] px-[20px] pt-[120px] max-xl:rounded-[30px] max-xl:pt-[100px] max-lg:rounded-[20px] max-lg:pt-[90px] max-md:pt-[70px] max-sm:rounded-[15px] max-sm:px-[15px] max-sm:pt-[50px]">
           <div className="mx-auto max-w-[1440px]">
             <div className="flex flex-col gap-[40px] max-lg:gap-[30px] max-sm:gap-[20px]">
@@ -1338,7 +1338,7 @@ const BuySell = () => {
       {/* Powerful News Features Section End */}
 
       {/* Insight Hub section start from here */}
-      <section className="relative bg-white px-[20px] py-[50px] pl-[30px] max-lg:px-[20px] max-sm:px-[15px] max-sm:py-[30px]">
+      <section className="relative bg-white px-[20px] py-[50px] pl-[20px] max-lg:px-[20px] max-sm:px-[15px] max-sm:py-[30px]">
         <div className="mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-cover bg-[right_top] bg-no-repeat py-[75px] pr-[14px] pl-[calc((100%-1440px)/2)] max-xxl:pl-[40px] max-xl:rounded-[30px] max-xl:py-[60px] max-xl:pr-[40px] max-lg:rounded-[20px] max-lg:px-[30px] max-lg:py-[50px] max-sm:rounded-[15px] max-sm:px-[15px] max-sm:py-[40px]">
           <div className="mx-auto max-w-full">
             <div className="flex flex-col gap-[40px] max-lg:gap-[30px] max-sm:gap-[20px]">
@@ -1931,7 +1931,7 @@ const BuySell = () => {
 
       {/* Management Core section start from here*/}
       <section className="management_core-sec relative overflow-hidden bg-white px-5 py-[50px] display-block max-sm:px-[15px]">
-        <div className="container mx-auto w-full max-w-[1520px]">
+        <div className=" mx-auto w-full max-w-[1520px]">
           <div className="csp_inner-wrapper flex w-full flex-col gap-[50px] max-xl:gap-[30px] max-lg:gap-[20px]">
             {/* Tailwind: Section Heading */}
             <div className="buysell_csp-title mx-auto w-full max-w-[1420px]">
@@ -2450,7 +2450,7 @@ const BuySell = () => {
           className="css_outer-dv mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-cover bg-right-top bg-no-repeat py-[120px] pl-[calc((100%-1420px)/2)] max-xl:py-[100px] max-xl:rounded-[30px]  max-lg:py-[90px] max-lg:rounded-[20px] max-md:py-[70px] max-sm:py-[50px] max-sm:px-[15px] max-sm:rounded-[15px]"
                   style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/content.png)` }}
         >
-          <div className="container w-full max-w-full">
+          <div className=" w-full max-w-full">
             <div className="css_inner-dv-col flex flex-wrap gap-10 max-xl:gap-[30px] max-lg:gap-[20px]">
               {/* Tailwind: Left Content */}
               <div className="tech-left-section flex w-[506px] flex-col gap-5 max-lg:w-[calc(50%-10px)]  max-md:w-full max-md:gap-[10px]">
@@ -2761,7 +2761,7 @@ const BuySell = () => {
       {/* Help & guidance section start from here*/}
       <section className="news_buy-faq-sec relative bg-white px-5 py-[50px] display-block max-sm:px-[15px]">
         <div className="news_faq-outer-dv mx-auto max-w-[1820px] rounded-[40px] bg-[linear-gradient(177.63deg,#F2F8FF_1.94%,rgba(248,251,255,0)_97.97%)] px-5 pb-[30px] pt-[120px] max-xl:pt-[100px] max-xl:rounded-[30px] max-lg:pt-[90px] max-lg:rounded-[20px] max-md:pt-[70px] max-sm:pt-[50px] max-sm:px-[15px] max-sm:rounded-[15px] max-sm:pb-[0px]">
-          <div className="container mx-auto w-full max-sm:max-w-full">
+          <div className=" mx-auto w-full max-sm:max-w-full">
             <div className="news_faq-inner-dv mx-auto flex w-full max-w-[1180px] flex-col gap-10 max-xl:gap-[30px] max-sm:gap-[20px]">
               {/* Tailwind: FAQ Heading */}
               <div className="buysell_csp-title w-full">
