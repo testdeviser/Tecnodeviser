@@ -79,10 +79,6 @@ const Header = () => {
               <img src={logo} alt="logo" />
             </Link>
           </div>
-
-          {/* Right Section */}
-          <div className="flex items-center gap-[72px] max-xl:gap-[20px]">
-            {/* Desktop Menu */}
             <nav className="rounded-[100px] bg-white max-lg:hidden">
               <ul className="flex list-none items-center gap-[5px] p-3 max-xl:p-[6px]">
                 {menuItems.map((item) => {
@@ -167,6 +163,10 @@ const Header = () => {
                 })}
               </ul>
             </nav>
+          {/* Right Section */}
+          <div className="flex items-center gap-[72px] max-xl:gap-[20px]">
+            {/* Desktop Menu */}
+          
 
             {/* Mobile Menu Open Button */}
             <button
