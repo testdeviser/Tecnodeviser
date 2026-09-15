@@ -41,6 +41,10 @@ const Header = () => {
           label: "Website Design Development",
           to: "/services/website-design-development",
         },
+         {
+          label: "UI/UX & Graphics Design",
+          to: "/services/ui-ux-graphics-design",
+        },
       ],
     },
     { label: "Technologies", to: "#" },

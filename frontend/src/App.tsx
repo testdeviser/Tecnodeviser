@@ -18,8 +18,6 @@ import RefundPolicy from "./pages/RefundPolicy";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import AmazonWebServices from "./pages/AmazonWebServices";
 
-
-
 function App() {
   return (
     <BrowserRouter basename="/tecno-new">
@@ -30,6 +28,7 @@ function App() {
         <Route path="/case-studies/:id" element={<SingleCaseStudy />} />
         <Route path="/services" element={<Services />} />
         <Route path="/services/:slug" element={<SingleService />} />
+       
 		{/* Products Page */}
         <Route path="/products" element={<Products />} />
         <Route path="/buysell" element={<BuySell />} />
@@ -43,6 +42,7 @@ function App() {
         <Route path="/refund-policy" element={<RefundPolicy />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 		<Route path="/amazon-web-services" element={<AmazonWebServices />} />
+  
       </Routes>
     </BrowserRouter>
   );
