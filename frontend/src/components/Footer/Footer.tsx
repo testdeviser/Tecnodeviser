@@ -37,7 +37,7 @@ const Footer = () => {
     },
     {
       name: "UX/UI Design",
-      href: "#",
+      href: "/services/ui-ux-graphics-design",
     },
     {
       name: "SEO & Growth",
