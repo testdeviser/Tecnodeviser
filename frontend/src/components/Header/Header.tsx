@@ -31,9 +31,8 @@ const Header = () => {
    * Remove the `children` array when a submenu is not required.
    */
   const menuItems: MenuItem[] = [
-
     { label: "Case Studies", to: "/case-studies" },
-     {
+    {
       label: "Services",
       to: "/services",
       children: [
@@ -41,15 +40,24 @@ const Header = () => {
           label: "Website Design Development",
           to: "/services/website-design-development",
         },
-         {
+        {
           label: "UI/UX & Graphics Design",
           to: "/services/ui-ux-graphics-design",
         },
       ],
     },
-    { label: "Technologies", to: "#" },
+    {
+      label: "Technologies",
+      to: "#",
+
+      children: [
+        {
+          label: "PHP",
+          to: "/php-development-services",
+        },
+      ],
+    },
     { label: "Techno School", to: "/techno-school" },
-   
   ];
 
   const closeMobileMenu = () => {
@@ -73,48 +81,64 @@ const Header = () => {
     };
   }, [isMobileMenuOpen]);
 
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
-    <header className="relative z-[99] py-6 max-xl:py-[20px] max-sm:py-[15px]">
+    <header
+      className={`relative z-[99] py-6 max-xl:py-[15px]  ${
+        scrolled ? "scrolled" : ""
+      }`}
+    >
       <div className="mx-auto max-w-[1720px] px-5 max-sm:px-[15px]">
-        <div className="flex items-center justify-between gap-5">
+        <div className="flex items-center justify-between gap-5 relative">
           {/* Logo */}
           <div className="flex w-[183px] max-xl:w-[150px]">
             <Link to="/">
               <img src={logo} alt="logo" />
             </Link>
           </div>
-            <nav className="rounded-[100px] bg-white max-lg:hidden">
-              <ul className="flex list-none items-center gap-[5px] p-3 max-xl:p-[6px]">
-                {menuItems.map((item) => {
-                  const hasSubmenu = Boolean(item.children?.length);
+          <nav className="rounded-[100px] bg-white max-lg:hidden">
+            <ul className="flex list-none items-center gap-[5px] p-3 max-xl:p-[6px]">
+              {menuItems.map((item) => {
+                const hasSubmenu = Boolean(item.children?.length);
 
-                  return (
-                    <li
-                      key={item.label}
-                      className="group relative flex items-center"
+                return (
+                  <li key={item.label} className="group  flex items-center">
+                    <NavLink
+                      to={item.to}
+                      end={item.to === "/"}
+                      className={({ isActive }) =>
+                        [
+                          "rounded-full px-6 py-2 text-[20px] font-normal leading-[160%]",
+                          "transition-all duration-300",
+                          "max-xxl:px-[12px] max-xxl:py-[10px]",
+                          "max-xxl:text-[18px] max-xxl:leading-[120%]",
+                          "max-xl:text-[16px]",
+                          hasSubmenu ? "pr-8 max-xxl:pr-8" : "",
+                          isActive && item.to !== "#"
+                            ? "active bg-[#eef6fb] text-[#111111]"
+                            : "text-[#111111]/80 hover:bg-[#eef6fb] hover:text-[#111111]",
+                        ].join(" ")
+                      }
                     >
-                      <NavLink
-                        to={item.to}
-                        end={item.to === "/"}
-                        className={({ isActive }) =>
-                          [
-                            "rounded-full px-6 py-2 text-[20px] font-normal leading-[160%]",
-                            "transition-all duration-300",
-                            "max-xxl:px-[12px] max-xxl:py-[10px]",
-                            "max-xxl:text-[18px] max-xxl:leading-[120%]",
-                            "max-xl:text-[16px]",
-                            hasSubmenu ? "pr-8 max-xxl:pr-8" : "",
-                            isActive && item.to !== "#"
-                              ? "active bg-[#eef6fb] text-[#111111]"
-                              : "text-[#111111]/80 hover:bg-[#eef6fb] hover:text-[#111111]",
-                          ].join(" ")
-                        }
-                      >
-                        {item.label}
-                      </NavLink>
+                      {item.label}
+                    </NavLink>
 
-                      {hasSubmenu && (
-                        <>
+                    {hasSubmenu && (
+                      <>
+                        <div className="relative flex items-center">
                           <span
                             className="pointer-events-none absolute right-3 flex text-[#111111]/70 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180 max-xxl:right-2"
                             aria-hidden="true"
@@ -136,41 +160,64 @@ const Header = () => {
                               />
                             </svg>
                           </span>
+                        </div>
 
-                          <div className="invisible absolute left-0 top-full z-[100] w-[300px] translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                            <div className="overflow-hidden rounded-xl border border-[#217EB9]/15 bg-white p-2 shadow-[0_12px_35px_rgba(17,17,17,0.12)]">
-                              <ul className="flex list-none flex-col gap-1 p-0">
-                                {item.children?.map((child) => (
-                                  <li key={child.to}>
-                                    <NavLink
-                                      to={child.to}
-                                      className={({ isActive }) =>
-                                        [
-                                          "block rounded-lg px-4 py-2.5 text-[16px] font-normal leading-[22px] transition-all duration-200",
-                                          isActive
-                                            ? "bg-[#eef6fb] text-[#217EB9]"
-                                            : "text-[#111111] hover:bg-[#eef6fb] hover:text-[#217EB9]",
-                                        ].join(" ")
-                                      }
-                                    >
-                                      {child.label}
-                                    </NavLink>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
+                        <div className="invisible absolute left-0 top-full z-[100] w-[300px] translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 w-full">
+                          <div className="overflow-hidden rounded-xl border border-[#217EB9]/15 bg-white p-[30px] pt-[10px] shadow-[0_12px_35px_rgba(17,17,17,0.12)]">
+                            <ul className="flex list-none  gap-[0_40px] p-0 flex-wrap">
+                              {item.children?.map((child) => (
+                                <li
+                                  className="p-[20px_0] w-[calc(33.33%-26.66px)] border-b border-[#ddd] relative"
+                                  key={child.to}
+                                >
+                                  <NavLink
+                                    to={child.to}
+                                    className={({ isActive }) =>
+                                      [
+                                        "group relative block rounded-lg pl-[35px] text-[16px] font-normal leading-[22px] transition-all duration-200",
+
+                                     
+                                        isActive
+                                          ? "text-[#217EB9]"
+                                          : "text-[#111111] hover:text-[#217EB9]",
+
+                                        "before:content-['']",
+                                        "before:absolute before:left-0 before:top-1/2",
+                                        "before:w-[20px] before:h-[20px]",
+                                        "before:-translate-y-1/2",
+                                        "before:bg-[#111111]",
+                                        "before:[mask-image:url('../tecno-new/images/arrow-right-svgrepo-com.svg')]",
+                                        "before:[-webkit-mask-image:url('../tecno-new/images/arrow-right-svgrepo-com.svg')]",
+                                        "before:[mask-repeat:no-repeat]",
+                                        "before:[-webkit-mask-repeat:no-repeat]",
+                                        "before:[mask-position:center]",
+                                        "before:[-webkit-mask-position:center]",
+                                        "before:[mask-size:20px]",
+                                        "before:[-webkit-mask-size:20px]",
+                                        "before:transition-all before:duration-300 before:ease-in-out",
+                                        "hover:before:bg-[#217EB9]",
+                                        "hover:before:left-[5px]",
+                                        isActive ? "before:bg-[#217EB9]" : "",
+                                      ].join(" ")
+                                    }
+                                  >
+                                    {child.label}
+                                  </NavLink>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
-                        </>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
+                        </div>
+                      </>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
           {/* Right Section */}
           <div className="flex items-center gap-[72px] max-xl:gap-[20px]">
             {/* Desktop Menu */}
-          
 
             {/* Mobile Menu Open Button */}
             <button
@@ -206,7 +253,7 @@ const Header = () => {
                     href="https://www.instagram.com/technodeviser/"
                     aria-label="Instagram"
                     className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                      target="_blank"
+                    target="_blank"
                     rel="noopener noreferrer"
                   >
                     <img
@@ -222,9 +269,8 @@ const Header = () => {
                     href="https://www.facebook.com/technodeviser/"
                     aria-label="Facebook"
                     className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                      target="_blank"
+                    target="_blank"
                     rel="noopener noreferrer"
-                    
                   >
                     <img
                       src={facebook}
@@ -397,8 +443,8 @@ const Header = () => {
                   href="https://www.linkedin.com/company/technodeviser?originalSubdomain=in"
                   aria-label="LinkedIn"
                   className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                   target="_blank"
-                    rel="noopener noreferrer"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <img
                     src={linkedin}
@@ -413,8 +459,8 @@ const Header = () => {
                   href="https://www.instagram.com/technodeviser/"
                   aria-label="Instagram"
                   className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                   target="_blank"
-                    rel="noopener noreferrer"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <img
                     src={instagram}
@@ -429,8 +475,8 @@ const Header = () => {
                   href="https://www.facebook.com/technodeviser/"
                   aria-label="Facebook"
                   className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                   target="_blank"
-                    rel="noopener noreferrer"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <img
                     src={facebook}

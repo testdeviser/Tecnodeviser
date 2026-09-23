@@ -1,9 +1,10 @@
+import { useState } from "react";
 import Header from "../components/Header/Header";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
 import LatestNews from "../components/LatestNews/LatestNews.tsx";
 import ReviewSlider from "../components/ReviewSlider/ReviewSlider.tsx";
 import Footer from "../components/Footer/Footer";
-
+import lifeBanner from "../assets/images/life-banner.png";
 import front1 from "../assets/images/front-1.svg";
 import front2 from "../assets/images/front-2.svg";
 import front3 from "../assets/images/front-3.svg";
@@ -39,8 +40,136 @@ import ai4 from "../assets/images/ai-4.svg";
 import ai5 from "../assets/images/ai-5.svg";
 import ai6 from "../assets/images/ai-6.svg";
 
+import {
+  PortfolioOption,
+  projectImg1,
+  projectImg2,
+  projectImg3,
+  projectImg4,
+} from "../assets/images/home.images";
 
-const AmazonWebServices = () => {
+const faqItems = [
+  {
+    question: "How much does it cost to develop a PHP website?",
+    answer:
+      "Costs vary by complexity—basic sites start around USD 5k, enterprise systems can exceed USD 50k",
+  },
+  {
+    question: "How do I hire dedicated PHP developers?",
+    answer:
+      "You can hire dedicated PHP developers by sharing your project requirements, required skills, timeline, and team size. We can then match you with experienced developers who fit your project needs.",
+  },
+  {
+    question: "Do you work with all PHP frameworks?",
+    answer:
+      "Yes, we work with popular PHP frameworks including Laravel, Symfony, CodeIgniter, Yii, and other PHP-based technologies.",
+  },
+  {
+    question: "Can you migrate my existing website to PHP?",
+    answer:
+      "Yes, we can migrate your existing website or application to PHP while preserving your data, functionality, and user experience, with minimal disruption",
+  },
+   {
+    question: "Do you offer PHP maintenance services?",
+    answer:
+      "Yes, we offer ongoing PHP maintenance and support, including bug fixes, security updates, performance optimization, feature enhancements, and regular monitoring.",
+  },
+];
+
+const PHP = () => {
+  const [openAccordion, setOpenAccordion] = useState<number | null>(null);
+
+  const toggleAccordion = (index: number) => {
+    setOpenAccordion((currentIndex) => (currentIndex === index ? null : index));
+  };
+
+  const projectCategories = [
+    { label: "All Projects", value: "all" },
+    { label: "E-commerce Platform", value: "ecommerce" },
+    { label: "Patient Care App", value: "patient-care" },
+    { label: "Learning Platform", value: "learning" },
+    { label: "Real Estate App", value: "real-estate" },
+    { label: "Operations Hub", value: "operations" },
+    { label: "UI/UX & Graphics", value: "uiux" },
+  ];
+
+  const projects = [
+    {
+      id: "pinnacle-retail",
+      title: "Pinnacle Retail",
+      sub: "E-commerce Platform",
+      category: "ecommerce",
+      img: projectImg1,
+      description:
+        "Discover our innovative digital solutions for measurable results and lasting business impact.",
+      tags: ["UI/UX Design", "Content Creations", "Branding"],
+      link: "#",
+    },
+    {
+      id: "care-connect",
+      title: "CareConnect",
+      sub: "Patient Care App",
+      category: "patient-care",
+      img: projectImg2,
+      description:
+        "A modern patient care application designed to improve communication, appointments and healthcare management.",
+      tags: ["Mobile App", "Healthcare", "UI/UX Design"],
+      link: "#",
+    },
+    {
+      id: "learn-sphere",
+      title: "LearnSphere",
+      sub: "Learning Platform",
+      category: "learning",
+      img: projectImg3,
+      description:
+        "An interactive learning platform that delivers courses, progress tracking and engaging educational experiences.",
+      tags: ["Development", "Education", "Dashboard"],
+      link: "#",
+    },
+    {
+      id: "estate-flow",
+      title: "EstateFlow",
+      sub: "Real Estate App",
+      category: "real-estate",
+      img: projectImg4,
+      description:
+        "A real estate solution that helps customers discover properties and connect with trusted professionals.",
+      tags: ["Real Estate", "Mobile App", "Branding"],
+      link: "#",
+    },
+  ];
+
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeProjectId, setActiveProjectId] = useState(projects[0].id);
+
+  const filteredProjects =
+    activeCategory === "all"
+      ? projects
+      : projects.filter((project) => project.category === activeCategory);
+
+  const activeProject =
+    filteredProjects.find((project) => project.id === activeProjectId) ||
+    filteredProjects[0] ||
+    projects[0];
+
+  const handleCategoryChange = (category: string) => {
+    setActiveCategory(category);
+
+    const nextProjects =
+      category === "all"
+        ? projects
+        : projects.filter((project) => project.category === category);
+
+    if (nextProjects.length) {
+      setActiveProjectId(nextProjects[0].id);
+    }
+  };
+
+  const handleProjectChange = (projectId: string) => {
+    setActiveProjectId(projectId);
+  };
+
   return (
     <>
       <Header />
@@ -78,12 +207,12 @@ const AmazonWebServices = () => {
               </div>
             </div>
 
-            <div className="abt_ryt-section relative z-[1] w-[690px] mb-[-100px] h-[690px] rounded-full overflow-hidden flex items-center justify-center pt-[30px] px-[35px] max-xl:w-[600px] max-lg:w-[calc(50%-10px)] max-md:hidden">
+            <div className="abt_ryt-section relative z-[1] w-[690px] rounded-full flex items-center justify-center pt-[30px] px-[108px] max-xl:w-[600px] max-lg:w-[calc(50%-10px)] max-md:hidden">
               <div className="absolute top-0 left-1/2 w-[690px] h-[690px] max-xl:w-[600px] max-xl:h-[600px] max-lg:w-[470px] max-lg:h-[470px] bg-gradient-to-b from-[#0080BE] to-[rgba(0,128,190,0)] z-0 opacity-10 rounded-[500px] -translate-x-1/2"></div>
               <img
                 src="images/aws-bnnr-image.png"
                 alt="About TechnoDeviser"
-                className="w-full h-full object-cover align-top"
+                className="w-full h-full object-cover align-top aspect-[474/510]"
               />
             </div>
           </div>
@@ -108,8 +237,9 @@ const AmazonWebServices = () => {
                 </p>
               </div>
             </div>
-            <div className="tp_success_p flex flex-wrap gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
-              <div className="tp-success-box w-[calc(33.33%-20px)] rounded-[20px] border-2 border-[#CFE5FF] p-[30px] text-center flex flex-col gap-[15px] min-w-0 max-xl:p-[24px] max-lg:w-[calc((100%_-_40px)/3)] max-lg:p-[20px] max-md:w-full max-sm:gap-[12px]">
+            <div className="tp_success_p flex flex-wrap gap-[30px] max-[992px]:flex-nowrap max-[992px]:overflow-x-auto max-[992px]:gap-[20px] max-[992px]:pb-[10px] max-sm:gap-[15px] max-md:w-[calc(100%+20px)] max-md:pr-[20px] max-sm:w-[calc(100%+15px)] max-sm:pr-[15px]">
+              {/* Box 1 */}
+              <div className="tp-success-box w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)]  max-lg:w-[calc(33.33%-10px)] shrink-0 rounded-[20px] border-2 border-[#CFE5FF] p-[30px] text-center flex flex-col gap-[15px] min-w-0 max-xl:p-[24px] max-[992px]:w-[calc(33.33%-13.33px)] max-[992px]:min-w-[300px] max-[992px]:p-[20px] max-sm:w-[calc(33.33%-10px)] max-sm:min-w-[280px] max-sm:gap-[12px] max-sm:rounded-[10px] max-sm:p-[15px]">
                 <div className="tp_s-iconBox w-[100px] h-[100px] flex items-center justify-center mx-auto rounded-full border border-[#CFE5FF] shadow-[inset_0_8px_24px_rgba(207,229,255,0.3)] max-lg:w-[80px] max-lg:h-[80px] max-sm:w-[70px] max-sm:h-[70px]">
                   <img
                     src="images/trust-icon1.png"
@@ -117,14 +247,18 @@ const AmazonWebServices = () => {
                     className="w-[60px] h-[60px] object-contain"
                   />
                 </div>
+
                 <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
                   20+ Years Experience
                 </h6>
+
                 <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
                   Delivering reliable PHP solutions for businesses worldwide.
                 </p>
               </div>
-              <div className="tp-success-box w-[calc(33.33%-20px)] rounded-[20px] border-2 border-[#CFE5FF] p-[30px] text-center flex flex-col gap-[15px] min-w-0 max-xl:p-[24px] max-lg:w-[calc((100%_-_40px)/3)] max-lg:p-[20px] max-md:w-full max-sm:gap-[12px]">
+
+              {/* Box 2 */}
+              <div className="tp-success-box w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)]  max-lg:w-[calc(33.33%-10px)] shrink-0 rounded-[20px] border-2 border-[#CFE5FF] p-[30px] text-center flex flex-col gap-[15px] min-w-0 max-xl:p-[24px] max-[992px]:w-[calc(33.33%-13.33px)] max-[992px]:min-w-[300px] max-[992px]:p-[20px] max-sm:w-[calc(33.33%-10px)] max-sm:min-w-[280px] max-sm:gap-[12px] max-sm:rounded-[10px] max-sm:p-[15px]">
                 <div className="tp_s-iconBox w-[100px] h-[100px] flex items-center justify-center mx-auto rounded-full border border-[#CFE5FF] shadow-[inset_0_8px_24px_rgba(207,229,255,0.3)] max-lg:w-[80px] max-lg:h-[80px] max-sm:w-[70px] max-sm:h-[70px]">
                   <img
                     src="images/trust-icon2.png"
@@ -132,15 +266,19 @@ const AmazonWebServices = () => {
                     className="w-[60px] h-[60px] object-contain"
                   />
                 </div>
+
                 <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
                   1000+ Projects Delivered
                 </h6>
+
                 <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
                   Building custom web applications, platforms, and enterprise
                   solutions.
                 </p>
               </div>
-              <div className="tp-success-box w-[calc(33.33%-20px)] rounded-[20px] border-2 border-[#CFE5FF] p-[30px] text-center flex flex-col gap-[15px] min-w-0 max-xl:p-[24px] max-lg:w-[calc((100%_-_40px)/3)] max-lg:p-[20px] max-md:w-full max-sm:gap-[12px]">
+
+              {/* Box 3 */}
+              <div className="tp-success-box w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)]  max-lg:w-[calc(33.33%-10px)] shrink-0 rounded-[20px] border-2 border-[#CFE5FF] p-[30px] text-center flex flex-col gap-[15px] min-w-0 max-xl:p-[24px] max-[992px]:w-[calc(33.33%-13.33px)] max-[992px]:min-w-[300px] max-[992px]:p-[20px] max-sm:w-[calc(33.33%-10px)] max-sm:min-w-[280px] max-sm:gap-[12px] max-sm:rounded-[10px] max-sm:p-[15px]">
                 <div className="tp_s-iconBox w-[100px] h-[100px] flex items-center justify-center mx-auto rounded-full border border-[#CFE5FF] shadow-[inset_0_8px_24px_rgba(207,229,255,0.3)] max-lg:w-[80px] max-lg:h-[80px] max-sm:w-[70px] max-sm:h-[70px]">
                   <img
                     src="images/trust-icon3.png"
@@ -148,9 +286,11 @@ const AmazonWebServices = () => {
                     className="w-[60px] h-[60px] object-contain"
                   />
                 </div>
+
                 <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
                   AI-Ready Development
                 </h6>
+
                 <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
                   Integrating automation, intelligence, and modern technologies
                   into PHP applications.
@@ -188,7 +328,7 @@ const AmazonWebServices = () => {
                   <img
                     src="images/php-icon1.svg"
                     alt="php-icon1"
-                    className="w-[60px] h-[60px] object-contain"
+                    className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -206,7 +346,7 @@ const AmazonWebServices = () => {
                   <img
                     src="images/php-icon2.svg"
                     alt="php-icon2"
-                    className="w-[60px] h-[60px] object-contain"
+                    className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -224,7 +364,7 @@ const AmazonWebServices = () => {
                   <img
                     src="images/php-icon3.svg"
                     alt="php-icon3"
-                    className="w-[60px] h-[60px] object-contain"
+                    className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -242,7 +382,7 @@ const AmazonWebServices = () => {
                   <img
                     src="images/php-icon4.svg"
                     alt="php-icon4"
-                    className="w-[60px] h-[60px] object-contain"
+                    className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -259,7 +399,7 @@ const AmazonWebServices = () => {
                   <img
                     src="images/php-icon5.svg"
                     alt="php-icon5"
-                    className="w-[60px] h-[60px] object-contain"
+                    className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -276,7 +416,7 @@ const AmazonWebServices = () => {
                   <img
                     src="images/php-icon6.svg"
                     alt="php-icon6"
-                    className="w-[60px] h-[60px] object-contain"
+                    className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -326,7 +466,7 @@ const AmazonWebServices = () => {
 
             <div className="feature-grid w-[calc(100%-650px)] grid grid-cols-2 border-l border-[#e4e9f2] min-w-0 max-xl:w-full max-xl:border-l-0 max-sm:grid-cols-1">
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0  max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pt-[0] max-sm:pb-[15px]">
-                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[55px] max-sm:h-[55px] max-sm:mb-[15px] max-sm:[&>img]:w-[40px] max-sm:[&>img]:h-[40px] max-sm:rounded-[10px]">
+                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
                     src="images/why-choose-icon1.svg"
                     alt="why-choose-icon1"
@@ -344,7 +484,7 @@ const AmazonWebServices = () => {
               </div>
 
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0] max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[15px]">
-                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[55px] max-sm:h-[55px] max-sm:mb-[15px] max-sm:[&>img]:w-[40px] max-sm:[&>img]:h-[40px] max-sm:rounded-[10px]">
+                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
                     src="images/why-choose-icon2.svg"
                     alt="why-choose-icon2"
@@ -362,7 +502,7 @@ const AmazonWebServices = () => {
               </div>
 
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0] max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[15px]">
-                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[55px] max-sm:h-[55px] max-sm:mb-[15px] max-sm:[&>img]:w-[40px] max-sm:[&>img]:h-[40px] max-sm:rounded-[10px]">
+                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
                     src="images/why-choose-icon3.svg"
                     alt="why-choose-icon3"
@@ -380,7 +520,7 @@ const AmazonWebServices = () => {
               </div>
 
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0] max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[15px]">
-                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[55px] max-sm:h-[55px] max-sm:mb-[15px] max-sm:[&>img]:w-[40px] max-sm:[&>img]:h-[40px] max-sm:rounded-[10px]">
+                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
                     src="images/why-choose-icon4.svg"
                     alt="why-choose-icon4"
@@ -398,7 +538,7 @@ const AmazonWebServices = () => {
               </div>
 
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0] max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[15px]">
-                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[55px] max-sm:h-[55px] max-sm:mb-[15px] max-sm:[&>img]:w-[40px] max-sm:[&>img]:h-[40px] max-sm:rounded-[10px]">
+                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
                     src="images/why-choose-icon5.svg"
                     alt="why-choose-icon5"
@@ -416,7 +556,7 @@ const AmazonWebServices = () => {
               </div>
 
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0]  max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[0px]">
-                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[55px] max-sm:h-[55px] max-sm:mb-[15px] max-sm:[&>img]:w-[40px] max-sm:[&>img]:h-[40px] max-sm:rounded-[10px]">
+                <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
                     src="images/why-choose-icon6.svg"
                     alt="why-choose-icon6"
@@ -450,8 +590,8 @@ const AmazonWebServices = () => {
                 <p className="font-['DM_Sans'] text-center not-italic font-normal text-[18px] leading-[29px] text-white m-0 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
                   Choose the engagement model that fits your business goals,
                   timeline, and project requirements. We offer flexible options
-                  to
-                  help you build, scale, and maintain PHP solutions with ease.
+                  to help you build, scale, and maintain PHP solutions with
+                  ease.
                 </p>
               </div>
             </div>
@@ -887,6 +1027,283 @@ const AmazonWebServices = () => {
       </section>
       {/************* We Choose Techno section End here *************/}
 
+      {/******** Building AI-Powered section start from here ************/}
+      <section
+        className="relative py-[120px] bg-cover bg-center bg-no-repeat max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
+        style={{ backgroundImage: `url(${PortfolioOption})` }}
+      >
+        <div className="relative max-w-[1720px] mx-auto px-5 max-sm:px-[15px]">
+          <div className="flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
+            {/* TOP SECTION */}
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-[30px] max-sm:gap-[15px]">
+              <div className="w-[calc(100%-584px)] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <h2 className="max-w-[766px] font-instrument font-bold text-[52px] leading-[62px] text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[32px]">
+                  Building AI-Powered Solutions That Drive Innovation
+                </h2>
+              </div>
+
+              <div className="w-[554px] pl-4 relative border-l-2 border-[#217EB9] max-xl:w-[calc(50%-15px)] max-sm:w-full">
+                <p className="font-dm text-[18px] leading-[29px] text-white max-lg:leading-[26px] max-sm:text-[16px]  max-sm:leading-[24px]">
+                  Explore our portfolio of innovative digital solutions crafted
+                  to deliver measurable results and lasting business impact.
+                </p>
+              </div>
+            </div>
+
+            {/* PROJECT GRID */}
+            <div className="grid grid-cols-1 grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start max-xl:gap-[30px] max-xl:grid-cols-[250px_minmax(0,1fr)_300px] max-[992px]:grid-cols-1 max-[992px]:gap-[20px]">
+              {/* LEFT CATEGORY TABS */}
+              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 max-xl:gap-[15px] max-[992px]:flex-row max-[992px]:gap-[10px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-4 max-[992px]:p-[10px] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-sm:p-[5px] max-md:rounded-[10px] max-sm:rounded-[5px]">
+                {projectCategories.map((category) => {
+                  const isActive = activeCategory === category.value;
+
+                  return (
+                    <button
+                      type="button"
+                      key={category.value}
+                      onClick={(event) => {
+                        handleCategoryChange(category.value);
+                        if (window.innerWidth <= 992)
+                          event.currentTarget.scrollIntoView({
+                            behavior: "smooth",
+                            block: "nearest",
+                            inline: "center",
+                          });
+                      }}
+                      className={` w-full px-5 py-2 max-xl:px-4 text-left cursor-pointer rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all duration-300 max-xl:text-[18px] max-xl:leading-[26px] max-[992px]:w-auto max-[992px]:shrink-0 max-[992px]:snap-center max-[992px]:snap-always max-[992px]:whitespace-nowrap max-[992px]:border max-[992px]:text-center max-[992px]:text-[16px] max-[992px]:leading-[24px] max-[768px]:px-[12px] max-[768px]:py-[8px] max-[768px]:text-[14px] max-[768px]:leading-[20px] ${isActive ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]"} `}
+                    >
+                      {category.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* MAIN PROJECT CARD */}
+              <article
+                key={activeProject.id}
+                className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px] max-sm:rounded-[10px]"
+              >
+                {/* IMAGE */}
+                <div className="relative overflow-hidden bg-black">
+                  <img
+                    src={activeProject.img}
+                    alt={activeProject.title}
+                    className="w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105"
+                  />
+
+                  <a
+                    href={activeProject.link}
+                    className="absolute right-[40px] bottom-[40px] max-xl:right-[20px] max-xl:bottom-[20px] max-sm:right-[15px] max-sm:bottom-[15px]  w-[118px] h-[118px] max-xl:w-[90px] max-xl:h-[90px] max-lg:w-[70px] max-lg:h-[70px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300 max-xl:text-[22px] max-lg:text-[18px]"
+                  >
+                    View
+                  </a>
+                </div>
+
+                {/* CONTENT */}
+                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px] max-xl:p-[20px] max-lg:gap-[15px] items-center max-sm:p-[15px]">
+                  <div className="max-w-[380px] flex flex-col gap-2 max-md:max-w-full">
+                    <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white max-xl:text-[26px] max-xl:leading-[34px] max-lg:text-[22px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[28px]">
+                      {activeProject.title}
+                    </h2>
+
+                    <p className="font-dm text-[18px] leading-[29px] text-white/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
+                      {activeProject.description}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4 max-xl:gap-[5px]">
+                    {activeProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-4 py-1 rounded-full bg-white/10 text-white font-dm text-[16px] max-xl:text-[14px]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+
+              {/* RIGHT PROJECT TABS */}
+              <div className="flex flex-col gap-4">
+                <div className="contents max-[992px]:grid max-[992px]:grid-flow-col max-[992px]:auto-cols-[46%] max-[992px]:items-stretch max-[992px]:gap-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]:pb-[14px] max-[992px]:pr-[0] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-[768px]:auto-cols-[100%] max-[768px]:gap-[15px] max-[768px]:pr-[00px] max-[768px]:pb-[0]">
+                  {filteredProjects.slice(0, 4).map((project) => {
+                    const isActive = activeProject.id === project.id;
+
+                    return (
+                      <button
+                        type="button"
+                        key={project.id}
+                        onClick={(event) => {
+                          handleProjectChange(project.id);
+                          if (window.innerWidth <= 992)
+                            event.currentTarget.scrollIntoView({
+                              behavior: "smooth",
+                              block: "nearest",
+                              inline: "start",
+                            });
+                        }}
+                        className={`
+                  grid
+                  grid-cols-[151px_1fr]
+                  gap-4
+                  items-center
+                  p-3
+                  rounded-lg
+                  bg-white/[0.08]
+                  border
+                  transition-all
+                  duration-300
+                  text-left
+                  max-xl:grid-cols-[100px_1fr]
+                  max-lg:grid-cols-[80px_1fr]
+                  max-[992px]:box-border
+                  max-[992px]:w-full
+                  max-[992px]:h-full
+                  max-[992px]:min-w-0
+                  max-[992px]:overflow-hidden
+                  max-[992px]:snap-start
+                  max-[992px]:snap-always
+                  cursor-pointer
+                  ${
+                    isActive
+                      ? "border-[#217EB9] bg-[#217EB9]/20"
+                      : "border-white/10 hover:border-[#217EB9]"
+                  }
+                `}
+                      >
+                        <img
+                          src={project.img}
+                          alt={project.title}
+                          className="w-[151px] h-[117px] shrink-0 object-cover rounded max-xl:w-[100px] max-xl:h-[80px] max-lg:w-[80px] max-lg:h-[60px]"
+                        />
+
+                        <span className="min-w-0 flex flex-col gap-2 max-lg:gap-[2px]">
+                          <span className="break-words font-instrument font-semibold text-[24px] leading-[29px] text-white  max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+                            {project.title}
+                          </span>
+
+                          <span className="font-dm text-[16px] text-white max-lg:text-[14px]">
+                            {project.sub}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+
+                  {filteredProjects.length === 0 && (
+                    <p className="text-white font-dm max-[992px]:col-span-full">
+                      No projects found in this category.
+                    </p>
+                  )}
+                </div>
+
+                <a
+                  href="/case-studies"
+                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] max-lg:py-2 max-sm:text-[16px] max-lg:mt-0 max-[992px]:max-w-full max-[992px]:self-start max-[992px]:whitespace-nowrap"
+                >
+                  View All Projects
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/******** Building AI-Powered section end here ************/}
+      {/******  Php Process section Start here******/}
+      <section className="php-process-section relative bg-white py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] overflow-hidden">
+        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="process_outer-dv flex flex-col gap-[50px] max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
+            <div className="title_glb-div flex flex-col items-center gap-6 max-lg:gap-4">
+              <h2 className="w-full text-center glb_sc-hd font-['Instrument_Sans'] not-italic font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
+                Our PHP Development Process
+              </h2>
+              <div className="global_white-desc-dv flex flex-col gap-3 w-full">
+                <p className="font-['DM_Sans'] text-center not-italic font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
+                  From idea to impact, we follow a structured process to deliver
+                  secure, scalable, <br />
+                  and future-ready PHP solutions.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-[30px] overflow-x-auto min-[1441px]:overflow-x-visible max-xl:w-[calc(100%+50px)] max-xl:pr-[50px] max-lg:w-[calc(100%+20px)] max-lg:pr-[20px] max-lg:gap-[20px] max-sm:gap-[15px]   max-lg:w-[calc(100%+20px)] max-lg:pr-[20px]  max-sm:w-[calc(100%+15px)] max-sm:pr-[15px]">
+              {[
+                {
+                  number: "01",
+                  icon: "images/process-icon1.svg",
+                  title: "Discovery &",
+                  subtitle: "Requirements",
+                  description:
+                    "Analyze goals, gather requirements, and define the right solution.",
+                },
+                {
+                  number: "02",
+                  icon: "images/process-icon2.svg",
+                  title: "Architecture &",
+                  subtitle: "Design",
+                  description:
+                    "Plan system architecture, database structure, and UI/UX design.",
+                },
+                {
+                  number: "03",
+                  icon: "images/process-icon3.svg",
+                  title: "Development &",
+                  subtitle: "Testing",
+                  description:
+                    "Agile development with automated testing and quality assurance.",
+                },
+                {
+                  number: "04",
+                  icon: "images/process-icon4.svg",
+                  title: "Deployment &",
+                  subtitle: "Optimization",
+                  description:
+                    "Secure deployment, performance tuning, and cloud readiness.",
+                },
+                {
+                  number: "05",
+                  icon: "images/process-icon5.svg",
+                  title: "Maintenance &",
+                  subtitle: "Growth",
+                  description:
+                    "Continuous support, updates, and scalability improvements.",
+                },
+              ].map((step) => (
+                <div
+                  key={step.number}
+                  className=" relative w-[calc(20%_-_24px)] min-w-[300px] shrink-0 rounded-[20px] border border-[#217EB9] p-[30px] drop-shadow-[0px_10px_20px_#dddddd99] min-[1441px]:min-w-0 max-xl:p-[20px] max-lg:w-[calc(20%_-_16px)] max-sm:p-[15px] max-sm:rounded-[10px]"
+                >
+                  <div className="flex h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-[100px] bg-[#217EB9] max-sm:w-[50px] max-sm:h-[50px]">
+                    <img
+                      src={step.icon}
+                      alt={`process-icon${Number(step.number)}`}
+                      className="h-auto w-[30px] brightness-0 invert"
+                    />
+                  </div>
+
+                  <div className="absolute right-[30px] top-[40px] font-['DM_Sans'] text-[40px] font-semibold leading-[40px] text-white [-webkit-text-stroke:2px_rgba(17,17,17,0.2)] max-xl:top-[30px] max-xl:right-[20px] max-lg:text-[30px] max-lg:leading-[30px]">
+                    {step.number}
+                  </div>
+
+                  <h3 className="my-[15px] font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111] max-lg:text-[20px] max-lg:leading-[26px] max-sm:m-[10px_0] max-sm:text-[18px] max-sm:leading-[26px]">
+                    {step.title}
+                    <br />
+                    {step.subtitle}
+                  </h3>
+
+                  <p className="text-[18px] font-normal leading-[29px] text-[#111]/80 max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
+                    {step.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      {/******  Php Process section End here******/}
+
       {/******** Al powered section start from here********/}
       <section className="abt_why-choose-sec relative py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[#217EB9]/5">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
@@ -1295,96 +1712,62 @@ const AmazonWebServices = () => {
       </section>
       {/******  Al powered section end here******/}
 
-      {/******  Php Process section Start here******/}
-      <section className="php-process-section relative bg-white py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] overflow-hidden">
-        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
-          <div className="process_outer-dv flex flex-col gap-[50px] max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
-            <div className="title_glb-div flex flex-col items-center gap-6 max-lg:gap-4">
-              <h2 className="w-full text-center glb_sc-hd font-['Instrument_Sans'] not-italic font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
-                Our PHP Development Process
+      <section
+        className="abt_our-success-sec relative bg-cover bg-top bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:content-[''] before:backdrop-blur-[12px]"
+        style={{ backgroundImage: `url(${lifeBanner})` }}
+      >
+        <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
+          <div className="solution_outer-dv-p flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px] relative">
+            <div className="sol_title-col flex flex-col gap-5 items-center text-center max-md:gap-[15px]">
+              <h2 className="glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-[#fff] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] w-full">
+                Frequently asked questions
               </h2>
-              <div className="global_white-desc-dv flex flex-col gap-3 w-full">
-                <p className="font-['DM_Sans'] text-center not-italic font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
-                  From idea to impact, we follow a structured process to deliver
-                  secure, scalable, <br />
-                  and future-ready PHP solutions.
-                </p>
-              </div>
+           
             </div>
+            <div className="accordion flex flex-col gap-4 max-sm:gap-[15px] max-w-[1080px] m-[0_auto]">
+              {faqItems.map((faq, index) => {
+                const isOpen = openAccordion === index;
+                const buttonId = `accordion-button-${index}`;
+                const contentId = `accordion-content-${index}`;
 
-           <div className="flex gap-[30px] overflow-x-auto min-[1441px]:overflow-x-visible max-xl:w-[calc(100%+50px)] max-xl:pr-[50px] max-lg:w-[calc(100%+20px)] max-lg:pr-[20px] max-lg:gap-[20px] max-sm:gap-[15px]   max-lg:w-[calc(100%+20px)] max-lg:pr-[20px]  max-sm:w-[calc(100%+15px)] max-sm:pr-[15px]">
-  {[
-    {
-      number: "01",
-      icon: "images/process-icon1.svg",
-      title: "Discovery &",
-      subtitle: "Requirements",
-      description:
-        "Analyze goals, gather requirements, and define the right solution.",
-    },
-    {
-      number: "02",
-      icon: "images/process-icon2.svg",
-      title: "Architecture &",
-      subtitle: "Design",
-      description:
-        "Plan system architecture, database structure, and UI/UX design.",
-    },
-    {
-      number: "03",
-      icon: "images/process-icon3.svg",
-      title: "Development &",
-      subtitle: "Testing",
-      description:
-        "Agile development with automated testing and quality assurance.",
-    },
-    {
-      number: "04",
-      icon: "images/process-icon4.svg",
-      title: "Deployment &",
-      subtitle: "Optimization",
-      description:
-        "Secure deployment, performance tuning, and cloud readiness.",
-    },
-    {
-      number: "05",
-      icon: "images/process-icon5.svg",
-      title: "Maintenance &",
-      subtitle: "Growth",
-      description:
-        "Continuous support, updates, and scalability improvements.",
-    },
-  ].map((step) => (
-    <div key={step.number} className=" relative w-[calc(20%_-_24px)] min-w-[300px] shrink-0 rounded-[20px] border border-[#217EB9] p-[30px] drop-shadow-[0px_10px_20px_#dddddd99] min-[1441px]:min-w-0 max-xl:p-[20px] max-lg:w-[calc(20%_-_16px)] max-sm:p-[15px] max-sm:rounded-[10px]" >
-      <div className="flex h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-[100px] bg-[#217EB9] max-sm:w-[50px] max-sm:h-[50px]">
-        <img
-          src={step.icon}
-          alt={`process-icon${Number(step.number)}`}
-          className="h-auto w-[30px] brightness-0 invert"
-        />
-      </div>
-
-      <div className="absolute right-[30px] top-[40px] font-['DM_Sans'] text-[40px] font-semibold leading-[40px] text-white [-webkit-text-stroke:2px_rgba(17,17,17,0.2)] max-xl:top-[30px] max-xl:right-[20px] max-lg:text-[30px] max-lg:leading-[30px]">
-        {step.number}
-      </div>
-
-      <h3 className="my-[15px] font-['Instrument_Sans'] text-[24px] font-semibold leading-[29px] text-[#111] max-lg:text-[20px] max-lg:leading-[26px] max-sm:m-[10px_0] max-sm:text-[18px] max-sm:leading-[26px]">
-        {step.title}
-        <br />
-        {step.subtitle}
-      </h3>
-
-      <p className="text-[18px] font-normal leading-[29px] text-[#111]/80 max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
-        {step.description}
-      </p>
-    </div>
-  ))}
-</div>
-
+                return (
+                  <div
+                    key={faq.question}
+                    className={`accordion-item w-full rounded-xl border bg-[#fff] p-5 backdrop-blur-[12px] transition-colors duration-300 max-sm:rounded-[10px] max-sm:p-[15px] ${isOpen ? "border-[rgba(33,126,185,0.45)]" : "border-[rgba(33,126,185,0.16)]"}`}
+                  >
+                    <button
+                      type="button"
+                      id={buttonId}
+                      aria-expanded={isOpen}
+                      aria-controls={contentId}
+                      onClick={() => toggleAccordion(index)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-5 border-0 bg-transparent text-left"
+                    >
+                      <span className="accordion-title font-['DM_Sans'] text-[20px] leading-[32px] font-normal not-italic text-[#111111] max-lg:text-[18px] max-lg:leading-[26px]">
+                        {faq.question}
+                      </span>
+                      <span
+                        className={`icon h-2 w-4 shrink-0 bg-[url('/tecno-new/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <div
+                      id={contentId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      className={`accordion-content overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[500px] pt-2.5 opacity-100" : "max-h-0 pt-0 opacity-0"}`}
+                    >
+                      <p className="font-['DM_Sans'] text-lg leading-[29px] font-normal not-italic text-[rgba(17,17,17,0.7)] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
-      {/******  Php Process section End here******/}
 
       {/**** Businesses Grow start here *************/}
       <ReviewSlider />
@@ -1403,4 +1786,4 @@ const AmazonWebServices = () => {
   );
 };
 
-export default AmazonWebServices;
+export default PHP;

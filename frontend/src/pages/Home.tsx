@@ -276,7 +276,7 @@ const Home = () => {
   };
 
   return (
-    <div className="before-cl-main overflow-hidden">
+    <div className="before-cl-main ">
       <Header />
       {/************* Banner  Section start from here  ************/}
       <section className=" relative pt-[52px] pb-[100px] overflow-hidden  max-xl:pb-[90px] max-lg:pb-[70px] max-sm:pb-[50px]  max-sm:pt-[50px] ">

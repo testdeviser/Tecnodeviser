@@ -16,7 +16,7 @@ import SeoPackages from "./pages/SeoPackages";
 import TermsandConditions from "./pages/TermsandConditions";
 import RefundPolicy from "./pages/RefundPolicy";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
-import AmazonWebServices from "./pages/AmazonWebServices";
+import PHP from "./pages/PHP";
 import CompleteSEO from "./pages/CompleteSEO";
 
 function App() {
@@ -42,7 +42,7 @@ function App() {
         <Route path="/terms-and-conditions" element={<TermsandConditions />} />
         <Route path="/refund-policy" element={<RefundPolicy />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-		<Route path="/amazon-web-services" element={<AmazonWebServices />} />
+		<Route path="/php-development-services" element={<PHP />} />
     <Route path="/complete-seo" element={<CompleteSEO />} />
   
       </Routes>
