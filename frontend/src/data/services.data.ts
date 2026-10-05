@@ -23,12 +23,12 @@ export type ServiceTab = {
 export const serviceTabs: ServiceTab[] = [
   // ─── 1. Website Design & Development ─────────────────────────────────────
   {
-    label: "Website Design & Development",
-    slug: "website-design-development",
+    label: "Web App & E-Commerce Development",
+    slug: "web-app-e-commerce-development",
     icon: "/tecno-new/images/tab-1.svg",
-    heading: "Website Design & Development",
+    heading: "Web App & E-Commerce Development",
     heroDescription:
-      "Your website is more than a digital presence—it's your most valuable business asset. At TechnoDeviser, we design and develop intelligent, high-performance websites that combine stunning design, seamless user experiences, and AI-powered innovation to help businesses attract customers, generate leads, and accelerate growth.",
+      "Your online operations need products that are effective and easy to use in order to transform the way that your organisation works.",
     heroCta: "Let's build a website that works as hard as you do.",
     descriptions: [
       "Your website is often the first impression customers have of your business, making it one of your most valuable digital assets. We design and develop modern, responsive, and high-performing websites that strengthen your brand, build trust, generate leads, and deliver seamless user experiences across every device.",
@@ -51,8 +51,7 @@ export const serviceTabs: ServiceTab[] = [
     ],
     whyTitle: "Why Modern Businesses Need AI-Powered Websites",
     whyParagraphs: [
-      "Today's customers expect more than attractive designs. They expect websites that load instantly, personalise experiences, answer questions in real time, and guide them effortlessly toward taking action.",
-      "By integrating AI into research, design, development, testing, and optimisation, we create websites that are smarter, faster, and more effective. AI-powered workflows also reduce development time while maintaining exceptional quality, allowing your business to launch faster and adapt quickly to changing customer needs. Modern websites that prioritise performance, mobile responsiveness, accessibility, and user experience consistently deliver better engagement and higher conversions.",
+      "Hence, it has emerged as your ideal partner if you’re planning to reinvent your current programs or dive into different digital services. It is for this reason that we are aware of all the issues that are a witness of the digital world and are best placed to advise and offer our services to suit your circumstances. Our experienced in-house developers and strategists are always attentive to all of your needs so that the final project will reflect your company and improve its web image. We stay with you through the process starting from consultation to deployment of our products.At Techno Deviser, our approach is to help, create and grow your digital strategy with accuracy and safety. It entails design and development, implementation and management, and everything in between, in today’s complex world. During the process of providing you with solutions that fit the needs of your business, we ensure the solutions are not only competent but also reasonable and timely in the competitive market. Choose us as your trusted companions on the journey of surviving and thriving in the continuously shifting space.",
     ],
     whyImage: "/tecno-new/images/robot_img-lt.png",
     featuresTitle: "Everything Your Website Needs to Succeed",
@@ -103,7 +102,86 @@ export const serviceTabs: ServiceTab[] = [
       },
     ],
   },
-
+  // {
+  //   label: "Mobile App Development",
+  //   slug: "mobile-app-development",
+  //   icon: "/tecno-new/images/tab-1.svg",
+  //   heading: "Mobile App Development",
+  //   heroDescription:
+  //     "Improving Your Business through Exceptional Apps",
+  //   heroCta: "Let's build a website that works as hard as you do.",
+  //   descriptions: [
+  //     "Your website is often the first impression customers have of your business, making it one of your most valuable digital assets. We design and develop modern, responsive, and high-performing websites that strengthen your brand, build trust, generate leads, and deliver seamless user experiences across every device.",
+  //     "From strategy and UI/UX design to custom development and launch, every website is tailored to your business goals. Whether it's a corporate website, eCommerce store, landing page, or custom web application, we create scalable, engaging digital experiences designed to convert visitors into customers.",
+  //     "Built with performance, scalability, accessibility, security, and SEO best practices in mind, our websites are powered by modern technologies and AI-assisted workflows to accelerate development, improve efficiency, and ensure your business is ready for long-term growth.",
+  //   ],
+  //   offersLeft: [
+  //     "Corporate Website Development",
+  //     "Business Websites",
+  //     "Landing Pages",
+  //     "Custom Web Applications",
+  //     "CMS Development",
+  //   ],
+  //   offersRight: [
+  //     "WordPress Development",
+  //     "Shopify Development",
+  //     "Webflow Development",
+  //     "Website Redesign",
+  //     "Website Maintenance",
+  //   ],
+  //   whyTitle: "Why Choose Us for Your App Development?",
+  //   whyParagraphs: [
+  //     "We work in flexible and fast cycles, keeping you in the loop and ensuring the final product suits your needs. We have skilled professionals who know how to turn your ideas into successful apps. Our designs are all about creating the best possible experience for your users.",
+  //   ],
+  //   whyImage: "/tecno-new/images/robot_img-lt.png",
+  //   featuresTitle: "Everything Your Website Needs to Succeed",
+  //   featuresLeft: [
+  //     "Custom UI/UX Design",
+  //     "Mobile-First Responsive Development",
+  //     "AI-Powered Features & Automation",
+  //     "SEO-Friendly Architecture",
+  //     "Lightning-Fast Performance",
+  //     "CMS Integration",
+  //   ],
+  //   featuresRight: [
+  //     "API & Third-Party Integrations",
+  //     "Analytics & Conversion Tracking",
+  //     "Accessibility Best Practices",
+  //     "Ongoing Maintenance & Support",
+  //     "Future-Ready Scalable Architecture",
+  //     "Secure Development Practices",
+  //   ],
+  //   featuresImage: "/tecno-new/images/Future Powered.png",
+  //   capabilitiesTitle: "AI-Powered Website Capabilities",
+  //   capabilitiesDescription:
+  //     "Enhance your website with AI-powered features that automate tasks, personalise experiences, and improve customer engagement.",
+  //   capabilities: [
+  //     {
+  //       icon: "/tecno-new/images/solution-icon1.svg",
+  //       title: "AI Chatbots",
+  //       description:
+  //         "Provide instant customer support, answer common questions, and engage visitors 24/7.",
+  //     },
+  //     {
+  //       icon: "/tecno-new/images/solution-icon2.svg",
+  //       title: "Smart Search",
+  //       description:
+  //         "Deliver relevant search results, personalised content, and product recommendations.",
+  //     },
+  //     {
+  //       icon: "/tecno-new/images/solution-icon3.svg",
+  //       title: "AI Content",
+  //       description:
+  //         "Generate pages, blogs, and product descriptions faster while maintaining brand consistency.",
+  //     },
+  //     {
+  //       icon: "/tecno-new/images/solution-icon4.svg",
+  //       title: "Automation & Insights",
+  //       description:
+  //         "Automate workflows, manage leads, and gain AI-powered insights to improve performance.",
+  //     },
+  //   ],
+  // },
   // ─── 2. UI/UX & Graphics Design ──────────────────────────────────────────
   {
     label: "UI/UX & Graphics Design",

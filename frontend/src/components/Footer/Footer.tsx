@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { serviceTabs } from "../../data/services.data";
 import footerBg from "../../assets/images/Footer_bg-img.jpg";
 import footerText from "../../assets/images/ft_bg-im.png";
 import emailIcon from "../../assets/images/icn_ft-tp-2.svg";
@@ -18,32 +19,10 @@ const Footer = () => {
     { name: "FAQ", href: "#" },
   ];
 
-  const serviceLinks = [
-    {
-      name: "Social Media Marketing",
-      href: "#",
-    },
-    {
-      name: "Web Design & Dev",
-      href: "/services/website-design-development",
-    },
-    {
-      name: "Mobile Apps",
-      href: "#",
-    },
-    {
-      name: "Enterprise Portals",
-      href: "#",
-    },
-    {
-      name: "UX/UI Design",
-      href: "/services/ui-ux-graphics-design",
-    },
-    {
-      name: "SEO & Growth",
-      href: "#",
-    },
-  ];
+  const serviceLinks = serviceTabs.map((service) => ({
+    name: service.label,
+    href: `/services/${service.slug}`,
+  }));
 
   return (
     <footer

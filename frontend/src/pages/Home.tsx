@@ -84,7 +84,7 @@ const Home = () => {
       img: image1,
       title: "Future-Ready Website Design & Development",
       mask: imgMask1,
-      link: "/services/website-design-development",
+      link: "/services/web-app-e-commerce-development",
     },
     {
       img: image2,
@@ -754,11 +754,10 @@ const Home = () => {
                   max-[992px]:snap-start
                   max-[992px]:snap-always
                   cursor-pointer
-                  ${
-                    isActive
-                      ? "border-[#217EB9] bg-[#217EB9]/20"
-                      : "border-white/10 hover:border-[#217EB9]"
-                  }
+                  ${isActive
+                            ? "border-[#217EB9] bg-[#217EB9]/20"
+                            : "border-white/10 hover:border-[#217EB9]"
+                          }
                 `}
                       >
                         <img

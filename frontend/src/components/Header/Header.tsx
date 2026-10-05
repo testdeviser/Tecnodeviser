@@ -7,6 +7,7 @@ import openImg from "../../assets/images/open.svg";
 
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { serviceTabs } from "../../data/services.data";
 
 type SubmenuItem = {
   label: string;
@@ -35,16 +36,10 @@ const Header = () => {
     {
       label: "Services",
       to: "/services",
-      children: [
-        {
-          label: "Website Design Development",
-          to: "/services/website-design-development",
-        },
-        {
-          label: "UI/UX & Graphics Design",
-          to: "/services/ui-ux-graphics-design",
-        },
-      ],
+      children: serviceTabs.map((service) => ({
+        label: service.label,
+        to: `/services/${service.slug}`,
+      })),
     },
     {
       label: "Technologies",
@@ -97,9 +92,8 @@ const Header = () => {
 
   return (
     <header
-      className={`relative z-[99] py-6 max-xl:py-[15px]  ${
-        scrolled ? "scrolled" : ""
-      }`}
+      className={`relative z-[99] py-6 max-xl:py-[15px]  ${scrolled ? "scrolled" : ""
+        }`}
     >
       <div className="mx-auto max-w-[1720px] px-5 max-sm:px-[15px]">
         <div className="flex items-center justify-between gap-5 relative">
@@ -176,7 +170,7 @@ const Header = () => {
                                       [
                                         "group relative block rounded-lg pl-[35px] text-[16px] font-normal leading-[22px] transition-all duration-200",
 
-                                     
+
                                         isActive
                                           ? "text-[#217EB9]"
                                           : "text-[#111111] hover:text-[#217EB9]",
@@ -297,18 +291,16 @@ const Header = () => {
 
       {/* Mobile Menu Backdrop */}
       <div
-        className={`fixed inset-0 z-[9998] bg-black/40 transition-all duration-[400ms] lg:hidden ${
-          isMobileMenuOpen ? "visible opacity-100" : "invisible opacity-0"
-        }`}
+        className={`fixed inset-0 z-[9998] bg-black/40 transition-all duration-[400ms] lg:hidden ${isMobileMenuOpen ? "visible opacity-100" : "invisible opacity-0"
+          }`}
         onClick={closeMobileMenu}
         aria-hidden="true"
       />
 
       {/* Mobile Menu */}
       <div
-        className={`fixed left-0 top-0 z-[9999] h-screen w-full max-w-[400px] overflow-y-auto bg-white p-5 transition-transform duration-[400ms] ease-in-out ${
-          isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed left-0 top-0 z-[9999] h-screen w-full max-w-[400px] overflow-y-auto bg-white p-5 transition-transform duration-[400ms] ease-in-out ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
       >
         <div className="flex flex-col gap-[30px]">
           {/* Logo and Close Icon */}
@@ -366,9 +358,8 @@ const Header = () => {
                           aria-label={`${isSubmenuOpen ? "Close" : "Open"} ${item.label} submenu`}
                           aria-expanded={isSubmenuOpen}
                           onClick={() => toggleMobileSubmenu(item.label)}
-                          className={`flex h-[35px] w-[35px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#217EB9]/20 bg-[#eef6fb] text-[#217EB9] transition-transform duration-300 ${
-                            isSubmenuOpen ? "rotate-180" : ""
-                          }`}
+                          className={`flex h-[35px] w-[35px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#217EB9]/20 bg-[#eef6fb] text-[#217EB9] transition-transform duration-300 ${isSubmenuOpen ? "rotate-180" : ""
+                            }`}
                         >
                           <svg
                             width="18"
@@ -391,11 +382,10 @@ const Header = () => {
 
                     {hasSubmenu && (
                       <div
-                        className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ${
-                          isSubmenuOpen
-                            ? "grid-rows-[1fr] opacity-100"
-                            : "grid-rows-[0fr] opacity-0"
-                        }`}
+                        className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ${isSubmenuOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                          }`}
                       >
                         <div className="min-h-0 overflow-hidden pl-3">
                           <ul className="mt-1 flex list-none flex-col gap-1 border-l-2 border-[#217EB9]/25 pl-3">
