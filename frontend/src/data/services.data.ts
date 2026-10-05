@@ -23,12 +23,12 @@ export type ServiceTab = {
 export const serviceTabs: ServiceTab[] = [
   // ─── 1. Website Design & Development ─────────────────────────────────────
   {
-    label: "Web App & E-Commerce Development",
-    slug: "web-app-e-commerce-development",
+    label: "Website Design & Development",
+    slug: "website-design-development",
     icon: "/tecno-new/images/tab-1.svg",
-    heading: "Web App & E-Commerce Development",
+    heading: "Website Design & Development",
     heroDescription:
-      "Your online operations need products that are effective and easy to use in order to transform the way that your organisation works.",
+      "Your website is more than a digital presence—it's your most valuable business asset. At TechnoDeviser, we design and develop intelligent, high-performance websites that combine stunning design, seamless user experiences, and AI-powered innovation to help businesses attract customers, generate leads, and accelerate growth.",
     heroCta: "Let's build a website that works as hard as you do.",
     descriptions: [
       "Your website is often the first impression customers have of your business, making it one of your most valuable digital assets. We design and develop modern, responsive, and high-performing websites that strengthen your brand, build trust, generate leads, and deliver seamless user experiences across every device.",
@@ -51,7 +51,7 @@ export const serviceTabs: ServiceTab[] = [
     ],
     whyTitle: "Why Modern Businesses Need AI-Powered Websites",
     whyParagraphs: [
-      "Hence, it has emerged as your ideal partner if you’re planning to reinvent your current programs or dive into different digital services. It is for this reason that we are aware of all the issues that are a witness of the digital world and are best placed to advise and offer our services to suit your circumstances. Our experienced in-house developers and strategists are always attentive to all of your needs so that the final project will reflect your company and improve its web image. We stay with you through the process starting from consultation to deployment of our products.At Techno Deviser, our approach is to help, create and grow your digital strategy with accuracy and safety. It entails design and development, implementation and management, and everything in between, in today’s complex world. During the process of providing you with solutions that fit the needs of your business, we ensure the solutions are not only competent but also reasonable and timely in the competitive market. Choose us as your trusted companions on the journey of surviving and thriving in the continuously shifting space.",
+      "Today's customers expect more than attractive designs. They expect websites that load instantly, personalize experiences, answer questions in real time, and guide them effortlessly toward taking action.By integrating AI into research, design, development, testing, and optimization, we create websites that are smarter, faster, and more effective. AI-powered workflows also reduce development time while maintaining exceptional quality, allowing your business to launch faster and adapt quickly to changing customer needs. Modern websites that prioritize performance, mobile responsiveness, accessibility, and user experience consistently deliver better engagement and higher conversions.",
     ],
     whyImage: "/tecno-new/images/robot_img-lt.png",
     featuresTitle: "Everything Your Website Needs to Succeed",

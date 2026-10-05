@@ -31,7 +31,7 @@ type ImageVariables = CSSProperties & {
 const jobs = [
   {
     title: "PPC Executive",
-    link: "#",
+    link: "/tecno-new/ppc-executive",
   },
   {
     title: "Software",

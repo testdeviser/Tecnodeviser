@@ -17,9 +17,11 @@ const Footer = () => {
     { name: "Careers", href: "/careers" },
     { name: "Client Stories", href: "/testimonial" },
     
+    { name: "Client Stories", href: "#" },
+
   ];
 
-  const serviceLinks = serviceTabs.map((service) => ({
+  const serviceLinks = serviceTabs.slice(0, 4).map((service) => ({
     name: service.label,
     href: `/services/${service.slug}`,
   }));
