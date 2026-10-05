@@ -13,9 +13,9 @@ import ball from "../../assets/images/ball.svg";
 const Footer = () => {
   const companyLinks = [
     { name: "About Us", href: "/about" },
-    { name: "careers", href: "/careers" },
+    { name: "Careers", href: "/careers" },
     { name: "Client Stories", href: "#" },
-    { name: "FAQ", href: "#" },
+    
   ];
 
   const serviceLinks = [
