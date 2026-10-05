@@ -1,6 +1,8 @@
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
+import { Link } from "react-router-dom";
 import type { CSSProperties } from "react";
+import { jobOpenings } from "../data/careers.data";
 
 import ellipseBs from "../assets/images/Ellipse_sec-1.png";
 import stepLine from "../assets/images/step_line-img.png";
@@ -28,32 +30,6 @@ import valueIcon6 from "../assets/images/stay-img-6.svg";
 type ImageVariables = CSSProperties & {
   "--line-bg"?: string;
 };
-const jobs = [
-  {
-    title: "PPC Executive",
-    link: "/tecno-new/ppc-executive",
-  },
-  {
-    title: "Software",
-    link: "#",
-  },
-  {
-    title: "Shopify Developer",
-    link: "#",
-  },
-  {
-    title: "Web Developer - PHP Fresher",
-    link: "#",
-  },
-  {
-    title: "Web Designer - Fresher",
-    link: "#",
-  },
-  {
-    title: "Web Designer - Fresher",
-    link: "#",
-  },
-];
 
 const steps = [
   {
@@ -140,9 +116,9 @@ const Careers = () => {
               </div>
             </div>
             <div className="flex flex-wrap gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
-              {jobs.map((job) => (
+              {jobOpenings.map((job) => (
                 <div
-                  key={job.link}
+                  key={job.id}
                   className="w-[calc(33.33%-26.66px)] rounded-[24px] bg-[#217EB914] px-[24px] pb-[40px] flex flex-col gap-[32px] items-center max-xl:w-[calc(33.33%-20px)] max-xl:gap-[20px] max-xl:px-[20px] max-xl:pb-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-md:rounded-[20px] max-sm:w-full max-sm:gap-[15px] max-sm:rounded-[10px]"
                 >
                   <span className="px-[32px] py-[12px] bg-[#217EB9] rounded-b-[16px] font-['Instrument_Sans'] font-semibold text-[22px] leading-[27px] text-center text-white max-xl:px-[20px] max-xl:text-[20px] max-lg:text-[18px] max-lg:leading-[26px] max-lg:p-[10px_15px] max-md:text-[16px] max-md:leading-[24px] max-sm:py-[5px] max-sm:rounded-[0_0_10px_10px]">
@@ -152,31 +128,29 @@ const Careers = () => {
                   <div className="flex flex-wrap gap-[20px] max-xl:gap-[15px] max-sm:gap-[10px]">
                     <ul className="flex flex-wrap gap-[12px] w-full max-xl:gap-[10px] justify-center">
                       <li className="px-[20px] py-[16px] bg-[#217EB914] rounded-full font-['Instrument_Sans'] font-medium text-[16px] leading-[120%] text-center text-[#111111] w-[calc(33.33%-8px)] max-xl:px-[15px] max-xl:py-[10px] max-xl:text-[14px] flex justify-center items-center max-xl:w-auto">
-                        Mohali, Punjab
+                        {job.location}
                       </li>
 
                       <li className="px-[20px] py-[16px] bg-[#217EB914] rounded-full font-['Instrument_Sans'] font-medium text-[16px] leading-[120%] text-center text-[#111111] w-[calc(33.33%-8px)] max-xl:px-[15px] max-xl:py-[10px] max-xl:text-[14px] flex justify-center items-center max-xl:w-auto">
-                        Full-Time
+                        {job.jobType}
                       </li>
 
                       <li className="px-[20px] py-[16px] bg-[#217EB914] rounded-full font-['Instrument_Sans'] font-medium text-[16px] leading-[120%] text-center text-[#111111] w-[calc(33.33%-8px)] max-xl:px-[15px] max-xl:py-[10px] max-xl:text-[14px] flex justify-center items-center max-xl:w-auto">
-                        1-3 Years
+                        {job.experience}
                       </li>
                     </ul>
 
                     <p className="font-['DM_Sans'] font-normal text-[18px] leading-[160%] text-center text-[rgba(17,17,17,0.8)] max-sm:text-[16px] max-sm:leading-[24px]">
-                      Techno Deviser seeks a{" "}
-                      <strong className="text-[#111111]">{job.title}</strong> to
-                      manage campaigns and help us achieve our business goals.
+                      {job.shortDescription}
                     </p>
                   </div>
 
-                  <a
-                    href={job.link}
+                  <Link
+                    to={job.link}
                     className="font-['Instrument_Sans'] font-medium text-[18px] leading-[150%] text-center bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text text-transparent px-[31px] py-[11px] border border-[#01BDD0] rounded-full transition-all duration-300 ease-in-out hover:bg-[#217EB9] hover:text-white hover:bg-clip-border hover:border-[#217EB9] max-lg:p-[7px_20px] max-sm:text-[16px]"
                   >
                     Apply Now
-                  </a>
+                  </Link>
                 </div>
               ))}
             </div>

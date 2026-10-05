@@ -19,6 +19,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import PHP from "./pages/PHP";
 import CompleteSEO from "./pages/CompleteSEO";
 import PPCExecutive from "./pages/PPCExecutive";
+import SingleCareer from "./pages/SingleCareer";
 import Testimonial from "./pages/Testimonial";
 
 function App() {
@@ -38,6 +39,7 @@ function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
+        <Route path="/careers/:slug" element={<SingleCareer />} />
         <Route path="/techno-school" element={<TechnoSchool />} />
         <Route path="/blog-details" element={<BlogDetails />} />
         <Route path="/seo-packages" element={<SeoPackages />} />
@@ -46,7 +48,7 @@ function App() {
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 		<Route path="/php-development-services" element={<PHP />} />
     <Route path="/complete-seo" element={<CompleteSEO />} />
-    <Route path="/ppc-executive" element={<PPCExecutive />} />
+    <Route path="/ppc-executive" element={<SingleCareer defaultSlug="ppc-executive" />} />
     <Route path="/testimonial" element={<Testimonial />} />
   
       </Routes>
