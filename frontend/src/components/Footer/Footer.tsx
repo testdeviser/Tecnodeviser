@@ -15,7 +15,7 @@ const Footer = () => {
   const companyLinks = [
     { name: "About Us", href: "/about" },
     { name: "Careers", href: "/careers" },
-    { name: "Client Stories", href: "#" },
+    { name: "Client Stories", href: "/testimonial" },
     
   ];
 
