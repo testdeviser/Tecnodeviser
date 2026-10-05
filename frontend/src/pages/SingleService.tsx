@@ -95,19 +95,16 @@ const SingleService = () => {
             <div className="abt_lft-section w-full pt-[84px] pb-[126px] flex flex-col gap-5 max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px] items-center">
               <div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5 max-w-[1130px]">
                 <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center">
-                  Website Design & Development
+                  {service.heading}
                 </h1>
                 <p className="font-['DM_Sans'] font-normal text-[20px] leading-[120%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] text-center">
-                  Your website is more than a digital presence—it's your most
-                  valuable business asset. At TechnoDeviser, we design and
-                  develop intelligent, high-performance websites that combine
-                  stunning design, seamless user experiences, and AI-powered
-                  innovation to help businesses attract customers, generate
-                  leads, and accelerate growth.
+                  {service.heroDescription}
                 </p>
-                <p className="font-instrument font-semibold text-[24px] leading-[120%] text-center text-[#217EB9]">
-                  Let's build a website that works as hard as you do.
-                </p>
+                {service.heroCta && (
+                  <p className="font-instrument font-semibold text-[24px] leading-[120%] text-center text-[#217EB9]">
+                    {service.heroCta}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -122,8 +119,8 @@ const SingleService = () => {
             {/* Left Section */}
             <div className="w-[677px] max-xl:w-[450px] max-lg:w-[calc(50%-10px)]  max-lg:w-full max-lg:max-w-[600px]">
               <img
-                src={whyImage}
-                alt="Why choose us"
+                src={service.whyImage || whyImage}
+                alt={service.whyTitle}
                 className="block h-auto w-full"
               />
             </div>
@@ -131,26 +128,19 @@ const SingleService = () => {
             {/* Right Section */}
             <div className="w-[calc(100%-740px)] max-xl:w-[calc(100%-480px)] max-lg:w-[calc(50%-10px)] max-lg:w-full">
               <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
-                Why Modern Businesses Need AI-Powered Websites
+                {service.whyTitle}
               </h2>
 
-              <p className="mt-[30px] font-dm text-[18px] font-normal leading-[27px] text-[#111111] max-md:mt-[20px] max-sm:text-[16px] max-sm:leading-[24px] max-lg:mt-[15px]">
-                Today's customers expect more than attractive designs. They
-                expect websites that load instantly, personalize experiences,
-                answer questions in real time, and guide them effortlessly
-                toward taking action.
-              </p>
-
-              <p className="mt-[20px] font-dm text-[18px] font-normal leading-[27px] text-[#111111] max-sm:text-[16px] max-sm:leading-[24px]">
-                By integrating AI into research, design, development, testing,
-                and optimization, we create websites that are smarter, faster,
-                and more effective. AI-powered workflows also reduce development
-                time while maintaining exceptional quality, allowing your
-                business to launch faster and adapt quickly to changing customer
-                needs. Modern websites that prioritize performance, mobile
-                responsiveness, accessibility, and user experience consistently
-                deliver better engagement and higher conversions.
-              </p>
+              {service.whyParagraphs.map((para, i) => (
+                <p
+                  key={i}
+                  className={`${
+                    i === 0 ? "mt-[30px] max-md:mt-[20px] max-lg:mt-[15px]" : "mt-[20px]"
+                  } font-dm text-[18px] font-normal leading-[27px] text-[#111111] max-sm:text-[16px] max-sm:leading-[24px]`}
+                >
+                  {para}
+                </p>
+              ))}
             </div>
           </div>
         </div>
@@ -168,141 +158,49 @@ const SingleService = () => {
             <div className=" flex flex-wrap items-center gap-[200px] max-xxl:gap-[60px] max-xl:gap-[30px] max-sm:gap-[15px]">
               <div className=" w-[calc(100%_-_940px)] max-xxl:w-[calc(100%_-_710px)] max-xl:w-[calc(50%-15px)] max-sm:w-full">
                 <h2 className=" font-instrument font-bold text-[52px] leading-[62px] capitalize text-white max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
-                  {" "}
-                  Custom Website Solutions for Every Business{" "}
+                  Custom {service.heading} Solutions
                 </h2>
               </div>
               <div className=" w-[740px] flex flex-col gap-5 max-xxl:w-[650px] max-xl:w-[calc(50%-15px)] max-sm:w-full">
                 <p className=" font-dm font-normal text-[18px] leading-[29px] text-white pl-[14px] border-l-2 border-[#217EB9] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
-                  {" "}
-                  Tailored website solutions designed to meet your business
-                  goals, engage your audience, and drive long-term growth.{" "}
+                  Tailored solutions designed to meet your business
+                  goals, engage your audience, and drive long-term growth.
                 </p>
               </div>
             </div>
-            {/* BOXES */}{" "}
+            {/* BOXES */}
             <div className="flex flex-wrap gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
-              <div className="w-[calc(33.33%-26.66px)] rounded-[16px] bg-[#217EB93D] px-[36px] pt-[36px] flex flex-col justify-between max-xl:px-[20px] max-xl:pt-[20px] max-xl:w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:px-[15px] max-sm:pt-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
-                <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[32px] font-semibold leading-[39px] text-white  max-xl:text-[26px] max-xl:leading-[32px] max-lg:text-[22px] max-lg:leading-[28px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                    Corporate Websites
-                  </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                    Professional websites that establish credibility, strengthen
-                    your brand, and communicate your business effectively.
-                  </p>
-                </div>
+              {[...service.offersLeft, ...service.offersRight].map((offer, idx) => {
+                const projectImages = [pro1, pro2, pro3, pro4, pro5, pro6];
+                const img = projectImages[idx % projectImages.length];
+                const desc =
+                  service.descriptions[idx % service.descriptions.length] ||
+                  "Comprehensive, tailored solutions designed to drive long-term growth and high performance.";
 
-                <div>
-                  <img
-                    src={pro1}
-                    alt="projects"
-                    className="aspect-[460/303] w-full object-contain"
-                  />
-                </div>
-              </div>
+                return (
+                  <div
+                    key={idx}
+                    className="w-[calc(33.33%-26.66px)] rounded-[16px] bg-[#217EB93D] px-[36px] pt-[36px] flex flex-col justify-between max-xl:px-[20px] max-xl:pt-[20px] max-xl:w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:px-[15px] max-sm:pt-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full"
+                  >
+                    <div className="flex flex-col gap-[8px]">
+                      <h5 className="font-['Instrument_Sans'] text-[32px] font-semibold leading-[39px] text-white max-xl:text-[26px] max-xl:leading-[32px] max-lg:text-[22px] max-lg:leading-[28px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
+                        {offer}
+                      </h5>
+                      <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
+                        {desc}
+                      </p>
+                    </div>
 
-              <div className="w-[calc(33.33%-26.66px)] rounded-[16px] bg-[#217EB93D] px-[36px] pt-[36px] flex flex-col justify-between max-xl:px-[20px] max-xl:pt-[20px] max-xl:w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:px-[15px] max-sm:pt-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)]  max-xs:w-full">
-                <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[32px] font-semibold leading-[39px] text-white  max-xl:text-[26px] max-xl:leading-[32px]  max-lg:text-[22px] max-lg:leading-[28px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                    eCommerce Websites
-                  </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                    Scalable online stores with secure payments, intuitive
-                    product discovery, inventory management, and optimized
-                    checkout experiences.
-                  </p>
-                </div>
-
-                <div>
-                  <img
-                    src={pro2}
-                    alt="projects"
-                    className="aspect-[460/303] w-full object-contain"
-                  />
-                </div>
-              </div>
-
-              <div className="w-[calc(33.33%-26.66px)] rounded-[16px] bg-[#217EB93D] px-[36px] pt-[36px] flex flex-col justify-between max-xl:px-[20px] max-xl:pt-[20px] max-xl:w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:px-[15px] max-sm:pt-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)]  max-xs:w-full">
-                <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[32px] font-semibold leading-[39px] text-white  max-xl:text-[26px] max-xl:leading-[32px]  max-lg:text-[22px] max-lg:leading-[28px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                    Landing Pages
-                  </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                    High-converting campaign pages optimized for lead
-                    generation, product launches, and marketing performance.
-                  </p>
-                </div>
-
-                <div>
-                  <img
-                    src={pro3}
-                    alt="projects"
-                    className="aspect-[460/303] w-full object-contain"
-                  />
-                </div>
-              </div>
-
-              <div className="w-[calc(33.33%-26.66px)] rounded-[16px] bg-[#217EB93D] px-[36px] pt-[36px] flex flex-col justify-between max-xl:px-[20px] max-xl:pt-[20px] max-xl:w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:px-[15px] max-sm:pt-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)]  max-xs:w-full">
-                <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[32px] font-semibold leading-[39px] text-white  max-xl:text-[26px] max-xl:leading-[32px]  max-lg:text-[22px] max-lg:leading-[28px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                    Custom Web Applications
-                  </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                    Interactive web platforms built to streamline operations,
-                    automate workflows, and deliver advanced business
-                    functionality.
-                  </p>
-                </div>
-
-                <div>
-                  <img
-                    src={pro4}
-                    alt="projects"
-                    className="aspect-[460/303] w-full object-contain"
-                  />
-                </div>
-              </div>
-
-              <div className="w-[calc(33.33%-26.66px)] rounded-[16px] bg-[#217EB93D] px-[36px] pt-[36px] flex flex-col justify-between max-xl:px-[20px] max-xl:pt-[20px] max-xl:w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:px-[15px] max-sm:pt-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)]  max-xs:w-full">
-                <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[32px] font-semibold leading-[39px] text-white  max-xl:text-[26px] max-xl:leading-[32px]  max-lg:text-[22px] max-lg:leading-[28px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                    Enterprise Portals
-                  </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                    Secure customer, employee, and partner portals that
-                    centralize information and improve collaboration.
-                  </p>
-                </div>
-
-                <div>
-                  <img
-                    src={pro5}
-                    alt="projects"
-                    className="aspect-[460/303] w-full object-contain"
-                  />
-                </div>
-              </div>
-
-              <div className="w-[calc(33.33%-26.66px)] rounded-[16px] bg-[#217EB93D] px-[36px] pt-[36px] flex flex-col justify-between max-xl:px-[20px] max-xl:pt-[20px] max-xl:w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-sm:px-[15px] max-sm:pt-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%-7.5px)]  max-xs:w-full">
-                <div className="flex flex-col gap-[8px]">
-                  <h5 className="font-['Instrument_Sans'] text-[32px] font-semibold leading-[39px] text-white max-xl:text-[26px] max-xl:leading-[32px]  max-lg:text-[22px] max-lg:leading-[28px] max-md:text-[20px] max-md:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
-                    Business Websites
-                  </h5>
-                  <p className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-white opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                    Conversion-focused websites designed to generate leads,
-                    showcase services, and support long-term growth.
-                  </p>
-                </div>
-
-                <div>
-                  <img
-                    src={pro6}
-                    alt="projects"
-                    className="aspect-[460/303] w-full object-contain"
-                  />
-                </div>
-              </div>
+                    <div>
+                      <img
+                        src={img}
+                        alt={offer}
+                        className="aspect-[460/303] w-full object-contain"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -321,91 +219,30 @@ const SingleService = () => {
             {/* Left Section */}
             <div className="flex flex-1 flex-col gap-[32px] justify-center py-[50px] max-xl:py-[30px] max-xl:gap-[20px] max-xl:w-[calc(100%-490px)] max-lg:pt-[0px] max-lg:w-[430px] max-md:w-full max-md:gap-[15px] max-md:py-[0px]">
               <h2 className="font-instrument text-[52px] font-bold leading-[62px] max-w-[750px] capitalize text-[#000] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
-                Everything Your Website Needs to Succeed
+                {service.featuresTitle}
               </h2>
 
               {/* List */}
               <div className="flex gap-[46px] flex-wrap max-xl:gap-[12px] max-lg:gap-[8px]">
                 <ul className="flex flex-col gap-[8px] w-[calc(50%-23px)] max-xl:w-[calc(50%-6px)] max-lg:w-full max-md:w-[calc(50%-4px)] max-sm:w-full">
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      Custom UI/UX Design
-                    </span>
-                  </li>
-
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      Mobile-First Responsive Development
-                    </span>
-                  </li>
-
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      AI-Powered Features & Automation
-                    </span>
-                  </li>
-
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      SEO-Friendly Architecture
-                    </span>
-                  </li>
-
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      Lightning-Fast Performance
-                    </span>
-                  </li>
-
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      CMS Integration
-                    </span>
-                  </li>
+                  {service.featuresLeft.map((feat, idx) => (
+                    <li key={idx} className="gap-3 flex max-sm:gap-[8px]">
+                      <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
+                      <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
+                        {feat}
+                      </span>
+                    </li>
+                  ))}
                 </ul>
                 <ul className="flex flex-col gap-[8px] w-[calc(50%-23px)] max-xl:w-[calc(50%-6px)] max-lg:w-full max-md:w-[calc(50%-4px)] max-sm:w-full">
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      API & Third-Party Integrations
-                    </span>
-                  </li>
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      Analytics & Conversion Tracking
-                    </span>
-                  </li>
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      Accessibility Best Practices
-                    </span>
-                  </li>
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      Ongoing Maintenance & Support
-                    </span>
-                  </li>
-                  <li className="gap-3 flex max-sm:gap-[8px]">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      Future-Ready Scalable Architecture
-                    </span>
-                  </li>
-                  <li className="gap-3 flex max-sm:gap-[8px] ">
-                    <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
-                    <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
-                      Secure Development Practices
-                    </span>
-                  </li>
+                  {service.featuresRight.map((feat, idx) => (
+                    <li key={idx} className="gap-3 flex max-sm:gap-[8px]">
+                      <img src={tick} alt="" className="mt-1 h-5 w-5 shrink-0" />
+                      <span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111] opacity-80 max-sm:text-[16px] max-sm:leading-[24px]">
+                        {feat}
+                      </span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -413,8 +250,8 @@ const SingleService = () => {
             {/* Right Section */}
             <div className="w-[600px] flex justify-center item-center max-xl:w-[450px] max-lg:w-[400px] max-md:w-full max-md:max-w-[650px]">
               <img
-                src={succeed}
-                alt="Succeed"
+                src={service.featuresImage || succeed}
+                alt={service.featuresTitle}
                 className="h-auto w-full object-contain"
               />
             </div>
@@ -431,87 +268,49 @@ const SingleService = () => {
             <div className="title_glb-div flex flex-wrap items-center gap-23.5  max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
               <div className="wc_title-lt w-[766px] max-xl:w-[650px] max-lg:w-[calc(50%-10px)] max-md:w-full">
                 <h2 className="glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-white m-0 max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
-                  AI-Powered Website <br />
-                  Capabilities
+                  {service.capabilitiesTitle}
                 </h2>
               </div>
               <div className="global_white-desc-dv w-[calc(100%-860px)] flex flex-col gap-3 max-xl:w-[calc(100%-680px)] max-lg:w-[calc(50%-10px)] max-md:w-full">
                 <p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-white opacity-100 pl-[14px] border-l-[2px] border-[#217EB9] m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">
-                  Enhance your website with AI-powered features that automate
-                  tasks, personalize experiences, and improve customer
-                  engagement.
+                  {service.capabilitiesDescription}
                 </p>
               </div>
             </div>
 
             <div className="abt_growth-dv p-10 bg-[rgba(33,126,185,0.24)] border border-[rgba(33,126,185,0.24)] backdrop-blur-[16px] rounded-[24px] flex flex-wrap gap-y-[30px] gap-x-[78px] max-xl:p-5 max-xl:gap-x-[50px] max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]">
-              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
-                <img
-                  className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
-                  src={singleServiceIcon}
-                  alt="innovation-growth-icon"
-                />
-                <div className="imgBox-title-desc flex flex-col gap-2">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-white m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
-                    AI Chatbots
-                  </h6>
-                  <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-center text-white opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
-                    Provide instant customer support, answer common questions,
-                    and engage visitors 24/7.
-                  </p>
-                </div>
-              </div>
+              {service.capabilities.map((cap, idx) => {
+                const isLast = idx === service.capabilities.length - 1;
+                const fallbackIcons = [singleServiceIcon, singleServiceIcon1, singleServiceIcon2, singleServiceIcon4];
+                const iconSrc = cap.icon || fallbackIcons[idx % fallbackIcons.length];
 
-              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px]  after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-md:[&:nth-child(2)]:after:hidden max-xs:w-full">
-                <img
-                  className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
-                  src={singleServiceIcon1}
-                  alt="quality-excellence-icon"
-                />
-                <div className="imgBox-title-desc flex flex-col gap-2">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-white m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
-                    Smart Search
-                  </h6>
-                  <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-center text-white opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
-                    Deliver relevant search results, personalized content, and
-                    product recommendations.
-                  </p>
-                </div>
-              </div>
-
-              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
-                <img
-                  className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
-                  src={singleServiceIcon2}
-                  alt="integrity-icon"
-                />
-                <div className="imgBox-title-desc flex flex-col gap-2">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-white m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
-                    AI Content
-                  </h6>
-                  <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-center text-white opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
-                    Generate pages, blogs, and product descriptions faster while
-                    maintaining brand consistency.
-                  </p>
-                </div>
-              </div>
-
-              <div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative last:after:content-[unset] max-xl:py-0 max-xl:gap-[15px] max-xl:w-[calc(25%-37.5px)] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full">
-                <img
-                  className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
-                  src={singleServiceIcon4}
-                  alt="partnership-icon"
-                />
-                <div className="imgBox-title-desc flex flex-col gap-2">
-                  <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-white m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
-                    Automation & Insights
-                  </h6>
-                  <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-center text-white opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
-                    Automate workflows, manage leads, and gain AI-powered
-                    insights to improve performance.
-                  </p>
-                </div>
-              </div>
+                return (
+                  <div
+                    key={idx}
+                    className={`growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative ${
+                      isLast
+                        ? "last:after:content-[unset]"
+                        : "after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full"
+                    } max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] ${
+                      idx === 1 ? "max-md:[&:nth-child(2)]:after:hidden" : ""
+                    } max-xs:w-full max-xs:after:content-none`}
+                  >
+                    <img
+                      className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]"
+                      src={iconSrc}
+                      alt={cap.title}
+                    />
+                    <div className="imgBox-title-desc flex flex-col gap-2">
+                      <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-white m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
+                        {cap.title}
+                      </h6>
+                      <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-center text-white opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
+                        {cap.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
