@@ -21,10 +21,12 @@ import CompleteSEO from "./pages/CompleteSEO";
 import PPCExecutive from "./pages/PPCExecutive";
 import SingleCareer from "./pages/SingleCareer";
 import Testimonial from "./pages/Testimonial";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 
 function App() {
   return (
     <BrowserRouter basename="/tecno-new">
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
