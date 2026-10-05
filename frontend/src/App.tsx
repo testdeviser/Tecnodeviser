@@ -18,6 +18,7 @@ import RefundPolicy from "./pages/RefundPolicy";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import PHP from "./pages/PHP";
 import CompleteSEO from "./pages/CompleteSEO";
+import PPCExecutive from "./pages/PPCExecutive";
 
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 		<Route path="/php-development-services" element={<PHP />} />
     <Route path="/complete-seo" element={<CompleteSEO />} />
+    <Route path="/ppc-executive" element={<PPCExecutive />} />
   
       </Routes>
     </BrowserRouter>

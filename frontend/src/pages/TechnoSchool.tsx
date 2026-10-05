@@ -79,7 +79,7 @@ const courses = [
     icons: [learn1, learn2, learn3, learn4, learn5],
     duration: "3 Months",
     price: "₹20,000",
-    link: "#",
+    link: "/complete-seo",
   },
   {
     title: "Web Development",
