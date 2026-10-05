@@ -19,6 +19,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import PHP from "./pages/PHP";
 import CompleteSEO from "./pages/CompleteSEO";
 import PPCExecutive from "./pages/PPCExecutive";
+import Testimonial from "./pages/Testimonial";
 
 function App() {
   return (
@@ -46,6 +47,7 @@ function App() {
 		<Route path="/php-development-services" element={<PHP />} />
     <Route path="/complete-seo" element={<CompleteSEO />} />
     <Route path="/ppc-executive" element={<PPCExecutive />} />
+    <Route path="/testimonial" element={<Testimonial />} />
   
       </Routes>
     </BrowserRouter>
