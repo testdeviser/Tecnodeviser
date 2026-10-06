@@ -826,20 +826,7 @@ const ContactForm = () => {
                     type="submit"
                     disabled={isSubmitting}
                     className="
-                      min-w-[154px]
-                      cursor-pointer
-                      rounded-full
-                      bg-gradient-to-r
-                      from-[#3578F1]
-                      to-[#00BFD0]
-                      px-8
-                      py-3
-                      font-medium
-                      text-white
-                      transition
-                      hover:opacity-90
-                      disabled:cursor-not-allowed
-                      disabled:opacity-60
+                     rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px] cursor-pointer
                     "
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}

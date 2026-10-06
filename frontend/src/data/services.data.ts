@@ -51,9 +51,10 @@ export const serviceTabs: ServiceTab[] = [
     ],
     whyTitle: "Why Modern Businesses Need AI-Powered Websites",
     whyParagraphs: [
-      "Today's customers expect more than attractive designs. They expect websites that load instantly, personalize experiences, answer questions in real time, and guide them effortlessly toward taking action.By integrating AI into research, design, development, testing, and optimization, we create websites that are smarter, faster, and more effective. AI-powered workflows also reduce development time while maintaining exceptional quality, allowing your business to launch faster and adapt quickly to changing customer needs. Modern websites that prioritize performance, mobile responsiveness, accessibility, and user experience consistently deliver better engagement and higher conversions.",
+      "Today's customers expect more than attractive designs. They expect websites that load instantly, personalize experiences, answer questions in real time, and guide them effortlessly toward taking action.",
+       "By integrating AI into research, design, development, testing, and optimization, we create websites that are smarter, faster, and more effective. AI-powered workflows also reduce development time while maintaining exceptional quality, allowing your business to launch faster and adapt quickly to changing customer needs. Modern websites that prioritize performance, mobile responsiveness, accessibility, and user experience consistently deliver better engagement and higher conversions.",
     ],
-    whyImage: "/tecno-new/images/robot_img-lt.png",
+    whyImage: "/tecno-new/images/ser-1.png",
     featuresTitle: "Everything Your Website Needs to Succeed",
     featuresLeft: [
       "Custom UI/UX Design",
@@ -71,7 +72,7 @@ export const serviceTabs: ServiceTab[] = [
       "Future-Ready Scalable Architecture",
       "Secure Development Practices",
     ],
-    featuresImage: "/tecno-new/images/Future Powered.png",
+    featuresImage: "/tecno-new/images/ser-2.png",
     capabilitiesTitle: "AI-Powered Website Capabilities",
     capabilitiesDescription:
       "Enhance your website with AI-powered features that automate tasks, personalise experiences, and improve customer engagement.",
@@ -215,7 +216,7 @@ export const serviceTabs: ServiceTab[] = [
       "In a crowded digital marketplace, first impressions happen in milliseconds. Poor design signals a lack of professionalism, erodes trust, and sends potential customers straight to a competitor.",
       "Investing in thoughtful UI/UX design means investing in every interaction your customers have with your brand. Our AI-assisted design process uncovers user behaviour patterns, validates ideas quickly, and helps us make smarter decisions — resulting in interfaces that not only look exceptional but perform measurably better across every key metric.",
     ],
-    whyImage: "/tecno-new/images/why-ai-matters.png",
+    whyImage: "/tecno-new/images/ser-3.png",
     featuresTitle: "Everything Your Design Project Needs to Succeed",
     featuresLeft: [
       "User Research & Persona Development",
@@ -233,7 +234,7 @@ export const serviceTabs: ServiceTab[] = [
       "Print & Marketing Collateral",
       "Ongoing Design Support",
     ],
-    featuresImage: "/tecno-new/images/Services-img.png",
+    featuresImage: "/tecno-new/images/ser-4.png",
     capabilitiesTitle: "AI-Powered Design Capabilities",
     capabilitiesDescription:
       "Accelerate your design workflow with AI tools that validate ideas faster, surface user insights, and ensure every interface decision is grounded in data.",
@@ -298,7 +299,7 @@ export const serviceTabs: ServiceTab[] = [
       "Paid ads stop the moment you stop paying. SEO compounds — every piece of optimised content, every quality backlink, and every technical improvement continues working for you around the clock, long after it's published.",
       "Businesses that invest in SEO consistently outperform their competitors in organic visibility, lead quality, and cost-per-acquisition. Our AI-powered approach accelerates results by identifying the highest-value opportunities faster, helping you build lasting authority in your market while your paid spend goes further.",
     ],
-    whyImage: "/tecno-new/images/rob-img-new.png",
+    whyImage: "/tecno-new/images/ser-5.png",
     featuresTitle: "Everything Your SEO Strategy Needs to Succeed",
     featuresLeft: [
       "Full Technical SEO Audit",
@@ -316,7 +317,7 @@ export const serviceTabs: ServiceTab[] = [
       "Analytics & Monthly Reporting",
       "Conversion Rate Optimisation",
     ],
-    featuresImage: "/tecno-new/images/Future Powered.png",
+    featuresImage: "/tecno-new/images/ser-2.png",
     capabilitiesTitle: "AI-Powered SEO Capabilities",
     capabilitiesDescription:
       "Leverage machine learning and AI-driven analysis to identify ranking opportunities faster, optimise content smarter, and outperform competitors in search.",
@@ -381,7 +382,7 @@ export const serviceTabs: ServiceTab[] = [
       "Social media algorithms constantly evolve, audiences shift, and content formats that worked last quarter may underperform today. Businesses relying on guesswork and manual effort fall behind those using data and automation.",
       "AI-powered social media marketing means every post, every targeting decision, and every campaign is backed by real behavioural insights. We use machine learning to identify your best-performing content types, optimal posting windows, and highest-value audience segments — so your brand consistently reaches the right people with the right message at exactly the right moment.",
     ],
-    whyImage: "/tecno-new/images/robot_img-lt.png",
+    whyImage: "/tecno-new/images/ser-6.png",
     featuresTitle: "Everything Your Social Media Marketing Needs to Succeed",
     featuresLeft: [
       "AI-Driven Audience Targeting",
@@ -399,7 +400,7 @@ export const serviceTabs: ServiceTab[] = [
       "Brand Voice Development",
       "Monthly Strategy Reviews",
     ],
-    featuresImage: "/tecno-new/images/Services-img.png",
+    featuresImage: "/tecno-new/images/ser-7.png",
     capabilitiesTitle: "AI-Powered Social Media Capabilities",
     capabilitiesDescription:
       "Put AI at the centre of your social media strategy to create smarter content, reach better audiences, and generate measurable results at scale.",
@@ -464,7 +465,7 @@ export const serviceTabs: ServiceTab[] = [
       "A slow or unavailable website costs you more than lost traffic — it costs you credibility. Research consistently shows that even a one-second delay in page load time can reduce conversions by up to 7%, and unplanned downtime can permanently damage customer trust.",
       "Professional hosting and ongoing maintenance ensure your site remains fast, secure, and available 24/7. Regular updates, proactive security monitoring, and performance tuning don't just prevent problems — they actively improve your search rankings, user experience, and bottom line.",
     ],
-    whyImage: "/tecno-new/images/rob.png",
+    whyImage: "/tecno-new/images/ser-1.png",
     featuresTitle: "Everything Your Hosting & Maintenance Plan Needs to Succeed",
     featuresLeft: [
       "Managed Cloud Hosting (AWS / GCP)",
@@ -482,7 +483,7 @@ export const serviceTabs: ServiceTab[] = [
       "Monthly Performance Reports",
       "Emergency Response Support",
     ],
-    featuresImage: "/tecno-new/images/Future Powered.png",
+    featuresImage: "/tecno-new/images/ser-4.png",
     capabilitiesTitle: "AI-Powered Hosting & Maintenance Capabilities",
     capabilitiesDescription:
       "Move beyond reactive maintenance with AI-driven monitoring and automation that detects, diagnoses, and resolves issues before they affect your users.",
@@ -547,7 +548,7 @@ export const serviceTabs: ServiceTab[] = [
       "Inconsistent posting, generic content, and slow community responses quietly erode brand trust. Audiences notice when a brand goes quiet or fails to engage — and they move on to competitors who show up reliably.",
       "A professionally managed social media presence builds compounding brand equity. Every piece of high-quality content, every timely reply, and every strategic campaign strengthens your audience relationship and extends your organic reach. We handle the complexity so your brand always shows up professionally, consistently, and authentically.",
     ],
-    whyImage: "/tecno-new/images/why-ai-matters.png",
+    whyImage: "/tecno-new/images/ser-3.png",
     featuresTitle: "Everything Your Social Media Management Needs to Succeed",
     featuresLeft: [
       "Multi-Platform Account Management",
@@ -565,7 +566,7 @@ export const serviceTabs: ServiceTab[] = [
       "Monthly Analytics Reporting",
       "Brand Voice & Tone Guidelines",
     ],
-    featuresImage: "/tecno-new/images/Services-img.png",
+    featuresImage: "/tecno-new/images/ser-2.png",
     capabilitiesTitle: "AI-Powered Social Management Capabilities",
     capabilitiesDescription:
       "Run a smarter social media operation with AI tools that handle the heavy lifting — from content creation to community management and performance analysis.",
@@ -630,7 +631,7 @@ export const serviceTabs: ServiceTab[] = [
       "Most businesses are sitting on a goldmine of untapped data. Without the right tools, frameworks, and expertise to interpret it, that data generates reports that gather dust rather than strategies that drive growth.",
       "Companies that embed data analysis into their decision-making grow faster, waste less budget, and spot opportunities before competitors do. Our consulting approach bridges the gap between raw numbers and clear business direction — combining analytical rigour with strategic thinking to deliver insights you can actually act on.",
     ],
-    whyImage: "/tecno-new/images/rob-img-new.png",
+    whyImage: "/tecno-new/images/ser-3.png",
     featuresTitle: "Everything Your Data & Consulting Engagement Needs to Succeed",
     featuresLeft: [
       "Analytics Infrastructure Setup",
@@ -648,7 +649,7 @@ export const serviceTabs: ServiceTab[] = [
       "Executive Reporting",
       "Ongoing Advisory Support",
     ],
-    featuresImage: "/tecno-new/images/Future Powered.png",
+    featuresImage: "/tecno-new/images/ser-4.png",
     capabilitiesTitle: "AI-Powered Analytics & Consulting Capabilities",
     capabilitiesDescription:
       "Go beyond static reports with AI-driven analytics that surface patterns, predict outcomes, and translate data into clear strategic actions.",
@@ -713,7 +714,7 @@ export const serviceTabs: ServiceTab[] = [
       "Traditional PPC management is reactive — budgets get wasted on underperforming keywords, targeting drifts, and creative fatigue goes unnoticed until results drop. In competitive markets, that inefficiency compounds quickly.",
       "AI-powered PPC management flips that dynamic. Continuous bid optimisation, real-time audience signals, and automated A/B testing mean your campaigns are always improving — not just being monitored. The result is lower cost-per-click, higher quality scores, and more conversions from the same budget, month after month.",
     ],
-    whyImage: "/tecno-new/images/robot_img-lt.png",
+    whyImage: "/tecno-new/images/ser-5.png",
     featuresTitle: "Everything Your PPC Campaigns Need to Succeed",
     featuresLeft: [
       "Google Search & Display Ads",
@@ -731,7 +732,7 @@ export const serviceTabs: ServiceTab[] = [
       "Cross-Channel Attribution Reporting",
       "Monthly Budget & Performance Reviews",
     ],
-    featuresImage: "/tecno-new/images/Services-img.png",
+    featuresImage: "/tecno-new/images/ser-6.png",
     capabilitiesTitle: "AI-Powered PPC Capabilities",
     capabilitiesDescription:
       "Let AI handle the complexity of paid media — from bid management to creative testing — so your budget works harder and your campaigns keep improving.",
