@@ -156,7 +156,7 @@ const Header = () => {
                           </span>
                         </div>
 
-                        <div className="invisible absolute left-0 top-full z-[100] w-[300px] translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 w-full">
+                        <div className="invisible absolute left-0 top-full z-[100] w-[300px] translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100  group-focus-within:translate-y-0  w-full">
                           <div className="overflow-hidden rounded-xl border border-[#217EB9]/15 bg-white p-[30px] pt-[10px] shadow-[0_12px_35px_rgba(17,17,17,0.12)]">
                             <ul className="flex list-none  gap-[0_40px] p-0 flex-wrap hder_main-listing">
                               {item.children?.map((child) => (
