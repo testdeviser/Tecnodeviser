@@ -1,6 +1,17 @@
+import {
+  image1, image2, image3, image4, image5, image6, image7, image8,
+  imgMask1, imgMask2, imgMask3, imgMask4, imgMask5, imgMask6, imgMask7, imgMask8,
+} from "../assets/images/home.images";
+
 export type ServiceTab = {
   label: string;
   slug: string;
+  homeCard: {
+    title: string;
+    image: string;
+    mask: string;
+    order: number;
+  };
   icon: string;
   heading: string;
   heroDescription: string;
@@ -25,6 +36,12 @@ export const serviceTabs: ServiceTab[] = [
   {
     label: "Website Design & Development",
     slug: "website-design-development",
+    homeCard: {
+      title: "Future-Ready Website Design & Development",
+      image: image1,
+      mask: imgMask1,
+      order: 1,
+    },
     icon: "/tecno-new/images/tab-1.svg",
     heading: "Website Design & Development",
     heroDescription:
@@ -187,6 +204,12 @@ export const serviceTabs: ServiceTab[] = [
   {
     label: "UI/UX & Graphics Design",
     slug: "ui-ux-graphics-design",
+    homeCard: {
+      title: "UI/UX & Graphics",
+      image: image2,
+      mask: imgMask2,
+      order: 2,
+    },
     icon: "/tecno-new/images/tab-1.svg",
     heading: "UI/UX & Graphics Design",
     heroDescription:
@@ -270,6 +293,12 @@ export const serviceTabs: ServiceTab[] = [
   {
     label: "SEO & Digital Growth",
     slug: "seo-digital-growth",
+    homeCard: {
+      title: "SEO & Digital Growth",
+      image: image3,
+      mask: imgMask3,
+      order: 3,
+    },
     icon: "/tecno-new/images/tab-1.svg",
     heading: "SEO & Digital Growth",
     heroDescription:
@@ -353,6 +382,12 @@ export const serviceTabs: ServiceTab[] = [
   {
     label: "AI Social Media Marketing",
     slug: "ai-social-media-marketing",
+    homeCard: {
+      title: "AI Social Media Marketing",
+      image: image4,
+      mask: imgMask4,
+      order: 4,
+    },
     icon: "/tecno-new/images/tab-1.svg",
     heading: "AI Social Media Marketing",
     heroDescription:
@@ -436,6 +471,12 @@ export const serviceTabs: ServiceTab[] = [
   {
     label: "Web Hosting & Maintenance",
     slug: "web-hosting-maintenance",
+    homeCard: {
+      title: "Web Hosting & Maintenance",
+      image: image6,
+      mask: imgMask6,
+      order: 6,
+    },
     icon: "/tecno-new/images/tab-1.svg",
     heading: "Web Hosting & Maintenance",
     heroDescription:
@@ -519,6 +560,12 @@ export const serviceTabs: ServiceTab[] = [
   {
     label: "Social Media Management",
     slug: "social-media-management",
+    homeCard: {
+      title: "Social Media Management",
+      image: image7,
+      mask: imgMask7,
+      order: 7,
+    },
     icon: "/tecno-new/images/tab-1.svg",
     heading: "Social Media Management",
     heroDescription:
@@ -602,6 +649,12 @@ export const serviceTabs: ServiceTab[] = [
   {
     label: "Data Analysis & Business Consulting",
     slug: "data-analysis-business-consulting",
+    homeCard: {
+      title: "Data Analysis & Business Consulting",
+      image: image8,
+      mask: imgMask8,
+      order: 8,
+    },
     icon: "/tecno-new/images/tab-1.svg",
     heading: "Data Analysis & Business Consulting",
     heroDescription:
@@ -685,6 +738,12 @@ export const serviceTabs: ServiceTab[] = [
   {
     label: "Pay-Per-Click (PPC) Advertising",
     slug: "pay-per-click-advertising",
+    homeCard: {
+      title: "Pay-Per-Click (PPC) Advertising",
+      image: image5,
+      mask: imgMask5,
+      order: 5,
+    },
     icon: "/tecno-new/images/tab-1.svg",
     heading: "Pay-Per-Click (PPC) Advertising",
     heroDescription:
@@ -764,3 +823,14 @@ export const serviceTabs: ServiceTab[] = [
     ],
   },
 ];
+
+// Home cards share the service catalog and generate links from each service slug.
+export const homeServices = [...serviceTabs]
+  .sort((a, b) => a.homeCard.order - b.homeCard.order)
+  .map((service) => ({
+    slug: service.slug,
+    title: service.homeCard.title,
+    img: service.homeCard.image,
+    mask: service.homeCard.mask,
+    link: `/services/${service.slug}`,
+  }));

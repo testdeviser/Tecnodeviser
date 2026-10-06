@@ -18,6 +18,7 @@ import RefundPolicy from "./pages/RefundPolicy";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import PHP from "./pages/PHP";
 import CompleteSEO from "./pages/CompleteSEO";
+import SingleCourse from "./pages/SingleCourse";
 // import PPCExecutive from "./pages/PPCExecutive";
 import SingleCareer from "./pages/SingleCareer";
 import Testimonial from "./pages/Testimonial";
@@ -43,6 +44,7 @@ function App() {
         <Route path="/careers" element={<Careers />} />
         <Route path="/careers/:slug" element={<SingleCareer />} />
         <Route path="/techno-school" element={<TechnoSchool />} />
+        <Route path="/techno-school/:slug" element={<SingleCourse />} />
         <Route path="/blog-details" element={<BlogDetails />} />
         <Route path="/seo-packages" element={<SeoPackages />} />
         <Route path="/terms-and-conditions" element={<TermsandConditions />} />
@@ -59,5 +61,4 @@ function App() {
 }
 
 export default App;
-
 
