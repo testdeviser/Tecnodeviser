@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { homeServices } from "../data/services.data";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import Counter from "../components/Counter/Counter.tsx";
@@ -46,22 +48,6 @@ import {
   goalBg,
   servicesBg,
   arrow,
-  image1,
-  image2,
-  image3,
-  image4,
-  image5,
-  image6,
-  image7,
-  image8,
-  imgMask1,
-  imgMask2,
-  imgMask3,
-  imgMask4,
-  imgMask5,
-  imgMask6,
-  imgMask7,
-  imgMask8,
   PortfolioOption,
   projectImg1,
   projectImg2,
@@ -79,56 +65,6 @@ const Home = () => {
     partnerLogo6,
   ];
 
-  const services = [
-    {
-      img: image1,
-      title: "Future-Ready Website Design & Development",
-      mask: imgMask1,
-      link: "/services/website-design-development",
-    },
-    {
-      img: image2,
-      title: "UI/UX & Graphics",
-      mask: imgMask2,
-      link: "#",
-    },
-    {
-      img: image3,
-      title: "SEO & Digital Growth",
-      mask: imgMask3,
-      link: "#",
-    },
-    {
-      img: image4,
-      title: "AI Social Media Marketing",
-      mask: imgMask4,
-      link: "#",
-    },
-    {
-      img: image5,
-      title: "Pay-Per-Click (PPC) Advertising",
-      mask: imgMask5,
-      link: "#",
-    },
-    {
-      img: image6,
-      title: "Web Hosting & Maintenance",
-      mask: imgMask6,
-      link: "/web-hosting-maintenance",
-    },
-    {
-      img: image7,
-      title: "Social Media Management",
-      mask: imgMask7,
-      link: "#",
-    },
-    {
-      img: image8,
-      title: "Data Analysis & Business Consulting",
-      mask: imgMask8,
-      link: "#",
-    },
-  ];
 
   const logos = [
     { img: logo1, name: "JavaScript" },
@@ -560,10 +496,10 @@ const Home = () => {
             </div>
             {/* BOXES */}
             <div className="flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] justify-center max-[992px]:flex-nowrap max-[992px]:justify-start max-[992px]:gap-x-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]:pb-[14px] max-[992px]:pr-[20px] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-[768px]:gap-x-[15px] max-[768px]:pr-[15px] max-md:w-[calc(100%_+_20px)] max-sm:w-[calc(100%_+_15px)]">
-              {services.map((item) => (
-                <a
-                  key={item.link}
-                  href={item.link}
+              {homeServices.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={item.link}
                   className="relative w-[calc(25%_-_30px)] rounded-xl overflow-hidden group max-xl:w-[calc(25%_-_22.5px)] max-[992px]:box-border max-[992px]:w-[46%] max-[992px]:min-w-[46%] max-[992px]:shrink-0 max-[992px]:snap-start max-[768px]:w-[60%] max-[768px]:min-w-[60%] max-sm:rounded-[10px] max-xs:w-[86%] max-xs:min-w-[86%]"
                   style={{
                     WebkitMaskImage:
@@ -604,7 +540,7 @@ const Home = () => {
                       </p>
                     </div>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </div>

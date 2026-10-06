@@ -262,37 +262,37 @@ export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
     id: 1,
     title: "Internship Opportunities for Top Students",
     description: "Top-performing graduates receive direct placement opportunities into paid or live client internships within Techno Deviser's agency teams.",
-    iconSrc: "public/images/item-img-1.svg"
+    iconSrc: `${import.meta.env.BASE_URL}images/item-img-1.svg`
   },
   {
     id: 2,
     title: "Real Project Experience",
     description: "Work on live website audits, genuine client challenges, and practical implementations instead of abstract textbook theory.",
-    iconSrc: "public/images/item-img-2.svg"
+    iconSrc: `${import.meta.env.BASE_URL}images/item-img-2.svg`
   },
   {
     id: 3,
     title: "Small Group Sizes",
     description: "We strictly limit batches to small cohorts (up to 15 students) to guarantee personalized attention and dedicated feedback from instructors.",
-    iconSrc: "public/images/item-img-3.svg"
+    iconSrc: `${import.meta.env.BASE_URL}images/item-img-3.svg`
   },
   {
     id: 4,
     title: "Expert Lecturers",
     description: "Learn directly from senior industry practitioners who actively lead client SEO strategies every day in the competitive digital market.",
-    iconSrc: "public/images/item-img-4.svg"
+    iconSrc: `${import.meta.env.BASE_URL}images/item-img-4.svg`
   },
   {
     id: 5,
     title: "Comfortable Learning Environment",
     description: "Modern, high-tech air-conditioned labs equipped with high-speed internet, collaborative workspaces, and direct access to instructors.",
-    iconSrc: "public/images/item-img-5.svg"
+    iconSrc: `${import.meta.env.BASE_URL}images/item-img-5.svg`
   },
   {
     id: 6,
     title: "Certificate of Completion",
     description: "Earn a recognized professional certificate from Techno School validated by industry projects and portfolio demonstrations.",
-    iconSrc: "public/images/item-img-6.svg"
+    iconSrc: `${import.meta.env.BASE_URL}images/item-img-6.svg`
   }
 ];
 
