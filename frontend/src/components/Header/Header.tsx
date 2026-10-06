@@ -5,8 +5,8 @@ import facebook from "../../assets/images/fb.svg";
 import tocloseImg from "../../assets/images/close.svg";
 import openImg from "../../assets/images/open.svg";
 
-import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { serviceTabs } from "../../data/services.data";
 
 type SubmenuItem = {
@@ -22,6 +22,9 @@ type MenuItem = {
 };
 
 const Header = () => {
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const { pathname } = useLocation();
+  const [openDesktopSubmenu, setOpenDesktopSubmenu] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(
     null,
@@ -65,6 +68,16 @@ const Header = () => {
   };
 
   useEffect(() => {
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (event.target instanceof Node && !desktopNavRef.current?.contains(event.target)) {
+        setOpenDesktopSubmenu(null);
+      }
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+  }, []);
+
+  useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.classList.add("menu-open");
     } else {
@@ -103,39 +116,71 @@ const Header = () => {
               <img src={logo} alt="logo" />
             </Link>
           </div>
-          <nav className="rounded-[100px] bg-white max-lg:hidden">
+          <nav ref={desktopNavRef} className="rounded-[100px] bg-white max-lg:hidden">
             <ul className="flex list-none items-center gap-[5px] p-3 max-xl:p-[6px]">
               {menuItems.map((item) => {
                 const hasSubmenu = Boolean(item.children?.length);
+                const isSubmenuOpen = openDesktopSubmenu === item.label;
+                const isActive = item.to !== "#" && (pathname === item.to || pathname.startsWith(`${item.to}/`));
+                const triggerClassName = [
+                  "rounded-full px-6 py-2 text-[20px] font-normal leading-[160%]",
+                  "transition-all duration-300",
+                  "max-xxl:px-[12px] max-xxl:py-[10px]",
+                  "max-xxl:text-[18px] max-xxl:leading-[120%]",
+                  "max-xl:text-[16px]",
+                  hasSubmenu ? "cursor-pointer border-0 pr-8 max-xxl:pr-8" : "",
+                  isActive || isSubmenuOpen
+                    ? "active bg-[#eef6fb] text-[#111111]"
+                    : "bg-transparent text-[#111111]/80 hover:bg-[#eef6fb] hover:text-[#111111]",
+                ].join(" ");
 
                 return (
-                  <li key={item.label} className="group  flex items-center">
-                    <NavLink
-                      to={item.to}
-                      end={item.to === "/"}
-                      className={({ isActive }) =>
-                        [
-                          "rounded-full px-6 py-2 text-[20px] font-normal leading-[160%]",
-                          "transition-all duration-300",
-                          "max-xxl:px-[12px] max-xxl:py-[10px]",
-                          "max-xxl:text-[18px] max-xxl:leading-[120%]",
-                          "max-xl:text-[16px]",
-                          hasSubmenu ? "pr-8 max-xxl:pr-8" : "",
-                          isActive && item.to !== "#"
-                            ? "active bg-[#eef6fb] text-[#111111]"
-                            : "text-[#111111]/80 hover:bg-[#eef6fb] hover:text-[#111111]",
-                        ].join(" ")
+                  <li
+                    key={item.label}
+                    className="flex items-center"
+                    onMouseEnter={() => setOpenDesktopSubmenu(hasSubmenu ? item.label : null)}
+                    onMouseLeave={() => setOpenDesktopSubmenu((current) => current === item.label ? null : current)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) {
+                        setOpenDesktopSubmenu((current) => current === item.label ? null : current);
                       }
-                    >
-                      {item.label}
-                    </NavLink>
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") {
+                        setOpenDesktopSubmenu(null);
+                        event.currentTarget.querySelector("button")?.focus();
+                      }
+                    }}
+                  >
+                    {hasSubmenu && item.to === "#" ? (
+                      <button
+                        type="button"
+                        aria-expanded={isSubmenuOpen}
+                        className={triggerClassName}
+                        onClick={() => setOpenDesktopSubmenu((current) => current === item.label ? null : item.label)}
+                      >
+                        {item.label}
+                      </button>
+                    ) : (
+                      <NavLink
+                        to={item.to}
+                        end={item.to === "/"}
+                        className={triggerClassName}
+                        onClick={() => setOpenDesktopSubmenu(null)}
+                      >
+                        {item.label}
+                      </NavLink>
+                    )}
 
                     {hasSubmenu && (
                       <>
                         <div className="relative flex items-center">
-                          <span
-                            className="pointer-events-none absolute right-3 flex text-[#111111]/70 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180 max-xxl:right-2"
-                            aria-hidden="true"
+                          <button
+                            type="button"
+                            aria-label={`${isSubmenuOpen ? "Close" : "Open"} ${item.label} submenu`}
+                            aria-expanded={isSubmenuOpen}
+                            onClick={() => setOpenDesktopSubmenu((current) => current === item.label ? null : item.label)}
+                            className={`absolute right-3 flex cursor-pointer border-0 bg-transparent p-0 text-[#111111]/70 transition-transform duration-300 max-xxl:right-2 ${isSubmenuOpen ? "rotate-180" : ""}`}
                           >
                             <svg
                               width="16"
@@ -144,6 +189,7 @@ const Header = () => {
                               fill="none"
                               xmlns="http://www.w3.org/2000/svg"
                               className="mt-[4px]"
+                              aria-hidden="true"
                             >
                               <path
                                 d="M3 5L7 9L11 5"
@@ -153,10 +199,13 @@ const Header = () => {
                                 strokeLinejoin="round"
                               />
                             </svg>
-                          </span>
+                          </button>
                         </div>
 
-                        <div className="invisible absolute left-0 top-full z-[100] w-[300px] translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100  group-focus-within:translate-y-0  w-full">
+                        <div
+                          aria-hidden={!isSubmenuOpen}
+                          className={`absolute left-0 top-full z-[100] w-full pt-3 transition-all duration-200 ${isSubmenuOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"}`}
+                        >
                           <div className="overflow-hidden rounded-xl border border-[#217EB9]/15 bg-white p-[30px] pt-[10px] shadow-[0_12px_35px_rgba(17,17,17,0.12)]">
                             <ul className="flex list-none  gap-[0_40px] p-0 flex-wrap hder_main-listing">
                               {item.children?.map((child) => (
@@ -166,6 +215,8 @@ const Header = () => {
                                 >
                                   <NavLink
                                     to={child.to}
+                                    tabIndex={isSubmenuOpen ? 0 : -1}
+                                    onClick={() => setOpenDesktopSubmenu(null)}
                                     className={({ isActive }) =>
                                       [
                                         "group relative block rounded-lg pl-[35px] text-[16px] font-normal leading-[22px] transition-all duration-200",
