@@ -84,7 +84,7 @@ const Home = () => {
       img: image1,
       title: "Future-Ready Website Design & Development",
       mask: imgMask1,
-      link: "/services/web-app-e-commerce-development",
+      link: "/services/website-design-development",
     },
     {
       img: image2,
