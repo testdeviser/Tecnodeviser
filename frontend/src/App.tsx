@@ -22,6 +22,7 @@ import SingleCourse from "./pages/SingleCourse";
 // import PPCExecutive from "./pages/PPCExecutive";
 import SingleCareer from "./pages/SingleCareer";
 import Testimonial from "./pages/Testimonial";
+import Technologies from "./pages/Technologies";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 
 function App() {
@@ -54,6 +55,7 @@ function App() {
         <Route path="/complete-seo" element={<CompleteSEO />} />
         <Route path="/ppc-executive" element={<SingleCareer defaultSlug="ppc-executive" />} />
         <Route path="/testimonial" element={<Testimonial />} />
+         <Route path="/technologies" element={<Technologies />} />
 
       </Routes>
     </BrowserRouter>
