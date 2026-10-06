@@ -127,7 +127,7 @@ export const jobOpenings: JobOpening[] = [
     category: "Backend & Web Development",
     location: "Mohali, Punjab",
     jobType: "Full-Time",
-    experience: "6 Month Training in Php",
+    experience: "6 Month",
     shortDescription:
       "Kickstart your career with Techno Deviser as a PHP Developer (Fresher) and gain experience through real project work.",
     fullDescription:
@@ -163,7 +163,7 @@ export const jobOpenings: JobOpening[] = [
     category: "UI/UX & Web Design",
     location: "Mohali, Punjab",
     jobType: "Full-Time",
-    experience: "6 Month Training in Web Designing",
+    experience: "6 Month",
     shortDescription:
       "Techno Deviser is looking for a fresher Web Designer to create visually stunning and user-friendly websites.",
     fullDescription:

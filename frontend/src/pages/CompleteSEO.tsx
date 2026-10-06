@@ -228,8 +228,8 @@ const CompleteSEO: React.FC = () => {
           >
             <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
               <div className="flex flex-col items-center gap-[10px] max-lg:pb-8 max-md:gap-4 max-md:pb-6 text-center pt-[84px] pb-[126px]  max-xl:pt-[50px] max-xl:pb-[50px] max-md:pt-[30px] max-md:pb-[50px]">
-                <div class="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px]">
-                  <span class="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sn:leading-[14px]">
+                <div className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px]">
+                  <span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sn:leading-[14px]">
                     AUDIENCE • LEARN • GROW{" "}
                   </span>
                 </div>
@@ -506,9 +506,8 @@ const CompleteSEO: React.FC = () => {
                   {WHAT_YOU_GET.map((benefit, index) => (
                     <div
                       key={benefit.id}
-                      className={`flex flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] transition-all duration-300 hover:shadow-lg max-[992px]:min-w-[320px] max-lg:p-[20px] max-sm:p-[16px] max-sm:rounded-[10px] ${
-                        index === 4 ? "lg:col-span-2" : ""
-                      }`}
+                      className={`flex flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] transition-all duration-300 hover:shadow-lg max-[992px]:min-w-[320px] max-lg:p-[20px] max-sm:p-[16px] max-sm:rounded-[10px] ${index === 4 ? "lg:col-span-2" : ""
+                        }`}
                     >
                       <div className="flex h-full flex-col items-start justify-between gap-[24px] rounded-[16px] bg-white p-[26px] shadow-sm max-lg:p-[20px] max-sm:p-[16px] max-sm:rounded-[10px]">
                         <div className="flex w-full flex-col gap-4">
@@ -601,7 +600,7 @@ const CompleteSEO: React.FC = () => {
                 </div>
 
                 <div className="col-span-7 flex flex-col gap-5 max-lg:col-span-12 max-sm:gap-[15px]">
-                  {PREREQUISITES.map((prereq, index) => (
+                  {PREREQUISITES.map((prereq) => (
                     <div
                       key={prereq.id}
                       className="group relative flex items-start gap-6 rounded-[20px] border border-[rgba(0,128,190,0.3)] bg-[rgba(0,128,190,0.22)] p-7 backdrop-blur-[18px] transition-all duration-300 hover:border-[#00C3D3]/70 hover:bg-[rgba(0,128,190,0.32)] max-lg:p-[20px]  max-sm:gap-4 max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[10px]"

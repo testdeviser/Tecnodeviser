@@ -18,7 +18,7 @@ import RefundPolicy from "./pages/RefundPolicy";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import PHP from "./pages/PHP";
 import CompleteSEO from "./pages/CompleteSEO";
-import PPCExecutive from "./pages/PPCExecutive";
+// import PPCExecutive from "./pages/PPCExecutive";
 import SingleCareer from "./pages/SingleCareer";
 import Testimonial from "./pages/Testimonial";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
@@ -34,8 +34,8 @@ function App() {
         <Route path="/case-studies/:id" element={<SingleCaseStudy />} />
         <Route path="/services" element={<Services />} />
         <Route path="/services/:slug" element={<SingleService />} />
-       
-		{/* Products Page */}
+
+        {/* Products Page */}
         <Route path="/products" element={<Products />} />
         <Route path="/buysell" element={<BuySell />} />
         <Route path="/blog" element={<Blog />} />
@@ -48,11 +48,11 @@ function App() {
         <Route path="/terms-and-conditions" element={<TermsandConditions />} />
         <Route path="/refund-policy" element={<RefundPolicy />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-		<Route path="/php-development-services" element={<PHP />} />
-    <Route path="/complete-seo" element={<CompleteSEO />} />
-    <Route path="/ppc-executive" element={<SingleCareer defaultSlug="ppc-executive" />} />
-    <Route path="/testimonial" element={<Testimonial />} />
-  
+        <Route path="/php-development-services" element={<PHP />} />
+        <Route path="/complete-seo" element={<CompleteSEO />} />
+        <Route path="/ppc-executive" element={<SingleCareer defaultSlug="ppc-executive" />} />
+        <Route path="/testimonial" element={<Testimonial />} />
+
       </Routes>
     </BrowserRouter>
   );
