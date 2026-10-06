@@ -46,7 +46,7 @@ const Header = () => {
     },
     {
       label: "Technologies",
-      to: "#",
+      to: "/technologies",
 
       children: [
         {

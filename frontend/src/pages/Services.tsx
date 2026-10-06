@@ -343,10 +343,7 @@ const Services = () => {
       {/************* Innovative AI End *************/}
 
       {/******** our_goal-section start here  ************/}
-      <section
-        className="relative bg-cover bg-center bg-no-repeat py-[120px] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px] before:content-[''] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
-        style={{ backgroundImage: `url(${goalBg})` }}
-      >
+      <section className="relative bg-cover bg-center bg-no-repeat py-[120px] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px] before:content-[''] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]" style={{ backgroundImage: `url(${goalBg})` }} >
         {/* Background Effect */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(33,126,185,0.30),transparent_45%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[rgba(17,17,17,0.35)]" />
