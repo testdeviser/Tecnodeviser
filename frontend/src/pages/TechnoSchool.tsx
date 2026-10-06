@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { Link } from "react-router-dom";
+import { courses } from "../data/schoolCourses.data";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
@@ -13,56 +15,6 @@ import ellipseBs from "../assets/images/Ellipse_sec-1.png";
 import lifeBanner from "../assets/images/life-banner.png";
 import lifeImage from "../assets/images/just-img.png";
 import lifeImage1 from "../assets/images/just-Img-1.png";
-import learn1 from "../assets/images/learn-1.svg";
-import learn2 from "../assets/images/learn-2.svg";
-import learn3 from "../assets/images/learn-3.svg";
-import learn4 from "../assets/images/learn-4.svg";
-import learn5 from "../assets/images/learn-5.svg";
-import learn6 from "../assets/images/learn-6.svg";
-import learn7 from "../assets/images/learn-7.svg";
-import learn8 from "../assets/images/learn-8.svg";
-import learn9 from "../assets/images/learn-9.svg";
-import learn10 from "../assets/images/learn-10.svg";
-import learn11 from "../assets/images/learn-11.svg";
-import learn12 from "../assets/images/learn-12.svg";
-import learn13 from "../assets/images/learn-13.svg";
-import learn14 from "../assets/images/learn-14.svg";
-import learn15 from "../assets/images/learn-15.svg";
-import learn16 from "../assets/images/learn-16.svg";
-import learn17 from "../assets/images/learn-17.svg";
-import learn18 from "../assets/images/learn-18.svg";
-import learn19 from "../assets/images/learn-19.svg";
-import learn20 from "../assets/images/learn-20.svg";
-import learn21 from "../assets/images/learn-21.svg";
-import learn22 from "../assets/images/learn-22.svg";
-import learn23 from "../assets/images/learn-23.svg";
-import learn24 from "../assets/images/learn-24.svg";
-import learn25 from "../assets/images/learn-25.svg";
-import learn26 from "../assets/images/learn-26.svg";
-import learn27 from "../assets/images/learn-27.svg";
-import learn28 from "../assets/images/learn-28.svg";
-import learn29 from "../assets/images/learn-29.svg";
-import learn30 from "../assets/images/learn-30.svg";
-import learn31 from "../assets/images/learn-31.svg";
-import learn32 from "../assets/images/learn-32.svg";
-import learn33 from "../assets/images/learn-33.svg";
-import learn34 from "../assets/images/learn-34.svg";
-import learn35 from "../assets/images/learn-35.svg";
-import learn36 from "../assets/images/learn-36.svg";
-import learn37 from "../assets/images/learn-37.svg";
-import learn38 from "../assets/images/learn-38.svg";
-import learn39 from "../assets/images/learn-39.svg";
-import learn40 from "../assets/images/learn-40.svg";
-import learn41 from "../assets/images/learn-41.svg";
-import learn42 from "../assets/images/learn-42.svg";
-import learn43 from "../assets/images/learn-43.svg";
-import learn44 from "../assets/images/learn-44.svg";
-import learn45 from "../assets/images/learn-45.svg";
-
-
-
-
-
 type ImageVariables = CSSProperties & {
   "--line-bg"?: string;
   "--center-line-bg"?: string;
@@ -71,89 +23,6 @@ type ImageVariables = CSSProperties & {
 
 
 
-const courses = [
-  {
-    title: "Complete SEO",
-    description:
-      "Learn modern SEO strategies to improve search visibility, organic growth, and digital performance—including AI-powered search.",
-    icons: [learn1, learn2, learn3, learn4, learn5],
-    duration: "3 Months",
-    price: "₹20,000",
-    link: "/complete-seo",
-  },
-  {
-    title: "Web Development",
-    description:
-      "Learn modern web development fundamentals to build responsive, functional websites and stay relevant in an AI-powered industry.",
-    icons: [learn6, learn7, learn8, learn9, learn10],
-    duration: "6 Months",
-    price: "₹35,000",
-    link: "#",
-  },
-  {
-    title: "Web Designing",
-    description:
-      "Learn to create engaging, user-friendly websites by combining visual design, usability, responsive layouts, and modern digital experiences.",
-    icons: [learn11, learn12, learn13, learn14, learn15],
-    duration: "6 Months",
-    price: "₹35,000",
-    link: "#",
-  },
-  {
-    title: "QA Testing",
-    description:
-      "Develop practical software testing skills to identify issues, improve quality, and deliver reliable digital products.",
-    icons: [learn16, learn17, learn18, learn19, learn20],
-    duration: "3 Months",
-    price: "₹20,000",
-    link: "#",
-  },
-  {
-    title: "Full Stack Development",
-    description:
-      "Learn to build modern web applications from front end to back end while developing practical full-stack skills.",
-    icons: [learn21, learn22, learn23, learn24, learn25],
-    duration: "6 Months",
-    price: "₹45,000",
-    link: "#",
-  },
-  {
-    title: "Mobile App Development",
-    description:
-      "Learn how to build modern mobile applications and create digital experiences designed for today's connected, mobile-first users.",
-    icons: [learn26, learn27, learn28, learn29, learn30],
-    duration: "6 Months",
-    price: "₹50,000",
-    link: "#",
-  },
-  {
-    title: "Complete PPC",
-    description:
-      "Learn to plan, manage, and optimise paid campaigns while understanding how data, automation, and AI are transforming advertising.",
-    icons: [learn31, learn32, learn33, learn34, learn35],
-    duration: "3 Months",
-    price: "₹20,000",
-    link: "#",
-  },
-  {
-    title: "UI/UX & Graphic Design",
-    description:
-      "Develop creative skills to create compelling digital experiences using modern design principles and industry-standard tools.",
-    icons: [learn36, learn37, learn38, learn39, learn40],
-    duration: "6 Months",
-    price: "₹35,000",
-    link: "#",
-  },
-  {
-    title: "AI Tools Course",
-    description:
-      "Learn leading AI tools to boost productivity, creativity, content creation, research, design, development, and digital workflows.",
-    icons: [learn41, learn42, learn43, learn44, learn45],
-    duration: "2 Months",
-    price: "₹20,000",
-    link: "#",
-  },
-];
 
 
 const steps = [
@@ -286,7 +155,7 @@ const TechnoSchool = () => {
         <div className="flex flex-wrap gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
 
       {courses.map((course) => (
-        <div key={course.title} className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[24px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]" >
+        <div key={course.slug} className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[24px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]" >
 
           {/* TOP BOX */}
           <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]" >
@@ -309,7 +178,7 @@ const TechnoSchool = () => {
             </div>
 
             {/* BUTTON */}
-            <a  href={course.link} className=" rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px] " > Explore Course </a>
+            <Link to={course.link} className=" rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px] " > Explore Course </Link>
 
           </div>
 
@@ -319,7 +188,7 @@ const TechnoSchool = () => {
             <ul className=" flex flex-wrap gap-[12px] max-sm:gap-[10px] " >
 
               {/* Offline */}
-              <li className=" w-[calc(33.33%-8px)] rounded-[50px] bg-[#217EB91F] px-[20px] py-[12px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[120%] text-[#111111] max-xl:w-auto max-md:py-[10px] max-md:px-[15px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:py-[5px]" > Offline </li>
+              <li className=" w-[calc(33.33%-8px)] rounded-[50px] bg-[#217EB91F] px-[20px] py-[12px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[120%] text-[#111111] max-xl:w-auto max-md:py-[10px] max-md:px-[15px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:py-[5px]" > {course.mode} </li>
 
               {/* Duration */}
               <li className=" w-[calc(33.33%-8px)] rounded-[50px] bg-[#217EB91F] px-[20px] py-[12px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[120%] text-[#111111] max-xl:w-auto  max-md:py-[10px] max-md:px-[15px] max-sm:text-[16px] max-sm:leading-[24px] max-sm:py-[5px]" > {course.duration} </li>
