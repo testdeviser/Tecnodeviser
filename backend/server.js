@@ -2,6 +2,7 @@ import express from "express";
 import nodemailer from "nodemailer";
 import mysql from "mysql2/promise";
 import "dotenv/config";
+import { createNewsletterHandler } from "./newsletter.js";
 
 const app = express();
 
@@ -165,6 +166,9 @@ app.get(
     });
   },
 );
+
+/* Newsletter subscriptions */
+app.post("/api/newsletter", createNewsletterHandler(db));
 
 /* =========================================
    POST CONTACT
