@@ -17,6 +17,7 @@ import TermsandConditions from "./pages/TermsandConditions";
 import RefundPolicy from "./pages/RefundPolicy";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import PHP from "./pages/PHP";
+import { technologies } from "./data/technologies.data";
 import CompleteSEO from "./pages/CompleteSEO";
 import SingleCourse from "./pages/SingleCourse";
 // import PPCExecutive from "./pages/PPCExecutive";
@@ -52,6 +53,9 @@ function App() {
         <Route path="/refund-policy" element={<RefundPolicy />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/php-development-services" element={<PHP />} />
+        {technologies.filter((technology) => technology.name !== "PHP").map((technology) => (
+          <Route key={technology.slug} path={`/${technology.slug}`} element={<PHP key={technology.slug} technology={technology} />} />
+        ))}
         <Route path="/complete-seo" element={<CompleteSEO />} />
         <Route path="/ppc-executive" element={<SingleCareer defaultSlug="ppc-executive" />} />
         <Route path="/testimonial" element={<Testimonial />} />

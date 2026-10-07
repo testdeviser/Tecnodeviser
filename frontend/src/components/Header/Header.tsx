@@ -7,6 +7,7 @@ import openImg from "../../assets/images/open.svg";
 
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { technologies } from "../../data/technologies.data";
 import { serviceTabs } from "../../data/services.data";
 
 type SubmenuItem = {
@@ -48,12 +49,10 @@ const Header = () => {
       label: "Technologies",
       to: "/technologies",
 
-      children: [
-        {
-          label: "PHP",
-          to: "/php-development-services",
-        },
-      ],
+      children: technologies.map((technology) => ({
+        label: technology.name,
+        to: `/${technology.slug}`,
+      })),
     },
     { label: "Techno School", to: "/techno-school" },
   ];

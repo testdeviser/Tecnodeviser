@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { useRef, useState } from "react";
+import type { FormEvent } from "react";
 import { serviceTabs } from "../../data/services.data";
 import footerBg from "../../assets/images/Footer_bg-img.jpg";
 import footerText from "../../assets/images/ft_bg-im.png";
@@ -12,6 +14,47 @@ import instagramIcon from "../../assets/images/Vector.svg";
 import ball from "../../assets/images/ball.svg";
 
 const Footer = () => {
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
+  const [newsletterMessage, setNewsletterMessage] = useState("");
+  const [newsletterSucceeded, setNewsletterSucceeded] = useState(false);
+  const newsletterRequestPending = useRef(false);
+
+  const handleNewsletterSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (newsletterRequestPending.current) return;
+
+    newsletterRequestPending.current = true;
+    setNewsletterSubmitting(true);
+    setNewsletterMessage("");
+    setNewsletterSucceeded(false);
+
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: newsletterEmail.trim() }),
+      });
+      const result = await response.json().catch(() => null) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || "Unable to subscribe right now. Please try again later.");
+      }
+
+      setNewsletterSucceeded(true);
+      setNewsletterMessage(result.message || "Thank you for subscribing to our newsletter!");
+      setNewsletterEmail("");
+    } catch (error) {
+      setNewsletterMessage(error instanceof Error ? error.message : "Unable to subscribe. Please try again.");
+    } finally {
+      newsletterRequestPending.current = false;
+      setNewsletterSubmitting(false);
+    }
+  };
+
   const companyLinks = [
     { name: "About Us", href: "/about" },
     { name: "Careers", href: "/careers" },
@@ -233,16 +276,31 @@ const Footer = () => {
               <h4 className="text-white text-2xl font-bold  max-xl:text-[20px] max-xl:leading-[28px] max-lg:text-[18px] max-lg:leading-[26px]">
                 Subscribe Our Newsletter
               </h4>
-              <form className="flex flex-col gap-5 max-lg:gap-[10px] items-start">
+              <form onSubmit={handleNewsletterSubmit} aria-busy={newsletterSubmitting} className="flex flex-col gap-5 max-lg:gap-[10px] items-start">
                 <input
                   type="email"
+                  name="email"
+                  aria-label="Newsletter email address"
+                  autoComplete="email"
+                  required
+                  maxLength={255}
+                  value={newsletterEmail}
+                  onChange={(event) => {
+                    setNewsletterEmail(event.target.value);
+                    setNewsletterMessage("");
+                  }}
+                  disabled={newsletterSubmitting}
                   placeholder="Your Email Here..."
                   className=" px-5 py-4 rounded-lg bg-white/5 border border-white/30 text-white max-lg:py-[8px] max-lg:px-[15px] w-full"
                 />
-                <button className="  inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] cursor-pointer">
-                  {" "}
-                  Submit{" "}
+                <button type="submit" disabled={newsletterSubmitting} className="  inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                  {newsletterSubmitting ? "Submitting..." : "Submit"}
                 </button>
+                {newsletterMessage && (
+                  <p role={newsletterSucceeded ? "status" : "alert"} className={`text-sm ${newsletterSucceeded ? "text-green-300" : "text-red-300"}`}>
+                    {newsletterMessage}
+                  </p>
+                )}
               </form>
             </div>
           </div>
