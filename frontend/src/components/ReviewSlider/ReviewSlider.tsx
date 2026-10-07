@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { clientImg, clientProfile, star, secGoalBg } from "../../assets/images";
 
 // ─────────────────────────────────────────────────────────────
@@ -136,9 +137,9 @@ const ReviewSlider = () => {
                 <h4 className="font-instrument font-medium text-[20px] leading-[30px] text-white max-sm:text-[18px] max-sm:leading-[26px]">
                   Client Experience Speak For Themselves
                 </h4>
-                <a href="/testimonial" className="font-instrument font-medium text-[20px] leading-[30px] text-[#217EB9] px-8 py-3 bg-white rounded-full w-fit max-sm:text-[16px] max-sm:leading-[24px] max-lg:text-[18px] max-lg:leading-[27px] max-lg:py-[8px] max-lg:px-[20px] max-xl:py-[10.5px]">
+                <Link to="/testimonial" className="font-instrument font-medium text-[20px] leading-[30px] text-[#217EB9] px-8 py-3 bg-white rounded-full w-fit max-sm:text-[16px] max-sm:leading-[24px] max-lg:text-[18px] max-lg:leading-[27px] max-lg:py-[8px] max-lg:px-[20px] max-xl:py-[10.5px]">
                   View All
-                </a>
+                </Link>
               </div>
             </div>
           </div>

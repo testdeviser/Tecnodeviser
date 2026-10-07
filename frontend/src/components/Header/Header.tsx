@@ -55,6 +55,7 @@ const Header = () => {
       })),
     },
     { label: "Techno School", to: "/techno-school" },
+    { label: "About Us", to: "/about" },
   ];
 
   const closeMobileMenu = () => {
