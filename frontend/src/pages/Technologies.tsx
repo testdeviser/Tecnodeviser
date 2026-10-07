@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { technologies } from "../data/technologies.data";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
@@ -9,15 +11,6 @@ import goalIcon1 from "../assets/images/Icon_goal-1.svg";
 import goalIcon2 from "../assets/images/Icon_goal-2.svg";
 import goalIcon3 from "../assets/images/Icon_goal-3.svg";
 import goalIcon4 from "../assets/images/Icon_goal-4.svg";
-import tech1 from "../assets/images/tech-1.svg";
-import tech2 from "../assets/images/tech2.svg";
-import tech3 from "../assets/images/tech3.svg";
-import tech4 from "../assets/images/tech4.svg";
-import tech5 from "../assets/images/tech5.svg";
-import tech6 from "../assets/images/tech6.svg";
-import tech7 from "../assets/images/tech7.svg";
-import tech8 from "../assets/images/tech8.svg";
-import tech9 from "../assets/images/tech9.svg";
 
 
 const goals = [
@@ -92,141 +85,23 @@ const Technologies = () => {
               </div>
             </div>
             <div className="flex flex-wrap gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
-             <div className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
+              {technologies.map((technology) => (
+             <div key={technology.slug} className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
                   <div className="icon-main-text flex gap-[12px] items-center">
                     <div className="icon-img-in w-[48px] h-[48px] shadow-[2px_2px_8px_rgba(33, 126, 185, 0.08);] rounded-[100px]">
-                      <img  src={tech1}
-                      alt="tech-img"/>
+                      <img  src={technology.icon}
+                      alt={technology.name}/>
                     </div>
                     <div className="text-in-main">
-                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">Shopify Development</h5>
+                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">{technology.name} Development</h5>
                     </div>
                   </div>
                 <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">Launch fast, secure, and conversion-focused eCommerce stores with Shopify. We build storefronts, integrate apps, and optimize the experience to help businesses sell more.</p>
-                  <a href="#" className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</a>
+                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">{technology.summary}</p>
+                  <Link to={`/${technology.slug}`} className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</Link>
                 </div>
              </div>
-              <div className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
-                  <div className="icon-main-text flex gap-[12px] items-center">
-                    <div className="icon-img-in w-[48px] h-[48px] shadow-[2px_2px_8px_rgba(33, 126, 185, 0.08);] rounded-[100px]">
-                      <img  src={tech2}
-                      alt="tech-img"/>
-                    </div>
-                    <div className="text-in-main">
-                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">WordPress Development</h5>
-                    </div>
-                  </div>
-                <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">Create easy-to-manage and SEO-friendly websites with WordPress. From websites and blogs to themes and plugins, WordPress offers a solution for growing your online presence.</p>
-                  <a href="#" className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</a>
-                </div>
-             </div>
-              <div className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
-                  <div className="icon-main-text flex gap-[12px] items-center">
-                    <div className="icon-img-in w-[48px] h-[48px] shadow-[2px_2px_8px_rgba(33, 126, 185, 0.08);] rounded-[100px]">
-                      <img  src={tech3}
-                      alt="tech-img"/>
-                    </div>
-                    <div className="text-in-main">
-                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">React Development</h5>
-                    </div>
-                  </div>
-                <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">Create fast, interactive, and responsive user experiences with React. Our team builds modern web applications with reusable components, smooth performance, and scalable architecture.</p>
-                  <a href="#" className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</a>
-                </div>
-             </div>
-              <div className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
-                  <div className="icon-main-text flex gap-[12px] items-center">
-                    <div className="icon-img-in w-[48px] h-[48px] shadow-[2px_2px_8px_rgba(33, 126, 185, 0.08);] rounded-[100px]">
-                      <img  src={tech4}
-                      alt="tech-img"/>
-                    </div>
-                    <div className="text-in-main">
-                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">PHP Development</h5>
-                    </div>
-                  </div>
-                <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">Build secure, scalable, and high-performing web applications with PHP. We create custom websites, backend systems, APIs, and business solutions tailored to your requirements.</p>
-                  <a href="/php-development-services" className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</a>
-                </div>
-             </div>
-              <div className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
-                  <div className="icon-main-text flex gap-[12px] items-center">
-                    <div className="icon-img-in w-[48px] h-[48px] shadow-[2px_2px_8px_rgba(33, 126, 185, 0.08);] rounded-[100px]">
-                      <img  src={tech5}
-                      alt="tech-img"/>
-                    </div>
-                    <div className="text-in-main">
-                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">Python Development</h5>
-                    </div>
-                  </div>
-                <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">Build data-driven applications with Python. From web development and automation to AI, machine learning, and data solutions, Python helps turn ideas into powerful digital products.</p>
-                  <a href="#" className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</a>
-                </div>
-             </div>
-              <div className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
-                  <div className="icon-main-text flex gap-[12px] items-center">
-                    <div className="icon-img-in w-[48px] h-[48px] shadow-[2px_2px_8px_rgba(33, 126, 185, 0.08);] rounded-[100px]">
-                      <img  src={tech6}
-                      alt="tech-img"/>
-                    </div>
-                    <div className="text-in-main">
-                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">Node.js Development</h5>
-                    </div>
-                  </div>
-                <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">Build backend solutions with Node.js. Its event-driven architecture makes it an option for applications requiring real-time functionality, data exchange, and scalable API infrastructure.</p>
-                  <a href="#" className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</a>
-                </div>
-             </div>
-              <div className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
-                  <div className="icon-main-text flex gap-[12px] items-center">
-                    <div className="icon-img-in w-[48px] h-[48px] shadow-[2px_2px_8px_rgba(33, 126, 185, 0.08);] rounded-[100px]">
-                      <img  src={tech7}
-                      alt="tech-img"/>
-                    </div>
-                    <div className="text-in-main">
-                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">Next.js Development</h5>
-                    </div>
-                  </div>
-                <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">Build fast, SEO-friendly, and scalable web applications with Next.js. Its React framework supports server-side rendering, optimized performance, and features for creating experiences.</p>
-                  <a href="#" className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</a>
-                </div>
-             </div>
-              <div className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
-                  <div className="icon-main-text flex gap-[12px] items-center">
-                    <div className="icon-img-in w-[48px] h-[48px] shadow-[2px_2px_8px_rgba(33, 126, 185, 0.08);] rounded-[100px]">
-                      <img  src={tech8}
-                      alt="tech-img"/>
-                    </div>
-                    <div className="text-in-main">
-                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">Laravel Development</h5>
-                    </div>
-                  </div>
-                <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">Build high-performance web applications with Laravel. Its clean architecture and powerful features make it ideal for custom platforms, APIs, portals, and business solutions.</p>
-                  <a href="#" className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</a>
-                </div>
-             </div>
-              <div className=" flex w-[calc(33.33%-26.66px)] flex-col gap-[20px] rounded-[24px] bg-[#217EB91F] p-[24px] max-xl:w-[calc(33.33%-20px)]  max-md:w-full  max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-sm:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
-                  <div className="icon-main-text flex gap-[12px] items-center">
-                    <div className="icon-img-in w-[48px] h-[48px] shadow-[2px_2px_8px_rgba(33, 126, 185, 0.08);] rounded-[100px]">
-                      <img  src={tech9}
-                      alt="tech-img"/>
-                    </div>
-                    <div className="text-in-main">
-                        <h5 className=" m-0 font-['Instrument_Sans'] text-[28px] font-semibold leading-[34px] text-[#111111] max-lg:text-[24px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[26px] ">Javascript</h5>
-                    </div>
-                  </div>
-                <div className=" flex flex-col items-start gap-[32px] rounded-[16px] bg-white p-[24px] max-lg:p-[20px] max-lg:gap-[20px] max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-                  <p className=" m-0 font-['DM_Sans'] text-[18px] font-normal leading-[29px] text-[#111111] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] ">Develop reliable and enterprise-ready applications with Java. We use Java to build secure, robust, and scalable software solutions for complex business requirements.</p>
-                  <a href="#" className="rounded-full border border-[#01BDD0] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] bg-clip-text px-[31px] py-[11px] text-center font-['Instrument_Sans'] text-[18px] font-medium leading-[150%] text-transparent transition-all duration-300 ease-in-out hover:border-[#217EB9] hover:bg-[#217EB9] hover:bg-clip-border hover:text-white max-lg:px-[20px] max-lg:py-[7px] max-sm:text-[16px]">Learn More</a>
-                </div>
-             </div>
+              ))}
             </div>
           </div>
         </div>
