@@ -456,13 +456,13 @@ const Home = () => {
                   at the right stage.{" "}
                 </p>
               </div>
-              <a
-                href="/about"
+              <Link
+                to="/about"
                 className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px]"
               >
                 {" "}
                 More About Us{" "}
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -722,12 +722,12 @@ const Home = () => {
                   )}
                 </div>
 
-                <a
-                  href="/case-studies"
+                <Link
+                  to="/case-studies"
                   className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] max-lg:py-2 max-sm:text-[16px] max-lg:mt-0 max-[992px]:max-w-full max-[992px]:self-start max-[992px]:whitespace-nowrap"
                 >
                   View All Projects
-                </a>
+                </Link>
               </div>
             </div>
           </div>
