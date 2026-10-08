@@ -36,6 +36,8 @@ const Header = () => {
    * Remove the `children` array when a submenu is not required.
    */
   const menuItems: MenuItem[] = [
+        { label: "About Us", to: "/about" },
+
     { label: "Case Studies", to: "/case-studies" },
     {
       label: "Services",
@@ -55,7 +57,6 @@ const Header = () => {
       })),
     },
     { label: "Techno School", to: "/techno-school" },
-    { label: "About Us", to: "/about" },
   ];
 
   const closeMobileMenu = () => {
