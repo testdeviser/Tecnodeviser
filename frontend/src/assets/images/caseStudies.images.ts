@@ -6,10 +6,17 @@
 export { default as caseBanner } from "./case_stu-bnr.png";
 
 // Case study project screenshots
-export { default as projectImg1 } from "./single-case-img.png";
-export { default as projectImg2 } from "./site_icn-img-2.png";
-export { default as projectImg3 } from "./site_icn-img-3.png";
-export { default as projectImg4 } from "./site_icn-img-4.png";
+export { default as projectImg1 } from "./CarCoverWorld.png";
+export { default as projectImg2 } from "./Clarisound.png";
+export { default as projectImg3 } from "./Verive.png";
+export { default as projectImg4 } from "./JupiterConsutants.png";
+export { default as projectImg5 } from "./AstroManch.png";
+export { default as projectImg6 } from "./fly.png";
+export { default as projectImg7 } from "./epic.png";
+export { default as projectImg8 } from "./Live.png";
+export { default as projectImg9 } from "./Bladnoch.png";
+export { default as projectImg10 } from "./SPARK.png";
+export { default as projectImg11 } from "./thekids.png";
 
 // Tool / technology icons
 export { default as figmaIcon }      from "./log_fig-1.svg";
