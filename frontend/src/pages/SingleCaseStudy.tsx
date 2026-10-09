@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
@@ -6,10 +7,59 @@ import { caseStudies, tickIcon } from "../data/caseStudies.data";
 import singleCaseImg from "../assets/images/single-case-img.png";
 import overviewImg from "../assets/images/p_overview-img.png";
 import challengeImg from "../assets/images/the-challenge-img.png";
+import tick from "../assets/images/tick.svg";
+import lifeBanner from "../assets/images/life-banner.png";
+import type { TechnologyContent } from "../data/technologies.data";
 
-const SingleCaseStudy = () => {
+const faqItems = [
+  {
+    question: "What types of projects are featured in Techno Deviser case studies?",
+    answer:
+      "Our portfolio covers business websites, e-commerce stores, digital platforms, healthcare and education websites, brand experiences and projects across technology, hospitality, wellness and retail.",
+  },
+  {
+    question: "Does Techno Deviser work with businesses in different industries?",
+    answer:
+      "Yes. Our portfolio showcases websites and digital experiences in automotive retail, hearing care, sustainable packaging, overseas education, aviation, lifestyle and other sectors.",
+  },
+  {
+    question: "What services can Techno Deviser provide for a new website?",
+    answer:
+      "Techno Deviser offers web and e-commerce development, UI/UX design, SEO, PPC, quality assurance and hosting and maintenance services. Project scope depends on your business requirements.",
+  },
+  {
+    question: "Can Techno Deviser help improve an existing website?",
+    answer:
+      "Yes. Businesses can enquire about redesigns, website performance, mobile usability, conversion journeys, SEO and maintenance improvements based on an assessment of the existing site.",
+  },
+   {
+    question: "Does Techno Deviser develop e-commerce websites?",
+    answer:
+      "Yes. E-commerce development is among Techno Deviser’s services, alongside web application development and digital marketing.",
+  },
+  {
+    question: "Which technologies does Techno Deviser use?",
+    answer:
+      "Techno Deviser works with website and e-commerce technologies, including WordPress, Shopify and Magento. The technology used on an individual project depends on its confirmed implementation.",
+  },
+    {
+    question: "Can I request a similar project for my business?",
+    answer:
+      "Yes. Share your business goals, desired features, existing website if available and estimated timeline through our contact form. Our team can discuss a suitable approach.",
+  },
+];
+
+const SingleCaseStudy = ({ technology }: { technology?: TechnologyContent }) => {
+
+const [openAccordion, setOpenAccordion] = useState<number | null>(null);
+
+  const toggleAccordion = (index: number) => {
+	setOpenAccordion((currentIndex) => (currentIndex === index ? null : index));
+  };
+
   const { id } = useParams<{ id: string }>();
   const study = caseStudies.find((s) => s.id === id);
+
 
   // 404-style fallback
   if (!study) {
@@ -163,10 +213,48 @@ const SingleCaseStudy = () => {
 			</div>
 		</section>
       {/************ The Challenge End ************/}
+	  
+      {/* ************* Why Section ************* */}
+      <section className="why_outer-main py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[#f8f8f8]">
+        <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px] ">
+          <div className="flex flex-wrap items-center gap-[63px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:w-full max-lg:justify-center">
+            {/* Left Section */}
+            <div className="w-[677px] max-xl:w-[450px] max-lg:w-[calc(50%-10px)]  max-lg:w-full max-lg:max-w-[600px]">
+             <img src={challengeImg} alt={`${study.title} challenge`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px]"/>
+            </div>
+
+            {/* Right Section */}
+            <div className="w-[calc(100%-740px)] max-xl:w-[calc(100%-480px)] max-lg:w-[calc(50%-10px)] max-lg:w-full">
+              <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
+				Our Approach
+              </h2>
+			<p className="mt-[30px] max-md:mt-[20px] max-lg:mt-[15px] font-dm text-[18px] font-normal leading-[27px] text-[#111111]/80 max-sm:text-[16px] max-sm:leading-[24px]">We connected the shopping journey to the questions customers ask before buying: What fits my vehicle? What level of protection do I need? Which product should I choose?</p>
+              
+                <ul className="flex gap-[8px] mt-[20px] max-lg:mt-[15px] flex-col">
+					<li className="gap-3 flex max-sm:gap-[8px]">
+					<img className="mt-1 h-5 w-5 shrink-0" src={tick} alt="" />
+					<span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111]/80 max-sm:text-[16px] max-sm:leading-[24px]"><strong>Structure.</strong> Group products by shopper intent, including exterior protection, interior protection and featured brands.</span>
+					</li>
+					<li className="gap-3 flex max-sm:gap-[8px]">
+					<img className="mt-1 h-5 w-5 shrink-0" src={tick} alt="" />
+					<span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111]/80 max-sm:text-[16px] max-sm:leading-[24px]"><strong>Explain.</strong> Surface useful fitment and product characteristics so visitors can compare relevant options.</span>
+					</li>
+					<li className="gap-3 flex max-sm:gap-[8px]">
+					<img className="mt-1 h-5 w-5 shrink-0" src={tick} alt="" />
+					<span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111]/80 max-sm:text-[16px] max-sm:leading-[24px]"><strong>Guide.</strong> Use concise category pathways and clear product calls to action to reduce unnecessary browsing.</span>
+					</li>
+					
+				</ul>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* ************* Why Section End ************* */}
 
 		{/************ Our Solution ************/}
-		<section className="our-solutions-sec_p relative bg-white pt-[120px] pb-[60px] max-xl:pt-[100px] max-xl:pb-[30px] max-lg:pt-[90px] max-md:pt-[70px] max-sm:pt-[50px] max-sm:pb-[30px]">
-			<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
+		<section className="our-solutions-sec_p relative bg-white p-[120px_0] max-xl:p-[100px_0]  max-lg:p-[90px_0] max-md:p-[70px_0] max-sm:p-[50px_0]">
+			<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px] ">
 				<div className="solution_outer-dv-p flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
 					{/* Heading */}
 					<div className="sol_title-col flex flex-col gap-5 items-center text-center max-md:gap-[15px]">
@@ -197,10 +285,117 @@ const SingleCaseStudy = () => {
       </section>
       {/************ Our Solution End ************/}
 
+	    {/* ************* Why Section ************* */}
+      <section className="why_outer-main py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[#f8f8f8]">
+        <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px] ">
+          <div className="flex flex-wrap items-center gap-[63px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:w-full max-lg:justify-center flex-row-reverse">
+            {/* Left Section */}
+            <div className="w-[677px] max-xl:w-[450px] max-lg:w-[calc(50%-10px)]  max-lg:w-full max-lg:max-w-[600px]">
+             <img src={challengeImg} alt={`${study.title} challenge`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px]"/>
+            </div>
+
+            {/* Right Section */}
+            <div className="w-[calc(100%-740px)] max-xl:w-[calc(100%-480px)] max-lg:w-[calc(50%-10px)] max-lg:w-full">
+              <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px]">
+				Business Value
+              </h2>
+			<p className="mt-[30px] max-md:mt-[20px] max-lg:mt-[15px] font-dm text-[18px] font-normal leading-[27px] text-[#111111]/80 max-sm:text-[16px] max-sm:leading-[24px]">The value of this work is a more purposeful shopping foundation. Customers can navigate automotive protection by need, while the business has clearer category pathways to support future merchandising and organic discovery.</p>
+              
+                <ul className="flex gap-[8px] mt-[20px] max-lg:mt-[15px] flex-col">
+					<li className="gap-3 flex max-sm:gap-[8px]">
+					<img className="mt-1 h-5 w-5 shrink-0" src={tick} alt="" />
+					<span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111]/80 max-sm:text-[16px] max-sm:leading-[24px]">Clearer access to exterior and interior protection collections</span>
+					</li>
+					<li className="gap-3 flex max-sm:gap-[8px]">
+					<img className="mt-1 h-5 w-5 shrink-0" src={tick} alt="" />
+					<span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111]/80 max-sm:text-[16px] max-sm:leading-[24px]">More helpful product context before a purchasing decision</span>
+					</li>
+					<li className="gap-3 flex max-sm:gap-[8px]">
+					<img className="mt-1 h-5 w-5 shrink-0" src={tick} alt="" />
+					<span className="font-['DM_Sans'] text-[18px] font-normal leading-[160%] text-[#111111]/80 max-sm:text-[16px] max-sm:leading-[24px]">A flexible shopping structure for a growing product range</span>
+					</li>
+					
+				</ul>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* ************* Why Section End ************* */}
+
       {/************ Latest News — reused ************/}
       <LatestNews />
       {/************ Latest News End ************/}
+   <section
+              className="abt_our-success-sec relative bg-cover bg-top bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:content-[''] before:backdrop-blur-[12px]"
+              style={{ backgroundImage: `url(${lifeBanner})` }}
+            >
+              <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
+                <div className="solution_outer-dv-p flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px] relative">
+                  <div className="sol_title-col flex flex-col gap-5 items-center text-center max-md:gap-[15px]">
+                    <h2 className="glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-[#fff] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] w-full">
+                      Frequently asked questions
+                    </h2>
+                 
+                  </div>
+                  <div className="accordion flex flex-col gap-4 max-sm:gap-[15px] max-w-[1080px] m-[0_auto]">
+                    {(technology?.faqs ?? faqItems).map((faq, index) => {
+                      const isOpen = openAccordion === index;
+                      const buttonId = `accordion-button-${index}`;
+                      const contentId = `accordion-content-${index}`;
+      
+                      return (
+                        <div
+                          key={faq.question}
+                          className={`accordion-item w-full rounded-xl border bg-[#fff] p-5 backdrop-blur-[12px] transition-colors duration-300 max-sm:rounded-[10px] max-sm:p-[15px] ${isOpen ? "border-[rgba(33,126,185,0.45)]" : "border-[rgba(33,126,185,0.16)]"}`}
+                        >
+                          <button
+                            type="button"
+                            id={buttonId}
+                            aria-expanded={isOpen}
+                            aria-controls={contentId}
+                            onClick={() => toggleAccordion(index)}
+                            className="flex w-full cursor-pointer items-center justify-between gap-5 border-0 bg-transparent text-left"
+                          >
+                            <span className="accordion-title font-['DM_Sans'] text-[20px] leading-[32px] font-normal not-italic text-[#111111] max-lg:text-[18px] max-lg:leading-[26px]">
+                              {faq.question}
+                            </span>
+                            <span
+                              className={`icon h-2 w-4 shrink-0 bg-[url('/tecno-new/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
+                              aria-hidden="true"
+                            />
+                          </button>
+                          <div
+                            id={contentId}
+                            role="region"
+                            aria-labelledby={buttonId}
+                            className={`accordion-content overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[500px] pt-2.5 opacity-100" : "max-h-0 pt-0 opacity-0"}`}
+                          >
+                            <p className="font-['DM_Sans'] text-lg leading-[29px] font-normal not-italic text-[rgba(17,17,17,0.7)] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
+                              {faq.answer}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </section>
 
+
+		<section className="our-solutions-sec_p relative bg-white p-[120px_0] max-xl:p-[100px_0]  max-lg:p-[90px_0] max-md:p-[70px_0] max-sm:p-[50px_0]">
+			<div className="container w-full !max-w-[1200px] px-5 mx-auto max-sm:px-[15px] ">
+				<div className="disc_main-section">
+					<h2 className=" text-center glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62px] capitalize text-[#111111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] w-full">Need an E-Commerce Store That Makes Buying Easier?</h2>
+					<p className="text-center m-[20px_0] max-lg:m-[15px_0] font-dm text-[18px] font-normal leading-[27px] text-[#111111]/80 max-sm:text-[16px] max-sm:leading-[24px]">Tell Techno Deviser about your product range, customers and selling challenges. We can help you plan a shopping experience that connects product discovery with business goals.</p>
+					<div className="flex justify-center">
+                    <a href="/contact" className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px]">Discuss Your Project With Techno Deviser</a>
+					</div>
+					
+				</div>
+			</div>
+		</section>
       <Footer />
     </div>
   );

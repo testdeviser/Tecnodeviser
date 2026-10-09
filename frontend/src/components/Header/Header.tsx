@@ -38,7 +38,7 @@ const Header = () => {
    * Remove the `children` array when a submenu is not required.
    */
   const menuItems: MenuItem[] = [
-    { label: "About", to: "/about" },
+    { label: "About us", to: "/about" },
     { label: "Case Studies", to: "/case-studies" },
     {
       label: "Services",
@@ -59,7 +59,7 @@ const Header = () => {
       })),
     },
     { label: "Techno School", to: "/techno-school" },
-    { label: "About Us", to: "/about" },
+  
   ];
 
   const closeMobileMenu = () => {
@@ -255,7 +255,7 @@ const Header = () => {
                     : "invisible translate-y-2 opacity-0"
                 }`}
               >
-                <div className="overflow-hidden rounded-xl border border-[#217EB9]/15 bg-white p-[30px] pt-[10px] shadow-[0_12px_35px_rgba(17,17,17,0.12)] menu_innr-itm">
+                <div className="overflow-hidden rounded-xl border border-[#217EB9]/15 bg-[#e4f1f8] p-[30px] pt-[10px] shadow-[0_12px_35px_rgba(17,17,17,0.12)] m-[0_auto] max-w-[1080px] menu_innr-itm">
                   <ul className="flex list-none gap-[0_40px] p-0 flex-wrap hder_main-listing">
                     {item.children?.map((child) => (
                       <li
