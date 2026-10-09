@@ -57,9 +57,9 @@ export { default as imgMask8 } from "./Img-8.png";
 
 // Portfolio / projects section
 export { default as PortfolioOption } from "./Portfolio-Option.png";
-export { default as projectImg1 }     from "./img-1.png";
-export { default as projectImg2 }     from "./img-2.png";
-export { default as projectImg3 }     from "./img-3.png";
-export { default as projectImg4 }     from "./img-4.png";
+export { default as projectImg1 }     from "./CarCoverWorld.png";
+export { default as projectImg2 }     from "./Clarisound.png";
+export { default as projectImg3 }     from "./Verive.png";
+export { default as projectImg4 }     from "./JupiterConsutants.png";
 export { default as ellipseBs }       from "./Ellipse_sec-1.png";
 export { default as stepLine }        from "./step_line-img.png";
