@@ -63,7 +63,7 @@ const CaseStudies = () => {
 						
 						<div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5">
 							<h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px]">Digital Solutions That Drive Real Business Growth</h1>
-							<p className="font-['DM_Sans'] font-normal text-[20px] leading-[160%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">Every project represents a partnership, a challenge, and an opportunity to create something meaningful. From AI-powered websites and mobile applications to enterprise platforms and digital marketing campaigns, our work is designed to help businesses grow, engage users, and achieve measurable results.</p>
+							<p className="font-['DM_Sans'] font-normal text-[20px] leading-[160%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">Explore how thoughtful design, website development and digital experiences support businesses across industries. From e-commerce and healthcare to education, hospitality and technology, discover projects shaped around customer journeys, brand needs and practical business goals.</p>
 						</div>
 					</div>
 
@@ -127,7 +127,7 @@ const CaseStudies = () => {
                     {/* Button */}
                     <div className="pt-2 flex max-sm:pt-[0px]">
                       <Link to={`/case-studies/${study.id}`} className=" px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px] max-lg:py-[8px] max-md:text-[16px] max-md:leading-[24px] max-md:py-[9.5px] max-sm:py-[8px]" >
-                        View Full Project
+                        View Full Case Study
                       </Link>
                     </div>
                   </div>

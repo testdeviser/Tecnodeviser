@@ -62,7 +62,7 @@ const SingleCaseStudy = () => {
 						<div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5">
 							<h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px]">{study.title}</h1>
 							<h5 className="font-['Instrument_Sans'] font-medium text-[36px] leading-[47px] text-[#111111] m-0 max-xl:text-[30px] max-xl:leading-[40px] max-lg:text-[26px] max-lg:leading-[32px] max-md:text-[22px] max-md:leading-[28px] max-sm:text-[20px] max-sm:leading-[26px] max-xs:text-[18px] max-xs:leading-[24px]">{study.subtitle}</h5>
-							<p className="font-['DM_Sans'] font-normal text-[20px] leading-[160%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">We partnered with the brand to create a digital experience reflecting its commitment to plant-based living. We designed a website that strengthens brand identity and delivers a seamless shopping experience.</p>
+							<p className="font-['DM_Sans'] font-normal text-[20px] leading-[160%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">{study.description}</p>
 						</div>
 					</div>
 

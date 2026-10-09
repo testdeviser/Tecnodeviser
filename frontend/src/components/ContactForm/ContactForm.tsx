@@ -556,7 +556,7 @@ const ContactForm = () => {
                   max-sm:leading-[34px]
                 "
               >
-                Ready to Build Something For Grow Your Business?
+                Ready to Build Something That Grows Your Business?
               </h2>
 
               <p
@@ -568,9 +568,8 @@ const ContactForm = () => {
                   max-sm:text-[16px]
                 "
               >
-                Whether you have a clear brief or just an idea we'd love to hear
-                from you. Tell us what you're working on and we'll come back
-                with a plan, a timeline, and a straight answer.
+                Have a clear brief or just an idea? Share your goals with us. We'll help you explore 
+                the right digital solution, define your project requirements and plan the next steps toward business growth.
               </p>
             </div>
 
