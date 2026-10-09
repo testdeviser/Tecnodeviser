@@ -36,7 +36,7 @@ const latestNews: NewsItem[] = [
 
 const LatestNews = () => {
   return (
-    <section className="relative overflow-hidden py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
+    <section className="relative overflow-hidden py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] hidden">
       {/* Background shape */}
       <div className="news_abs-shape pointer-events-none absolute inset-x-0 bottom-0 z-0 mx-auto top-[0]">
         <img
