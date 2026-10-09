@@ -17,6 +17,7 @@ export { default as projectImg8 } from "./Live.png";
 export { default as projectImg9 } from "./Bladnoch.png";
 export { default as projectImg10 } from "./SPARK.png";
 export { default as projectImg11 } from "./thekids.png";
+export { default as projectImg12 } from "./ecommerce-websites.png";
 
 // Tool / technology icons
 export { default as figmaIcon }      from "./log_fig-1.svg";
