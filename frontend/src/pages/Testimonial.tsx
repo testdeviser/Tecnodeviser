@@ -1,7 +1,7 @@
+
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 
-import clientProfile from "../assets/images/cl_img-rev.png";
 import star from "../assets/images/star.svg";
 
 const reviews = [
@@ -35,8 +35,24 @@ const reviews = [
     role: "Marketing Director · Elevate Brands",
     text: "We were impressed by their strategic approach and technical expertise. The team understood our goals quickly and delivered solutions that improved our online visibility and overall business performance.",
   },
-];
 
+  // Additional sample reviews
+  {
+    name: "Olivia Bennett",
+    role: "Managing Director · Horizon Tech",
+    text: "Working with TechnoDeviser was a great experience. Their team understood our business needs and developed a modern, user-friendly website that reflects our brand perfectly. The entire process was smooth and professionally managed.",
+  },
+  {
+    name: "William Parker",
+    role: "Head of Operations · NextGen Solutions",
+    text: "TechnoDeviser provided outstanding technical support and development services. Their attention to detail and ability to deliver solutions on time made a real difference to our project. We truly appreciate their dedication and expertise.",
+  },
+  {
+    name: "Sophia Mitchell",
+    role: "Digital Marketing Manager · GrowthPoint Media",
+    text: "The team brought fresh ideas and a clear strategy to our digital marketing efforts. Their creative approach, consistent communication, and strong technical knowledge helped us improve our online presence and connect with our target audience.",
+  },
+];
 
 const Testimonial = () => {
   return (
@@ -110,11 +126,17 @@ const Testimonial = () => {
                   >
 
                     <div className="flex items-center gap-4">
-                      <img
-                        src={clientProfile}
-                        alt={review.name}
-                        className="w-16 h-16 object-cover rounded-full max-sm:w-12 max-sm:h-12"
-                      />
+
+                      {/* First-letter avatar instead of profile image */}
+                      <div
+                        className="w-16 h-16 rounded-full shrink-0 max-sm:w-12 max-sm:h-12 bg-[#217EB9] flex items-center justify-center"
+                        role="img"
+                        aria-label={`${review.name} profile`}
+                      >
+                        <span className="font-instrument font-semibold text-[28px] leading-none text-white max-sm:text-[22px]">
+                          {review.name.trim().charAt(0).toUpperCase()}
+                        </span>
+                      </div>
 
                       <div className="flex flex-col gap-1">
                         <h6 className="font-instrument font-semibold text-[20px] leading-7 text-[#111] max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
