@@ -95,51 +95,73 @@ const PHP = ({ technology }: { technology?: TechnologyContent }) => {
     { label: "UI/UX & Graphics", value: "uiux" },
   ];
 
-  const projects = [
+const projects = [
     {
       id: "pinnacle-retail",
-      title: "Pinnacle Retail",
+      title: "Car Cover World",
       sub: "E-commerce Platform",
       category: "ecommerce",
       img: projectImg1,
       description:
-        "Discover our innovative digital solutions for measurable results and lasting business impact.",
-      tags: ["UI/UX Design", "Content Creations", "Branding"],
-      link: "#",
+        "An automotive retail experience showcasing custom car covers, seat covers, floor mats, sun shades and vehicle protection accessories.",
+      tags: ["UI/UX Design", "E-Commerce", "Brand Storytelling", "SEO-Friendly Structure"],
+      link: "/case-studies/Car-Cover-World",
     },
     {
       id: "care-connect",
-      title: "CareConnect",
+      title: "Clarisound",
       sub: "Patient Care App",
       category: "patient-care",
       img: projectImg2,
       description:
-        "A modern patient care application designed to improve communication, appointments and healthcare management.",
-      tags: ["Mobile App", "Healthcare", "UI/UX Design"],
-      link: "#",
+        "A hearing-care website that makes professional services, hearing-aid information, clinic locations and patient guidance easier to explore.",
+      tags: ["UI/UX Design", "Responsive", "Web Development","SEO-Friendly Architecture"],
+      link: "/case-studies/Clarisound",
     },
     {
       id: "learn-sphere",
-      title: "LearnSphere",
+      title: "Verive",
       sub: "Learning Platform",
       category: "learning",
       img: projectImg3,
       description:
-        "An interactive learning platform that delivers courses, progress tracking and engaging educational experiences.",
-      tags: ["Development", "Education", "Dashboard"],
-      link: "#",
+        "A sustainability-led B2B website presenting reusable and disposable food packaging, circular solutions and European distribution information.",
+      tags: ["Product Showcase", "Brand", "UI/UX Design"],
+      link: "/case-studies/Verive",
     },
     {
       id: "estate-flow",
-      title: "EstateFlow",
+      title: "Jupiter Consultants",
       sub: "Real Estate App",
       category: "real-estate",
       img: projectImg4,
       description:
-        "A real estate solution that helps customers discover properties and connect with trusted professionals.",
-      tags: ["Real Estate", "Mobile App", "Branding"],
-      link: "#",
+        "An overseas education website guiding students through study destinations, counselling, admissions and visa assistance.",
+      tags: ["Lead Generation", "Brand", "Meta Ads"],
+      link: "/case-studies/Jupite-Consultants",
     },
+    // {
+    //   id: "operations-hub",
+    //   title: "Operations Hub",
+    //   sub: "Business Dashboard",
+    //   category: "operations",
+    //   img: projectImg2,
+    //   description:
+    //     "A centralized operations dashboard built to simplify workflows, reporting and everyday business management.",
+    //   tags: ["Dashboard", "Automation", "Development"],
+    //   link: "#",
+    // },
+    // {
+    //   id: "brand-nova",
+    //   title: "BrandNova",
+    //   sub: "UI/UX & Graphics",
+    //   category: "uiux",
+    //   img: projectImg3,
+    //   description:
+    //     "A complete UI/UX and visual branding project designed to create a consistent and memorable digital identity.",
+    //   tags: ["UI/UX Design", "Graphics", "Branding"],
+    //   link: "#",
+    // },
   ];
 
   const [activeCategory, setActiveCategory] = useState("all");
