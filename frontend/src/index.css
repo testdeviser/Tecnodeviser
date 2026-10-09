@@ -69,7 +69,7 @@ body.bg-remove_class::before { content: unset; }
 .max-w-\[1720px\] { padding: 0 40px; max-width: 1760px; }
 .container { max-width: 1760px; padding: 0 40px; }
 .scrolled { position: sticky; top: 0; box-shadow: 0 5px 30px rgb(0 0 0 / 20%); z-index: 9999; background-color: #e7f3f8; }
-
+.menu-technologies .menu_innr-itm { max-width: 1080px; margin: 0 auto; }
 .hder_main-listing > li:nth-last-child(-n + 3) { border-bottom: none; padding-bottom: 0; }
 
 /*~~~~~~~~~~~~~~~~~~~~ Media Queries Start Here ~~~~~~~~~~~~~~~~~~~~*/
