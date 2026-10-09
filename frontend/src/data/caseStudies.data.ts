@@ -56,26 +56,26 @@ export { tickIcon };
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: "dairy-block",
-    industry: "Hospitality",
-    title: "Dairy Block",
+    id: "Car-Cover-World",
+    industry: "Automotive E-Commerce",
+    title: "Car Cover World",
     subtitle: "Building a Modern Destination Experience for a Denver Landmark",
     description:
-      "Developed a modern website for Dairy Block, showcasing restaurants, retail, events, and local attractions with a user-friendly interface.",
+      "An automotive retail experience showcasing custom car covers, seat covers, floor mats, sun shades and vehicle protection accessories. Category-led navigation helps shoppers explore products and leading brands across exterior and interior protection.",
     overviewText: [
       "Dairy Block is a micro-district in Denver's Lower Downtown featuring restaurants, a boutique hotel, retail shops, and event spaces. The brand needed a digital hub that captured the energy of the district while making it easy for visitors to discover everything on offer.",
       "Our goal was to create an immersive, destination-focused website that guides users through the Dairy Block experience — from dining and shopping to events and stays — all with a responsive, fast-loading interface.",
     ],
     highlights: [
-      "Modern destination-focused user experience",
-      "Immersive visual storytelling",
-      "Responsive design across all devices",
+      "Structured browsing for automotive protection categories",
+      "Clear pathways to products and popular brands",
+      "Shopping journeys built around product discovery",
     ],
     services: [
+      "E-Commerce",
+      "Brand Storytelling ",
+      "SEO-Friendly Structure",
       "UI/UX Design",
-      "Responsive Web Development",
-      "Destination & Experience Platform",
-      "SEO-Friendly Architecture",
     ],
     tools: [
       { icon: figmaIcon,     label: "Figma" },
@@ -128,28 +128,27 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "enjoy-plant-foods",
-    industry: "Food & Beverage",
-    title: "Enjoy! Plant Foods",
+    id: "Clarisound",
+    industry: "Healthcare & Hearing Care",
+    title: "Clarisound",
     subtitle:
       "Crafting a Fresh Digital Experience for a Modern Plant-Based Brand",
     description:
-      "Designed and developed a modern, responsive website for Enjoy! Plant Foods to showcase its plant-based product range, recipes, sustainability initiatives, and brand story.",
+      "A hearing-care website that makes professional services, hearing-aid information, clinic locations and patient guidance easier to explore. Visitors can discover assessments, fittings, aftercare and an online hearing test through clearly organized content.",
     overviewText: [
       "Enjoy! Plant Foods is a Canadian plant-based food brand offering delicious dairy-free alternatives designed for everyday meals. As the brand expanded its product portfolio, recipes, and sustainability initiatives, it needed a modern digital experience that would communicate its values while making product discovery simple and engaging.",
       "Our objective was to create a visually immersive, responsive, and conversion-focused website that reflects the freshness of the brand while delivering a seamless browsing experience across all devices. The result is a platform that strengthens brand identity, improves usability, and encourages visitors to explore products, recipes, and the story behind Enjoy!.",
     ],
     highlights: [
-      "Modern, conversion-focused shopping experience",
-      "Mobile-first responsive design across all devices",
-      "Improved product discovery with intuitive navigation",
+      "Service-led navigation for hearing-care journeys",
+      "Accessible paths to clinic locations and hearing tests",
+      "Patient-focused educational and support content",
     ],
     services: [
-      "Product Showcase",
-      "Brand Storytelling",
       "UI/UX Design",
-      "SEO-Friendly Structure",
-      "Accessibility Best Practices",
+      "Responsive",
+      "Web Development",
+      "SEO-Friendly Architecture",
     ],
     tools: [
       { icon: figmaIcon,     label: "Figma" },
@@ -202,27 +201,27 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "cowboy-ebike",
-    industry: "E-Commerce",
-    title: "Cowboy E-Bike Platform",
+    id: "Verive",
+    industry: "Sustainability & B2B Packaging",
+    title: "Verive",
     subtitle: "A Premium Digital Experience for a Connected Electric Bike Brand",
     description:
-      "Designed a premium e-commerce experience for Cowboy, showcasing connected electric bikes through a modern, visually immersive digital platform reflecting the brand's minimalist identity.",
+      "A sustainability-led B2B website presenting reusable and disposable food packaging, circular solutions and European distribution information. Its content connects product categories with environmental commitments and practical purchasing pathways.",
     overviewText: [
       "Cowboy is a leading connected e-bike brand known for its sleek, minimalist design and smart technology. The brand needed a digital platform that matched its premium aesthetic while making it effortless for customers to explore models, customise their bike, and complete a purchase.",
       "We built a visually immersive, performance-optimised Shopify storefront with a custom UX that mirrors the brand's bold yet clean identity — driving engagement, reducing drop-off, and increasing conversions.",
     ],
     highlights: [
-      "Premium, brand-aligned e-commerce experience",
-      "Responsive interface across all devices",
-      "Seamless product browsing and category navigation",
+      "Clear reusable and disposable product categories",
+      "Sustainability and circular-packaging storytelling",
+      "Distributor discovery and B2B enquiry paths",
     ],
     services: [
-      "UX Research",
-      "User Journey Mapping",
-      "Responsive UI Design",
-      "Shopify Development",
-      "Product Customization",
+      "Product Showcase",
+      "Brand",
+      "Storytelling",
+      "UI/UX Design",
+      "SEO-Friendly Structure",
     ],
     tools: [
       { icon: figmaIcon,   label: "Figma" },
@@ -274,27 +273,538 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "re-grocery",
-    industry: "Retail & eCommerce",
-    title: "Re_ Grocery",
+    id: "Jupite-Consultants",
+    industry: "Education & Study Abroad",
+    title: "Jupiter Consultants",
     subtitle: "Making Zero-Waste Grocery Shopping Simple and Accessible Online",
     description:
-      "Designed and developed a modern eCommerce experience for a zero-waste grocery brand, making sustainable shopping simple through an intuitive online ordering, pickup, and delivery platform.",
+      "An overseas education website guiding students through study destinations, counselling, admissions and visa assistance. Country-specific content, testimonials, partner information and enquiry routes help prospective students find relevant guidance.s",
     overviewText: [
       "Re_ Grocery is a zero-waste grocery store committed to making sustainable living simple for everyday shoppers. As the brand expanded its product range and introduced online ordering, it needed a digital platform that communicated its values while delivering a friction-free shopping experience.",
       "We designed and built a full eCommerce solution with intuitive category browsing, a streamlined checkout, and clear sustainability messaging — helping Re_ Grocery reach more customers while staying true to its mission.",
     ],
     highlights: [
-      "Sustainable, zero-waste shopping experience",
-      "Responsive e-commerce interface",
-      "Seamless product browsing and category navigation",
+      "Destination-based study abroad information",
+      "Clear counselling and visa-service pathways",
+      "Enquiry-focused content with student trust elements",
+    ],
+    services: [
+      "Lead Generation",
+      "Brand",
+      "Storytelling",
+      "SEO Content Structure",
+      "Google Adwords",
+      "Meta Ads",
+    ],
+    tools: [
+      { icon: figmaIcon,   label: "Figma" },
+      { icon: shopifyIcon, label: "Shopify" },
+      { icon: webflowIcon, label: "Webflow" },
+      { icon: reactIcon,   label: "React Js" },
+    ],
+    image: projectImg4,
+    heroImage: projectImg4,
+    overviewImage: projectImg2,
+    challengeImage: projectImg3,
+    liveLink: "#",
+    challengeSubtitle:
+      "The brand needed to convey its zero-waste mission online while competing with conventional grocery e-commerce platforms that offered a much more familiar shopping experience.",
+    challenges: [
+      "Communicating a sustainability-first brand identity without sacrificing usability.",
+      "Building a product catalogue that handles bulk, refill, and subscription items.",
+      "Creating an intuitive checkout that supports pickup and local delivery options.",
+      "Ensuring full accessibility and performance on low-bandwidth connections.",
+      "Integrating with third-party inventory and logistics APIs.",
+      "Maintaining a scalable architecture as the product range grows.",
+    ],
+    solutionSubtitle:
+      "Our tailored solutions are designed to solve complex business challenges through innovative technology, seamless user experiences, and scalable digital strategies that drive measurable growth.",
+    solutions: [
+      {
+        icon: solutionIcon1,
+        title: "Purpose-Driven UX",
+        description:
+          "A clean, earthy design language reinforces the brand's zero-waste values throughout every page.",
+      },
+      {
+        icon: solutionIcon2,
+        title: "Flexible Product Catalogue",
+        description:
+          "Bulk, refill, and subscription products are clearly organised so customers shop with confidence.",
+      },
+      {
+        icon: solutionIcon3,
+        title: "High-Performance Store",
+        description:
+          "Optimised for speed and accessibility on all devices, including low-bandwidth mobile connections.",
+      },
+      {
+        icon: solutionIcon4,
+        title: "Scalable Commerce Stack",
+        description:
+          "API-first architecture connects inventory, logistics, and future fulfilment partners seamlessly.",
+      },
+    ],
+  },
+   {
+    id: "AstroManch",
+    industry: "AstroManch",
+    title: "AstroManch",
+    subtitle: "Making Zero-Waste Grocery Shopping Simple and Accessible Online",
+    description:
+      "A digital astrology platform bringing together expert consultations, horoscope content, Kundli services and numerology resources. Visitors can explore astrologer profiles and find different consultation options from a central experience.",
+    overviewText: [
+      "Re_ Grocery is a zero-waste grocery store committed to making sustainable living simple for everyday shoppers. As the brand expanded its product range and introduced online ordering, it needed a digital platform that communicated its values while delivering a friction-free shopping experience.",
+      "We designed and built a full eCommerce solution with intuitive category browsing, a streamlined checkout, and clear sustainability messaging — helping Re_ Grocery reach more customers while staying true to its mission.",
+    ],
+    highlights: [
+      "Discoverable astrologer profiles and specializations",
+      "Guided access to consultations and astrology tools",
+      "Content journeys across horoscope and Kundli services",
+    ],
+    services: [
+      "Brand Storytelling",
+      "Google Adwords",
+      "Meta Ads",
+      "Lead Generation",
+      "Email Marketing",
+      "App Development",
+    ],
+    tools: [
+      { icon: figmaIcon,   label: "Figma" },
+      { icon: shopifyIcon, label: "Shopify" },
+      { icon: webflowIcon, label: "Webflow" },
+      { icon: reactIcon,   label: "React Js" },
+    ],
+    image: projectImg4,
+    heroImage: projectImg4,
+    overviewImage: projectImg2,
+    challengeImage: projectImg3,
+    liveLink: "#",
+    challengeSubtitle:
+      "The brand needed to convey its zero-waste mission online while competing with conventional grocery e-commerce platforms that offered a much more familiar shopping experience.",
+    challenges: [
+      "Communicating a sustainability-first brand identity without sacrificing usability.",
+      "Building a product catalogue that handles bulk, refill, and subscription items.",
+      "Creating an intuitive checkout that supports pickup and local delivery options.",
+      "Ensuring full accessibility and performance on low-bandwidth connections.",
+      "Integrating with third-party inventory and logistics APIs.",
+      "Maintaining a scalable architecture as the product range grows.",
+    ],
+    solutionSubtitle:
+      "Our tailored solutions are designed to solve complex business challenges through innovative technology, seamless user experiences, and scalable digital strategies that drive measurable growth.",
+    solutions: [
+      {
+        icon: solutionIcon1,
+        title: "Purpose-Driven UX",
+        description:
+          "A clean, earthy design language reinforces the brand's zero-waste values throughout every page.",
+      },
+      {
+        icon: solutionIcon2,
+        title: "Flexible Product Catalogue",
+        description:
+          "Bulk, refill, and subscription products are clearly organised so customers shop with confidence.",
+      },
+      {
+        icon: solutionIcon3,
+        title: "High-Performance Store",
+        description:
+          "Optimised for speed and accessibility on all devices, including low-bandwidth mobile connections.",
+      },
+      {
+        icon: solutionIcon4,
+        title: "Scalable Commerce Stack",
+        description:
+          "API-first architecture connects inventory, logistics, and future fulfilment partners seamlessly.",
+      },
+    ],
+  },
+     {
+    id: "Flytpath-Aviation",
+    industry: "Aviation Technology",
+    title: "Flytpath Aviation",
+    subtitle: "Making Zero-Waste Grocery Shopping Simple and Accessible Online",
+    description:
+      "A technology-focused website introducing full-motion flight simulation for general aviation and Cirrus aircraft training. Detailed content explains immersive training scenarios, simulator capabilities and the value of realistic pilot instruction.",
+    overviewText: [
+      "Re_ Grocery is a zero-waste grocery store committed to making sustainable living simple for everyday shoppers. As the brand expanded its product range and introduced online ordering, it needed a digital platform that communicated its values while delivering a friction-free shopping experience.",
+      "We designed and built a full eCommerce solution with intuitive category browsing, a streamlined checkout, and clear sustainability messaging — helping Re_ Grocery reach more customers while staying true to its mission.",
+    ],
+    highlights: [
+      "Technical storytelling for advanced flight simulators",
+      "Clear explanation of training scenarios and capabilities",
+      "Focused enquiry path for aviation professionals",
     ],
     services: [
       "UI/UX Design",
-      "eCommerce Experience",
-      "Quality Assurance",
-      "Responsive Web Design",
-      "API Integration",
+      "Responsive Web Development",
+      "Animation",
+      "3D Design",
+      "Product Storytelling",
+    ],
+    tools: [
+      { icon: figmaIcon,   label: "Figma" },
+      { icon: shopifyIcon, label: "Shopify" },
+      { icon: webflowIcon, label: "Webflow" },
+      { icon: reactIcon,   label: "React Js" },
+    ],
+    image: projectImg4,
+    heroImage: projectImg4,
+    overviewImage: projectImg2,
+    challengeImage: projectImg3,
+    liveLink: "#",
+    challengeSubtitle:
+      "The brand needed to convey its zero-waste mission online while competing with conventional grocery e-commerce platforms that offered a much more familiar shopping experience.",
+    challenges: [
+      "Communicating a sustainability-first brand identity without sacrificing usability.",
+      "Building a product catalogue that handles bulk, refill, and subscription items.",
+      "Creating an intuitive checkout that supports pickup and local delivery options.",
+      "Ensuring full accessibility and performance on low-bandwidth connections.",
+      "Integrating with third-party inventory and logistics APIs.",
+      "Maintaining a scalable architecture as the product range grows.",
+    ],
+    solutionSubtitle:
+      "Our tailored solutions are designed to solve complex business challenges through innovative technology, seamless user experiences, and scalable digital strategies that drive measurable growth.",
+    solutions: [
+      {
+        icon: solutionIcon1,
+        title: "Purpose-Driven UX",
+        description:
+          "A clean, earthy design language reinforces the brand's zero-waste values throughout every page.",
+      },
+      {
+        icon: solutionIcon2,
+        title: "Flexible Product Catalogue",
+        description:
+          "Bulk, refill, and subscription products are clearly organised so customers shop with confidence.",
+      },
+      {
+        icon: solutionIcon3,
+        title: "High-Performance Store",
+        description:
+          "Optimised for speed and accessibility on all devices, including low-bandwidth mobile connections.",
+      },
+      {
+        icon: solutionIcon4,
+        title: "Scalable Commerce Stack",
+        description:
+          "API-first architecture connects inventory, logistics, and future fulfilment partners seamlessly.",
+      },
+    ],
+  },
+     {
+    id: "Epic-Outdoor-Kitchens",
+    industry: "Home & Outdoor Living",
+    title: "Epic Outdoor Kitchens",
+    subtitle: "Making Zero-Waste Grocery Shopping Simple and Accessible Online",
+    description:
+      "A premium product website introducing ready-to-use outdoor kitchen pods through lifestyle imagery, product features, customization information and a gallery. Quote-led calls to action help visitors move from inspiration to enquiry.",
+    overviewText: [
+      "Re_ Grocery is a zero-waste grocery store committed to making sustainable living simple for everyday shoppers. As the brand expanded its product range and introduced online ordering, it needed a digital platform that communicated its values while delivering a friction-free shopping experience.",
+      "We designed and built a full eCommerce solution with intuitive category browsing, a streamlined checkout, and clear sustainability messaging — helping Re_ Grocery reach more customers while staying true to its mission.",
+    ],
+    highlights: [
+      "Visual product presentations for outdoor kitchen pods",
+      "Customization and gallery-led exploration",
+      "Clear quote-request and contact pathways",
+    ],
+    services: [
+      "Product Website",
+      "Visual UI/UX",
+      "Destination & Experience",
+      "Platform SEO-Friendly Architecture",
+    ],
+    tools: [
+      { icon: figmaIcon,   label: "Figma" },
+      { icon: shopifyIcon, label: "Shopify" },
+      { icon: webflowIcon, label: "Webflow" },
+      { icon: reactIcon,   label: "React Js" },
+    ],
+    image: projectImg4,
+    heroImage: projectImg4,
+    overviewImage: projectImg2,
+    challengeImage: projectImg3,
+    liveLink: "#",
+    challengeSubtitle:
+      "The brand needed to convey its zero-waste mission online while competing with conventional grocery e-commerce platforms that offered a much more familiar shopping experience.",
+    challenges: [
+      "Communicating a sustainability-first brand identity without sacrificing usability.",
+      "Building a product catalogue that handles bulk, refill, and subscription items.",
+      "Creating an intuitive checkout that supports pickup and local delivery options.",
+      "Ensuring full accessibility and performance on low-bandwidth connections.",
+      "Integrating with third-party inventory and logistics APIs.",
+      "Maintaining a scalable architecture as the product range grows.",
+    ],
+    solutionSubtitle:
+      "Our tailored solutions are designed to solve complex business challenges through innovative technology, seamless user experiences, and scalable digital strategies that drive measurable growth.",
+    solutions: [
+      {
+        icon: solutionIcon1,
+        title: "Purpose-Driven UX",
+        description:
+          "A clean, earthy design language reinforces the brand's zero-waste values throughout every page.",
+      },
+      {
+        icon: solutionIcon2,
+        title: "Flexible Product Catalogue",
+        description:
+          "Bulk, refill, and subscription products are clearly organised so customers shop with confidence.",
+      },
+      {
+        icon: solutionIcon3,
+        title: "High-Performance Store",
+        description:
+          "Optimised for speed and accessibility on all devices, including low-bandwidth mobile connections.",
+      },
+      {
+        icon: solutionIcon4,
+        title: "Scalable Commerce Stack",
+        description:
+          "API-first architecture connects inventory, logistics, and future fulfilment partners seamlessly.",
+      },
+    ],
+  },
+       {
+    id: "Live-Ultimate",
+    industry: "Wellness & E-Commerce",
+    title: "Live Ultimate",
+    subtitle: "Making Zero-Waste Grocery Shopping Simple and Accessible Online",
+    description:
+      "A wellness brand website combining product shopping with ingredient information, brand philosophy and lifestyle content. Its structure helps customers learn about the product range and navigate from education to the online store.",
+    overviewText: [
+      "Re_ Grocery is a zero-waste grocery store committed to making sustainable living simple for everyday shoppers. As the brand expanded its product range and introduced online ordering, it needed a digital platform that communicated its values while delivering a friction-free shopping experience.",
+      "We designed and built a full eCommerce solution with intuitive category browsing, a streamlined checkout, and clear sustainability messaging — helping Re_ Grocery reach more customers while staying true to its mission.",
+    ],
+    highlights: [
+      "Clear routes between wellness information and shopping",
+      "Product and ingredient-focused brand storytelling",
+      "Content that explains the brand and its approach"
+    ],
+    services: [
+      "Brand Storytelling",
+      "Google Adwords",
+      "Meta Ads",
+      "Email Marketing",
+      "Shopping UX",
+    ],
+    tools: [
+      { icon: figmaIcon,   label: "Figma" },
+      { icon: shopifyIcon, label: "Shopify" },
+      { icon: webflowIcon, label: "Webflow" },
+      { icon: reactIcon,   label: "React Js" },
+    ],
+    image: projectImg4,
+    heroImage: projectImg4,
+    overviewImage: projectImg2,
+    challengeImage: projectImg3,
+    liveLink: "#",
+    challengeSubtitle:
+      "The brand needed to convey its zero-waste mission online while competing with conventional grocery e-commerce platforms that offered a much more familiar shopping experience.",
+    challenges: [
+      "Communicating a sustainability-first brand identity without sacrificing usability.",
+      "Building a product catalogue that handles bulk, refill, and subscription items.",
+      "Creating an intuitive checkout that supports pickup and local delivery options.",
+      "Ensuring full accessibility and performance on low-bandwidth connections.",
+      "Integrating with third-party inventory and logistics APIs.",
+      "Maintaining a scalable architecture as the product range grows.",
+    ],
+    solutionSubtitle:
+      "Our tailored solutions are designed to solve complex business challenges through innovative technology, seamless user experiences, and scalable digital strategies that drive measurable growth.",
+    solutions: [
+      {
+        icon: solutionIcon1,
+        title: "Purpose-Driven UX",
+        description:
+          "A clean, earthy design language reinforces the brand's zero-waste values throughout every page.",
+      },
+      {
+        icon: solutionIcon2,
+        title: "Flexible Product Catalogue",
+        description:
+          "Bulk, refill, and subscription products are clearly organised so customers shop with confidence.",
+      },
+      {
+        icon: solutionIcon3,
+        title: "High-Performance Store",
+        description:
+          "Optimised for speed and accessibility on all devices, including low-bandwidth mobile connections.",
+      },
+      {
+        icon: solutionIcon4,
+        title: "Scalable Commerce Stack",
+        description:
+          "API-first architecture connects inventory, logistics, and future fulfilment partners seamlessly.",
+      },
+    ],
+  },
+  {
+    id: "Bladnoch-Distillery",
+    industry: "Premium Retail & Hospitality",
+    title: "Bladnoch Distillery",
+    subtitle: "Making Zero-Waste Grocery Shopping Simple and Accessible Online",
+    description:
+      "A premium distillery website combining whisky collections, Scottish heritage, gifting and distillery visits in a single brand experience. The design supports both online product exploration and destination-led storytelling.",
+    overviewText: [
+      "Re_ Grocery is a zero-waste grocery store committed to making sustainable living simple for everyday shoppers. As the brand expanded its product range and introduced online ordering, it needed a digital platform that communicated its values while delivering a friction-free shopping experience.",
+      "We designed and built a full eCommerce solution with intuitive category browsing, a streamlined checkout, and clear sustainability messaging — helping Re_ Grocery reach more customers while staying true to its mission.",
+    ],
+    highlights: [
+      "Premium product collections and gifting journeys",
+      "Heritage-led visual and editorial storytelling",
+      "Distillery visit and brand discovery pathways",
+    ],
+    services: [
+      "Premium E-Commerce",
+      "Brand Storytelling",
+      "UI/UX Design",
+      "Responsive Web Development",
+    ],
+    tools: [
+      { icon: figmaIcon,   label: "Figma" },
+      { icon: shopifyIcon, label: "Shopify" },
+      { icon: webflowIcon, label: "Webflow" },
+      { icon: reactIcon,   label: "React Js" },
+    ],
+    image: projectImg4,
+    heroImage: projectImg4,
+    overviewImage: projectImg2,
+    challengeImage: projectImg3,
+    liveLink: "#",
+    challengeSubtitle:
+      "The brand needed to convey its zero-waste mission online while competing with conventional grocery e-commerce platforms that offered a much more familiar shopping experience.",
+    challenges: [
+      "Communicating a sustainability-first brand identity without sacrificing usability.",
+      "Building a product catalogue that handles bulk, refill, and subscription items.",
+      "Creating an intuitive checkout that supports pickup and local delivery options.",
+      "Ensuring full accessibility and performance on low-bandwidth connections.",
+      "Integrating with third-party inventory and logistics APIs.",
+      "Maintaining a scalable architecture as the product range grows.",
+    ],
+    solutionSubtitle:
+      "Our tailored solutions are designed to solve complex business challenges through innovative technology, seamless user experiences, and scalable digital strategies that drive measurable growth.",
+    solutions: [
+      {
+        icon: solutionIcon1,
+        title: "Purpose-Driven UX",
+        description:
+          "A clean, earthy design language reinforces the brand's zero-waste values throughout every page.",
+      },
+      {
+        icon: solutionIcon2,
+        title: "Flexible Product Catalogue",
+        description:
+          "Bulk, refill, and subscription products are clearly organised so customers shop with confidence.",
+      },
+      {
+        icon: solutionIcon3,
+        title: "High-Performance Store",
+        description:
+          "Optimised for speed and accessibility on all devices, including low-bandwidth mobile connections.",
+      },
+      {
+        icon: solutionIcon4,
+        title: "Scalable Commerce Stack",
+        description:
+          "API-first architecture connects inventory, logistics, and future fulfilment partners seamlessly.",
+      },
+    ],
+  },
+    {
+    id: "SPARK",
+    industry: "Business Education & Community",
+    title: "SPARK",
+    subtitle: "Making Zero-Waste Grocery Shopping Simple and Accessible Online",
+    description:
+      "A business education and community website supporting women entrepreneurs through coaching, resources, revenue audits, a CEO membership hub and grant information. The content connects learning opportunities with clear paths to participation.",
+    overviewText: [
+      "Re_ Grocery is a zero-waste grocery store committed to making sustainable living simple for everyday shoppers. As the brand expanded its product range and introduced online ordering, it needed a digital platform that communicated its values while delivering a friction-free shopping experience.",
+      "We designed and built a full eCommerce solution with intuitive category browsing, a streamlined checkout, and clear sustainability messaging — helping Re_ Grocery reach more customers while staying true to its mission.",
+    ],
+    highlights: [
+      "Distinct pathways for coaching, membership and resources",
+      "Founder-led storytelling and community positioning",
+      "Clear registration and programme discovery journeys",
+    ],
+    services: [
+      "UI/UX Design",
+      "Responsive",
+      "Web Development",
+      "SEO-Friendly Architecture",
+    ],
+    tools: [
+      { icon: figmaIcon,   label: "Figma" },
+      { icon: shopifyIcon, label: "Shopify" },
+      { icon: webflowIcon, label: "Webflow" },
+      { icon: reactIcon,   label: "React Js" },
+    ],
+    image: projectImg4,
+    heroImage: projectImg4,
+    overviewImage: projectImg2,
+    challengeImage: projectImg3,
+    liveLink: "#",
+    challengeSubtitle:
+      "The brand needed to convey its zero-waste mission online while competing with conventional grocery e-commerce platforms that offered a much more familiar shopping experience.",
+    challenges: [
+      "Communicating a sustainability-first brand identity without sacrificing usability.",
+      "Building a product catalogue that handles bulk, refill, and subscription items.",
+      "Creating an intuitive checkout that supports pickup and local delivery options.",
+      "Ensuring full accessibility and performance on low-bandwidth connections.",
+      "Integrating with third-party inventory and logistics APIs.",
+      "Maintaining a scalable architecture as the product range grows.",
+    ],
+    solutionSubtitle:
+      "Our tailored solutions are designed to solve complex business challenges through innovative technology, seamless user experiences, and scalable digital strategies that drive measurable growth.",
+    solutions: [
+      {
+        icon: solutionIcon1,
+        title: "Purpose-Driven UX",
+        description:
+          "A clean, earthy design language reinforces the brand's zero-waste values throughout every page.",
+      },
+      {
+        icon: solutionIcon2,
+        title: "Flexible Product Catalogue",
+        description:
+          "Bulk, refill, and subscription products are clearly organised so customers shop with confidence.",
+      },
+      {
+        icon: solutionIcon3,
+        title: "High-Performance Store",
+        description:
+          "Optimised for speed and accessibility on all devices, including low-bandwidth mobile connections.",
+      },
+      {
+        icon: solutionIcon4,
+        title: "Scalable Commerce Stack",
+        description:
+          "API-first architecture connects inventory, logistics, and future fulfilment partners seamlessly.",
+      },
+    ],
+  },
+      {
+    id: "The-Kids",
+    industry: "Creative Casting & Talent",
+    title: "The Kids",
+    subtitle: "Making Zero-Waste Grocery Shopping Simple and Accessible Online",
+    description:
+      "A Dutch casting agency website connecting brands and production teams with young talent. Searchable profiles, age and height filters, downloadable talent cards, favourites and a parent registration route support casting discovery.",
+    overviewText: [
+      "Re_ Grocery is a zero-waste grocery store committed to making sustainable living simple for everyday shoppers. As the brand expanded its product range and introduced online ordering, it needed a digital platform that communicated its values while delivering a friction-free shopping experience.",
+      "We designed and built a full eCommerce solution with intuitive category browsing, a streamlined checkout, and clear sustainability messaging — helping Re_ Grocery reach more customers while staying true to its mission.",
+    ],
+    highlights: [
+      "Searchable talent profiles and practical filters",
+      "Shortlisting and downloadable portfolio information",
+      "Parent-facing registration and enquiry experience",
+    ],
+    services: [
+      "Lead Generation",
+      "Brand",
+      "Storytelling",
+      "SEO Content Structure",
+      "Google Adwords",
+      "Meta Ads",
     ],
     tools: [
       { icon: figmaIcon,   label: "Figma" },
