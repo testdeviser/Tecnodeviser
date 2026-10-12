@@ -4,9 +4,6 @@ import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import LatestNews from "../components/LatestNews/LatestNews.tsx";
 import { caseStudies, tickIcon } from "../data/caseStudies.data";
-import singleCaseImg from "../assets/images/single-case-img.png";
-import overviewImg from "../assets/images/p_overview-img.png";
-import challengeImg from "../assets/images/the-challenge-img.png";
 import tick from "../assets/images/tick.svg";
 import lifeBanner from "../assets/images/life-banner.png";
 import type { TechnologyContent } from "../data/technologies.data";
@@ -155,7 +152,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
 
 					<div className="abt_ryt-section relative z-[1] w-[690px] rounded-full flex items-center justify-center pt-[30px] max-xl:w-[600px] max-lg:w-[calc(50%-10px)] max-md:hidden"> 
 						<div className="absolute top-0 left-1/2 w-[690px] h-[690px] max-xl:w-[600px] max-xl:h-[600px] max-lg:w-[470px] max-lg:h-[470px] bg-gradient-to-b from-[#0080BE] to-[rgba(0,128,190,0)] z-0 opacity-10 rounded-[500px] -translate-x-1/2"></div>
-						 <img src={study.heroImage || study.image || singleCaseImg} alt={study.title} className="w-[600px] h-[480px] object-contain align-top max-lg:w-[450px] max-lg:h-[350px]" />
+						 <img src={study.heroImage} alt={study.title} className="w-[600px] h-[480px] object-contain align-top max-lg:w-[450px] max-lg:h-[350px]" />
 					</div>
 				</div>
 			</div>
@@ -172,7 +169,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
 
             {/* Left – screens */}
             <div className="single_po-lt-col w-[calc(50%-25px)] max-xl:w-[calc(50%-15px)] max-lg:w-[calc(45%-10px)] max-md:w-full">
-				<img src={study.overviewImage || overviewImg} alt={`${study.title} screens`} className="w-full object-contain"/>
+				<img src={study.overviewImage} alt={`${study.title} screens`} className="w-full object-contain"/>
             </div>
 
             {/* Right – content */}
@@ -248,7 +245,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
 
 					{/* Right – mockup */}
 					<div className="w-[calc(55%-10px)] max-lg:w-[calc(50%-10px)] max-md:w-full justify-center flex">
-						<img src={study.challengeImage || challengeImg} alt={`${study.title} challenge`} className="w-full object-cover h-full"/>
+						<img src={study.challengeImage} alt={`${study.title} challenge`} className="w-full object-cover h-full"/>
 					</div>
 				</div>
 			</div>
@@ -261,7 +258,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
           <div className="flex flex-wrap items-center gap-[63px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:w-full max-lg:justify-center">
             {/* Left Section */}
             <div className="w-[677px] max-xl:w-[450px] max-lg:w-[calc(50%-10px)]  max-lg:w-full max-lg:max-w-[600px]">
-             <img src={study.approachImage || study.overviewImage || challengeImg} alt={`${study.title} approach`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px]"/>
+             <img src={study.approachImage} alt={`${study.title} approach`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px]"/>
             </div>
 
             {/* Right Section */}
@@ -336,7 +333,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
           <div className="flex flex-wrap items-center gap-[63px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:w-full max-lg:justify-center flex-row-reverse">
             {/* Left Section */}
             <div className="w-[677px] max-xl:w-[450px] max-lg:w-[calc(50%-10px)]  max-lg:w-full max-lg:max-w-[600px]">
-             <img src={study.businessValueImage || study.challengeImage || challengeImg} alt={`${study.title} business value`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px]"/>
+             <img src={study.businessValueImage} alt={`${study.title} business value`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px]"/>
             </div>
 
             {/* Right Section */}
@@ -461,7 +458,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
 		</section>
       {/* ************* CTA Section End ************* */}
 
-      <Footer />
+		<Footer />
     </div>
   );
 };
