@@ -10,7 +10,7 @@ import {
   projectImg9,
   projectImg10,
   projectImg11,
-  projectImg12,
+
   figmaIcon,
   wordpressIcon,
   webflowIcon,
@@ -301,27 +301,27 @@ export const caseStudies: CaseStudy[] = [
     solutions: [
       {
         icon: solutionIcon1,
-        title: "UI/UX Design",
+        title: "Patient-Centered UI/UX",
         description:
-          "Approachable layouts and calming visuals that demystify specialist hearing-care services and put patient comfort first.",
+          "We made service pathways, hearing-care information and next steps easier to scan and follow.",
       },
       {
         icon: solutionIcon2,
-        title: "Responsive Presentation",
+        title: "Responsive Experience",
         description:
-          "Fluid, touch-friendly browsing ensuring effortless readability and clinic navigation across desktop, tablet and mobile devices.",
+          "We emphasized readable sections and practical navigation across desktop, tablet and mobile views.",
       },
       {
         icon: solutionIcon3,
         title: "Web Development",
         description:
-          "Fast, reliable healthcare web development linking educational content seamlessly with location finders and appointment booking.",
+          "We organized the content into a coherent website experience for services, brands, tests and locations.",
       },
       {
         icon: solutionIcon4,
         title: "SEO-Friendly Architecture",
         description:
-          "Structured service topics and clinic information optimized for patients and relevant organic search queries.",
+          "We created a clear topic hierarchy around hearing-loss needs and relevant care services.",
       },
     ],
     businessValueTitle: "Business Value",
@@ -439,25 +439,25 @@ export const caseStudies: CaseStudy[] = [
         icon: solutionIcon1,
         title: "Product Showcase",
         description:
-          "Structured product catalog clearly segmenting reusable and disposable food packaging formats with detailed specifications.",
+          "We highlighted packaging categories so business buyers can quickly locate relevant formats.",
       },
       {
         icon: solutionIcon2,
         title: "Brand Storytelling",
         description:
-          "Credible communication of circular solutions, renewable materials and sustainability commitments alongside commercial offerings.",
+          "We connected Verive’s circularity mission with specific product and sourcing information.",
       },
       {
         icon: solutionIcon3,
         title: "UI/UX Design",
         description:
-          "Intuitive navigation facilitating rapid discovery from broad category exploration to precise distributor inquiry forms.",
+          "We planned clear paths between product discovery, brand commitments and where-to-buy content.",
       },
       {
         icon: solutionIcon4,
         title: "SEO-Friendly Structure",
         description:
-          "Search-optimized product taxonomy and content hierarchy built for high organic visibility across European B2B packaging terms.",
+          "We used descriptive category organization to support clarity and search relevance.",
       },
     ],
     businessValueTitle: "Business Value",
@@ -578,25 +578,25 @@ export const caseStudies: CaseStudy[] = [
         icon: solutionIcon1,
         title: "Lead Generation",
         description:
-          "Streamlined enquiry capture and booking points integrated throughout destination and visa advisory pages.",
+          "We positioned consultation and enquiry opportunities along high-intent student journeys.",
       },
       {
         icon: solutionIcon2,
         title: "Brand Storytelling",
         description:
-          "Authentic student narratives, step-by-step guidance and reassuring proof points building confidence in counseling services.",
+          "We emphasized guidance, student support and credibility to differentiate the consultancy.",
       },
       {
         icon: solutionIcon3,
         title: "SEO Content Structure",
         description:
-          "Country- and course-specific information architecture designed for high organic visibility among prospective applicants.",
+          "We organized destination and service themes around questions prospective students search for.",
       },
       {
         icon: solutionIcon4,
         title: "Google Ads & Meta Ads",
         description:
-          "Targeted campaigns addressing student intent, driving qualified leads to tailored destination landing pages.",
+          "Our paid-media capabilities supported relevant audience targeting and a more connected enquiry journey.",
       },
     ],
     businessValueTitle: "Business Value",
@@ -716,27 +716,27 @@ export const caseStudies: CaseStudy[] = [
     solutions: [
       {
         icon: solutionIcon1,
-        title: "Brand Storytelling",
+        title: "Brand & Consultation Journey",
         description:
-          "Approachable, culturally resonant communication framing astrologer expertise and consultation formats.",
+          "We organized storytelling around astrologer expertise, service choices and visitor questions.",
       },
       {
         icon: solutionIcon2,
         title: "App Development",
         description:
-          "Intuitive mobile application for instant chat, live calling, horoscope discovery and secure wallet top-ups.",
+          "Our app development capability supported a more connected experience beyond the desktop website.",
       },
       {
         icon: solutionIcon3,
-        title: "Google & Meta Advertising",
+        title: "Google Ads & Meta Ads",
         description:
-          "Targeted acquisition campaigns connecting daily interest to consultation offerings with transparent value.",
+          "We brought paid-media strategy into the broader path from interest to relevant service discovery.",
       },
       {
         icon: solutionIcon4,
         title: "Lead Generation & Email",
         description:
-          "Coordinated retention journeys with personalized horoscopes and timely reminders that sustain repeat consultations.",
+          "We aligned enquiry opportunities and email engagement with the platform’s consultation-led model.",
       },
     ],
     businessValueTitle: "Business Value",
@@ -855,27 +855,27 @@ export const caseStudies: CaseStudy[] = [
     solutions: [
       {
         icon: solutionIcon1,
-        title: "UI/UX Design",
+        title: "Purposeful UI/UX",
         description:
-          "Sophisticated dark aesthetic with technical schematics crafted for high-level flight training evaluators.",
+          "We designed a clear information hierarchy for technical features and the aviation training story.",
       },
       {
         icon: solutionIcon2,
-        title: "3D Design & Animation",
+        title: "Responsive Web Development",
         description:
-          "Interactive 3D simulation showcases demonstrating cockpit dynamics, full-motion degrees of freedom and cockpit fidelity.",
+          "We brought the experience across device widths without sacrificing access to key technical information.",
       },
       {
         icon: solutionIcon3,
-        title: "Responsive Web Development",
+        title: "Animation & 3D Design",
         description:
-          "High-performance rendering and responsive navigation ensuring flawless playback across all viewport sizes.",
+          "We used visual production capabilities to help express a sophisticated simulation concept.",
       },
       {
         icon: solutionIcon4,
         title: "Product Storytelling",
         description:
-          "Clear content architecture translating complex avionics into compelling commercial training advantages.",
+          "We framed technical capabilities around the experiences and questions relevant to training customers.",
       },
     ],
     businessValueTitle: "Business Value",
@@ -995,25 +995,25 @@ export const caseStudies: CaseStudy[] = [
         icon: solutionIcon1,
         title: "Product Website",
         description:
-          "Dynamic catalog displaying pod dimensions, modular configurations, premium materials and outdoor appliance options.",
+          "We centered the site on the kitchen pod range, product options and relevant buying information.",
       },
       {
         icon: solutionIcon2,
         title: "Visual UI/UX",
         description:
-          "Rich visual hierarchy and interactive galleries showcasing outdoor living spaces in stunning high fidelity.",
+          "We used clean imagery-led sections to make the outdoor-living proposition feel tangible.",
       },
       {
         icon: solutionIcon3,
         title: "Experience Platform",
         description:
-          "Streamlined specification and quote request tool guiding buyers from aspirational concepts to custom quotes.",
+          "We connected product pages with galleries and lifestyle content to support an inspiration-led decision.",
       },
       {
         icon: solutionIcon4,
         title: "SEO-Friendly Architecture",
         description:
-          "Topic-organized layouts built to capture searches around premium outdoor cooking and bespoke pod design.",
+          "We organized pages around discoverable product themes and a straightforward navigation hierarchy.",
       },
     ],
     businessValueTitle: "Business Value",
@@ -1134,25 +1134,25 @@ export const caseStudies: CaseStudy[] = [
         icon: solutionIcon1,
         title: "Brand Storytelling",
         description:
-          "Authentic narrative centered on natural sourcing, uncompromised ingredients and mindful daily health routines.",
+          "We brought the product story and brand philosophy into a clear customer-facing narrative.",
       },
       {
         icon: solutionIcon2,
         title: "Google & Meta Advertising",
         description:
-          "Audience-targeted campaigns focusing on clean-label nutrition benefits and connecting directly to relevant product pages.",
+          "We aligned paid-channel messaging with product discovery and the broader customer journey.",
       },
       {
         icon: solutionIcon3,
         title: "Email Marketing",
         description:
-          "Automated nurture sequences educating subscribers on product benefits, seasonal wellness tips and exclusive offers.",
+          "We supported ongoing communication with audiences interested in the brand and its products.",
       },
       {
         icon: solutionIcon4,
         title: "Shopping UX",
         description:
-          "Transparent, mobile-optimized product pages highlighting verified benefits, transparent ingredients and seamless re-ordering.",
+          "We emphasized clear paths from product education toward online shopping actions.",
       },
     ],
     businessValueTitle: "Business Value",
@@ -1272,25 +1272,25 @@ export const caseStudies: CaseStudy[] = [
         icon: solutionIcon1,
         title: "Premium E-Commerce",
         description:
-          "Bespoke digital store showcasing rare single malts, cask expressions and luxury gifting with elevated craftsmanship.",
+          "We centered clear browsing and product presentation within a refined shopping journey.",
       },
       {
         icon: solutionIcon2,
         title: "Brand Storytelling",
         description:
-          "Editorial narrative celebrating over two centuries of Lowland distillation heritage, cask selection and tasting profiles.",
+          "We used heritage and distillery identity to add meaning to the product experience.",
       },
       {
         icon: solutionIcon3,
         title: "UI/UX Design",
         description:
-          "Refined aesthetic blending artisanal typography with smooth transitions and intuitive age-verification gateways.",
+          "We connected product selection, gifting and visitor information through intentional navigation.",
       },
       {
         icon: solutionIcon4,
         title: "Responsive Web Development",
         description:
-          "High-performance architecture integrating visitor center tours, tasting bookings and global shipping options.",
+          "We maintained a consistent brand experience across varying screen sizes and devices.",
       },
     ],
     businessValueTitle: "Business Value",
@@ -1410,25 +1410,25 @@ export const caseStudies: CaseStudy[] = [
         icon: solutionIcon1,
         title: "UI/UX Design",
         description:
-          "Empowering, accessible visual hierarchy emphasizing executive leadership, mentorship and supportive community.",
+          "We structured the journey around clarity, welcoming visual language and intuitive programme discovery.",
       },
       {
         icon: solutionIcon2,
-        title: "Responsive Experience",
+        title: "Responsive Design",
         description:
-          "Consistent, readable layouts enabling busy founders to access learning modules and forum updates on mobile.",
+          "We kept educational content and calls to action practical for mobile and desktop visitors.",
       },
       {
         icon: solutionIcon3,
         title: "Web Development",
         description:
-          "Robust web architecture integrating membership tiers, event calendar management and secure onboarding.",
+          "We brought the brand mission, CEO Hub, resources and grants into a coherent digital platform.",
       },
       {
         icon: solutionIcon4,
         title: "SEO-Friendly Architecture",
         description:
-          "Structured content framework highlighting coaching grants, executive roundtables and business growth tools.",
+          "We organized the content hierarchy to make programme topics understandable and discoverable",
       },
     ],
     businessValueTitle: "Business Value",
@@ -1548,25 +1548,25 @@ export const caseStudies: CaseStudy[] = [
         icon: solutionIcon1,
         title: "Lead Generation",
         description:
-          "Separate inquiry funnels for agency booking directors seeking talent and parents seeking representation.",
+          "We emphasized routes for casting enquiries and parent or guardian registration.",
       },
       {
         icon: solutionIcon2,
         title: "Brand Storytelling",
         description:
-          "Warm, professional identity that highlights safe working practices, safeguarding policies and success stories.",
+          "We explained the agency’s specialist role and the process behind its talent offering.",
       },
       {
         icon: solutionIcon3,
         title: "SEO Content Structure",
         description:
-          "Optimized landing themes for modeling, acting and commercial casting categories with structured meta data.",
+          "We supported a clear division between talent discovery, casting information and registration topics.",
       },
       {
         icon: solutionIcon4,
-        title: "Google & Meta Advertising",
+        title: "Google Ads & Meta Ads",
         description:
-          "Compliant paid campaigns targeting casting directors, creative producers and prospective talent families.",
+          "Our paid-media capabilities connected audience intent with relevant pages, with adult-directed and privacy-conscious messaging.",
       },
     ],
     businessValueTitle: "Business Value",
