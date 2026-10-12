@@ -227,7 +227,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Clarisound",
     subtitle: "Accessible Hearing-Care Architecture, Patient Pathways & Responsive Presentation",
     description:
-      "A hearing-care website turning specialist services into approachable information. Patients can discover hearing assessments, hearing-aid fittings, clinic locations, and aftercare with clarity and confidence.",
+    "A hearing-care website that makes professional services, hearing-aid information, clinic locations and patient guidance easier to explore. Visitors can discover assessments, fittings, aftercare and an online hearing test through clearly organized content.",
     metaTitle: "Clarisound Website Case Study | Techno Deviser",
     metaDescription: "Explore Techno Deviser's Clarisound case study covering ui/ux design, responsive and a clearer digital customer journey.",
     focusKeyword: "healthcare website development case study",
@@ -236,9 +236,9 @@ export const caseStudies: CaseStudy[] = [
       "Our contribution focused on turning specialist services into approachable information. We worked across the page hierarchy, responsive presentation and content structure to make it easier to learn about hearing health and identify a next step.",
     ],
     highlights: [
-      "More understandable patient journeys across core service areas",
-      "Clearer routes to assessments, online tests and contact options",
-      "An organized information structure to support ongoing healthcare content",
+      "Service-led navigation for hearing-care journeys",
+      "Accessible paths to clinic locations and hearing tests",
+      "Patient-focused educational and support content",
     ],
     services: [
       "UI/UX Design",
@@ -357,11 +357,11 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "Verive",
-    industry: "Sustainable B2B Packaging",
+    industry: "Sustainability & B2B Packaging",
     title: "Verive",
     subtitle: "Reusable & Disposable Packaging Showcase, Brand Storytelling & Sourcing Pathways",
     description:
-      "A sustainability-led B2B website presenting reusable and disposable food packaging, circular solutions and European distribution pathways. Its structure connects product context with brand commitments and business buyer needs.",
+      "A sustainability-led B2B website presenting reusable and disposable food packaging, circular solutions and European distribution information. Its content connects product categories with environmental commitments and practical purchasing pathways.",
     metaTitle: "Verive B2B Website Case Study | Techno Deviser",
     metaDescription: "Explore Techno Deviser's Verive case study covering product showcase, brand storytelling and a clearer digital customer journey.",
     focusKeyword: "sustainable packaging website design case study",
@@ -370,13 +370,14 @@ export const caseStudies: CaseStudy[] = [
       "Our work aimed to make both sides of the proposition visible: what products buyers can source and why the brand’s sustainability commitments matter. We structured the digital experience around categories, product context and routes to local distributors.",
     ],
     highlights: [
-      "Easier discovery across reusable and disposable categories",
-      "Clearer connection between product offer and brand commitments",
-      "More direct routes toward distributor or supplier enquiries",
+      "Clear reusable and disposable product categories",
+      "Sustainability and circular-packaging storytelling",
+      "Distributor discovery and B2B enquiry paths",
     ],
     services: [
       "Product Showcase",
-      "Brand Storytelling",
+      "Brand",
+      "Storytelling",
       "UI/UX Design",
       "SEO-Friendly Structure",
     ],
@@ -491,11 +492,11 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "Jupite-Consultants",
-    industry: "Study Abroad & Overseas Education",
+    industry: "Education & Study Abroad",
     title: "Jupiter Consultants",
     subtitle: "Study Abroad Lead Generation, Destination Content & Performance Advertising Journeys",
     description:
-      "An overseas education consultancy website connecting prospective students with destination insights, university admissions, and visa guidance through unified search and lead funnels.",
+      "An overseas education website guiding students through study destinations, counselling, admissions and visa assistance. Country-specific content, testimonials, partner information and enquiry routes help prospective students find relevant guidance.",
     metaTitle: "Jupiter Consultants Case Study | Techno Deviser",
     metaDescription: "Explore Techno Deviser's Jupiter Consultants case study covering lead generation, brand storytelling and a clearer digital customer journey.",
     focusKeyword: "study abroad lead generation case study",
@@ -504,13 +505,14 @@ export const caseStudies: CaseStudy[] = [
       "Techno Deviser’s role extended beyond presenting the consultancy online. We aligned destination-led content, trust-building messaging and paid-marketing capabilities around clearer enquiry opportunities for students considering the next step.",
     ],
     highlights: [
-      "Clearer student journeys from destination research to enquiry",
-      "Aligned search content and campaign messaging",
-      "Stronger opportunities to communicate the consultancy’s services and credibility",
+      "Destination-based study abroad information",
+      "Clear counselling and visa-service pathways",
+      "Enquiry-focused content with student trust elements",
     ],
     services: [
       "Lead Generation",
-      "Brand Storytelling",
+      "Brand",
+      "Storytelling",
       "SEO Content Structure",
       "Google Adwords",
       "Meta Ads",
@@ -627,11 +629,11 @@ export const caseStudies: CaseStudy[] = [
   },
    {
     id: "AstroManch",
-    industry: "Astrology & Consultation Platform",
+    industry: "Astrology & Digital Consultations",
     title: "AstroManch",
     subtitle: "Astrology App Development, Cross-Channel Marketing & Consultation Pathways",
     description:
-      "A digital astrology platform bringing together expert consultations, horoscope content, Kundli matching, and mobile app journeys into a unified brand experience.",
+      "A digital astrology platform bringing together expert consultations, horoscope content, Kundli services and numerology resources. Visitors can explore astrologer profiles and find different consultation options from a central experience.",
     metaTitle: "AstroManch App & Marketing Case Study | Techno Deviser",
     metaDescription: "Explore Techno Deviser's AstroManch case study covering brand storytelling, google adwords and a clearer digital customer journey.",
     focusKeyword: "astrology app development and digital marketing case study",
@@ -640,9 +642,9 @@ export const caseStudies: CaseStudy[] = [
       "Our work connected multiple touchpoints around a consistent brand experience. Rather than treating the app, website and promotion as separate activities, the focus was on helping people find the relevant service and understand how to take the next step.",
     ],
     highlights: [
-      "Consistent service messaging across digital touchpoints",
-      "Clearer paths from astrology content toward consultations",
-      "A foundation for coordinated marketing and returning-user engagement",
+      "Discoverable astrologer profiles and specializations",
+      "Guided access to consultations and astrology tools",
+      "Content journeys across horoscope and Kundli services",
     ],
     services: [
       "Brand Storytelling",
@@ -764,11 +766,11 @@ export const caseStudies: CaseStudy[] = [
   },
      {
     id: "Flytpath-Aviation",
-    industry: "Aviation Simulation & Technology",
+    industry: "Aviation Technology",
     title: "Flytpath Aviation",
     subtitle: "Full-Motion Simulation Platform, 3D Product Storytelling & Responsive Technical Presentation",
     description:
-      "Flytpath Aviation presents full-motion simulator technology for realistic pilot training, including a Cirrus-focused platform. Its digital experience translates technical flight simulation features into clear commercial training benefits.",
+      "A technology-focused website introducing full-motion flight simulation for general aviation and Cirrus aircraft training. Detailed content explains immersive training scenarios, simulator capabilities and the value of realistic pilot instruction.",
     metaTitle: "Flytpath Aviation 3D Website Case Study | Techno Deviser",
     metaDescription: "Explore Techno Deviser's Flytpath Aviation case study covering ui/ux design, responsive web development and a clearer digital customer journey.",
     focusKeyword: "aviation simulator website development case study",
@@ -777,9 +779,9 @@ export const caseStudies: CaseStudy[] = [
       "Our digital work focused on communicating technical depth without losing clarity. Visual explanations, carefully structured information and responsive layouts create a more approachable introduction to a specialist technology offer.",
     ],
     highlights: [
-      "A clearer visual explanation of advanced aviation technology",
-      "Structured technical content for professional stakeholders",
-      "A consistent path from product discovery to business enquiry",
+      "Technical storytelling for advanced flight simulators",
+      "Clear explanation of training scenarios and capabilities",
+      "Focused enquiry path for aviation professionals",
     ],
     services: [
       "UI/UX Design",
