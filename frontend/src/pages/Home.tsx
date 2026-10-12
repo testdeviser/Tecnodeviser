@@ -313,13 +313,13 @@ const Home = () => {
                   enterprise portals, and social media strategies turning your
                   goals into measurable digital growth.{" "}
                 </p>
-                <a
-                  href="/case-studies"
+                <Link
+                  to="/case-studies"
                   className=" px-6 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]"
                 >
                   {" "}
                   Start Your Project{" "}
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -617,7 +617,7 @@ const Home = () => {
                   />
 
                   <a
-                    href={activeProject.link}
+                    href={`${import.meta.env.BASE_URL}${activeProject.link.replace(/^\//, '')}`}
                     className="absolute right-[40px] bottom-[40px] max-xl:right-[20px] max-xl:bottom-[20px] max-sm:right-[15px] max-sm:bottom-[15px]  w-[118px] h-[118px] max-xl:w-[90px] max-xl:h-[90px] max-lg:w-[70px] max-lg:h-[70px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300 max-xl:text-[22px] max-lg:text-[18px]"
                   >
                     View
