@@ -205,7 +205,7 @@ const CaseStudies = ({ technology }: { technology?: TechnologyContent }) => {
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="px-4 py-2 text-[14px] leading-[22px] font-medium text-[#111111] border border-[rgba(33,126,185,0.24)] rounded-lg hover:border-[#217EB9] hover:text-[#217EB9] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 max-sm:px-3 max-sm:py-[6px]"
+                  className="cursor-pointer px-4 py-2 text-[14px] leading-[22px] font-medium text-[#111111] border border-[rgba(33,126,185,0.24)] rounded-lg hover:border-[#217EB9] hover:text-[#217EB9] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 max-sm:px-3 max-sm:py-[6px]"
                 >
                   Prev
                 </button>
@@ -213,14 +213,14 @@ const CaseStudies = ({ technology }: { technology?: TechnologyContent }) => {
                 {/* Page numbers */}
                 {getPageNumbers().map((page, i) =>
                   page === "..." ? (
-                    <span key={`ellipsis-${i}`} className="px-2 py-2 text-[14px] text-[#111111]/60 select-none">
+                    <span key={`ellipsis-${i}`} className="px-2 py-2 text-[14px] text-[#111111]/60 select-none cursor-pointer">
                       ...
                     </span>
                   ) : (
                     <button
                       key={page}
                       onClick={() => handlePageChange(page)}
-                      className={`w-[38px] h-[38px] flex items-center justify-center text-[14px] leading-[22px] font-medium rounded-lg border transition-all duration-200 max-sm:w-[32px] max-sm:h-[32px] max-sm:text-[13px] ${
+                      className={` cursor-pointer w-[38px] h-[38px] flex items-center justify-center text-[14px] leading-[22px] font-medium rounded-lg border transition-all duration-200 max-sm:w-[32px] max-sm:h-[32px] max-sm:text-[13px] ${
                         currentPage === page
                           ? "bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white border-transparent"
                           : "text-[#111111] border-[rgba(33,126,185,0.24)] hover:border-[#217EB9] hover:text-[#217EB9]"
@@ -235,7 +235,7 @@ const CaseStudies = ({ technology }: { technology?: TechnologyContent }) => {
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className="px-4 py-2 text-[14px] leading-[22px] font-medium text-[#111111] border border-[rgba(33,126,185,0.24)] rounded-lg hover:border-[#217EB9] hover:text-[#217EB9] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 max-sm:px-3 max-sm:py-[6px]"
+                  className="cursor-pointer px-4 py-2 text-[14px] leading-[22px] font-medium text-[#111111] border border-[rgba(33,126,185,0.24)] rounded-lg hover:border-[#217EB9] hover:text-[#217EB9] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 max-sm:px-3 max-sm:py-[6px]"
                 >
                   Next
                 </button>
