@@ -17,6 +17,7 @@ import {
   partnerLogo3,
   partnerLogo4,
   partnerLogo5,
+  partnerLogo6,
   goalIcon1,
   goalIcon2,
   goalIcon3,
@@ -61,6 +62,7 @@ const Home = () => {
     partnerLogo3,
     partnerLogo4,
     partnerLogo5,
+    partnerLogo6,
   ];
 
 

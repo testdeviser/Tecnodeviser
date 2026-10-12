@@ -216,7 +216,7 @@ const About = () => {
 						</div>
 					</div>
 
-					<div className="trusted_by-growing flex flex-col gap-8 mt-8 max-xl:mt-2 hidden">
+					<div className="trusted_by-growing flex flex-col gap-8 mt-8 max-xl:mt-2">
 						<div className="bordered-title-wrapper flex items-center justify-center gap-5 max-lg:gap-2.5">
 							<div className="line flex-1 h-[1px] bg-white opacity-[0.12]"></div>
 							<h2 className="font-['Instrument_Sans'] font-bold text-[36px] leading-[44px] text-center text-white m-0 max-lg:text-[32px] max-lg:leading-[40px] max-md:text-[28px] max-md:leading-[36px]  max-sm:text-[24px] max-sm:leading-[32px]">Trusted by Growing Enterprises</h2>
@@ -228,7 +228,7 @@ const About = () => {
 								infinite={true}
 								arrows={false}
 								speed={300}
-								autoplay={true}
+								autoplay={false}
 								autoplaySpeed={2000}
 								slidesToShow={6}
 								slidesToScroll={1}
