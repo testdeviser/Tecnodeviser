@@ -183,7 +183,7 @@ const ReviewSlider = () => {
           </div>
 
           {/* RIGHT REVIEW SLIDER */}
-          <div className="relative w-full flex-1 min-w-0 h-[1052px] overflow-hidden grid grid-cols-2 gap-10 max-xl:h-[600px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:h-[500px] max-sm:gap-[15px]">
+          <div className="relative w-full flex-1 min-w-0 h-[1052px] overflow-hidden grid grid-cols-2 gap-10 max-xl:h-[600px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:h-[500px] max-sm:gap-[15px] max-xs:flex max-xs:flex-col max-xs:flex-wrap">
 
             {/* Background overlay */}
             <div

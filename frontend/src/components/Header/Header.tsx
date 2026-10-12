@@ -38,7 +38,7 @@ const Header = () => {
    * Remove the `children` array when a submenu is not required.
    */
   const menuItems: MenuItem[] = [
-    { label: "About us", to: "/about" },
+    { label: "About Us", to: "/about" },
     { label: "Case Studies", to: "/case-studies" },
     {
       label: "Services",
@@ -113,14 +113,14 @@ const Header = () => {
 
   return (
     <header
-      className={`relative z-[99] py-6 max-xl:py-[15px]  ${
+      className={`relative z-[99] py-6 max-xl:py-[15px] max-sm:py-[10px] ${
         scrolled ? "scrolled" : ""
       }`}
     >
       <div className="mx-auto max-w-[1720px] px-5 max-sm:px-[15px]">
         <div className="flex items-center justify-between gap-5 relative">
           {/* Logo */}
-          <div className="flex w-[183px] max-xl:w-[150px]">
+          <div className="flex w-[183px] max-xl:w-[150px] max-sm:w-[120px]">
             <Link to="/">
               <img src={logo} alt="logo" />
             </Link>

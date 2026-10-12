@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   latestNewsImg1,
   latestNewsImg2,
@@ -110,12 +111,12 @@ const LatestNews = () => {
 
           {/* Explore button */}
           <div className="flex w-full justify-center">
-            <a
-              href="/blog"
+            <Link
+              to="/blog"
               className="rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-8 py-3 text-center font-instrument text-[20px] font-medium leading-[30px] text-white transition-all duration-300 hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:py-[10.5px] max-lg:py-[8.5px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:px-5 max-sm:py-2 max-sm:text-[16px] max-sm:leading-[24px]"
             >
               Explore More Blogs
-            </a>
+            </Link>
           </div>
         </div>
       </div>
