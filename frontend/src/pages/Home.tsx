@@ -107,8 +107,8 @@ const Home = () => {
     { label: "Patient Care App", value: "patient-care" },
     { label: "Learning Platform", value: "learning" },
     { label: "Real Estate App", value: "real-estate" },
-    { label: "Operations Hub", value: "operations" },
-    { label: "UI/UX & Graphics", value: "uiux" },
+  //   { label: "Operations Hub", value: "operations" },
+  //   { label: "UI/UX & Graphics", value: "uiux" },
   ];
 
   const projects = [
