@@ -249,7 +249,7 @@ const Header = () => {
 
               <div
                 aria-hidden={!isSubmenuOpen}
-                className={`submenu submenu-${item.label.toLowerCase().replace(/\s+/g, "-")} absolute left-0 top-full z-[100] w-full pt-3 transition-all duration-200 ${
+                className={`submenu submenu-${item.label.toLowerCase().replace(/\s+/g, "-")} absolute left-0 top-[86%] z-[100] w-full pt-3 transition-all duration-200 ${
                   isSubmenuOpen
                     ? "visible translate-y-0 opacity-100"
                     : "invisible translate-y-2 opacity-0"

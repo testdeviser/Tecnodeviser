@@ -23,27 +23,33 @@ import projectImg12 from "./ecommerce-websites.png";
 import clarisoundBanner from "./clarisound-banner.png";
 import clarisoundMobile from "./clarisound-mobile.png";
 import clarisoundAwards from "./clarisound-awards.png";
-import clarisoundBusinessValue from "./clarisound-business-value.png";
-import clarisoundApproach from "./clarisound-approach.png";
+import clarisoundBusinessValue from "./why_choose-img2.jpg";
+import clarisoundApproach from "./Clarisound.png";
 import veriveBanner from "./verive-banner.png";
 import veriveMobile from "./verive-mobile.png";
 import veriveLocations from "./verive-locations.png";
-import veriveApproach from "./verive-approach.png";
-import veriveBusinessValue from "./verive-business-value.png";
+import veriveApproach from "./Verive.png";
+import veriveBusinessValue from "./lat_ew-1.png";
 import astroManchBanner from "./astromanch-banner.png";
 import astroManchMobile from "./astromanch-mobile.png";
 import astroManchLaptop from "./astromanch-laptop.png";
+import astrobusiness from "./why_choose-img1.jpg";
 import flytpathBanner from "./flytpath-banner.png";
 import flytpathMobile from "./flytpath-mobile.png";
 import flytpathMission from "./flytpath-mission.png";
+import businessfly from "./lat_ew-2.png";
 import jupiterConsultantsBanner from "./jupiter-consultants-banner.png";
+import jupiterConsultantsoverview from "./jupiter-1.png";
+import jupiterLocations from "./jupiter-2.png";
+import jupiterapproach from "./jupiter-2.png";
+import jupiterbusiness from "./we_build-ryt-img.jpg";
 
 // Car Cover World detail-page section images
 import carCoverWorldBanner from "./car-cover-world-banner.png";
 import carCoverWorldCar1 from "./car-cover-world-car-1.png";
 import carCoverWorldCar2 from "./car-cover-world-car-2.png";
-import carCoverWorldAppShowcase from "./car-cover-world-app-showcase.png";
-import carCoverWorldWebsiteMockup from "./car-cover-world-website-mockup.png";
+import carCoverWorldAppShowcase from "./CarCoverWorld.png";
+import carCoverWorldWebsiteMockup from "./just-img.png";
 
 export {
   projectImg1,
@@ -92,10 +98,10 @@ export const caseStudyImages = {
   "Jupite-Consultants": {
     image: projectImg4,
     heroImage: jupiterConsultantsBanner,
-    overviewImage: projectImg4,
-    challengeImage: projectImg4,
-    approachImage: projectImg4,
-    businessValueImage: projectImg4,
+    overviewImage: jupiterConsultantsoverview,
+    challengeImage: jupiterLocations,
+    approachImage: jupiterapproach,
+    businessValueImage: jupiterbusiness,
     fullImage: projectImg4,
   },
   AstroManch: {
@@ -104,7 +110,7 @@ export const caseStudyImages = {
     overviewImage: astroManchMobile,
     challengeImage: astroManchLaptop,
     approachImage: projectImg5,
-    businessValueImage: projectImg5,
+    businessValueImage:astrobusiness,
     fullImage: projectImg5,
   },
   "Flytpath-Aviation": {
@@ -113,7 +119,7 @@ export const caseStudyImages = {
     overviewImage: flytpathMobile,
     challengeImage: flytpathMission,
     approachImage: projectImg6,
-    businessValueImage: projectImg6,
+    businessValueImage: businessfly,
     fullImage: projectImg6,
   },
   "Epic-Outdoor-Kitchens": {
