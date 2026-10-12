@@ -63,7 +63,7 @@ body.menu-open::before {content:'';background-color: rgb(0 0 0 / 80%);position: 
 .success_np-slider .slick-list { padding-left: 0 !important; }
 .success_np-slider .slick-current + .slick-slide.slick-active { opacity: 0.5; }
 .cate_list-outer ul a:hover::before { filter: invert(38%) sepia(70%) saturate(1000%) hue-rotate(165deg) brightness(85%) contrast(90%) !important; }
-
+.img-In-outer { aspect-ratio: 4 / 3; }
 body::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; background: #217EB9; opacity: 0.06; filter: blur(150px); z-index: -1; }
 body.bg-remove_class::before { content: unset; }
 .max-w-\[1720px\] { padding: 0 40px; max-width: 1760px; }

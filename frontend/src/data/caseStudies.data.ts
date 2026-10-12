@@ -119,7 +119,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: reactIcon,     label: "React Js" },
     ],
     ...caseStudyImages["Car-Cover-World"],
-    liveLink: "#",
+    liveLink: "https://carcoverworld.com/",
     challengeSubtitle:
       "Shoppers need the correct fit, not simply a good-looking product. A broad range of vehicles, brands and protection materials can make selection difficult and create hesitation before checkout.",
     challenges: [
@@ -253,7 +253,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: reactIcon,     label: "React Js" },
     ],
     ...caseStudyImages.Clarisound,
-    liveLink: "#",
+    liveLink: "https://clarisound.com/",
     challengeSubtitle:
       "Hearing-care decisions involve trust, unfamiliar terminology and personal concerns. The website needed to answer common questions while making appointment and location pathways straightforward.",
     challenges: [
@@ -386,7 +386,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: reactIcon,   label: "React Js" },
     ],
     ...caseStudyImages.Verive,
-    liveLink: "#",
+    liveLink: "https://verive.eu/",
     challengeSubtitle:
       "Business buyers need practical specifications and purchasing paths, while sustainability claims need context. The site had to avoid turning a diverse packaging range into an overly technical catalog.",
     challenges: [
@@ -522,7 +522,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: reactIcon,     label: "React Js" },
     ],
     ...caseStudyImages["Jupite-Consultants"],
-    liveLink: "#",
+    liveLink: "https://jupiterconsultants.in/",
     challengeSubtitle:
       "The study-abroad journey can involve months of research and high-stakes decisions. The digital challenge was to attract relevant students, answer questions and make it easy to seek counselling.",
     challenges: [
@@ -659,7 +659,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: webflowIcon,   label: "Webflow" },
     ],
     ...caseStudyImages.AstroManch,
-    liveLink: "#",
+    liveLink: "https://astromanch.com/",
     challengeSubtitle:
       "A consultation-driven platform must build confidence while making many specialist services easy to navigate. It must also support repeat engagement across channels.",
     challenges: [
@@ -795,7 +795,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: wordpressIcon, label: "Wordpress" },
     ],
     ...caseStudyImages["Flytpath-Aviation"],
-    liveLink: "#",
+    liveLink: "https://flytpathaviation.com/",
     challengeSubtitle:
       "Advanced aviation simulation is difficult to explain using text alone. The digital experience needed to convey motion, training realism and technical credibility to an expert audience.",
     challenges: [

@@ -258,7 +258,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
           <div className="flex flex-wrap items-center gap-[63px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:w-full max-lg:justify-center">
             {/* Left Section */}
             <div className="w-[677px] max-xl:w-[450px] max-lg:w-[calc(50%-10px)]  max-lg:w-full max-lg:max-w-[600px]">
-             <img src={study.approachImage} alt={`${study.title} approach`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px]"/>
+             <img src={study.approachImage} alt={`${study.title} approach`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px] "/>
             </div>
 
             {/* Right Section */}
@@ -333,7 +333,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
           <div className="flex flex-wrap items-center gap-[63px] max-xl:gap-[30px] max-lg:gap-[20px] max-lg:w-full max-lg:justify-center flex-row-reverse">
             {/* Left Section */}
             <div className="w-[677px] max-xl:w-[450px] max-lg:w-[calc(50%-10px)]  max-lg:w-full max-lg:max-w-[600px]">
-             <img src={study.businessValueImage} alt={`${study.title} business value`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px]"/>
+             <img src={study.businessValueImage} alt={`${study.title} business value`} className="w-full object-cover h-full rounded-[20px] max-md-[15px] max-sm-[10px] img-In-outer"/>
             </div>
 
             {/* Right Section */}
@@ -448,7 +448,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
 						{study.ctaDescription || "Tell Techno Deviser about your product range, customers and digital challenges. We can help you plan an experience that connects audience discovery with business goals."}
 					</p>
 					<div className="flex justify-center">
-                    <Link to={study.ctaButtonLink || "/contact"} className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px]">
+                    <Link to={study.ctaButtonLink || "/contact"} className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-center text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px]">
 						{study.ctaButtonText || "Discuss Your Project With Techno Deviser"}
 					</Link>
 					</div>
