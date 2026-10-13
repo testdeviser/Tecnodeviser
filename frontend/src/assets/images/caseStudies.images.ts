@@ -51,6 +51,32 @@ import carCoverWorldCar2 from "./car-cover-world-car-2.png";
 import carCoverWorldAppShowcase from "./CarCoverWorld.png";
 import carCoverWorldWebsiteMockup from "./just-img.png";
 
+import epicpathBanner from "./epicbanner.png";
+import epicMobile from "./epic-mob.png";
+import epicMission from "./epic-img.png";
+import epicbusiness from "./just-Img-1.png";
+
+import livebanner from "./live-banner.png";
+import livemob from "./live-mob.png";
+import liveMac from "./live-mac.png";
+import livebusiness from "./boost-img2.jpg";
+
+import bladbanner from "./blad-banner.png";
+import bladmob from "./blad-mob.png";
+import bladMac from "./blad-mac.png";
+import bladbusiness from "./boost-img2.jpg";
+
+import sparkbanner from "./spark-banner.png";
+import sparkmob from "./spark-mob.png";
+import sparkMac from "./spark-mac.png";
+import sparkbusiness from "./we_build-ryt-img.jpg";
+
+import kidsbanner from "./kids-banner.png";
+import kidskmob from "./kids-mob.png";
+import kidskMac from "./kids-mac.png";
+import kidskbusiness from "./we_build-ryt-img.jpg";
+
+
 export {
   projectImg1,
   projectImg2,
@@ -124,47 +150,47 @@ export const caseStudyImages = {
   },
   "Epic-Outdoor-Kitchens": {
     image: projectImg7,
-    heroImage: projectImg7,
-    overviewImage: projectImg7,
-    challengeImage: projectImg7,
+    heroImage: epicpathBanner,
+    overviewImage: epicMobile,
+    challengeImage: epicMission,
     approachImage: projectImg7,
-    businessValueImage: projectImg7,
+    businessValueImage: epicbusiness,
     fullImage: projectImg7,
   },
   "Live-Ultimate": {
     image: projectImg8,
-    heroImage: projectImg8,
-    overviewImage: projectImg8,
-    challengeImage: projectImg8,
+    heroImage: livebanner,
+    overviewImage: livemob,
+    challengeImage: liveMac,
     approachImage: projectImg8,
-    businessValueImage: projectImg8,
+    businessValueImage: livebusiness,
     fullImage: projectImg8,
   },
   "Bladnoch-Distillery": {
     image: projectImg9,
-    heroImage: projectImg9,
-    overviewImage: projectImg9,
-    challengeImage: projectImg9,
+    heroImage: bladbanner,
+    overviewImage: bladmob,
+    challengeImage: bladMac,
     approachImage: projectImg9,
-    businessValueImage: projectImg9,
+    businessValueImage: bladbusiness,
     fullImage: projectImg9,
   },
   SPARK: {
     image: projectImg10,
-    heroImage: projectImg10,
-    overviewImage: projectImg10,
-    challengeImage: projectImg10,
+    heroImage: sparkbanner,
+    overviewImage: sparkmob,
+    challengeImage: sparkMac,
     approachImage: projectImg10,
-    businessValueImage: projectImg10,
+    businessValueImage: sparkbusiness,
     fullImage: projectImg10,
   },
   "The-Kids": {
     image: projectImg11,
-    heroImage: projectImg11,
-    overviewImage: projectImg11,
-    challengeImage: projectImg11,
+    heroImage: kidsbanner,
+    overviewImage: kidskmob,
+    challengeImage: kidskMac,
     approachImage: projectImg11,
-    businessValueImage: projectImg11,
+    businessValueImage: kidskbusiness,
     fullImage: projectImg11,
   },
 } as const;
