@@ -432,7 +432,7 @@ const handleInterestChange = (value: string) => {
 
       console.log("Sending:", payload);
 
-      const res = await fetch("/api/contact", {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/contact.php`, {
         method: "POST",
 
         headers: {
