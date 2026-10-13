@@ -275,31 +275,44 @@ const ContactForm = () => {
     return () => clearTimeout(timer);
   }, [statusMessage]);
 
-  const handleInterestChange = (value: string) => {
-    setFormData((prev) => {
-      const selected = prev.interests.includes(value);
+const handleInterestChange = (value: string) => {
+  setFormData((prev) => {
+    const selected = prev.interests.includes(value);
 
-      const newInterests = selected
-        ? prev.interests.filter((item) => item !== value)
-        : [...prev.interests, value];
+    let newInterests: string[];
 
-      return {
-        ...prev,
-        interests: newInterests,
+    if (value === "other") {
+      // Other select hone par sirf Other selected rahega
+      newInterests = selected ? [] : ["other"];
+    } else {
+      // Doosri service select karne par Other remove ho jayega
+      const filteredInterests = prev.interests.filter(
+        (item) => item !== "other",
+      );
 
-        otherInterest: value === "other" && selected ? "" : prev.otherInterest,
-      };
-    });
+      newInterests = selected
+        ? filteredInterests.filter((item) => item !== value)
+        : [...filteredInterests, value];
+    }
 
-    setErrors((prev) => ({
+    return {
       ...prev,
-      interests: undefined,
-      otherInterest: undefined,
-    }));
+      interests: newInterests,
+      otherInterest: newInterests.includes("other")
+        ? prev.otherInterest
+        : "",
+    };
+  });
 
-    setStatusMessage("");
-    setSubmitSucceeded(false);
-  };
+  setErrors((prev) => ({
+    ...prev,
+    interests: undefined,
+    otherInterest: undefined,
+  }));
+
+  setStatusMessage("");
+  setSubmitSucceeded(false);
+};
 
   const handleChange = (
     ev: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
