@@ -29,6 +29,11 @@ build: {
     strictPort: true,
 
     proxy: {
+      "/tecno-new/api/contact.php": {
+        target: "http://127.0.0.1:5001",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/tecno-new/, ""),
+      },
       "/api": {
         target: "http://127.0.0.1:5000",
         changeOrigin: true,
