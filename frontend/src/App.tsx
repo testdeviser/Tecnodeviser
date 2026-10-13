@@ -24,6 +24,7 @@ import SingleCourse from "./pages/SingleCourse";
 import SingleCareer from "./pages/SingleCareer";
 import Testimonial from "./pages/Testimonial";
 import Technologies from "./pages/Technologies";
+import Shopify from "./pages/Shopify";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 
 function App() {
@@ -60,6 +61,7 @@ function App() {
         <Route path="/ppc-executive" element={<SingleCareer defaultSlug="ppc-executive" />} />
         <Route path="/testimonial" element={<Testimonial />} />
          <Route path="/technologies" element={<Technologies />} />
+         <Route path="/shopify" element={<Shopify/>} />
 
       </Routes>
     </BrowserRouter>

@@ -78,6 +78,181 @@ body.bg-remove_class::before { content: unset; }
 .trusted_partners-dv .slick-slide div {
     height: 100%;
 }
+
+/* Hero background */
+.shopify-hero {
+  background:
+    radial-gradient(
+      60% 50% at 15% 10%,
+      rgba(4, 122, 249, 0.12),
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 45% at 85% 15%,
+      rgba(0, 195, 211, 0.12),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      #eaf4fb 0%,
+      #f5fafd 55%,
+      #ffffff 100%
+    );
+}
+
+/* Project image scrolling */
+@keyframes hero-col-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@keyframes hero-col-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+.hero-col-up {
+  animation: hero-col-up var(--dur, 70s) linear infinite;
+}
+
+.hero-col-down {
+  animation: hero-col-down var(--dur, 78s) linear infinite;
+}
+
+/* Content reveal */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: hero-fade-up 0.8s ease both;
+}
+
+/* Rotating heading letters */
+@keyframes hero-char-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotateX(-70deg);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.hero-char {
+  animation: hero-char-in 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Journey icon glow */
+@keyframes hero-step-glow {
+  0%, 30%, 100% {
+    box-shadow: 0 10px 30px -14px rgba(16, 49, 89, 0.35);
+  }
+
+  12% {
+    box-shadow:
+      0 0 0 6px rgba(33, 126, 185, 0.14),
+      0 16px 40px -10px rgba(4, 122, 249, 0.55);
+
+    background: #047af9;
+    color: #ffffff;
+  }
+}
+
+.hero-step {
+  animation: hero-step-glow 4.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.5s);
+}
+
+/* Perspective grid */
+.hero-floor {
+  transform: rotateX(68deg);
+  transform-origin: 50% 0;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(33, 126, 185, 0.24) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      0deg,
+      rgba(33, 126, 185, 0.2) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+  background-position: 50% 0;
+  animation: hero-floor-move 3.2s linear infinite;
+}
+
+@keyframes hero-floor-move {
+  to { background-position: 50% 64px; }
+}
+
+/* Moving light pulses */
+.hero-pulse {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #00c3d3,
+    #047af9
+  );
+  opacity: 0;
+  animation: hero-pulse-move var(--t, 3s) linear var(--d, 0s) infinite;
+}
+
+@keyframes hero-pulse-move {
+  0% {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+
+  12%, 80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(900px);
+    opacity: 0;
+  }
+}
+
+/* Partner logos marquee */
+.hero-marquee {
+  animation: hero-marquee-move 30s linear infinite;
+}
+
+.hero-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes hero-marquee-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .hero-col-up,
+  .hero-col-down,
+  .hero-reveal,
+  .hero-char,
+  .hero-step,
+  .hero-floor,
+  .hero-pulse,
+  .hero-marquee {
+    animation: none !important;
+  }
+}
 /*~~~~~~~~~~~~~~~~~~~~ Media Queries Start Here ~~~~~~~~~~~~~~~~~~~~*/
 @media (max-width: 1720px) {
   .logo-marquee-group { gap: 40px; padding-right: 40px; }
