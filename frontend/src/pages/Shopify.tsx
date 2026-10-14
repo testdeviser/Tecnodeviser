@@ -5,6 +5,15 @@ import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { ChangeEvent, CSSProperties, FormEvent, MouseEvent, ReactNode, Ref, RefObject, SyntheticEvent } from "react";
+
+type AnimationStyle = CSSProperties & { [key: `--${string}`]: string | number };
+type StartProps = { onStart: (event: MouseEvent<HTMLButtonElement>) => void };
+type HeadingProps = { id: string; title: ReactNode; dark?: boolean };
+type LeadValues = { name: string; email: string; phone: string; message: string };
+type LeadErrors = Partial<Record<keyof LeadValues, string>>;
+type LeadStatus = { type: "success" | "error"; msg: string };
+
 
 import carCoverWorld from "../assets/images/car-cover-world.webp";
 import liveUltimate from "../assets/images/clarisound.webp";
@@ -47,6 +56,7 @@ import formBg from "../assets/images/form-bg.webp";
 import ellipseBg from "../assets/images/ellipse-bg.webp";
 import inarrow from "../assets/images/inarrow.svg";
 import plusPartner from "../assets/images/shopify-plus-partner.png";
+import { Link } from "react-router-dom";
 /* Image paths above refer to public/images/shopify-landing/. If an image is
    missing, the page displays a branded SVG placeholder instead of a broken icon. */
 const fallbackImage = (label = "Shopify") => {
@@ -54,7 +64,7 @@ const fallbackImage = (label = "Shopify") => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g"><stop stop-color="#0d365a"/><stop offset="1" stop-color="#217eb9"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="660" cy="80" r="180" fill="#00c3d3" opacity=".14"/><path d="M0 350L800 180" stroke="#8ceaff" stroke-width="2" opacity=".3"/><text x="400" y="250" font-size="39" fill="white" font-family="Arial,sans-serif" text-anchor="middle">${safe}</text></svg>`;
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 };
-const imageFallback = (event) => {
+const imageFallback = (event: SyntheticEvent<HTMLImageElement>) => {
   const img = event.currentTarget;
   if (img.dataset.fallbackApplied) return;
   img.dataset.fallbackApplied = "true";
@@ -326,10 +336,10 @@ const ICON_PATHS = {
   close: <path d="M6 6l12 12M18 6 6 18" />,
 };
 
-function Icon({ name, size = 20, className }) {
+function Icon({ name, size = 20, className }: { name: string; size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      {ICON_PATHS[name]}
+      {ICON_PATHS[name as keyof typeof ICON_PATHS]}
     </svg>
   );
 }
@@ -348,7 +358,7 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* Fades [data-reveal] elements in as they scroll into view */
-function useReveal(rootRef) {
+function useReveal(rootRef: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const els = rootRef.current?.querySelectorAll("[data-reveal]") ?? [];
     if (typeof IntersectionObserver === "undefined" || prefersReducedMotion()) {
@@ -370,10 +380,10 @@ function useReveal(rootRef) {
 }
 
 /* Infinite horizontal marquee: content is rendered twice and slides by one copy */
-function Marquee({ children, duration = 40, reverse = false, groupClassName = "", className = "" }) {
+function Marquee({ children, duration = 40, reverse = false, groupClassName = "", className = "" }: { children: ReactNode; duration?: number; reverse?: boolean; groupClassName?: string; className?: string }) {
   return (
     <div className={`tdsl-fade-x overflow-hidden max-sm:mt-[15px] ${className}`}>
-      <div className={`tdsl-marquee flex w-max ${reverse ? "tdsl-marquee-rev" : ""}`} style={{ "--dur": `${duration}s` }}>
+      <div className={`tdsl-marquee flex w-max ${reverse ? "tdsl-marquee-rev" : ""}`} style={{ "--dur": `${duration}s` } as AnimationStyle}>
         {[0, 1].map((copy) => (
           <div key={copy} aria-hidden={copy === 1 || undefined} className={`flex shrink-0 max-sm:gap-[15px] ${groupClassName}`}>
             {children}
@@ -384,7 +394,7 @@ function Marquee({ children, duration = 40, reverse = false, groupClassName = ""
   );
 }
 
-function SecHead({ id, title, intro, dark = false }) {
+function SecHead({ id, title, intro, dark = false }: HeadingProps & { intro: string }) {
   return (
     <div data-reveal className="mb-[52px] flex items-center justify-between gap-[30px] max-[1399px]:mb-[30px] max-[767px]:flex-col max-[767px]:items-start max-[767px]:gap-4 max-sm:mb-[15px] ">
       <h2 id={id} className={`${H2} max-w-[766px] ${dark ? "text-white" : "text-[#111]"}`}>{title}</h2>
@@ -393,7 +403,7 @@ function SecHead({ id, title, intro, dark = false }) {
   );
 }
 
-function CenterHead({ id, title, text, dark = false, children }) {
+function CenterHead({ id, title, text, dark = false, children }: HeadingProps & { text: string; children?: ReactNode }) {
   return (
     <div data-reveal className="mx-auto mb-11 max-w-[760px] text-center max-[1399px]:mb-[20px]">
       <h2 id={id} className={`${H2} ${dark ? "text-white" : "text-[#111]"}`}>{title}</h2>
@@ -405,9 +415,9 @@ function CenterHead({ id, title, text, dark = false, children }) {
 
 /* =================================================================== Hero */
 
-function Rotator({ index, sweepKey }) {
-  const measureRef = useRef(null);
-  const [widths, setWidths] = useState([]);
+function Rotator({ index, sweepKey }: { index: number; sweepKey: number }) {
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const [widths, setWidths] = useState<number[]>([]);
 
   useLayoutEffect(() => {
     const el = measureRef.current;
@@ -429,7 +439,7 @@ function Rotator({ index, sweepKey }) {
     >
       <span key={word} className="inline-block">
         {word.split("").map((ch, i) => (
-          <span key={i} className={`tdsl-char inline-block ${GRAD_TEXT}`} style={{ "--i": i }}>
+          <span key={i} className={`tdsl-char inline-block ${GRAD_TEXT}`} style={{ "--i": i } as AnimationStyle}>
             {ch}
           </span>
         ))}
@@ -447,12 +457,12 @@ function Rotator({ index, sweepKey }) {
   );
 }
 
-function HeroColumn({ images, side, duration }) {
+function HeroColumn({ images, side, duration }: { images: string[]; side: "left" | "right"; duration: number }) {
   return (
     <div
       aria-hidden="true"
       className={`tdsl-fade-y absolute top-0 bottom-[150px] z-0 w-[20%] max-w-[360px] max-[1279px]:hidden ${side === "left" ? "left-[2%]" : "right-[2%]"}`}
-      style={{ "--dur": `${duration}s` }}
+      style={{ "--dur": `${duration}s` } as AnimationStyle}
     >
       <div className={`flex flex-col gap-5 ${side === "left" ? "tdsl-col-up" : "tdsl-col-down"}`}>
         {[...images, ...images].map((src, i) => (
@@ -465,13 +475,13 @@ function HeroColumn({ images, side, duration }) {
 
 const PULSES = [[-5, 3.2, 0], [-2, 2.6, 1.1], [1, 3.6, 0.4], [3, 2.8, 1.9], [-8, 3.4, 2.6], [6, 3, 1.4], [0, 4, 3.2]];
 
-function Hero({ onStart }) {
+function Hero({ onStart }: StartProps) {
   const [index, setIndex] = useState(0);
   const [sweepKey, setSweepKey] = useState(0);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    let swap;
+    let swap: ReturnType<typeof setTimeout> | undefined;
     const tick = () => {
       setSweepKey((k) => k + 1);
       swap = setTimeout(() => setIndex((i) => (i + 1) % HERO_WORDS.length), 260);
@@ -504,7 +514,7 @@ function Hero({ onStart }) {
         <h1
           id="hero-title"
           data-reveal
-          style={{ "--delay": ".08s" }}
+          style={{ "--delay": ".08s" } as AnimationStyle}
           className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] mt-[20px] max-sm:mt-[15px]"
         >
           <span className="block">We build</span>
@@ -514,10 +524,10 @@ function Hero({ onStart }) {
           </span>
           <span className="block">that sell.</span>
         </h1>
-        <p data-reveal style={{ "--delay": ".16s" }} className={`${TEXT} mt-[22px] max-sm:mt-[15px] max-w-[640px] text-[#111]`}>
+        <p data-reveal style={{ "--delay": ".16s" } as AnimationStyle} className={`${TEXT} mt-[22px] max-sm:mt-[15px] max-w-[640px] text-[#111]`}>
           Custom Shopify and Shopify Plus stores, migrations, integrations and CRO, built by Techno Deviser’s AI-powered development team.
         </p>
-        <div data-reveal style={{ "--delay": ".24s" }} className="mt-[34px] flex flex-wrap justify-center gap-4 max-[639px]:gap-2.5 max-sm:mt-[15px]">
+        <div data-reveal style={{ "--delay": ".24s" } as AnimationStyle} className="mt-[34px] flex flex-wrap justify-center gap-4 max-[639px]:gap-2.5 max-sm:mt-[15px]">
           <button type="button" onClick={onStart} aria-haspopup="dialog" className={BTN_PRIMARY}>
             Start Your Project 
           </button>
@@ -531,10 +541,10 @@ function Hero({ onStart }) {
           {HERO_WORDS[index].icons.map((name, n) => (
             <span
               key={n}
-              style={{ "--i": n }}
+              style={{ "--i": n } as AnimationStyle}
               className="tdsl-step-glow relative z-[1] grid h-[52px] w-[52px] place-items-center rounded-full border border-[rgba(33,126,185,0.2)] bg-white text-[#217EB9] max-[767px]:h-[46px] max-[767px]:w-[46px] max-[639px]:h-10 max-[639px]:w-10"
             >
-              <span key={`${index}-${name}`} className={sweepKey > 0 ? "tdsl-flip" : ""} style={{ "--i": n }}>
+              <span key={`${index}-${name}`} className={sweepKey > 0 ? "tdsl-flip" : ""} style={{ "--i": n } as AnimationStyle}>
                 <Icon name={name} size={22} className="max-[767px]:h-5 max-[767px]:w-5 max-[639px]:h-[18px] max-[639px]:w-[18px]" />
               </span>
             </span>
@@ -543,7 +553,7 @@ function Hero({ onStart }) {
         <div className="tdsl-fade-floor absolute inset-0 overflow-hidden [perspective-origin:50%_0%] [perspective:520px]">
           <div className="tdsl-floor">
             {PULSES.map(([x, t, d], i) => (
-              <span key={i} className="tdsl-pulse" style={{ "--x": x, "--t": `${t}s`, "--d": `${d}s` }} />
+              <span key={i} className="tdsl-pulse" style={{ "--x": x, "--t": `${t}s`, "--d": `${d}s` } as AnimationStyle} />
             ))}
           </div>
         </div>
@@ -563,18 +573,18 @@ function Hero({ onStart }) {
 
 /* ============================================================ Case studies */
 
-function CaseCard({ item, index, variant }) {
+function CaseCard({ item, index, variant }: { item: (typeof CASES)[number]; index: number; variant: "lead" | "side" }) {
   const lead = variant === "lead";
   return (
     <article
       data-reveal
-      style={{ "--delay": `${index * 0.08}s` }}
+      style={{ "--delay": `${index * 0.08}s` } as AnimationStyle}
       className={`group relative flex overflow-hidden rounded-2xl border border-[rgba(33,126,185,0.25)] bg-white/[0.04] backdrop-blur-[16px] max-sm:rounded-[10px] transition-all duration-300 hover:-translate-y-1 hover:border-[#217EB9] hover:shadow-[0_24px_50px_-24px_rgba(4,122,249,0.55)] ${
         lead ? "row-span-2 flex-col max-[1279px]:row-span-1" : "flex-row max-[767px]:flex-col"
       }`}
     >
-      <a
-        href={`${CASE_STUDIES_URL}/${item.slug}`}
+      <Link
+        to={`${CASE_STUDIES_URL}/${item.slug}`}
         aria-label={`View the ${item.title} case study`}
         className="absolute inset-0 z-[4] rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#00C3D3]"
       />
@@ -620,9 +630,9 @@ function CaseStudies() {
           ))}
         </div>
         <div data-reveal className="mt-9 text-center flex justify-center max-sm:mt-[20px]">
-          <a href={CASE_STUDIES_URL} className={BTN_PRIMARY}>
+          <Link to={CASE_STUDIES_URL} className={BTN_PRIMARY}>
             View All Case Studies 
-          </a>
+          </Link>
         </div>
       </div>
     </section>
@@ -631,7 +641,7 @@ function CaseStudies() {
 
 /* ================================================================ CTA band */
 
-function CtaBand({ onStart }) {
+function CtaBand({ onStart }: StartProps) {
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden bg-[radial-gradient(circle_at_85%_0%,rgba(0,195,211,0.35),transparent_45%),linear-gradient(#217EB9,#217EB9)] py-[70px] text-white max-[768px]:py-[50px]">
       <div data-reveal className={`${CONTAINER} flex items-center justify-between gap-10 max-[1279px]:flex-col max-[1279px]:items-start`}>
@@ -645,7 +655,7 @@ function CtaBand({ onStart }) {
           <button type="button" onClick={onStart} aria-haspopup="dialog" className={BTN_WHITE}>
             Start Your Project 
           </button>
-          <a href={`mailto:${CONTACT.email}`} className={BTN_GHOST}>{CONTACT.email}</a>
+          <Link to={`mailto:${CONTACT.email}`} className={BTN_GHOST}> {CONTACT.email}  </Link>
         </div>
       </div>
     </section>
@@ -703,7 +713,7 @@ function WhyUs() {
         <SecHead dark id="why-title" title="Why Brands Choose Our Shopify Team" intro="Building a successful Shopify store takes more than development. We combine strategy, creativity and AI-assisted technology to build ecommerce experiences made for growth." />
         <div className="grid grid-cols-4 gap-10 max-[1399px]:gap-[30px] max-[1279px]:grid-cols-2 max-[767px]:gap-4 max-[639px]:grid-cols-1">
           {WHY.map(([icon, title, text], i) => (
-            <div key={title} data-reveal style={{ "--delay": `${i * 0.08}s` }} className="flex flex-col gap-5 rounded-2xl bg-[rgba(33,126,185,0.5)] p-8 backdrop-blur-[16px] max-[1399px]:p-[22px] max-sm:rounded-[10px] max-sm:p-[15px] max-sm:gap-[15px]">
+            <div key={title} data-reveal style={{ "--delay": `${i * 0.08}s` } as AnimationStyle} className="flex flex-col gap-5 rounded-2xl bg-[rgba(33,126,185,0.5)] p-8 backdrop-blur-[16px] max-[1399px]:p-[22px] max-sm:rounded-[10px] max-sm:p-[15px] max-sm:gap-[15px]">
               <img onError={imageFallback} src={icon} alt="" className="h-[72px] w-[72px] max-[1399px]:h-[60px] max-[1399px]:w-[60px] max-[767px]:h-10 max-[767px]:w-10" />
               <div>
                 <h3 className="font-instrument text-[24px] leading-[34px] font-semibold text-white max-[639px]:text-[19px] max-[639px]:leading-[26px]">{title}</h3>
@@ -750,9 +760,9 @@ function Industries() {
 /* ======================================================= Process timeline */
 
 /* Rings light up and the connector fills as the visitor scrolls through */
-function useProcessProgress(count) {
-  const listRef = useRef(null);
-  const [state, setState] = useState({ reached: 0, lines: Array(count).fill(true) });
+function useProcessProgress(count: number) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const [state, setState] = useState<{ reached: number; lines: boolean[] }>({ reached: 0, lines: Array(count).fill(true) });
 
   useEffect(() => {
     const list = listRef.current;
@@ -791,12 +801,12 @@ function useProcessProgress(count) {
     };
   }, []);
 
-  return [listRef, state];
+  return [listRef, state] as const;
 }
 
 function Process() {
   const [listRef, { reached, lines }] = useProcessProgress(PROCESS.length);
-  const isActive = (i) => reached >= i + 0.5;
+  const isActive = (i: number) => reached >= i + 0.5;
   const allDone = isActive(PROCESS.length - 1);
 
   return (
@@ -847,7 +857,7 @@ function Process() {
 
 /* ============================================== Growth engine (ticker) */
 
-function GrowthEngine({ onStart }) {
+function GrowthEngine({ onStart }: StartProps) {
   return (
     <section aria-labelledby="growth-title" className={`${SECTION} bg-[radial-gradient(120%_90%_at_50%_100%,#0d3a5c_0%,#071a2b_62%)] text-white`}>
       <div className={`${CONTAINER} grid grid-cols-2 items-center gap-14 max-[767px]:grid-cols-1 max-[767px]:gap-5`}>
@@ -867,7 +877,7 @@ function GrowthEngine({ onStart }) {
         </div>
         <div aria-label="Common store problems we solve" className="tdsl-fade-ticker relative h-[clamp(280px,30vw,420px)] overflow-hidden [container-type:inline-size]">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 h-[84px] -translate-y-1/2 bg-[radial-gradient(60%_100%_at_50%_50%,rgba(0,195,211,0.25),rgba(0,195,211,0)_70%)]" />
-          <div className="tdsl-col-up flex flex-col gap-[clamp(10px,1.4vw,20px)] " style={{ "--dur": "26s" }}>
+          <div className="tdsl-col-up flex flex-col gap-[clamp(10px,1.4vw,20px)] " style={{ "--dur": "26s" } as AnimationStyle}>
             {[...PAINS, ...PAINS].map((p, i) => (
               <span key={i} aria-hidden={i >= PAINS.length || undefined} className="block max-sm:text-[24px] max-sm:leading-[32px] whitespace-nowrap font-instrument text-[min(clamp(28px,3.4vw,52px),7.8cqi)] leading-[1.16] font-semibold tracking-[-0.03em] text-white/80">
                 {p}
@@ -882,7 +892,7 @@ function GrowthEngine({ onStart }) {
 
 /* ============================================================ Shopify Plus */
 
-function ShopifyPlus({ onStart }) {
+function ShopifyPlus({ onStart }: StartProps) {
   return (
     <section id="plus" aria-labelledby="plus-title" className={`${SECTION} bg-[#f6fafd]`}>
       <div className={`${CONTAINER} grid grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] items-center gap-20 max-[1399px]:gap-[60px] max-[1279px]:grid-cols-1 max-[1279px]:gap-12`}>
@@ -911,7 +921,7 @@ function ShopifyPlus({ onStart }) {
 
 /* ================================================================== Ready */
 
-function Ready({ onStart }) {
+function Ready({ onStart }: StartProps) {
   return (
     <section aria-labelledby="ready-title" className={`${SECTION} ${DARK_OVERLAY} bg-cover bg-center text-white before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]`} style={{ backgroundImage: `url(${whyBg}), linear-gradient(135deg,#09273f,#17476d)` }}>
       <div data-reveal className={`${CONTAINER} z-[1] text-center`}>
@@ -921,7 +931,9 @@ function Ready({ onStart }) {
           <button type="button" onClick={onStart} aria-haspopup="dialog" className={BTN_PRIMARY}>
             Start Your Shopify Project
           </button>
-          <a href={CONTACT.phoneHref} className={BTN_GHOST}>Call {CONTACT.phone}</a>
+          <Link to={CONTACT.phoneHref} className={BTN_GHOST}>
+            Call {CONTACT.phone}
+          </Link>
         </div>
       </div>
     </section>
@@ -930,7 +942,7 @@ function Ready({ onStart }) {
 
 /* ================================================================ Migrate */
 
-function Migrate({ onStart }) {
+function Migrate({ onStart }: StartProps) {
   return (
     <section id="migrate" aria-labelledby="migrate-title" className={`${SECTION} bg-[#f9f9f9]`}>
       <div className={`${CONTAINER} grid grid-cols-2 items-center gap-20 max-[1399px]:gap-[60px] max-[1279px]:grid-cols-1 max-[1279px]:gap-12`}>
@@ -971,7 +983,7 @@ function Migrate({ onStart }) {
 
 /* ============================================================ Testimonials */
 
-function QuoteCard({ avatar, name, role, quote }) {
+function QuoteCard({ avatar, name, role, quote }: { avatar: string; name: string; role: string; quote: string }) {
   return (
     <figure className="m-0 flex w-[min(430px,82vw)] flex-col gap-[18px] rounded-2xl border border-[rgba(33,126,185,0.15)] bg-white p-7 shadow-[0_20px_40px_-34px_rgba(16,49,89,0.5)] max-[767px]:p-[15px] max-sm:rounded-[10px] max-sm:gap-[15px]">
       <div className="tracking-[2px] text-[20px] leading-[20px] text-[#f5a623]" aria-label="5 out of 5 stars">★★★★★</div>
@@ -1011,7 +1023,7 @@ function Testimonials() {
 
 /* ============================================================ Integrations */
 
-function Integrations({ onStart }) {
+function Integrations({ onStart }: StartProps) {
   return (
     <section id="integrations" aria-labelledby="integrations-title" className={`${SECTION} bg-[#f6fafd]`}>
       <div className={CONTAINER}>
@@ -1040,7 +1052,7 @@ function Integrations({ onStart }) {
 
 function Faq() {
   const [cat, setCat] = useState(0);
-  const [open, setOpen] = useState("0-0");
+  const [open, setOpen] = useState<string | null>("0-0");
 
   return (
     <section id="faq" aria-labelledby="faq-title" className={`${SECTION} bg-cover bg-center bg-no-repeat`} style={{ backgroundImage: `url(${ellipseBg}), linear-gradient(135deg,#ffffff,#edf7ff)` }}>
@@ -1105,23 +1117,24 @@ function Faq() {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function LeadForm({ idPrefix, inputRef }) {
-  const [values, setValues] = useState({ name: "", email: "", phone: "", message: "" });
-  const [interests, setInterests] = useState([]);
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState(null);
+function LeadForm({ idPrefix, inputRef }: { idPrefix: string; inputRef?: Ref<HTMLInputElement> }) {
+  const [values, setValues] = useState<LeadValues>({ name: "", email: "", phone: "", message: "" });
+  const [interests, setInterests] = useState<string[]>([]);
+  const [errors, setErrors] = useState<LeadErrors>({});
+  const [status, setStatus] = useState<LeadStatus | null>(null);
   const [sending, setSending] = useState(false);
 
-  const onChange = (e) => {
-    const { name, value } = e.target;
+  const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { value } = e.target;
+    const name = e.target.name as keyof LeadValues;
     setValues((v) => ({ ...v, [name]: value }));
     if (errors[name]) setErrors((er) => ({ ...er, [name]: "" }));
   };
-  const toggleInterest = (value) =>
+  const toggleInterest = (value: string) =>
     setInterests((list) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]));
 
-  const validate = (d) => {
-    const err = {};
+  const validate = (d: LeadValues) => {
+    const err: LeadErrors = {};
     if (!d.name) err.name = "Name is required.";
     if (!d.email) err.email = "Email is required.";
     else if (!EMAIL_RE.test(d.email)) err.email = "Please enter a valid email address.";
@@ -1131,13 +1144,14 @@ function LeadForm({ idPrefix, inputRef }) {
     return err;
   };
 
-  const onSubmit = async (e) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const d = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, v.trim()]));
+    const d = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, v.trim()])) as LeadValues;
     const err = validate(d);
     setErrors(err);
     if (Object.keys(err).length) {
-      e.currentTarget.elements[Object.keys(err)[0]]?.focus();
+      const field = e.currentTarget.elements.namedItem(Object.keys(err)[0]);
+      if (field instanceof HTMLElement) field.focus();
       return;
     }
     setSending(true);
@@ -1156,20 +1170,21 @@ function LeadForm({ idPrefix, inputRef }) {
       setStatus({ type: "success", msg: "Thank you! Your message has been sent. Our team will get back to you shortly." });
     } catch (error) {
       const generic = ["backend", "failed", "Failed to fetch", "Load failed"];
+      const errorMessage = error instanceof Error ? error.message : "";
       setStatus({
         type: "error",
-        msg: error.message && !generic.includes(error.message) ? error.message : `We couldn’t send your message right now. Please email ${CONTACT.email} or call ${CONTACT.phone}.`,
+        msg: errorMessage && !generic.includes(errorMessage) ? errorMessage : `We couldn’t send your message right now. Please email ${CONTACT.email} or call ${CONTACT.phone}.`,
       });
     } finally {
       setSending(false);
     }
   };
 
-  const fieldClass = (name) =>
+  const fieldClass = (name: keyof LeadValues) =>
     `w-full rounded-lg border bg-white px-5 py-4 font-dm text-[14px] text-[#111] outline-none transition-colors placeholder:text-[#333] focus:border-[#3578F1] ${
       errors[name] ? "border-[#e11d48]" : "border-[#BFD9EB]"
     }`;
-  const fieldError = (name) => errors[name] && <p className="mt-1.5 font-dm text-[13px] text-[#e11d48]">{errors[name]}</p>;
+  const fieldError = (name: keyof LeadValues) => errors[name] && <p className="mt-1.5 font-dm text-[13px] text-[#e11d48]">{errors[name]}</p>;
 
   return (
     <form noValidate onSubmit={onSubmit} className="flex flex-col gap-[18px]">
@@ -1233,7 +1248,7 @@ function LeadForm({ idPrefix, inputRef }) {
 /* ================================================================= Contact */
 
 function Contact() {
-  const details = [
+  const details: [string, string, ReactNode][] = [
     ["mail", "Email", <a key="e" href={`mailto:${CONTACT.email}`} className="hover:underline">{CONTACT.email}</a>],
     ["phone", "Call", <a key="p" href={CONTACT.phoneHref} className="hover:underline">{CONTACT.phone}</a>],
     ["pin", "Address", <address key="a" className="not-italic">{CONTACT.address}</address>],
@@ -1284,9 +1299,9 @@ function Contact() {
 
 /* ================================================================== Modal */
 
-function ProjectModal({ open, onClose }) {
-  const dialogRef = useRef(null);
-  const firstFieldRef = useRef(null);
+function ProjectModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const firstFieldRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -1295,10 +1310,10 @@ function ProjectModal({ open, onClose }) {
     root.style.overflow = "hidden";
     const focusTimer = setTimeout(() => firstFieldRef.current?.focus(), 80);
 
-    const onKey = (e) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return onClose();
       if (e.key !== "Tab" || !dialogRef.current) return;
-      const f = Array.from(dialogRef.current.querySelectorAll("a[href], button:not([disabled]), input, textarea")).filter((el) => el.offsetParent !== null);
+      const f = Array.from(dialogRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input, textarea")).filter((el) => el.offsetParent !== null);
       if (!f.length) return;
       const first = f[0];
       const last = f[f.length - 1];
@@ -1344,12 +1359,12 @@ function ProjectModal({ open, onClose }) {
 }
 
 const Shopify = () => {
-    const rootRef = useRef(null);
-    const triggerRef = useRef(null);
+    const rootRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement | null>(null);
     const [modalOpen, setModalOpen] = useState(false);
     useReveal(rootRef);
   
-    const openModal = (e) => {
+    const openModal = (e: MouseEvent<HTMLButtonElement>) => {
       triggerRef.current = e?.currentTarget ?? null;
       setModalOpen(true);
     };
