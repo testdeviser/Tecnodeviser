@@ -22,3 +22,9 @@ Success is returned only after SMTP accepts the email. If email sending fails, t
 ## Email troubleshooting
 
 Temporarily set `CONTACT_MAIL_DEBUG=true` in `backend/.env` to include the mailer's error in the JSON response as `error`. Submit the form and inspect the request's Response tab in browser DevTools. Set it back to `false` after troubleshooting because diagnostic details are visible to anyone submitting the form. SMTP errors are also written to the PHP error log; full SMTP debug transcripts are not enabled.
+
+## Newsletter email
+
+The shared footer posts `{ "email": "subscriber@example.com" }` to `/tecno-new/api/newsletter.php`. Upload both the built `api/newsletter.php` wrapper and the private `backend/php/newsletter.php` handler. They use the existing Composer dependencies and SMTP settings. The subscriber address is emailed to `MAIL_TO`, with that address set as Reply-To. This does not write to a database or enroll the visitor into a mailing platform; repeated requests send another notification. No confirmation email is sent to the subscriber.
+
+The newsletter wrapper supports the live `tecno-new/backend/php` layout, the repository layout, and the `TECNODEVISER_PHP_BACKEND` override. If the backend is inside the public document root, deny HTTP access to it using the hosting server's access rules (for Apache, a `backend/.htaccess` containing `Require all denied`). Internal PHP includes still work.

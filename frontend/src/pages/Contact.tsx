@@ -1,4 +1,6 @@
 import Header from "../components/Header/Header.tsx";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import Footer from "../components/Footer/Footer.tsx";
 import callIcon from "../assets/images/call-us.svg";
 import mailIcon from "../assets/images/mail.svg";
@@ -11,6 +13,47 @@ import instaNewIcon from "../assets/images/insta-new.svg";
 import dribbleIcon from "../assets/images/dribble.svg";
 
 const Contact = () => {
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const value = (key: string) => String(data.get(key) ?? "").trim();
+    const phone = value("phone");
+    const payload = {
+      name: `${value("first_name")} ${value("last_name")}`.trim(),
+      email: value("email"),
+      phone: phone.startsWith("+") ? phone : `${value("country_code")}${phone}`,
+      message: value("message"),
+      interests: ["General enquiry"],
+    };
+    setSending(true);
+    setStatus("");
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/contact.php`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!(response.headers.get("content-type") ?? "").includes("application/json")) {
+        throw new Error("Contact service is unavailable. Please try again later.");
+      }
+      const result = await response.json() as { success?: boolean; message?: string };
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to send your message. Please try again later.");
+      }
+      setStatus(result.message || "Your message has been sent successfully.");
+      form.reset();
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Unable to send your message. Please try again later.");
+    } finally {
+      setSending(false);
+    }
+  };
+
   return (
     <div>
       <Header />
@@ -228,7 +271,7 @@ const Contact = () => {
                 Feel free to write
               </h3>
 
-              <form className="mx-auto flex w-full flex-wrap justify-center gap-[20px] max-md:gap-[15px]">
+              <form onSubmit={handleSubmit} className="mx-auto flex w-full flex-wrap justify-center gap-[20px] max-md:gap-[15px]">
                 {/* First Name + Last Name */}
                 <div className="flex w-full gap-[20px] max-md:gap-[15px] flex-wrap">
                   <input
@@ -289,6 +332,7 @@ const Contact = () => {
                 <textarea
                   name="message"
                   rows={6}
+                  minLength={10}
                   placeholder="Write a message..."
                   required
                   className="w-full resize-none rounded-[8px] border border-cyan-900/70 bg-[#0d2633]/80 px-[20px] py-3 font-['DM_Sans'] text-[18px] font-normal leading-[140%] text-white outline-none transition placeholder:text-gray-300 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 max-lg:h-[150px] max-md:text-[16px] max-md:leading-[24px]  max-md:px-[15px] max-sm:h-[120px]"
@@ -298,11 +342,13 @@ const Contact = () => {
                 <div className="w-full pt-[12px] text-center max-sm:pt-[0]">
                   <button
                     type="submit"
+                    disabled={sending}
                     className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] cursor-pointer"
                   >
-                    Submit
+                    {sending ? "Sending…" : "Submit"}
                   </button>
                 </div>
+                {status && <p role="status" className="w-full text-center font-['DM_Sans'] text-white">{status}</p>}
               </form>
             </div>
           </div>

@@ -30,7 +30,7 @@ const Footer = () => {
     setNewsletterSucceeded(false);
 
     try {
-      const response = await fetch("/api/newsletter", {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/newsletter.php`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: newsletterEmail.trim() }),
