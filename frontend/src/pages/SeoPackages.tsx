@@ -540,7 +540,7 @@ const SeoPackages = () => {
       {/************* SEO PRICING TABLE SECTION END *************/}
 
       {/************* That Drive Our Success section Start here *************/}
-      <section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/tecno-new/images/cta.png')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
+      <section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/images/cta.png')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="abt_our-success-wrapper relative flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
             <div className="pln_main-section flex items-center flex-col gap-[16px] max-md:gap-[10px]">

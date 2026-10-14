@@ -288,7 +288,7 @@ const CaseStudies = ({ technology }: { technology?: TechnologyContent }) => {
                               {faq.question}
                             </span>
                             <span
-                              className={`icon h-2 w-4 shrink-0 bg-[url('/tecno-new/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
+                              className={`icon h-2 w-4 shrink-0 bg-[url('/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
                               aria-hidden="true"
                             />
                           </button>

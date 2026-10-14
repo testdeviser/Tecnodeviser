@@ -125,7 +125,7 @@ const Products = () => {
             <button
               type="button"
               onClick={() => setFilterOpen(true)}
-              className="hidden rounded-[5px] border border-black bg-white px-[20px] py-[11px] pr-[50px] text-[18px] font-normal leading-[24px] text-black capitalize bg-[url('/tecno-new/images/filter-svgrepo-com-1.svg')] bg-[length:21px] bg-[position:center_right_20px] bg-no-repeat max-md:block max-sm:h-[44px] max-sm:py-0" >
+              className="hidden rounded-[5px] border border-black bg-white px-[20px] py-[11px] pr-[50px] text-[18px] font-normal leading-[24px] text-black capitalize bg-[url('/images/filter-svgrepo-com-1.svg')] bg-[length:21px] bg-[position:center_right_20px] bg-no-repeat max-md:block max-sm:h-[44px] max-sm:py-0" >
               Filter
             </button>
 
@@ -138,7 +138,7 @@ const Products = () => {
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[26px] text-black outline-none [appearance:none] [background-image:url('/tecno-new/images/down-arrow.png')] [background-size:12px] [background-position:right_15px_center] [background-repeat:no-repeat] max-sm:h-[44px] max-sm:py-[0]"
+                className="rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[26px] text-black outline-none [appearance:none] [background-image:url('/images/down-arrow.png')] [background-size:12px] [background-position:right_15px_center] [background-repeat:no-repeat] max-sm:h-[44px] max-sm:py-[0]"
               >
                 <option value="">Select Filter</option>
                 <option value="low">Price: Low To High</option>
@@ -160,7 +160,7 @@ const Products = () => {
                 placeholder="Search products..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('/tecno-new/images/search.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none max-sm:h-[44px]"
+                className="m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('/images/search.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none max-sm:h-[44px]"
               />
 
               {/* CATEGORY */}

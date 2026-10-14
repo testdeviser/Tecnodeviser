@@ -127,8 +127,8 @@ const CONTACT = {
   address: "Sector 75, Industrial Area Phase 8-A, Sahibzada Ajit Singh Nagar, Punjab 140307",
 };
 /* Same endpoint and payload shape as the main TD contact form */
-const CONTACT_ENDPOINT = "/api/contact";
-const CASE_STUDIES_URL = "https://technodeviser.com/tecno-new/case-studies";
+const CONTACT_ENDPOINT = `${import.meta.env.BASE_URL}api/contact.php`;
+const CASE_STUDIES_URL = "/case-studies";
 
 /* Rotating headline word + the three icons shown on the hero floor for it */
 const HERO_WORDS = [

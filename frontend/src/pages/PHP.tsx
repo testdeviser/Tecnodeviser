@@ -593,7 +593,7 @@ const projects = [
       {/************* Trust Expertise End *************/}
 
       {/************* We Choose Techno section End here *************/}
-      <section className="engagement-section relative bg-no-repeat bg-cover bg-center py-[120px] bg-[url('/tecno-new/images/we-build-bg.jpg')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
+      <section className="engagement-section relative bg-no-repeat bg-cover bg-center py-[120px] bg-[url('/images/we-build-bg.jpg')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="engagement_outer-col relative flex flex-col flex-wrap gap-y-[50px] max-md:gap-y-5 max-md:gap-y-[15px] max-xl:gap-[30px]">
             <div className="title_glb-div flex flex-col items-center gap-6 max-lg:gap-4">
@@ -950,8 +950,8 @@ const projects = [
               </div>
 
               <div className="wc_ct-dv-rt w-[calc(50%-20px)] max-xl:w-[calc(50%-15px)] max-md:w-full">
-                <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/tecno-new/images/line-img.png')] after:bg-no-repeat after:bg-contain pt-[0]">
-                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
+                <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/images/line-img.png')] after:bg-no-repeat after:bg-contain pt-[0]">
+                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
                     Healthcare
                   </h6>
                   <div className="global_white-desc-dv flex flex-col gap-3">
@@ -961,8 +961,8 @@ const projects = [
                   </div>
                 </div>
 
-                <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/tecno-new/images/line-img.png')] after:bg-no-repeat after:bg-contain">
-                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
+                <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/images/line-img.png')] after:bg-no-repeat after:bg-contain">
+                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
                     Retail & E-commerce
                   </h6>
                   <div className="global_white-desc-dv flex flex-col gap-3">
@@ -972,8 +972,8 @@ const projects = [
                   </div>
                 </div>
 
-                <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/tecno-new/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
-                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
+                <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
+                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
                     FinTech
                   </h6>
                   <div className="global_white-desc-dv flex flex-col gap-3">
@@ -983,8 +983,8 @@ const projects = [
                   </div>
                 </div>
 
-                <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/tecno-new/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
-                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
+                <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
+                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
                     Logistics & Transportation
                   </h6>
                   <div className="global_white-desc-dv flex flex-col gap-3">
@@ -995,7 +995,7 @@ const projects = [
                 </div>
 
                 <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-no-repeat after:bg-contain pb-[0]">
-                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
+                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
                     Education & E-Learning
                   </h6>
                   <div className="global_white-desc-dv flex flex-col gap-3">
@@ -1006,7 +1006,7 @@ const projects = [
                 </div>
 
                 <div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-no-repeat after:bg-contain pb-[0]">
-                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
+                  <h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">
                     Real Estate
                   </h6>
                   <div className="global_white-desc-dv flex flex-col gap-3">
@@ -1742,7 +1742,7 @@ const projects = [
                         {faq.question}
                       </span>
                       <span
-                        className={`icon h-2 w-4 shrink-0 bg-[url('/tecno-new/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
+                        className={`icon h-2 w-4 shrink-0 bg-[url('/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
                         aria-hidden="true"
                       />
                     </button>

@@ -211,7 +211,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
       {/************ Project Overview End ************/}
 
       {/************ The Challenge ************/}
-      <section className="sc_challenge_sec relative bg-no-repeat bg-cover bg-[position:center_left] bg-[url('/tecno-new/images/the_challenge-bg.jpg')] overflow-hidden bg-[#0d1117] pl-[calc((100%-1680px)/2)] max-md:!pl-0">
+      <section className="sc_challenge_sec relative bg-no-repeat bg-cover bg-[position:center_left] bg-[url('/images/the_challenge-bg.jpg')] overflow-hidden bg-[#0d1117] pl-[calc((100%-1680px)/2)] max-md:!pl-0">
 			<div className="sc_challenge_outer-dv">
 				<div className="sc_inner-cp flex flex-wrap gap-5">
 					{/* Left – content */}
@@ -311,7 +311,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
 					{/* Cards */}
 					<div className="sol_growth-dv p-10 bg-[rgba(33,126,185,0.08)] rounded-[24px] flex flex-wrap gap-y-[30px] gap-x-[78px] max-xl:p-5 max-xl:gap-x-[50px] max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]">
 						{study.solutions?.map((sol, i) => (
-							<div key={i} className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/brand_line-hz.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
+							<div key={i} className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/images/brand_line-hz.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
 								<div className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]">
 									<img src={sol.icon} alt={sol.title} className="w-full h-full object-contain"/>
 								</div>
@@ -414,7 +414,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
                         {faq.question}
                       </span>
                       <span
-                        className={`icon h-2 w-4 shrink-0 bg-[url('/tecno-new/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
+                        className={`icon h-2 w-4 shrink-0 bg-[url('/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
                         aria-hidden="true"
                       />
                     </button>

@@ -10,8 +10,8 @@ plugins:[
     tailwindcss()
 ],
 
-// Base path for subfolder deployment at /tecno-new
-base: "/tecno-new/",
+// Deploy at the domain root
+base: "/",
 
 optimizeDeps: {
   include: ["react-slick"],
@@ -29,15 +29,13 @@ build: {
     strictPort: true,
 
     proxy: {
-      "/tecno-new/api/newsletter.php": {
+      "/api/newsletter.php": {
         target: "http://127.0.0.1:5001",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/tecno-new/, ""),
       },
-      "/tecno-new/api/contact.php": {
+      "/api/contact.php": {
         target: "http://127.0.0.1:5001",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/tecno-new/, ""),
       },
       "/api": {
         target: "http://127.0.0.1:5000",

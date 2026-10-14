@@ -130,7 +130,7 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
                       <div
                         className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay"
                         style={{
-                          backgroundImage: `url('/tecno-new/images/Services-bg.png')`,
+                          backgroundImage: `url('/images/Services-bg.png')`,
                         }}
                       />
 
@@ -198,7 +198,7 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
             <div
               className="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-luminosity"
               style={{
-                backgroundImage: `url('/tecno-new/images/our_success-bg.jpg')`,
+                backgroundImage: `url('/images/our_success-bg.jpg')`,
               }}
             />
 
@@ -319,7 +319,7 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
           <section
             className="abt_our-success-sec relative overflow-hidden bg-cover bg-top bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.85)] before:content-[''] before:backdrop-blur-[12px]"
             style={{
-              backgroundImage: `url('/tecno-new/images/our_success-bg.jpg')`,
+              backgroundImage: `url('/images/our_success-bg.jpg')`,
             }}
           >
             <div className="container relative z-10 mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">

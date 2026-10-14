@@ -2,9 +2,9 @@
 declare(strict_types=1);
 
 // Support the live sibling backend folder and the local repository layout.
-$backend = dirname(__DIR__) . '/backend/php';
+$backend = getenv('TECNODEVISER_PHP_BACKEND') ?: dirname(__DIR__) . '/backend/php';
 
-if (!is_file($backend . '/newsletter.php')) {
+if (!getenv('TECNODEVISER_PHP_BACKEND') && !is_file($backend . '/newsletter.php')) {
     $backend = dirname(__DIR__, 3) . '/backend/php';
 }
 if (!is_file($backend . '/newsletter.php')) {

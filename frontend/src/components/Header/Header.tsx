@@ -321,13 +321,13 @@ const Header = () => {
 
             {/* Desktop Social Icons and Contact Button */}
             <div className="flex items-center gap-8 max-xl:gap-[15px] max-lg:hidden">
-              <a href="/tecno-new/shopify" className="inline-block w-[145px] max-xl:w-[120px]">
+              <Link to="/shopify" className="inline-block w-[145px] max-xl:w-[120px]">
                 <img
                   src={shopifyLogo}
                   alt="Shopify"
                   className="w-full h-auto"
                 />
-              </a>
+              </Link>
               {/* <ul className="flex items-center gap-3 max-xl:gap-[5px]">
                 <li>
                   <a
@@ -583,13 +583,13 @@ const Header = () => {
                 </a>
               </li>
             </ul> */}
-             <a href="/tecno-new/shopify" className="inline-block w-[145px] max-xl:w-[120px]">
+             <Link to="/shopify" className="inline-block w-[145px] max-xl:w-[120px]">
                 <img
                   src={shopifyLogo}
                   alt="Shopify"
                   className="w-full h-auto"
                 />
-              </a>
+              </Link>
             {/* Contact Button */}
             <div className="flex">
               <Link

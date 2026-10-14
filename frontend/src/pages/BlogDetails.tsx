@@ -213,7 +213,7 @@
                                     <p className="font-['DM_Sans'] text-lg leading-[29px] font-normal not-italic text-[#111111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">A proper SEO strategy from Techno Deviser SEO services can help real estate businesses build topic clusters, local landing pages, service pages and blogs that support long-term visibility.</p>
                                 </div>
                             </div>
-                            <div className="btm_bnr-bg scroll-mt-28 flex gap-5 rounded-2xl bg-[url('/tecno-new/images/Quote.png')] bg-center bg-no-repeat bg-cover p-8 max-xl:p-[28px] max-lg:p-[20px] max-sm:scroll-mt-20 max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:p-[15px]" id="expert_blg">
+                            <div className="btm_bnr-bg scroll-mt-28 flex gap-5 rounded-2xl bg-[url('/images/Quote.png')] bg-center bg-no-repeat bg-cover p-8 max-xl:p-[28px] max-lg:p-[20px] max-sm:scroll-mt-20 max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:p-[15px]" id="expert_blg">
                                 <div className="icn_lf-blg w-[52px] max-xl:w-[46px] max-lg:w-[40px] max-sm:w-[34px]">
                                     <img src={`${import.meta.env.BASE_URL}images/icn_lw-bnr.svg`} alt="icon" />
                                 </div>
@@ -246,7 +246,7 @@
                                                         {faq.question}
                                                     </span>
                                                     <span
-                                                        className={`icon h-2 w-4 shrink-0 bg-[url('/tecno-new/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
+                                                        className={`icon h-2 w-4 shrink-0 bg-[url('/images/faq_ac-icn.svg')] bg-center bg-no-repeat bg-[length:16px_8px] transition-transform duration-[400ms] ease-in-out max-lg:h-[7px] max-lg:w-[12px] max-lg:bg-[length:12px_7px] ${isOpen ? "rotate-180" : "rotate-0"}`}
                                                         aria-hidden="true"
                                                     />
                                                 </button>
@@ -268,9 +268,9 @@
                         </div>
                         <div className="rt_div-sgBlog w-[390px] max-xl:w-[300px] max-md:w-full">
                             <div className="inner_rt-bgDiv flex flex-col gap-8 max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
-                                <div><input type="search" name="search" placeholder="Search blogs..." className="w-full rounded-[16px] border-[0.5px] border-[rgba(33,126,185,0.24)] bg-white bg-[url('/tecno-new/images/search.svg')] bg-no-repeat bg-[position:center_right_24px] px-6 py-[18px] pr-[70px] font-['Instrument_Sans'] text-[20px] font-normal leading-[150%] text-[#111111] outline-none placeholder:text-[#111111] max-lg:text-[18px] max-lg:py-[12px] max-lg:px-[15px_60px] max-lg:bg-[position:center_right_15px] max-sm:py-[8px] max-sm:rounded-[10px]" /></div>
+                                <div><input type="search" name="search" placeholder="Search blogs..." className="w-full rounded-[16px] border-[0.5px] border-[rgba(33,126,185,0.24)] bg-white bg-[url('/images/search.svg')] bg-no-repeat bg-[position:center_right_24px] px-6 py-[18px] pr-[70px] font-['Instrument_Sans'] text-[20px] font-normal leading-[150%] text-[#111111] outline-none placeholder:text-[#111111] max-lg:text-[18px] max-lg:py-[12px] max-lg:px-[15px_60px] max-lg:bg-[position:center_right_15px] max-sm:py-[8px] max-sm:rounded-[10px]" /></div>
                                 <div className="tbl_cnt-div cm_dt-rtBlg flex flex-col gap-5 rounded-2xl max-sm:gap[15px] max-sm:rounded-[10px] bg-[rgba(33,126,185,0.04)] p-6 max-xl:p-5 max-sm:p-[15px]">
-                                    <h3 className="font-['Instrument_Sans'] text-[28px] leading-[34px] max-xl:text-[24px] max-lg:text-[20px] max-lg:leading-[30px] max-sm:text-[18px] max-sm:leading-[26px] font-semibold not-italic text-[#111111] relative w-max pb-4 max-sm:p-[15px] before:absolute before:bottom-0 before:left-0 before:h-px before:w-full before:bg-[url('/tecno-new/images/btm_lt-cnttl.png')] before:bg-no-repeat before:content-['']">Table of Content</h3>
+                                    <h3 className="font-['Instrument_Sans'] text-[28px] leading-[34px] max-xl:text-[24px] max-lg:text-[20px] max-lg:leading-[30px] max-sm:text-[18px] max-sm:leading-[26px] font-semibold not-italic text-[#111111] relative w-max pb-4 max-sm:p-[15px] before:absolute before:bottom-0 before:left-0 before:h-px before:w-full before:bg-[url('/images/btm_lt-cnttl.png')] before:bg-no-repeat before:content-['']">Table of Content</h3>
                                     <ul className="tbl_cnt-an relative flex flex-col gap-3 pl-3 before:absolute before:top-0 before:left-[-5px] before:h-full before:w-[0.5px] before:bg-[rgba(33,126,185,0.32)] before:content-['']">
                                         {[
                                             ["why-ai-search-matters", "Why AI Search Matters for Real Estate in Chandigarh"],
