@@ -18,3 +18,7 @@ Build React normally and deploy `frontend/dist` to the PHP-enabled website's `/t
 Deploy `backend/php` (including Composer's `vendor` directory) and `backend/.env` outside the public document root. Set the server environment variable `TECNODEVISER_PHP_BACKEND` to the absolute path of that private `backend/php` directory. The wrapper's default relative path works with the repository's local `frontend/public` and `frontend/dist` directories.
 
 Success is returned only after SMTP accepts the email. If email sending fails, the endpoint returns HTTP 502 so the React form displays an error and retains the entered data for retry. No real credentials are included in this repository.
+
+## Email troubleshooting
+
+Temporarily set `CONTACT_MAIL_DEBUG=true` in `backend/.env` to include the mailer's error in the JSON response as `error`. Submit the form and inspect the request's Response tab in browser DevTools. Set it back to `false` after troubleshooting because diagnostic details are visible to anyone submitting the form. SMTP errors are also written to the PHP error log; full SMTP debug transcripts are not enabled.

@@ -116,8 +116,15 @@ try {
     try {
         $mail->send();
     } catch (Throwable $error) {
-        error_log('PHP contact: email delivery failed.');
-        respond(502, false, 'Unable to send your message. Please try again later.');
+        $detail = $mail->ErrorInfo ?: $error->getMessage();
+        $password = $env('SMTP_PASS');
+        if ($password !== '') {
+            $detail = str_replace([$password, base64_encode($password)], '[redacted]', $detail);
+        }
+        error_log('PHP contact: email delivery failed: ' . $detail);
+        $debug = filter_var($env('CONTACT_MAIL_DEBUG', 'false'), FILTER_VALIDATE_BOOLEAN);
+        respond(502, false, 'Unable to send your message. Please try again later.',
+            $debug ? ['error' => $detail] : []);
     }
     respond(200, true, 'Your message has been sent successfully.');
 } catch (Throwable $error) {
