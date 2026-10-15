@@ -1,19 +1,57 @@
 import logo from "../../assets/images/Logo.svg";
-// import linkedin from "../../assets/images/link.svg";
-// import instagram from "../../assets/images/insta.svg";
-// import facebook from "../../assets/images/fb.svg";
 import tocloseImg from "../../assets/images/close.svg";
 import openImg from "../../assets/images/open.svg";
 import shopifyLogo from "../../assets/images/shopify.svg";
+import shopifyLogos from "../../assets/images/shopifys.svg";
+
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+
 import { technologies } from "../../data/technologies.data";
 import { serviceTabs } from "../../data/services.data";
+
+// ============================================
+// SUBMENU IMAGE CONFIGURATION
+// ============================================
+
+// Service images - change paths as required
+const serviceImages: Record<string, string> = {
+  "Website Design & Development": "/images/web-development.svg",
+  "UI/UX & Graphics Design": "/images/ui-ux-design.svg",
+  "SEO & Digital Growth": "/images/seo.svg",
+"AI Social Media Marketing": "/images/social-media-marketing.svg",  
+  "Web Hosting & Maintenance": "/images/web-hosting.svg",
+  "Social Media Management": "/images/social-media-management.svg",
+  "Data Analysis & Business Consulting": "/images/data-analysis.svg",
+  "Pay-Per-Click (PPC) Advertising": "/images/ppc.svg",
+};
+
+// Technology images
+// Add your technology name and image path here.
+const technologyImages: Record<string, string> = {
+  Shopify: "/images/shopify.svg",
+  WordPress: "/images/wordpress.svg",
+  React: "/images/react.svg",
+  PHP: "/images/php.svg",
+  Python: "/images/python.svg",
+  "Node.js": "/images/nodejs.svg",
+  "Next.js": "/images/nextjs.svg",
+  Laravel: "/images/laravel.svg",
+  JavaScript: "/images/javascript.svg",
+};
+
+// Default image if a submenu has no assigned image
+const defaultSubmenuImage = "/images/default.svg";
+
+// ============================================
+// TYPES
+// ============================================
 
 type SubmenuItem = {
   label: string;
   to: string;
   description?: string;
+  image?: string;
 };
 
 type MenuItem = {
@@ -22,31 +60,54 @@ type MenuItem = {
   children?: SubmenuItem[];
 };
 
+// ============================================
+// HEADER COMPONENT
+// ============================================
+
 const Header = () => {
   const desktopNavRef = useRef<HTMLElement>(null);
+
   const { pathname } = useLocation();
+
   const [openDesktopSubmenu, setOpenDesktopSubmenu] = useState<string | null>(
     null,
   );
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(
     null,
   );
 
-  /*
-   * Add a `children` array to any menu item that needs a submenu.
-   * Remove the `children` array when a submenu is not required.
-   */
+  const [scrolled, setScrolled] = useState(false);
+
+  // ============================================
+  // MENU ITEMS
+  // ============================================
+
   const menuItems: MenuItem[] = [
-    { label: "About Us", to: "/about" },
-    { label: "Case Studies", to: "/case-studies" },
+    {
+      label: "About Us",
+      to: "/about",
+    },
+    {
+      label: "Case Studies",
+      to: "/case-studies",
+    },
     {
       label: "Services",
       to: "/services",
-      children: serviceTabs.map((service) => ({
-        label: service.label,
-        to: `/services/${service.slug}`,
-      })),
+
+      children: serviceTabs.map((service) => {
+        console.log("Service Label:", JSON.stringify(service.label));
+        console.log("Image:", serviceImages[service.label]);
+
+        return {
+          label: service.label,
+          to: `/services/${service.slug}`,
+          image: serviceImages[service.label] || defaultSubmenuImage,
+        };
+      }),
     },
     {
       label: "Technologies",
@@ -55,10 +116,20 @@ const Header = () => {
       children: technologies.map((technology) => ({
         label: technology.name,
         to: `/${technology.slug}`,
+
+        // Individual technology image
+        image: technologyImages[technology.name] || defaultSubmenuImage,
       })),
     },
-    { label: "Techno School", to: "/techno-school" },
+    {
+      label: "Techno School",
+      to: "/techno-school",
+    },
   ];
+
+  // ============================================
+  // MOBILE MENU FUNCTIONS
+  // ============================================
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
@@ -69,6 +140,10 @@ const Header = () => {
     setOpenMobileSubmenu((current) => (current === label ? null : label));
   };
 
+  // ============================================
+  // CLOSE DESKTOP MENU ON OUTSIDE CLICK
+  // ============================================
+
   useEffect(() => {
     const closeOnOutsideClick = (event: PointerEvent) => {
       if (
@@ -78,10 +153,27 @@ const Header = () => {
         setOpenDesktopSubmenu(null);
       }
     };
+
     document.addEventListener("pointerdown", closeOnOutsideClick);
-    return () =>
+
+    return () => {
       document.removeEventListener("pointerdown", closeOnOutsideClick);
+    };
   }, []);
+
+  // ============================================
+  // CLOSE SUBMENU ON ROUTE CHANGE
+  // ============================================
+
+  useEffect(() => {
+    setOpenDesktopSubmenu(null);
+    setIsMobileMenuOpen(false);
+    setOpenMobileSubmenu(null);
+  }, [pathname]);
+
+  // ============================================
+  // BODY CLASS ON MOBILE MENU
+  // ============================================
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -95,12 +187,16 @@ const Header = () => {
     };
   }, [isMobileMenuOpen]);
 
-  const [scrolled, setScrolled] = useState(false);
+  // ============================================
+  // HEADER SCROLL
+  // ============================================
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
+
+    handleScroll();
 
     window.addEventListener("scroll", handleScroll);
 
@@ -109,6 +205,10 @@ const Header = () => {
     };
   }, []);
 
+  // ============================================
+  // RENDER
+  // ============================================
+
   return (
     <header
       className={`relative z-[99] py-6 max-xl:py-[15px] max-sm:py-[10px] ${
@@ -116,13 +216,21 @@ const Header = () => {
       }`}
     >
       <div className="mx-auto max-w-[1720px] px-5 max-sm:px-[15px]">
-        <div className="flex items-center justify-between gap-5 relative">
-          {/* Logo */}
+        <div className="relative flex items-center justify-between gap-5">
+          {/* ================================== */}
+          {/* LOGO */}
+          {/* ================================== */}
+
           <div className="flex w-[183px] max-xl:w-[150px] max-sm:w-[120px]">
             <Link to="/">
               <img src={logo} alt="logo" />
             </Link>
           </div>
+
+          {/* ================================== */}
+          {/* DESKTOP NAVIGATION */}
+          {/* ================================== */}
+
           <nav
             ref={desktopNavRef}
             className="rounded-[100px] bg-white max-lg:hidden"
@@ -130,16 +238,16 @@ const Header = () => {
             <ul className="flex list-none items-center gap-[5px] p-3 max-xl:p-[6px]">
               {menuItems.map((item) => {
                 const hasSubmenu = Boolean(item.children?.length);
+
                 const isSubmenuOpen = openDesktopSubmenu === item.label;
 
                 const isActive =
                   item.to !== "#" &&
                   (pathname === item.to || pathname.startsWith(`${item.to}/`));
 
-                // Unique class for each main menu <li>
                 const menuItemClass =
                   {
-                    About: "menu-about",
+                    "About Us": "menu-about",
                     "Case Studies": "menu-case-studies",
                     Services: "menu-services",
                     Technologies: "menu-technologies",
@@ -182,40 +290,34 @@ const Header = () => {
                     onKeyDown={(event) => {
                       if (event.key === "Escape") {
                         setOpenDesktopSubmenu(null);
-                        event.currentTarget.querySelector("button")?.focus();
+
+                        event.currentTarget
+                          .querySelector<HTMLElement>("button, a")
+                          ?.focus();
                       }
                     }}
                   >
-                    {hasSubmenu && item.to === "#" ? (
-                      <button
-                        type="button"
-                        aria-expanded={isSubmenuOpen}
-                        className={triggerClassName}
-                        onClick={() =>
-                          setOpenDesktopSubmenu((current) =>
-                            current === item.label ? null : item.label,
-                          )
-                        }
-                      >
-                        {item.label}
-                      </button>
-                    ) : (
-                      <NavLink
-                        to={item.to}
-                        end={item.to === "/"}
-                        className={triggerClassName}
-                        onClick={() => setOpenDesktopSubmenu(null)}
-                      >
-                        {item.label}
-                      </NavLink>
-                    )}
+                    {/* Main menu link */}
+
+                    <NavLink
+                      to={item.to}
+                      end={item.to === "/"}
+                      className={triggerClassName}
+                      onClick={() => setOpenDesktopSubmenu(null)}
+                    >
+                      {item.label}
+                    </NavLink>
+
+                    {/* Dropdown arrow */}
 
                     {hasSubmenu && (
                       <>
                         <div className="relative flex items-center">
                           <button
                             type="button"
-                            aria-label={`${isSubmenuOpen ? "Close" : "Open"} ${item.label} submenu`}
+                            aria-label={`${
+                              isSubmenuOpen ? "Close" : "Open"
+                            } ${item.label} submenu`}
                             aria-expanded={isSubmenuOpen}
                             onClick={() =>
                               setOpenDesktopSubmenu((current) =>
@@ -246,20 +348,29 @@ const Header = () => {
                           </button>
                         </div>
 
+                        {/* ====================== */}
+                        {/* DESKTOP SUBMENU */}
+                        {/* ====================== */}
+
                         <div
                           aria-hidden={!isSubmenuOpen}
-                          className={`submenu submenu-${item.label.toLowerCase().replace(/\s+/g, "-")} absolute left-0 top-[86%] z-[100] w-full pt-3 transition-all duration-200 ${
+                          className={`submenu submenu-${item.label
+                            .toLowerCase()
+                            .replace(
+                              /\s+/g,
+                              "-",
+                            )} absolute left-0 top-[86%] z-[100] w-full pt-3 transition-all duration-200 ${
                             isSubmenuOpen
                               ? "visible translate-y-0 opacity-100"
                               : "invisible translate-y-2 opacity-0"
                           }`}
                         >
-                          <div className="overflow-hidden rounded-xl border border-[#217EB9]/15 bg-[#e4f1f8] p-[30px] pt-[10px] shadow-[0_12px_35px_rgba(17,17,17,0.12)] m-[0_auto] max-w-[1080px] menu_innr-itm">
-                            <ul className="flex list-none gap-[0_40px] p-0 flex-wrap hder_main-listing">
+                          <div className="menu_innr-itm m-[0_auto] max-w-[1080px] overflow-hidden rounded-xl border border-[#217EB9]/15 bg-[#e4f1f8] p-[25px] pt-[10px] shadow-[0_12px_35px_rgba(17,17,17,0.12)]">
+                            <ul className="hder_main-listing flex list-none flex-wrap gap-[0_40px] p-0">
                               {item.children?.map((child) => (
                                 <li
                                   key={child.to}
-                                  className="p-[20px_0] w-[calc(33.33%-26.66px)] border-b border-[#ddd] relative"
+                                  className="relative w-[calc(33.33%-26.66px)] border-b border-[#ddd] p-[15px_0]"
                                 >
                                   <NavLink
                                     to={child.to}
@@ -267,31 +378,31 @@ const Header = () => {
                                     onClick={() => setOpenDesktopSubmenu(null)}
                                     className={({ isActive }) =>
                                       [
-                                        "group relative block rounded-lg pl-[35px] text-[16px] font-normal leading-[22px] transition-all duration-200",
+                                        "group relative flex items-center gap-[15px] rounded-lg",
+                                        "text-[16px] font-normal leading-[22px]",
+                                        "transition-all duration-200",
                                         isActive
                                           ? "text-[#217EB9]"
                                           : "text-[#111111] hover:text-[#217EB9]",
-                                        "before:content-['']",
-                                        "before:absolute before:left-0 before:top-1/2",
-                                        "before:w-[20px] before:h-[20px]",
-                                        "before:-translate-y-1/2",
-                                        "before:bg-[#111111]",
-                                        "before:[mask-image:url('../images/arrow-right-svgrepo-com.svg')]",
-                                        "before:[-webkit-mask-image:url('../images/arrow-right-svgrepo-com.svg')]",
-                                        "before:[mask-repeat:no-repeat]",
-                                        "before:[-webkit-mask-repeat:no-repeat]",
-                                        "before:[mask-position:center]",
-                                        "before:[-webkit-mask-position:center]",
-                                        "before:[mask-size:20px]",
-                                        "before:[-webkit-mask-size:20px]",
-                                        "before:transition-all before:duration-300 before:ease-in-out",
-                                        "hover:before:bg-[#217EB9]",
-                                        "hover:before:left-[5px]",
-                                        isActive ? "before:bg-[#217EB9]" : "",
                                       ].join(" ")
                                     }
                                   >
-                                    {child.label}
+                                    {/* =================== */}
+                                    {/* CUSTOM SUBMENU IMAGE */}
+                                    {/* =================== */}
+
+                                    {child.image && (
+                                      <img
+                                        src={child.image}
+                                        alt=""
+                                        aria-hidden="true"
+                                        className="h-[35px] w-[35px] shrink-0 object-contain transition-transform duration-300 group-hover:translate-x-[4px]"
+                                      />
+                                    )}
+
+                                    {/* Submenu label */}
+
+                                    <span>{child.label}</span>
                                   </NavLink>
                                 </li>
                               ))}
@@ -305,11 +416,26 @@ const Header = () => {
               })}
             </ul>
           </nav>
-          {/* Right Section */}
-          <div className="flex items-center gap-[72px] max-xl:gap-[20px]">
-            {/* Desktop Menu */}
 
-            {/* Mobile Menu Open Button */}
+          {/* ================================== */}
+          {/* RIGHT SECTION */}
+          {/* ================================== */}
+
+          <div className="flex items-center gap-[72px] max-xl:gap-[20px] max-sm:gap-[15px]">
+            {/* Mobile open button */}
+            <div className="flex hidden max-lg:flex">
+              <Link
+                to="/shopify"
+                className="flex w-[40px] h-[40px]"
+              >
+                <img
+                  src={shopifyLogos}
+                  alt="Shopify"
+                  className="h-auto w-full"
+                />
+              </Link>
+
+            </div>
             <button
               type="button"
               aria-label="Open mobile menu"
@@ -319,66 +445,20 @@ const Header = () => {
               <img src={tocloseImg} alt="" />
             </button>
 
-            {/* Desktop Social Icons and Contact Button */}
+            {/* Desktop Shopify + Contact */}
+
             <div className="flex items-center gap-8 max-xl:gap-[15px] max-lg:hidden">
-              <Link to="/shopify" className="inline-block w-[145px] max-xl:w-[120px]">
+              <Link
+                to="/shopify"
+                className="inline-block w-[145px] max-xl:w-[120px]"
+              >
                 <img
                   src={shopifyLogo}
                   alt="Shopify"
-                  className="w-full h-auto"
+                  className="h-auto w-full"
                 />
               </Link>
-              {/* <ul className="flex items-center gap-3 max-xl:gap-[5px]">
-                <li>
-                  <a
-                    href="https://www.linkedin.com/company/technodeviser?originalSubdomain=in"
-                    aria-label="LinkedIn"
-                    className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <img
-                      src={linkedin}
-                      alt="LinkedIn"
-                      className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
-                    />
-                  </a>
-                </li>
 
-                <li>
-                  <a
-                    href="https://www.instagram.com/technodeviser/"
-                    aria-label="Instagram"
-                    className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <img
-                      src={instagram}
-                      alt="Instagram"
-                      className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
-                    />
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    href="https://www.facebook.com/technodeviser/"
-                    aria-label="Facebook"
-                    className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <img
-                      src={facebook}
-                      alt="Facebook"
-                      className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
-                    />
-                  </a>
-                </li>
-              </ul> */}
-
-              {/* Contact Button */}
               <div className="flex">
                 <Link
                   to="/contact"
@@ -392,7 +472,10 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Menu Backdrop */}
+      {/* ================================== */}
+      {/* MOBILE MENU BACKDROP */}
+      {/* ================================== */}
+
       <div
         className={`fixed inset-0 z-[9998] bg-black/40 transition-all duration-[400ms] lg:hidden ${
           isMobileMenuOpen ? "visible opacity-100" : "invisible opacity-0"
@@ -401,14 +484,18 @@ const Header = () => {
         aria-hidden="true"
       />
 
-      {/* Mobile Menu */}
+      {/* ================================== */}
+      {/* MOBILE MENU */}
+      {/* ================================== */}
+
       <div
         className={`fixed left-0 top-0 z-[9999] h-screen w-full max-w-[400px] overflow-y-auto bg-white p-5 transition-transform duration-[400ms] ease-in-out ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex flex-col gap-[30px]">
-          {/* Logo and Close Icon */}
+          {/* Mobile Logo + Close */}
+
           <div className="flex items-center justify-between">
             <div className="w-[150px]">
               <Link to="/" onClick={closeMobileMenu}>
@@ -426,11 +513,15 @@ const Header = () => {
             </button>
           </div>
 
-          {/* Mobile Navigation */}
+          {/* ================================== */}
+          {/* MOBILE NAVIGATION */}
+          {/* ================================== */}
+
           <nav className="block lg:hidden">
             <ul className="flex list-none flex-col gap-2 p-0">
               {menuItems.map((item) => {
                 const hasSubmenu = Boolean(item.children?.length);
+
                 const isSubmenuOpen = openMobileSubmenu === item.label;
 
                 return (
@@ -460,7 +551,9 @@ const Header = () => {
                       {hasSubmenu && (
                         <button
                           type="button"
-                          aria-label={`${isSubmenuOpen ? "Close" : "Open"} ${item.label} submenu`}
+                          aria-label={`${
+                            isSubmenuOpen ? "Close" : "Open"
+                          } ${item.label} submenu`}
                           aria-expanded={isSubmenuOpen}
                           onClick={() => toggleMobileSubmenu(item.label)}
                           className={`flex h-[35px] w-[35px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#217EB9]/20 bg-[#eef6fb] text-[#217EB9] transition-transform duration-300 ${
@@ -486,6 +579,10 @@ const Header = () => {
                       )}
                     </div>
 
+                    {/* ====================== */}
+                    {/* MOBILE SUBMENU */}
+                    {/* ====================== */}
+
                     {hasSubmenu && (
                       <div
                         className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ${
@@ -500,25 +597,41 @@ const Header = () => {
                               <li key={child.to}>
                                 <NavLink
                                   to={child.to}
+                                  tabIndex={isSubmenuOpen ? 0 : -1}
                                   onClick={closeMobileMenu}
                                   className={({ isActive }) =>
                                     [
-                                      "flex flex-col gap-0.5 rounded-lg px-3 py-2 transition-all duration-300",
+                                      "group flex items-center gap-[12px] rounded-lg px-3 py-2 transition-all duration-300",
                                       isActive
                                         ? "bg-[#eef6fb] text-[#217EB9]"
                                         : "text-[#111111]/75 hover:bg-[#eef6fb] hover:text-[#217EB9]",
                                     ].join(" ")
                                   }
                                 >
-                                  <span className="text-[16px] font-medium leading-[22px]">
-                                    {child.label}
-                                  </span>
+                                  {/* =================== */}
+                                  {/* MOBILE CUSTOM IMAGE */}
+                                  {/* =================== */}
 
-                                  {child.description && (
-                                    <span className="text-[13px] font-normal leading-[18px] text-[#111111]/55">
-                                      {child.description}
-                                    </span>
+                                  {child.image && (
+                                    <img
+                                      src={child.image}
+                                      alt=""
+                                      aria-hidden="true"
+                                      className="h-[35px] w-[35px] shrink-0 object-contain"
+                                    />
                                   )}
+
+                                  <span className="flex flex-col gap-0.5">
+                                    <span className="text-[16px] font-medium leading-[22px]">
+                                      {child.label}
+                                    </span>
+
+                                    {child.description && (
+                                      <span className="text-[13px] font-normal leading-[18px] text-[#111111]/55">
+                                        {child.description}
+                                      </span>
+                                    )}
+                                  </span>
                                 </NavLink>
                               </li>
                             ))}
@@ -532,65 +645,19 @@ const Header = () => {
             </ul>
           </nav>
 
-          {/* Mobile Social Icons and Contact Button */}
+          {/* ================================== */}
+          {/* MOBILE SHOPIFY + CONTACT */}
+          {/* ================================== */}
+
           <div className="flex flex-wrap items-center gap-8 max-xl:gap-[15px]">
-            {/* <ul className="flex items-center gap-3 max-xl:gap-[5px]">
-              <li>
-                <a
-                  href="https://www.linkedin.com/company/technodeviser?originalSubdomain=in"
-                  aria-label="LinkedIn"
-                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src={linkedin}
-                    alt="LinkedIn"
-                    className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
-                  />
-                </a>
-              </li>
+            <Link
+              to="/shopify"
+              onClick={closeMobileMenu}
+              className="inline-block w-[145px] max-xl:w-[120px]"
+            >
+              <img src={shopifyLogo} alt="Shopify" className="h-auto w-full" />
+            </Link>
 
-              <li>
-                <a
-                  href="https://www.instagram.com/technodeviser/"
-                  aria-label="Instagram"
-                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src={instagram}
-                    alt="Instagram"
-                    className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
-                  />
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="https://www.facebook.com/technodeviser/"
-                  aria-label="Facebook"
-                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#217EB9] transition-all duration-300 hover:bg-[#217EB9]"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src={facebook}
-                    alt="Facebook"
-                    className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
-                  />
-                </a>
-              </li>
-            </ul> */}
-             <Link to="/shopify" className="inline-block w-[145px] max-xl:w-[120px]">
-                <img
-                  src={shopifyLogo}
-                  alt="Shopify"
-                  className="w-full h-auto"
-                />
-              </Link>
-            {/* Contact Button */}
             <div className="flex">
               <Link
                 to="/contact"

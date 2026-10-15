@@ -377,7 +377,7 @@ const Home = () => {
         <div className=" max-w-[1720px] mx-auto px-5 max-sm:px-[15px] ">
           <div className=" relative flex flex-wrap gap-[50px] items-center max-xl:gap-[30px] max-md:gap-[30px] max-sm:gap-[20px]">
             {/* LEFT SECTION */}
-            <div className=" w-[calc(50%_-_25px)] pl-[260px] relative  max-xl:pl-[150px] max-xl:w-[calc(50%_-_15px)] max-md:w-full max-md:gap-[20px] max-md:flex max-md:flex-wrap max-md: flex-col max-md:pl-[0px] max-sm:gap-[15px]">
+            <div className=" w-[calc(50%_-_25px)] pl-[260px] relative  max-xl:pl-[150px] max-xl:w-[calc(50%_-_15px)] max-md:w-full max-md:gap-[20px] max-md:items-center max-md:flex max-md:flex-wrap max-md: flex-col max-md:pl-[0px] max-sm:gap-[15px]">
               {/* Floating Quote */}
               <div className=" absolute left-0 top-[92px] max-w-[530px] max-xl:max-w-[460px] max-md:relative max-md:top-[0px] max-md:max-w-full max-sm:rounded-[10px]">
                 <div className=" w-[260px] h-[248px] max-xl:w-[150px] max-xl:h-full max-md:hidden">
@@ -495,7 +495,7 @@ const Home = () => {
               </div>
             </div>
             {/* BOXES */}
-            <div className="flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] justify-center max-[992px]:flex-nowrap max-[992px]:justify-start max-[992px]:gap-x-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]:pb-[14px] max-[992px]:pr-[20px] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-[768px]:gap-x-[15px] max-[768px]:pr-[15px] max-md:w-[calc(100%_+_20px)] max-sm:w-[calc(100%_+_15px)]">
+            <div className="flex flex-wrap gap-x-[40px] items-center max-xl:gap-x-[30px] justify-center max-[992px]:flex-nowrap max-[992px]:justify-start max-[992px]20px max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:[touch-action:pan-xpan-y] max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]14px max-[992px]20px max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]5px max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]#217EB9 max-[768px]15px max-[768px]15px max-md:w-[calc(100%+20px)] max-sm:w-[calc(100%+15px)]">
               {homeServices.map((item) => (
                 <Link
                   key={item.slug}
@@ -578,7 +578,7 @@ const Home = () => {
             {/* PROJECT GRID */}
             <div className="grid grid-cols-1 grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start max-xl:gap-[30px] max-xl:grid-cols-[250px_minmax(0,1fr)_300px] max-[992px]:grid-cols-1 max-[992px]:gap-[20px]">
               {/* LEFT CATEGORY TABS */}
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 max-xl:gap-[15px] max-[992px]:flex-row max-[992px]:gap-[10px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-4 max-[992px]:p-[10px] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-sm:p-[5px] max-md:rounded-[10px] max-sm:rounded-[5px]">
+              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 max-xl:gap-[15px] max-[992px]:flex-row max-[992px]10px max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:[touch-action:pan-xpan-y] max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-4 max-[992px]10px max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]5px max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]#217EB9 max-sm:p-[5px] max-md:rounded-[10px] max-sm:rounded-[5px]">
                 {projectCategories.map((category) => {
                   const isActive = activeCategory === category.value;
 
@@ -651,7 +651,7 @@ const Home = () => {
 
               {/* RIGHT PROJECT TABS */}
               <div className="flex flex-col gap-4">
-                <div className="contents max-[992px]:grid max-[992px]:grid-flow-col max-[992px]:auto-cols-[46%] max-[992px]:items-stretch max-[992px]:gap-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:touch-pan-x max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]:pb-[14px] max-[992px]:pr-[0] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-[768px]:auto-cols-[100%] max-[768px]:gap-[15px] max-[768px]:pr-[00px] max-[768px]:pb-[0]">
+                <div className="contents max-[992px]:grid max-[992px]:grid-flow-col max-[992px]:auto-cols-[46%] max-[992px]:items-stretch max-[992px]:gap-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:[touch-action:pan-x_pan-y] max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]:pb-[14px] max-[992px]:pr-[0] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-[768px]:auto-cols-[100%] max-[768px]:gap-[15px] max-[768px]:pr-[00px] max-[768px]:pb-[0] ">
                   {filteredProjects.slice(0, 4).map((project) => {
                     const isActive = activeProject.id === project.id;
 
