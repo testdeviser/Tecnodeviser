@@ -7,7 +7,6 @@ import Services from "./pages/Services";
 import SingleService from "./pages/SingleService";
 import Products from "./pages/Products";
 import BuySell from "./pages/BuySell";
-import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import Careers from "./pages/Careers";
 import TechnoSchool from "./pages/TechnoSchool";
@@ -42,7 +41,6 @@ function App() {
         {/* Products Page */}
         <Route path="/products" element={<Products />} />
         <Route path="/buysell" element={<BuySell />} />
-        <Route path="/blog" element={<Blog />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/careers/:slug" element={<SingleCareer />} />

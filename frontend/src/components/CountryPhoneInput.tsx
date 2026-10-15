@@ -54,7 +54,7 @@ export default function CountryPhoneInput({ countryCode, onCountryChange }: {
         </button>
         <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel-national" required
           pattern="[0-9 ()\-]+" maxLength={24} title="Enter your phone number without the country code."
-          placeholder="Phone number" className="min-w-0 w-full rounded-r-lg bg-white px-3 py-3 text-[#111] outline-none" />
+          placeholder="Enter phone number" className="min-w-0 w-full rounded-r-lg bg-white px-3 py-3 text-[#111] outline-none" />
       </div>
       {open && (
         <div id={`${id}-countries`} role="group" aria-label="Choose a country calling code"
