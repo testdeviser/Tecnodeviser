@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import CountryPhoneInput from "./CountryPhoneInput";
+import { internationalPhone } from "../data/phoneCountries";
 
 export default function CourseEnquiryModal({ courseName, onClose }: { courseName: string; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pending = useRef(false);
   const [sending, setSending] = useState(false);
+  const [countryCode, setCountryCode] = useState("IN");
   const [status, setStatus] = useState<{ success: boolean; message: string } | null>(null);
 
   useEffect(() => {
@@ -26,6 +29,11 @@ export default function CourseEnquiryModal({ courseName, onClose }: { courseName
     const form = event.currentTarget;
     const data = new FormData(form);
     const value = (key: string) => String(data.get(key) ?? "").trim();
+    const phone = internationalPhone(countryCode, value("phone"));
+    if (!/^\+[1-9][0-9]{6,14}$/.test(phone)) {
+      setStatus({ success: false, message: "Please enter a valid phone number for the selected country (7–15 digits including the country code)." });
+      return;
+    }
     pending.current = true;
     setSending(true);
     setStatus(null);
@@ -33,7 +41,7 @@ export default function CourseEnquiryModal({ courseName, onClose }: { courseName
       const response = await fetch(`${import.meta.env.BASE_URL}api/course.php`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: value("name"), email: value("email"), phone: value("phone"), course: courseName }),
+        body: JSON.stringify({ name: value("name"), email: value("email"), phone, course: courseName }),
       });
       if (!(response.headers.get("content-type") ?? "").includes("application/json")) {
         throw new Error("Enquiry service is unavailable. Please try again later.");
@@ -64,7 +72,7 @@ export default function CourseEnquiryModal({ courseName, onClose }: { courseName
           <fieldset disabled={sending || status?.success} className="flex flex-col gap-4 border-0 p-0">
             <label className="flex flex-col gap-1.5">Name<input name="name" autoComplete="name" required maxLength={150} className={inputClass} /></label>
             <label className="flex flex-col gap-1.5">Email<input name="email" type="email" autoComplete="email" required maxLength={255} className={inputClass} /></label>
-            <label className="flex flex-col gap-1.5">Phone number<input name="phone" type="tel" autoComplete="tel" required minLength={7} maxLength={15} className={inputClass} /></label>
+            <CountryPhoneInput countryCode={countryCode} onCountryChange={setCountryCode} />
             <button type="submit" className="mt-2 cursor-pointer rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-6 py-3 font-medium text-white disabled:opacity-60">{sending ? "Sending…" : "Send Enquiry"}</button>
           </fieldset>
           {status && <p role={status.success ? "status" : "alert"} className={status.success ? "text-green-700" : "text-red-700"}>{status.message}</p>}
