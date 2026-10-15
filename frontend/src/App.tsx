@@ -25,6 +25,7 @@ import Testimonial from "./pages/Testimonial";
 import Technologies from "./pages/Technologies";
 import Shopify from "./pages/Shopify";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -61,6 +62,7 @@ function App() {
          <Route path="/technologies" element={<Technologies />} />
          <Route path="/shopify" element={<Shopify/>} />
 
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
