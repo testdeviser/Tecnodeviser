@@ -101,7 +101,7 @@ const SingleService = () => {
                   {service.heroDescription}
                 </p>
                 {service.heroCta && (
-                  <p className="font-instrument font-semibold text-[24px] leading-[120%] text-center text-[#217EB9]">
+                  <p className="font-instrument font-semibold text-[24px] leading-[120%] text-center text-[#217EB9] max-md:text-[18px] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
                     {service.heroCta}
                   </p>
                 )}

@@ -59,6 +59,7 @@ const Footer = () => {
     { name: "About Us", href: "/about" },
     { name: "Careers", href: "/careers" },
     { name: "Client Stories", href: "/testimonial" },
+     { name: "Contact Us", href: "/contact" },
 
   ];
 
@@ -276,7 +277,7 @@ const Footer = () => {
               <h4 className="text-white text-2xl font-bold  max-xl:text-[20px] max-xl:leading-[28px] max-lg:text-[18px] max-lg:leading-[26px]">
                 Subscribe Our Newsletter
               </h4>
-              <form onSubmit={handleNewsletterSubmit} aria-busy={newsletterSubmitting} className="flex flex-col gap-5 max-lg:gap-[10px] items-start">
+              <form onSubmit={handleNewsletterSubmit} aria-busy={newsletterSubmitting} className="flex flex-col gap-5 max-lg:gap-[10px] items-start max-sm:flex-row">
                 <input
                   type="email"
                   name="email"

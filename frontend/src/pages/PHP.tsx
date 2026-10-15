@@ -269,7 +269,7 @@ const projects = [
                 </div>
 
                 <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
-                  20+ Years Experience
+                  11+ Years Experience
                 </h6>
 
                 <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
@@ -288,7 +288,7 @@ const projects = [
                 </div>
 
                 <h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">
-                  1000+ Projects Delivered
+                  2050+ Projects Delivered
                 </h6>
 
                 <p className="font-['DM_Sans'] not-italic font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">
@@ -459,7 +459,7 @@ const projects = [
                 <h2 className="font-instrument font-bold text-[52px] leading-[62px] capitalize text-[#111] max-xl:text-[44px] max-xl:leading-[54px] max-lg:text-[38px] max-lg:leading-[48px] max-md:text-[32px] max-md:leading-[40px] max-sm:text-[26px] max-sm:leading-[34px] max-xl:max-w-full">
                   {" "}
                   Why Choose <br className="max-xl:hidden" />
-                  Techknow Deviser for <br className=" max-xl:hidden" />
+                  Techno Deviser for <br className=" max-xl:hidden" />
                   <span>
                     {technology ? `${technology.name} Development?` : "PHP Development?"}
                   </span>

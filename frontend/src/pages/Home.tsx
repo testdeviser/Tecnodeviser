@@ -246,7 +246,7 @@ const Home = () => {
                 ></div>
                 <div className=" relative z-10 flex flex-col gap-[12px] bg-white/50 p-4 rounded-lg backdrop-blur-[8px] ">
                   <Counter
-                    end={8}
+                    end={11}
                     padStart={2}
                     suffix="+"
                     duration={2000}
@@ -289,7 +289,7 @@ const Home = () => {
                 {/* Projects */}
                 <div className=" p-[36px] rounded-lg bg-white/50 flex flex-col gap-[12px]  max-lg:p-[20px]  max-sm:rounded-[10px] max-sm:p-[15px] max-sm:gap-[10px]">
                   <Counter
-                    end={200}
+                    end={2050}
                     suffix="+"
                     duration={2500}
                     className="font-instrument font-semibold text-[48px] leading-[110%] text-[#217EB9] max-xl:text-[40px] max-lg:text-[34px] max-md:text-[28px]"
@@ -314,7 +314,7 @@ const Home = () => {
                   goals into measurable digital growth.{" "}
                 </p>
                 <Link
-                  to="/case-studies"
+                  to="#busine_id-in"
                   className=" px-6 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]"
                 >
                   {" "}
@@ -340,7 +340,7 @@ const Home = () => {
                 <img
                   src={logo}
                   alt={`Client logo ${index + 1}`}
-                  className="w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0"
+                  className="w-full h-full object-contain transition-all duration-300 "
                 />
               </div>
             ))}
@@ -359,7 +359,7 @@ const Home = () => {
                 <img
                   src={logo}
                   alt=""
-                  className="w-full h-full object-contain grayscale transition-all duration-300 cursor-pointer hover:grayscale-0"
+                  className="w-full h-full object-contain  transition-all duration-300 "
                 />
               </div>
             ))}
@@ -450,7 +450,7 @@ const Home = () => {
                 </div>
                 <p className=" font-dm text-[18px] leading-[29px] text-[#111]/80 max-sm:text-[16px] max-sm:leading-[24px] ">
                   {" "}
-                  For over 8 years, we've helped businesses in various sectors
+                  For over 11 years, we've helped businesses in various sectors
                   build digital products that people love. Our team works in
                   integrated squads, ensuring every project has the right expert
                   at the right stage.{" "}

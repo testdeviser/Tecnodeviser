@@ -30,6 +30,96 @@ const reviews = [
     role: "Head of Marketing · Luminary Co.",
     text: "The AI-powered SEO strategy they built for us doubled our organic traffic within three months. Incredible team with deep technical and creative expertise.",
   },
+  {
+    id: 4,
+    name: "Michael Anderson",
+    role: "Founder · NovaTech Labs",
+    text: "TechnoDeviser helped us turn our vision into a powerful digital product. The development process was smooth, and the final platform exceeded our expectations.",
+  },
+  {
+    id: 5,
+    name: "Emily Carter",
+    role: "Marketing Director · Bloom Retail",
+    text: "Their digital marketing strategy gave our brand a completely new direction. We saw a noticeable increase in engagement, website traffic, and customer conversions.",
+  },
+  {
+    id: 6,
+    name: "Daniel Foster",
+    role: "CTO · CloudBridge Systems",
+    text: "The team delivered a scalable and reliable solution that perfectly matched our business requirements. Their technical expertise and communication were outstanding.",
+  },
+  {
+    id: 7,
+    name: "Olivia Bennett",
+    role: "Founder · PureGlow Beauty",
+    text: "Our online store looks incredible and performs better than ever. The improved user experience has helped us increase sales and build stronger customer relationships.",
+  },
+  {
+    id: 8,
+    name: "Ryan Mitchell",
+    role: "Operations Manager · SwiftLogix",
+    text: "TechnoDeviser automated several of our time-consuming workflows. Our team now works more efficiently, and we've significantly reduced manual errors.",
+  },
+  {
+    id: 9,
+    name: "Sophia Williams",
+    role: "Brand Manager · UrbanNest",
+    text: "Their creative team understood our brand identity immediately. The new website and visual design helped us create a much more professional online presence.",
+  },
+  {
+    id: 10,
+    name: "David Thompson",
+    role: "CEO · Elevate Consulting",
+    text: "The website redesign was a game changer for our business. Navigation is easier, performance is faster, and we're receiving more qualified inquiries than before.",
+  },
+  {
+    id: 11,
+    name: "Ava Robinson",
+    role: "Growth Lead · FinEdge",
+    text: "Their data-driven approach helped us understand our audience better. The targeted campaigns delivered stronger engagement and a measurable improvement in conversions.",
+  },
+  {
+    id: 12,
+    name: "Christopher Evans",
+    role: "Product Manager · MedSync",
+    text: "From planning to implementation, everything was handled professionally. The team paid attention to every detail and delivered a product that our users genuinely enjoy.",
+  },
+  {
+    id: 13,
+    name: "Isabella Martinez",
+    role: "Founder · Creative Avenue",
+    text: "We needed a fresh digital identity, and TechnoDeviser delivered exactly that. Their design ideas were modern, thoughtful, and perfectly aligned with our goals.",
+  },
+  {
+    id: 14,
+    name: "Matthew Clark",
+    role: "IT Director · Vertex Solutions",
+    text: "The development team integrated our existing systems seamlessly. Their problem-solving skills and commitment to quality made the entire project stress-free.",
+  },
+  {
+    id: 15,
+    name: "Mia Thompson",
+    role: "Social Media Manager · TrendHive",
+    text: "Our social media presence has become much more consistent and engaging. Their content strategy helped us reach new audiences and strengthen our brand awareness.",
+  },
+  {
+    id: 16,
+    name: "Benjamin Scott",
+    role: "Co-Founder · LaunchPoint",
+    text: "TechnoDeviser helped us launch our startup with a polished website and a clear digital strategy. They were responsive, collaborative, and focused on results.",
+  },
+  {
+    id: 17,
+    name: "Charlotte Davis",
+    role: "E-commerce Director · StyleDistrict",
+    text: "The improvements to our online shopping experience made a real difference. The website is faster, the checkout process is simpler, and customers can find products more easily.",
+  },
+  {
+    id: 18,
+    name: "Ethan Wilson",
+    role: "Founder · GreenSphere",
+    text: "Working with TechnoDeviser was a great experience. They combined creative thinking with solid technical execution and helped us build a stronger digital foundation.",
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────

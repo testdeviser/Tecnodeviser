@@ -378,8 +378,8 @@ const Header = () => {
                                     onClick={() => setOpenDesktopSubmenu(null)}
                                     className={({ isActive }) =>
                                       [
-                                        "group relative flex items-center gap-[15px] rounded-lg",
-                                        "text-[16px] font-normal leading-[22px]",
+                                        "group relative flex items-center gap-[15px] rounded-lg font-medium",
+                                        "text-[16px] leading-[22px]",
                                         "transition-all duration-200",
                                         isActive
                                           ? "text-[#217EB9]"
@@ -421,7 +421,7 @@ const Header = () => {
           {/* RIGHT SECTION */}
           {/* ================================== */}
 
-          <div className="flex items-center gap-[72px] max-xl:gap-[20px] max-sm:gap-[15px]">
+          <div className="flex items-center gap-[72px] max-xl:gap-[20px] max-sm:gap-[25px]">
             {/* Mobile open button */}
             <div className="flex hidden max-lg:flex">
               <Link
