@@ -31,10 +31,10 @@ const About = () => {
 
   // ── Data ──────────────────────────────────────────────────────────────────
   const stats = [
-    { icon: statImage1, end: 8,   suffix: "+", label: "Years Of Experience" },
-    { icon: statImage2, end: 150, suffix: "+", label: "Global Clients" },
+    { icon: statImage1, end: 11,   suffix: "+", label: "Years Of Experience" },
+    { icon: statImage2, end: 260, suffix: "+", label: "Global Clients" },
     { icon: statImage3, end: 50,  suffix: "+", label: "Team Members" },
-    { icon: statImage4, end: 200, suffix: "+", label: "Projects Delivered" },
+    { icon: statImage4, end: 2050, suffix: "+", label: "Projects Delivered" },
   ];
 
   return (
@@ -228,7 +228,7 @@ const About = () => {
 								infinite={true}
 								arrows={false}
 								speed={300}
-								autoplay={false}
+								autoplay={true}
 								autoplaySpeed={2000}
 								slidesToShow={6}
 								slidesToScroll={1}
