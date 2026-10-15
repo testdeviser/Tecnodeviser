@@ -1,6 +1,5 @@
 import Header from "../components/Header/Header.tsx";
-import { useState } from "react";
-import type { FormEvent } from "react";
+import ContactForm from "../components/ContactForm/ContactForm.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import callIcon from "../assets/images/call-us.svg";
 import mailIcon from "../assets/images/mail.svg";
@@ -13,47 +12,6 @@ import instaNewIcon from "../assets/images/insta-new.svg";
 import dribbleIcon from "../assets/images/dribble.svg";
 
 const Contact = () => {
-  const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState("");
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (sending) return;
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const value = (key: string) => String(data.get(key) ?? "").trim();
-    const phone = value("phone");
-    const payload = {
-      name: `${value("first_name")} ${value("last_name")}`.trim(),
-      email: value("email"),
-      phone: phone.startsWith("+") ? phone : `${value("country_code")}${phone}`,
-      message: value("message"),
-      interests: ["General enquiry"],
-    };
-    setSending(true);
-    setStatus("");
-    try {
-      const response = await fetch(`${import.meta.env.BASE_URL}api/contact.php`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!(response.headers.get("content-type") ?? "").includes("application/json")) {
-        throw new Error("Contact service is unavailable. Please try again later.");
-      }
-      const result = await response.json() as { success?: boolean; message?: string };
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Unable to send your message. Please try again later.");
-      }
-      setStatus(result.message || "Your message has been sent successfully.");
-      form.reset();
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Unable to send your message. Please try again later.");
-    } finally {
-      setSending(false);
-    }
-  };
-
   return (
     <div>
       <Header />
@@ -266,90 +224,12 @@ const Contact = () => {
             </div>
 
             {/* Right Section */}
-            <div className="flex w-[calc(100%-710px)] flex-col gap-[32px] rounded-[24px] bg-[#217EB929] p-[44px] max-xl:p-[30px] max-xl:gap-[20px] max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-lg:rounded-[20px] max-sm:w-full max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
-              <h3 className="font-['Instrument_Sans'] text-[44px] font-semibold leading-[120%] capitalize text-white  max-xl:text-[36px] max-xl:leading-[44px] max-lg:text-[26px] max-lg:leading-[34px] max-sm:text-[22px] max-sm:leading-[30px]">
+            <div className="flex w-[calc(100%-710px)] flex-col gap-[32px] rounded-[24px] bg-white p-[44px] max-xl:p-[30px] max-xl:gap-[20px] max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-lg:p-[20px] max-lg:rounded-[20px] max-sm:w-full max-sm:gap-[15px] max-sm:p-[15px] max-sm:rounded-[10px]">
+              <h3 className="font-['Instrument_Sans'] text-[44px] font-semibold leading-[120%] capitalize text-[#111111]  max-xl:text-[36px] max-xl:leading-[44px] max-lg:text-[26px] max-lg:leading-[34px] max-sm:text-[22px] max-sm:leading-[30px]">
                 Feel free to write
               </h3>
 
-              <form onSubmit={handleSubmit} className="mx-auto flex w-full flex-wrap justify-center gap-[20px] max-md:gap-[15px]">
-                {/* First Name + Last Name */}
-                <div className="flex w-full gap-[20px] max-md:gap-[15px] flex-wrap">
-                  <input
-                    type="text"
-                    name="first_name"
-                    placeholder="First Name"
-                    required
-                    className="h-[65px] w-[calc(50%-10px)] rounded-[8px] border border-cyan-900/70 bg-[#0d2633]/80 px-[20px] font-['DM_Sans'] text-[18px] font-normal leading-[140%] text-white outline-none transition placeholder:text-gray-300 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 max-lg:h-[50px] max-md:w-[calc(50%-7.5px)] max-md:text-[16px] max-md:leading-[24px] max-md:px-[15px] max-xs:w-full"
-                  />
-
-                  <input
-                    type="text"
-                    name="last_name"
-                    placeholder="Last Name"
-                    required
-                    className="h-[65px] w-[calc(50%-10px)] rounded-[8px] border border-cyan-900/70 bg-[#0d2633]/80 px-[20px] font-['DM_Sans'] text-[18px] font-normal leading-[140%] text-white outline-none transition placeholder:text-gray-300 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 max-lg:h-[50px] max-md:w-[calc(50%-7.5px)] max-md:text-[16px] max-md:leading-[24px] max-md:px-[15px] max-xs:w-full"
-                  />
-                </div>
-
-                {/* Email + Phone */}
-                <div className="flex w-full gap-[20px] max-md:gap-[15px] flex-wrap">
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Email"
-                    required
-                    className="h-[65px] w-[calc(50%-10px)] rounded-[8px] border border-cyan-900/70 bg-[#0d2633]/80 px-[20px] font-['DM_Sans'] text-[18px] font-normal leading-[140%] text-white outline-none transition placeholder:text-gray-300 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 max-lg:h-[50px] max-md:w-[calc(50%-7.5px)] max-md:text-[16px] max-md:leading-[24px] max-md:pl-[15px] max-xs:w-full"
-                  />
-
-                  <div className="flex h-[65px] w-[calc(50%-10px)] overflow-hidden rounded-[8px] border border-cyan-900/70 bg-[#0d2633]/80 transition focus-within:border-cyan-400 focus-within:ring-1 focus-within:ring-cyan-400 max-lg:h-[50px] max-md:w-[calc(50%-7.5px)] max-xs:w-full">
-                    <select
-                      name="country_code"
-                      aria-label="Country code"
-                      className="border-none bg-transparent pl-4 pr-1 font-['DM_Sans'] text-[18px] font-normal leading-[140%] text-white outline-none max-md:text-[16px] max-md:leading-[24px]  max-md:px-[15px]"
-                    >
-                      <option value="+91" className="text-black">
-                        🇮🇳
-                      </option>
-                      <option value="+1" className="text-black">
-                        🇺🇸
-                      </option>
-                      <option value="+44" className="text-black">
-                        🇬🇧
-                      </option>
-                    </select>
-
-                    <input
-                      type="tel"
-                      name="phone"
-                      placeholder="Ph No."
-                      required
-                      className="min-w-0 flex-1 border-none bg-transparent px-2 font-['DM_Sans'] text-[18px] leading-[140%] text-white outline-none placeholder:text-gray-300 max-md:text-[16px] max-md:leading-[24px]"
-                    />
-                  </div>
-                </div>
-
-                {/* Message */}
-                <textarea
-                  name="message"
-                  rows={6}
-                  minLength={10}
-                  placeholder="Write a message..."
-                  required
-                  className="w-full resize-none rounded-[8px] border border-cyan-900/70 bg-[#0d2633]/80 px-[20px] py-3 font-['DM_Sans'] text-[18px] font-normal leading-[140%] text-white outline-none transition placeholder:text-gray-300 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 max-lg:h-[150px] max-md:text-[16px] max-md:leading-[24px]  max-md:px-[15px] max-sm:h-[120px]"
-                />
-
-                {/* Submit */}
-                <div className="w-full pt-[12px] text-center max-sm:pt-[0]">
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] cursor-pointer"
-                  >
-                    {sending ? "Sending…" : "Submit"}
-                  </button>
-                </div>
-                {status && <p role="status" className="w-full text-center font-['DM_Sans'] text-white">{status}</p>}
-              </form>
+              <ContactForm formOnly />
             </div>
           </div>
         </div>

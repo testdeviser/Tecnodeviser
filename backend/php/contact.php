@@ -73,8 +73,9 @@ foreach (['name', 'email', 'phone', 'message'] as $key) {
 if (!filter_var($fields['email'], FILTER_VALIDATE_EMAIL)) {
     respond(400, false, 'Please enter a valid email address.');
 }
-$phonePattern = $courseTitle !== null ? '/^\+[1-9][0-9]{6,14}$/' : '/^[0-9+\-\s()]{7,15}$/';
-if (!preg_match($phonePattern, $fields['phone'])) {
+$validPhone = preg_match('/^\+[1-9][0-9]{6,14}$/', $fields['phone'])
+    || ($courseTitle === null && preg_match('/^[0-9+\-\s()]{7,15}$/', $fields['phone']));
+if (!$validPhone) {
     respond(400, false, 'Please enter a valid phone number.');
 }
 if (strlen($fields['message']) < 10) {

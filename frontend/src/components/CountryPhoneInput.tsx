@@ -1,9 +1,14 @@
 import { useEffect, useId, useRef, useState } from "react";
+import type { ChangeEventHandler } from "react";
 import { countries } from "../data/phoneCountries";
 
-export default function CountryPhoneInput({ countryCode, onCountryChange }: {
+export default function CountryPhoneInput({ countryCode, onCountryChange, phoneValue, onPhoneChange, invalid = false, showLabel = true }: {
   countryCode: string;
   onCountryChange: (code: string) => void;
+  phoneValue?: string;
+  onPhoneChange?: ChangeEventHandler<HTMLInputElement>;
+  invalid?: boolean;
+  showLabel?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -44,8 +49,8 @@ export default function CountryPhoneInput({ countryCode, onCountryChange }: {
         triggerRef.current?.focus();
       }
     }}>
-      <label htmlFor={`${id}-phone`}>Phone number</label>
-      <div className="flex rounded-lg border border-[#BFD9EB] bg-white focus-within:border-[#217EB9] focus-within:ring-1 focus-within:ring-[#217EB9]">
+      <label htmlFor={`${id}-phone`} className={showLabel ? undefined : "sr-only"}>Phone number</label>
+      <div className={`flex rounded-lg border bg-white focus-within:ring-1 ${invalid ? "border-red-500 focus-within:border-red-500 focus-within:ring-red-500" : "border-[#BFD9EB] focus-within:border-[#217EB9] focus-within:ring-[#217EB9]"}`}>
         <button ref={triggerRef} type="button" aria-expanded={open} aria-controls={`${id}-countries`}
           aria-label={`Country calling code: ${country.name} ${country.dialCode}`}
           onClick={() => { setQuery(""); setOpen(!open); }}
@@ -53,6 +58,7 @@ export default function CountryPhoneInput({ countryCode, onCountryChange }: {
           <span>{country.code}</span><span>{country.dialCode}</span><span aria-hidden="true">▾</span>
         </button>
         <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel-national" required
+          value={phoneValue} onChange={onPhoneChange} aria-invalid={invalid}
           pattern="[0-9 ()\-]+" maxLength={24} title="Enter your phone number without the country code."
           placeholder="Enter phone number" className="min-w-0 w-full rounded-r-lg bg-white px-3 py-3 text-[#111] outline-none" />
       </div>
