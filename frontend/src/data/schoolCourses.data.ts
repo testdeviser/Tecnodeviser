@@ -43,6 +43,7 @@ import learn42 from "../assets/images/learn-42.svg";
 import learn43 from "../assets/images/learn-43.svg";
 import learn44 from "../assets/images/learn-44.svg";
 import learn45 from "../assets/images/learn-45.svg";
+import sch2 from "../assets/images/sch-2.png";
 
 import type { CourseBenefit, SyllabusModule } from "./types";
 
@@ -75,6 +76,8 @@ interface CourseCurriculum {
   prerequisites?: { id: number; title: string; description: string }[];
   audience?: string;
   hours?: string;
+  images?: string[]; 
+
   modules: { title: string; topics: string[] }[];
 }
 
@@ -83,6 +86,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
   "web-development": {
     "name": "Web Development Training in Mohali with Techno Deviser",
     "tagline": "Web Development Course in Mohali",
+    "images": [sch2],
     "descriptions": [
       "Are you thinking of starting your own website? Are you living in Mohali and looking for the best institute to get website development training? If your answer is yes, we have the perfect solution for you.",
       "Look no further for the best institute or academy because Techno Deviser is the leading institute that provides comprehensive website development training. Connect with us and avail the best website development course in Mohali offered by our expert trainers.",
@@ -1381,3 +1385,13 @@ export const courses: SchoolCourse[] = [
     link: "/techno-school/ai-tools-course",
   },
 ];
+
+Object.entries(courseCurricula).forEach(([slug, curriculum]) => {
+  const matchedCourse = courses.find(
+    (course) => course.slug === slug
+  );
+
+  if (matchedCourse) {
+    curriculum.images = matchedCourse.icons;
+  }
+});

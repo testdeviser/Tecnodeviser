@@ -5,7 +5,7 @@ import Footer from "../components/Footer/Footer";
 import type { SchoolCourse } from "../data/schoolCourses.data";
 import { courseCurricula, getCourseBenefits, getCourseModules } from "../data/schoolCourses.data";
 import ContactForm from "../components/ContactForm/ContactForm";
-import trainerImage from "../assets/images/Trainer.png";
+import trainerImage from "/images/sch-1.png";
 import LatestNews from "../components/LatestNews/LatestNews.tsx";
 import tick from "../assets/images/tick.svg";
 import {
@@ -32,11 +32,14 @@ import {
   WHY_CHOOSE_ITEMS,
 } from "../data/courseData";
 
+
 const benefitIcons = [Search, LineChart, MapPin, Target, CheckCheck];
 
 const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const curriculum = course ? courseCurricula[course.slug] : undefined;
+  const trainerImageSrc = curriculum?.images?.[0] ?? trainerImage;
+  
   const COURSE_DETAILS = course && curriculum ? {
     ...SEO_DETAILS,
     name: curriculum.name ?? `${course.title} Course`,
@@ -100,7 +103,7 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
                     {COURSE_DETAILS.name}
                   </h1>
 
-                  <p className="font-instrument font-semibold text-[24px] leading-[120%] text-center text-[#217EB9] mt-[10px]">
+                  <p className="font-instrument font-semibold text-[24px] leading-[120%] text-center text-[#217EB9] mt-[10px] max-lg:text-[18px] max-md:leading:[26px] max-lg:text-[16px] max-md:leading:[24px]">
                     {COURSE_DETAILS.tagline}
                   </p>
                 </div>
@@ -140,8 +143,8 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
                       <div className="relative z-10 flex flex-col items-center pt-8 px-6 pb-6 text-center max-lg:p-[20px] max-sm:p-[15px]">
                         <div className="relative mb-6">
                           <div className="relative h-[280px] w-[260px] max-sm:h-[220px] max-sm:w-[200px] overflow-hidden rounded-[20px] border-2 border-[#01BDD0]/40 shadow-xl bg-[#1a233a]">
-                            <img
-                              src={trainerImage}
+                             <img
+                              src={trainerImageSrc}
                               alt={`${COURSE_DETAILS.name} instructor`}
                               className="h-full w-full object-cover object-top"
                             />
