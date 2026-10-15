@@ -1,6 +1,8 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 
 import { readyBg, readyLeftImg } from "../../assets/images";
+import CountryPhoneInput from "../CountryPhoneInput";
+import { internationalPhone } from "../../data/phoneCountries";
 
 interface ContactFormData {
   interests: string[];
@@ -251,8 +253,9 @@ const InterestIcon = ({ type }: { type: string }) => {
   }
 };
 
-const ContactForm = () => {
+const ContactForm = ({ formOnly = false }: { formOnly?: boolean } = {}) => {
   const [formData, setFormData] = useState<ContactFormData>(initialFormData);
+  const [countryCode, setCountryCode] = useState("IN");
 
   const [errors, setErrors] = useState<ContactFormErrors>({});
 
@@ -342,7 +345,7 @@ const handleInterestChange = (value: string) => {
 
     const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const phoneRx = /^[0-9+\-\s()]{7,15}$/;
+    const phoneRx = /^\+[1-9][0-9]{6,14}$/;
 
     if (formData.interests.length === 0) {
       newErrors.interests = "Please select at least one service.";
@@ -371,7 +374,7 @@ const handleInterestChange = (value: string) => {
 
     if (!formData.phone.trim()) {
       newErrors.phone = "Phone number is required.";
-    } else if (!phoneRx.test(formData.phone.trim())) {
+    } else if (!/^[0-9 ()-]+$/.test(formData.phone.trim()) || !phoneRx.test(internationalPhone(countryCode, formData.phone))) {
       newErrors.phone = "Please enter a valid phone number.";
     }
 
@@ -425,7 +428,7 @@ const handleInterestChange = (value: string) => {
 
         email: formData.email.trim(),
 
-        phone: formData.phone.trim(),
+        phone: internationalPhone(countryCode, formData.phone),
 
         message: formData.message.trim(),
       };
@@ -463,6 +466,7 @@ const handleInterestChange = (value: string) => {
       );
 
       setFormData(initialFormData);
+      setCountryCode("IN");
     } catch (error) {
       console.error(error);
 
@@ -499,120 +503,7 @@ const handleInterestChange = (value: string) => {
     }
   `;
 
-  return (
-    <section
-      className="
-        our_ready-section
-        relative
-        bg-cover
-        bg-center
-        bg-no-repeat
-        py-[120px]
-        before:absolute
-        before:inset-0
-        before:h-full
-        before:w-full
-        before:bg-[rgba(33,126,185,0.4)]
-        before:content-['']
-        before:backdrop-blur-[12px]
-        max-xl:py-[100px]
-        max-lg:py-[90px]
-        max-md:py-[70px]
-        max-sm:py-[50px]
-
-      "
-      style={{
-        backgroundImage: `url(${readyBg})`,
-      }}
-    >
-      <div className="container relative z-10 mx-auto px-4 max-lg:max-w-full">
-        <div
-          className="
-            flex
-            items-center
-            justify-between
-            gap-[52px]
-            max-xl:gap-[30px]
-            max-md:flex-col
-            max-sm:gap-[15px]
-          "
-        >
-          {/* LEFT */}
-
-          <div
-            className="
-              flex
-              w-[722px]
-              flex-col
-              gap-11
-              max-xl:w-[calc(50%-15px)]
-              max-xl:gap-[30px]
-              max-md:w-full
-            "
-          >
-            <div className="flex flex-col gap-4">
-              <h2
-                className="
-                  font-instrument
-                  text-[52px]
-                  leading-[62px]
-                  font-bold
-                  capitalize
-                  text-white
-                  max-xl:text-[44px]
-                  max-xl:leading-[54px]
-                  max-lg:text-[38px]
-                  max-lg:leading-[48px]
-                  max-md:text-[32px]
-                  max-md:leading-[40px]
-                  max-sm:text-[26px]
-                  max-sm:leading-[34px]
-                "
-              >
-                Ready to Build Something That Grows Your Business?
-              </h2>
-
-              <p
-                className="
-                  font-dm
-                  text-[18px]
-                  leading-[29px]
-                  text-white
-                  max-sm:text-[16px]
-                "
-              >
-                Have a clear brief or just an idea? Share your goals with us. We'll help you explore 
-                the right digital solution, define your project requirements and plan the next steps toward business growth.
-              </p>
-            </div>
-
-            <img
-              src={readyLeftImg}
-              alt="Ready to build"
-              className="
-                w-full
-                rounded-2xl
-                object-cover
-                max-sm:rounded-[10px]
-              "
-            />
-          </div>
-
-          {/* RIGHT */}
-
-          <div
-            className="
-              w-[calc(100%_-_774px)]
-              rounded-2xl
-              bg-white
-              p-10
-              max-xl:w-[calc(50%-15px)]
-              max-lg:p-[20px]
-              max-md:w-full
-              max-sm:p-[15px]
-              max-sm:rounded-[10px]
-            "
-          >
+  const form = (
             <form onSubmit={handleSubmit} noValidate>
               <div
                 className="
@@ -795,14 +686,18 @@ const handleInterestChange = (value: string) => {
                   </div>
 
                   <div>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="Ph No."
-                      autoComplete="tel"
-                      className={inputCls("phone")}
+                    <CountryPhoneInput
+                      countryCode={countryCode}
+                      onCountryChange={(code) => {
+                        setCountryCode(code);
+                        setErrors((previous) => ({ ...previous, phone: undefined }));
+                        setStatusMessage("");
+                        setSubmitSucceeded(false);
+                      }}
+                      phoneValue={formData.phone}
+                      onPhoneChange={handleChange}
+                      invalid={!!errors.phone}
+                      showLabel={false}
                     />
 
                     {errors.phone && (
@@ -820,7 +715,7 @@ const handleInterestChange = (value: string) => {
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Write a message"
+                    placeholder="Write a Message"
                     className={`${inputCls("message")} h-[120px] resize-none`}
                   />
 
@@ -856,6 +751,125 @@ const handleInterestChange = (value: string) => {
                 </div>
               </div>
             </form>
+  );
+
+  if (formOnly) return form;
+
+  return (
+    <section
+      className="
+        our_ready-section
+        relative
+        bg-cover
+        bg-center
+        bg-no-repeat
+        py-[120px]
+        before:absolute
+        before:inset-0
+        before:h-full
+        before:w-full
+        before:bg-[rgba(33,126,185,0.4)]
+        before:content-['']
+        before:backdrop-blur-[12px]
+        max-xl:py-[100px]
+        max-lg:py-[90px]
+        max-md:py-[70px]
+        max-sm:py-[50px]
+
+      "
+      style={{
+        backgroundImage: `url(${readyBg})`,
+      }}
+    >
+      <div className="container relative z-10 mx-auto px-4 max-lg:max-w-full">
+        <div
+          className="
+            flex
+            items-center
+            justify-between
+            gap-[52px]
+            max-xl:gap-[30px]
+            max-md:flex-col
+            max-sm:gap-[15px]
+          "
+        >
+          {/* LEFT */}
+
+          <div
+            className="
+              flex
+              w-[722px]
+              flex-col
+              gap-11
+              max-xl:w-[calc(50%-15px)]
+              max-xl:gap-[30px]
+              max-md:w-full
+            "
+          >
+            <div className="flex flex-col gap-4">
+              <h2
+                className="
+                  font-instrument
+                  text-[52px]
+                  leading-[62px]
+                  font-bold
+                  capitalize
+                  text-white
+                  max-xl:text-[44px]
+                  max-xl:leading-[54px]
+                  max-lg:text-[38px]
+                  max-lg:leading-[48px]
+                  max-md:text-[32px]
+                  max-md:leading-[40px]
+                  max-sm:text-[26px]
+                  max-sm:leading-[34px]
+                "
+              >
+                Ready to Build Something That Grows Your Business?
+              </h2>
+
+              <p
+                className="
+                  font-dm
+                  text-[18px]
+                  leading-[29px]
+                  text-white
+                  max-sm:text-[16px]
+                "
+              >
+                Have a clear brief or just an idea? Share your goals with us. We'll help you explore
+                the right digital solution, define your project requirements and plan the next steps toward business growth.
+              </p>
+            </div>
+
+            <img
+              src={readyLeftImg}
+              alt="Ready to build"
+              className="
+                w-full
+                rounded-2xl
+                object-cover
+                max-sm:rounded-[10px]
+              "
+            />
+          </div>
+
+          {/* RIGHT */}
+
+          <div
+            className="
+              w-[calc(100%_-_774px)]
+              rounded-2xl
+              bg-white
+              p-10
+              max-xl:w-[calc(50%-15px)]
+              max-lg:p-[20px]
+              max-md:w-full
+              max-sm:p-[15px]
+              max-sm:rounded-[10px]
+            "
+          >
+            {form}
           </div>
         </div>
       </div>

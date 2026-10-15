@@ -40,7 +40,16 @@ if (($courseEnquiry ?? false) === true) {
         respond(400, false, 'Please select a valid course.');
     }
     $data['interests'] = [$courseTitle];
-    $data['message'] = 'Course enquiry: I would like more information about ' . $courseTitle . '.';
+    // Keep older deployed forms working while accepting the new query field.
+    if (array_key_exists('message', $data)) {
+        $query = is_string($data['message']) ? trim($data['message']) : '';
+        if (strlen($query) < 10 || (function_exists('mb_strlen') ? mb_strlen($query, 'UTF-8') : strlen($query)) > 255) {
+            respond(400, false, 'Please enter a course query between 10 and 255 characters.');
+        }
+        $data['message'] = 'Course enquiry: ' . $courseTitle . "\n\n" . $query;
+    } else {
+        $data['message'] = 'Course enquiry: I would like more information about ' . $courseTitle . '.';
+    }
 }
 
 $interests = $data['interests'] ?? null;
@@ -64,7 +73,9 @@ foreach (['name', 'email', 'phone', 'message'] as $key) {
 if (!filter_var($fields['email'], FILTER_VALIDATE_EMAIL)) {
     respond(400, false, 'Please enter a valid email address.');
 }
-if (!preg_match('/^[0-9+\-\s()]{7,15}$/', $fields['phone'])) {
+$validPhone = preg_match('/^\+[1-9][0-9]{6,14}$/', $fields['phone'])
+    || ($courseTitle === null && preg_match('/^[0-9+\-\s()]{7,15}$/', $fields['phone']));
+if (!$validPhone) {
     respond(400, false, 'Please enter a valid phone number.');
 }
 if (strlen($fields['message']) < 10) {
