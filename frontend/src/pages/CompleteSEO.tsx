@@ -1,4 +1,6 @@
 import Header from "../components/Header/Header";
+import { useState } from "react";
+import CourseEnquiryModal from "../components/CourseEnquiryModal";
 import Footer from "../components/Footer/Footer";
 import type { SchoolCourse } from "../data/schoolCourses.data";
 import { courseCurricula, getCourseBenefits, getCourseModules } from "../data/schoolCourses.data";
@@ -33,6 +35,7 @@ import {
 const benefitIcons = [Search, LineChart, MapPin, Target, CheckCheck];
 
 const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
   const curriculum = course ? courseCurricula[course.slug] : undefined;
   const COURSE_DETAILS = course && curriculum ? {
     ...SEO_DETAILS,
@@ -181,7 +184,7 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
 
                         <a
                           href="#register"
-                          onClick={scrollToRegister}
+                          onClick={(event) => { event.preventDefault(); setEnquiryOpen(true); }}
                           className=" px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px] max-lg:py-[8px] max-md:text-[16px] max-md:leading-[24px] max-md:py-[9.5px] max-sm:py-[8px] w-full mt-[15px]"
                         >
                           Reserve Your Seat Today
@@ -539,6 +542,7 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
       </div>
 
       <Footer />
+      {enquiryOpen && <CourseEnquiryModal courseName={COURSE_DETAILS.name} onClose={() => setEnquiryOpen(false)} />}
     </>
   );
 };
