@@ -88,7 +88,7 @@ const Header = () => {
   const menuItems: MenuItem[] = [
     {
       label: "About Us",
-      to: "/about",
+      to: "/about-us",
     },
     {
       label: "Case Studies",
@@ -96,7 +96,7 @@ const Header = () => {
     },
     {
       label: "Services",
-      to: "/services",
+      to: "/our-services",
 
       children: serviceTabs.map((service) => {
         console.log("Service Label:", JSON.stringify(service.label));
@@ -461,7 +461,7 @@ const Header = () => {
 
               <div className="flex">
                 <Link
-                  to="/contact"
+                  to="/contact-us"
                   className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px]"
                 >
                   Contact Us
@@ -660,7 +660,7 @@ const Header = () => {
 
             <div className="flex">
               <Link
-                to="/contact"
+                to="/contact-us"
                 onClick={closeMobileMenu}
                 className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px] max-lg:py-[9px] max-lg:text-[16px] max-lg:leading-[24px]"
               >

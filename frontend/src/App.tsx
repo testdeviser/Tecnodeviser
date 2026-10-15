@@ -32,16 +32,16 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
+        <Route path="/about-us" element={<About />} />
         <Route path="/case-studies" element={<CaseStudies />} />
         <Route path="/case-studies/:id" element={<SingleCaseStudy />} />
-        <Route path="/services" element={<Services />} />
+        <Route path="/our-services" element={<Services />} />
         <Route path="/services/:slug" element={<SingleService />} />
 
         {/* Products Page */}
         <Route path="/products" element={<Products />} />
         <Route path="/buysell" element={<BuySell />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/contact-us" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/careers/:slug" element={<SingleCareer />} />
         <Route path="/techno-school" element={<TechnoSchool />} />

@@ -448,7 +448,7 @@ const [openAccordion, setOpenAccordion] = useState<number | null>(null);
 						{study.ctaDescription || "Tell Techno Deviser about your product range, customers and digital challenges. We can help you plan an experience that connects audience discovery with business goals."}
 					</p>
 					<div className="flex justify-center">
-                    <Link to={study.ctaButtonLink || "/contact"} className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-center text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px]">
+                    <Link to={study.ctaButtonLink || "/contact-us"} className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-center text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px]">
 						{study.ctaButtonText || "Discuss Your Project With Techno Deviser"}
 					</Link>
 					</div>
