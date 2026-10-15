@@ -148,7 +148,7 @@ const Contact = () => {
                     </h6>
 
                     <span className="font-['DM_Sans'] text-[18px] font-normal leading-[150%] text-[#111111] opacity-70 max-md:text-[16px] max-md:leading-[24px]">
-                      Mon-Sat: 9:00am - 7:00pm <br /> Sun: 10:00am - 5:00pm
+                      Mon-Fri: 9:30am - 6:30pm 
                     </span>
                   </div>
                 </div>

@@ -10,6 +10,7 @@ export const COURSE_DETAILS = {
   name: "Complete SEO course",
   badgeText: "AUDIENCE • LEARN • GROW",
   tagline: "Master the Art and Science of Search Engine Optimization",
+  
   descriptions: [
     "If you want to increase the ranking of your website and achieve outstanding results in search engines, SEO is a crucial component of your marketing strategy. SEO, or Search Engine Optimization, is one of the most successful and effective digital marketing tactics. It involves a combination of on-site, off-site, and technical techniques that work together to improve your site's visibility and drive organic traffic.",
     "Techno Deviser provides a dynamic and comprehensive SEO course designed to equip you with the skills and knowledge necessary to excel in the digital landscape. Our course covers all aspects of SEO, providing practical experience and real-world insights to ensure you can apply what you learn effectively. You'll delve into keyword research, content optimization, link building, and site architecture, gaining a holistic understanding of how to enhance your website's performance.",
@@ -246,7 +247,7 @@ export const LECTURER_INFO = {
   title: "Lecturer",
   role: "Lead SEO Strategist & Technical Mentor",
   experience: "8+ Years of Industry Experience",
-  image: "/assets/images/Trainer.png",
+  image: "/images/sch-1.png",
   avatarImage: "/assets/images/Frame-738001998.png",
   bio: "Our lead lecturer is a practicing Senior SEO Specialist who has managed complex organic campaigns across enterprise SaaS, e-commerce, and high-growth startups. With deep expertise in technical architecture, Core Web Vitals, and algorithmic recovery, they bring live client cases into the classroom so students learn the realities of modern search marketing.",
   highlights: [
