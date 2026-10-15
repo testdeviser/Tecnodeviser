@@ -33,6 +33,16 @@ if (!is_array($data)) {
     respond(400, false, 'Please send a contact form object.');
 }
 
+$courseTitle = null;
+if (($courseEnquiry ?? false) === true) {
+    $courseTitle = is_string($data['course'] ?? null) ? trim($data['course']) : '';
+    if ($courseTitle === '' || strlen($courseTitle) > 200 || preg_match('/[\r\n]/', $courseTitle)) {
+        respond(400, false, 'Please select a valid course.');
+    }
+    $data['interests'] = [$courseTitle];
+    $data['message'] = 'Course enquiry: I would like more information about ' . $courseTitle . '.';
+}
+
 $interests = $data['interests'] ?? null;
 if (!is_array($interests) || !array_is_list($interests)) {
     respond(400, false, 'Please select at least one service.');
@@ -93,7 +103,9 @@ try {
         $mail->addAddress(trim($recipient));
     }
     $mail->addReplyTo($fields['email'], $fields['name']);
-    $mail->Subject = 'New website inquiry from ' . str_replace(["\r", "\n"], ' ', $fields['name']);
+    $mail->Subject = $courseTitle !== null
+        ? 'Course enquiry: ' . $courseTitle
+        : 'New website inquiry from ' . str_replace(["\r", "\n"], ' ', $fields['name']);
 
     $labels = [
         'websites' => 'Websites', 'mobile-app' => 'Mobile App',

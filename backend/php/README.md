@@ -1,5 +1,11 @@
 # PHP contact endpoint
 
+## Course enquiries
+
+Techno School's Explore Course links open the course detail page. Its Reserve Your Seat Today button opens a short form with name, email, and phone, and includes the current course name automatically. The form posts to `/api/course.php`, which uses `backend/php/course.php` and the shared contact mail handler. Emails go to the existing `MAIL_TO` address with subject `Course enquiry: <course name>` and the course name in the body. There is no database storage or automatic seat booking.
+
+Deploy the rebuilt frontend (including `api/course.php`) and both `backend/php/course.php` and the updated `backend/php/contact.php`. Existing SMTP credentials and Composer dependencies are reused.
+
 React posts the existing form payload to `/api/contact.php` (using Vite's base URL). The PHP handler validates it and sends an SMTP email. It does not store submissions. The Node backend and newsletter endpoint remain available.
 
 ## Local setup

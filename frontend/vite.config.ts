@@ -29,6 +29,10 @@ build: {
     strictPort: true,
 
     proxy: {
+      "/api/course.php": {
+        target: "http://127.0.0.1:5001",
+        changeOrigin: true,
+      },
       "/api/newsletter.php": {
         target: "http://127.0.0.1:5001",
         changeOrigin: true,
