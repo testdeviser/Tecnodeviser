@@ -25,6 +25,7 @@ import Testimonial from "./pages/Testimonial";
 import Technologies from "./pages/Technologies";
 import Shopify from "./pages/Shopify";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -32,16 +33,16 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
+        <Route path="/about-us" element={<About />} />
         <Route path="/case-studies" element={<CaseStudies />} />
         <Route path="/case-studies/:id" element={<SingleCaseStudy />} />
-        <Route path="/services" element={<Services />} />
+        <Route path="/our-services" element={<Services />} />
         <Route path="/services/:slug" element={<SingleService />} />
 
         {/* Products Page */}
         <Route path="/products" element={<Products />} />
         <Route path="/buysell" element={<BuySell />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/contact-us" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/careers/:slug" element={<SingleCareer />} />
         <Route path="/techno-school" element={<TechnoSchool />} />
@@ -61,6 +62,7 @@ function App() {
          <Route path="/technologies" element={<Technologies />} />
          <Route path="/shopify" element={<Shopify/>} />
 
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

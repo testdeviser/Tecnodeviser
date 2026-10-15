@@ -73,7 +73,7 @@ const SingleService = () => {
             The service you're looking for doesn't exist or has been removed.
           </p>
           <Link
-            to="/services"
+            to="/our-services"
             className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 font-['Instrument_Sans'] text-[18px] font-medium text-white transition-opacity hover:opacity-90"
           >
             Back to Services

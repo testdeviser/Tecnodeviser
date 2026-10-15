@@ -56,10 +56,10 @@ const Footer = () => {
   };
 
   const companyLinks = [
-    { name: "About Us", href: "/about" },
+    { name: "About Us", href: "/about-us" },
     { name: "Careers", href: "/careers" },
     { name: "Client Stories", href: "/testimonial" },
-     { name: "Contact Us", href: "/contact" },
+     { name: "Contact Us", href: "/contact-us" },
 
   ];
 

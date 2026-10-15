@@ -553,7 +553,7 @@ const SeoPackages = () => {
                 in touch today for a custom plan!
               </p>
               <Link
-                to="/contact"
+                to="/contact-us"
                 className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] mt-[20px] max-md:mt-[10px]"
               >
                 {" "}
@@ -759,7 +759,7 @@ const SeoPackages = () => {
                   is ready to assist you personally.
                 </p>
                 <Link
-                  to="/contact"
+                  to="/contact-us"
                   className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] mt-[20px]"
                 >
                   {" "}
