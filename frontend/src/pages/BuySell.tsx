@@ -1888,7 +1888,7 @@ const BuySell = () => {
                   </div>
 
                   {/* Arrow */}
-                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('/tecno-new/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
+                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
                 </div>
                 {/* Step 02 */}
                 <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] max-lg:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-sm:p-[15px] max-sm:rounded-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
@@ -1906,7 +1906,7 @@ const BuySell = () => {
                   </div>
 
                   {/* Arrow */}
-                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('/tecno-new/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
+                  <span className=" absolute right-[-165px] top-1/2 h-[86px] w-[134px] -translate-y-1/2 bg-[url('/images/step_center-img.svg')] bg-contain bg-center bg-no-repeat max-lg:hidden" />
                 </div>
                 {/* Step 03 */}
                 <div className=" relative w-[calc(33.33%-126.66px)] rounded-[20px] border border-[#E2F0FF] bg-white px-5 py-[30px] max-lg:p-[20px] max-lg:w-[calc(33.33%-13.33px)] max-sm:p-[15px] max-sm:rounded-[15px] max-sm:w-[calc(50%-7.5px)] max-xs:w-full">
@@ -2208,7 +2208,7 @@ const BuySell = () => {
 
       {/* Marketplace Ready section start from here*/}
       <section className="relative bg-white px-5 display-block max-sm:px-[15px]">
-        <div className=" relative mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-[url('/tecno-new/images/content.png')] bg-cover bg-[right_top] bg-no-repeat px-5 py-[120px] max-xl:py-[100px] max-xl:rounded-[30px] max-lg:py-[90px] max-lg:rounded-[20px] max-md:py-[70px] max-sm:py-[50px] max-sm:px-[15px] max-sm:rounded-[15px]">
+        <div className=" relative mx-auto max-w-[1820px] overflow-hidden rounded-[40px] bg-[#00234C] bg-[url('/images/content.png')] bg-cover bg-[right_top] bg-no-repeat px-5 py-[120px] max-xl:py-[100px] max-xl:rounded-[30px] max-lg:py-[90px] max-lg:rounded-[20px] max-md:py-[70px] max-sm:py-[50px] max-sm:px-[15px] max-sm:rounded-[15px]">
           <div className="mx-auto w-full max-w-[1440px] px-0">
             <div className="flex flex-col gap-10 max-xl:gap-[30px] max-lg:gap-[20px]">
               {/* Marketplace Title */}
@@ -2808,7 +2808,7 @@ const BuySell = () => {
                           activeFaq === index ? "rotate-180" : ""
                         }`}
                         style={{
-                          backgroundImage: "url('/tecno-new/images/faq_down-arrow.svg')"
+                          backgroundImage: "url('/images/faq_down-arrow.svg')"
                         }}
                       />
                     </div>

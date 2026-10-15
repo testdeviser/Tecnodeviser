@@ -89,7 +89,7 @@ const Contact = () => {
       {/************* Hero Banner end *************/}
 
       {/* contact section start from here */}
-      <section className="abt_our-success-sec relative bg-cover bg-top bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/tecno-new/images/ContactForm.png')] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:content-[''] before:backdrop-blur-[12px]">
+      <section className="abt_our-success-sec relative bg-cover bg-top bg-no-repeat py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/images/ContactForm.png')] before:absolute before:inset-0 before:h-full before:w-full before:bg-[rgba(17,17,17,0.4)] before:content-[''] before:backdrop-blur-[12px]">
         <div className="container mx-auto w-full max-w-[1720px] px-5 max-sm:px-[15px]">
           <div className="relative flex gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px] flex-wrap">
             {/* Left Section */}

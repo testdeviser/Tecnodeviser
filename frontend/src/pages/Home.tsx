@@ -616,12 +616,12 @@ const Home = () => {
                     className="w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105"
                   />
 
-                  <a
-                    href={`${import.meta.env.BASE_URL}${activeProject.link.replace(/^\//, '')}`}
+                  <Link
+                    to={`${import.meta.env.BASE_URL}${activeProject.link.replace(/^\//, '')}`}
                     className="absolute right-[40px] bottom-[40px] max-xl:right-[20px] max-xl:bottom-[20px] max-sm:right-[15px] max-sm:bottom-[15px]  w-[118px] h-[118px] max-xl:w-[90px] max-xl:h-[90px] max-lg:w-[70px] max-lg:h-[70px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300 max-xl:text-[22px] max-lg:text-[18px]"
                   >
                     View
-                  </a>
+                  </Link>
                 </div>
 
                 {/* CONTENT */}

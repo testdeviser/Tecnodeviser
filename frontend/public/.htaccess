@@ -1,0 +1,10 @@
+Options -MultiViews
+DirectoryIndex index.html index.php
+RewriteEngine On
+RewriteBase /
+
+# API endpoints must reach PHP instead of the React router.
+RewriteRule ^api(?:/|$) - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]

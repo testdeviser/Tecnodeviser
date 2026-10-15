@@ -71,7 +71,7 @@ const About = () => {
 		{/************* Hero Banner end *************/}
 	  
 		{/************* We Build Digital section Start here *************/}
-		<section className="we_build-sec-abt relative bg-no-repeat bg-cover bg-center py-[120px] bg-[url('/tecno-new/images/we-build-bg.jpg')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
+		<section className="we_build-sec-abt relative bg-no-repeat bg-cover bg-center py-[120px] bg-[url('/images/we-build-bg.jpg')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
 			<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
 				<div className="we_build-wrapper relative flex flex-wrap items-center gap-y-[30px] gap-x-[70px] max-xl:gap-x-7.5 max-lg:gap-x-5 max-md:gap-y-5 max-md:gap-y-[15px]">
 					<div className="we_build-ct-dv w-[588px] max-xl:w-[500px] max-lg:w-[calc(50%-10px)] max-md:w-full">
@@ -128,36 +128,36 @@ const About = () => {
 						</div>
 						
 						<div className="wc_ct-dv-rt w-[calc(50%-20px)] max-xl:w-[calc(50%-15px)] max-md:w-full">
-							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/tecno-new/images/line-img.png')] after:bg-no-repeat after:bg-contain pt-[0]">	
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">AI-Powered Innovation</h6>
+							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/images/line-img.png')] after:bg-no-repeat after:bg-contain pt-[0]">
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">AI-Powered Innovation</h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">We integrate artificial intelligence across strategy, design, development, testing, and optimization to deliver faster, smarter, and more efficient digital solutions.</p>
 								</div>
 							</div>
 
-							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/tecno-new/images/line-img.png')] after:bg-no-repeat after:bg-contain">
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Business-Driven Strategy</h6>
+							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/images/line-img.png')] after:bg-no-repeat after:bg-contain">
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Business-Driven Strategy</h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">Every solution is built around your business goals, customer needs, and long-term growth, ensuring technology creates real value.</p>
 								</div>
 							</div>
 							
-							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/tecno-new/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Human-Centered Experiences </h6>
+							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Human-Centered Experiences </h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">We craft intuitive, accessible, and engaging digital products that combine exceptional user experiences with measurable business results.</p>
 								</div>
 							</div>
 
-							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/tecno-new/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Future-Ready Technology</h6>
+							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-[url('/images/line-img.png')] after:bg-no-repeat after:bg-contain ">
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Future-Ready Technology</h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">Using modern frameworks, scalable architectures, and industry best practices, we build secure, high-performance solutions that are ready for tomorrow.</p>
 								</div>
 							</div>
 
 							<div className="ai_power-ct relative flex flex-col gap-2 py-[20px] pr-[42px] pl-[20px] max-xl:pr-5 max-lg:pr-0 max-lg:pl-0 max-lg:py-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-no-repeat after:bg-contain pb-[0]">
-								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/tecno-new/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Trusted Long-Term Partnership</h6>
+								<h6 className="font-['Instrument_Sans'] font-semibold text-[24px] leading-[29px] text-[#111111] m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px] pl-[36px] relative before:content-[''] before:absolute before:top-[3px] before:left-0 before:w-[24px] before:h-[24px] before:bg-[url('/images/tick.svg')] before:bg-[length:24px] before:bg-no-repeat max-md:pl-[30px] max-md:before:w-[20px] max-md:before:h-[20px] max-md:before:bg-[length:20px]">Trusted Long-Term Partnership</h6>
 								<div className="global_white-desc-dv flex flex-col gap-3">
 									<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-80 m-0 max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px]">From planning to post-launch support, we work as an extension of your team, providing continuous improvements, transparent communication, and strategic guidance. </p>
 								</div>
@@ -170,7 +170,7 @@ const About = () => {
 		{/************* We Choose Techno section End here *************/}
 		
 		{/************* That Drive Our Success section Start here *************/}
-		<section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/tecno-new/images/our_success-bg.jpg')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
+		<section className="abt_our-success-sec relative bg-no-repeat bg-cover bg-top-center py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px] bg-[url('/images/our_success-bg.jpg')] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:bg-[rgba(17,17,17,0.4)] before:backdrop-blur-[12px]">
 			<div className="container w-full max-w-[1720px] px-5 mx-auto">
 				<div className="abt_our-success-wrapper relative flex flex-col gap-13 max-xl:gap-7.5 max-md:gap-5 max-sm:gap-[15px]">
 					<div className="title_glb-div flex flex-wrap items-center gap-23.5  max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
@@ -183,7 +183,7 @@ const About = () => {
 					</div>
 
 					<div className="abt_growth-dv p-10 bg-[rgba(33,126,185,0.24)] border border-[rgba(33,126,185,0.24)] backdrop-blur-[16px] rounded-[24px] flex flex-wrap gap-y-[30px] gap-x-[78px] max-xl:p-5 max-xl:gap-x-[50px] max-lg:gap-x-[30px] max-lg:rounded-[16px] max-sm:rounded-[10px]">
-						<div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
+						<div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
 							<img className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]" src={innovationIcon} alt="innovation-growth-icon" />
 							<div className="imgBox-title-desc flex flex-col gap-2">
 								<h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-white m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">Innovation & Growth</h6>
@@ -191,7 +191,7 @@ const About = () => {
 							</div>
 						</div>
 						
-						<div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px]  after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-md:[&:nth-child(2)]:after:hidden max-xs:w-full">
+						<div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px]  after:bg-[url('/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-md:[&:nth-child(2)]:after:hidden max-xs:w-full">
 							<img className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]" src={qualityIcon} alt="quality-excellence-icon" />
 							<div className="imgBox-title-desc flex flex-col gap-2">
 								<h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-white m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">Quality Excellence</h6>
@@ -199,7 +199,7 @@ const About = () => {
 							</div>
 						</div>
 						
-						<div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/tecno-new/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
+						<div className="growth_imgBox-dv w-[calc(25%-58.5px)] text-center flex flex-col gap-[23px] py-[25px] relative after:content-[''] after:absolute after:top-0 after:right-[-38.5px] after:bg-[url('/images/center-horizontal-line.svg')] after:bg-no-repeat after:bg-contain after:w-[1px] after:h-full max-xl:py-0 max-xl:gap-[15px] max-xl:after:right-[-25px] max-xl:w-[calc(25%-37.5px)] max-lg:after:right-[-15px] max-lg:w-[calc(25%-22.5px)] max-md:w-[calc(50%-15px)] max-xs:w-full max-xs:after:content-none">
 							<img className="w-[64px] h-[64px] object-contain mx-auto max-md:w-[50px] max-md:h-[50px]" src={integrityIcon} alt="integrity-icon" />
 							<div className="imgBox-title-desc flex flex-col gap-2">
 								<h6 className="font-['Instrument_Sans'] not-italic font-semibold text-[24px] leading-[29px] text-center text-white m-0 max-lg:text-[20px] max-lg:leading-[26px] max-sm:text-[18px] max-sm:leading-[24px]">Integrity & Transparency</h6>
@@ -270,7 +270,7 @@ const About = () => {
       {/******** latest ai  End here ************/}
 
 	{/************* Why AI Matters Section Start *************/}
-	<section className="why_ai-matters-sec relative bg-cover bg-center bg-no-repeat bg-[url('/tecno-new/images/ai-bg-img.jpg')] before:content-[''] before:absolute before:top-0 before:right-0 before:h-full before:w-[calc(50%+70px)] before:bg-[rgba(33,126,185,0.4)] before:backdrop-blur-[22px] before:z-[1] max-xxl:before:w-[calc(100%-650px)] max-xl:before:w-[calc(50%+20px)] max-lg:before:w-full max-lg:py-17.5 max-sm:py-12.5">
+	<section className="why_ai-matters-sec relative bg-cover bg-center bg-no-repeat bg-[url('/images/ai-bg-img.jpg')] before:content-[''] before:absolute before:top-0 before:right-0 before:h-full before:w-[calc(50%+70px)] before:bg-[rgba(33,126,185,0.4)] before:backdrop-blur-[22px] before:z-[1] max-xxl:before:w-[calc(100%-650px)] max-xl:before:w-[calc(50%+20px)] max-lg:before:w-full max-lg:py-17.5 max-sm:py-12.5">
 		<div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
 			<div className="why_matters-wrpper relative flex flex-wrap">
 				<div className="matters_lt-col w-[770px] pt-10 flex max-xxl:w-[650px] max-xl:w-[50%] max-lg:hidden items-end">

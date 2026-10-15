@@ -101,7 +101,7 @@ const Services = () => {
       {/************* Hero Banner end *************/}
 
       {/****** Everything You Need section start from here **********/}
-      <section className=" diti_main-outer relative z-0  py-[120px] bg-[url('/tecno-new/images/Services-bg.png')] bg-center bg-no-repeat bg-cover max-xl:py-[100px]">
+      <section className=" diti_main-outer relative z-0  py-[120px] bg-[url('/images/Services-bg.png')] bg-center bg-no-repeat bg-cover max-xl:py-[100px]">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="diti_outer-inn z-50 relative">
             <div className="title_glb-div flex-title-desc flex flex-wrap items-center gap-[94px] max-xl:gap-7.5 max-lg:gap-5 max-md:gap-[15px]">
