@@ -303,7 +303,9 @@ const H2 = "glb_sc-hd font-['Instrument_Sans'] font-bold text-[52px] leading-[62
 const TEXT = "font-['DM_Sans'] font-normal text-[20px] leading-[160%] opacity-80 m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]";
 const GRAD_TEXT = "bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent";
 const BTN = " px-8 py-3 rounded-full font-medium text-[18px] transition-all duration-300 max-xl:px-[15px] max-lg:py-[8px] max-md:text-[16px] max-md:leading-[24px] max-md:py-[9.5px] max-sm:py-[8px] cursor-pointer";
-const BTN_PRIMARY = `${BTN} bg-gradient-to-r from-[#047AF9] to-[#00C3D3] cursor-pointer text-white hover:bg-gradient-to-b`;
+
+const BTN_PRIMARY = `${BTN} cursor-pointer bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white hover:bg-gradient-to-b`;
+
 const BTN_OUTLINE = `${BTN} cursor-pointer  border border-[#217EB9] bg-white text-[#217EB9] hover:bg-[#217EB9] hover:text-white`;
 const BTN_WHITE = `${BTN} cursor-pointer  bg-white text-[#217EB9] hover:bg-[#E6F5FF]`;
 const BTN_GHOST = `${BTN} cursor-pointer  border border-white text-white hover:bg-white hover:text-[#217EB9]`;
