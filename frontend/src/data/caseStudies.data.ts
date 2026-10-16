@@ -219,7 +219,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Tell Techno Deviser about your product range, customers and selling challenges. We can help you plan a shopping experience that connects product discovery with business goals.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
   {
     id: "Clarisound",
@@ -353,7 +353,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Share your services and patient journey with Techno Deviser. We can help shape a responsive website that connects education, credibility and enquiries.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
   {
     id: "Verive",
@@ -488,7 +488,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Work with Techno Deviser to organize your product offer, explain your difference and help buyers find the right next step.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
   {
     id: "Jupite-Consultants",
@@ -625,7 +625,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Tell Techno Deviser about your study-abroad services, target destinations and audience. We can discuss a joined-up content, advertising and lead-generation strategy.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
    {
     id: "AstroManch",
@@ -762,7 +762,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Connect with Techno Deviser to discuss how app development, brand communication and digital marketing can support your customer journey.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
      {
     id: "Flytpath-Aviation",
@@ -898,7 +898,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Talk to Techno Deviser about combining web development, visual design, animation and 3D storytelling for a technical audience.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
      {
     id: "Epic-Outdoor-Kitchens",
@@ -1033,7 +1033,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Bring your product and customer journey to Techno Deviser. We can help turn an inspiring concept into a website that supports real enquiries.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
   {
     id: "Live-Ultimate",
@@ -1169,7 +1169,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Talk with Techno Deviser about bringing paid campaigns, email communication and better shopping UX together around your brand.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
   {
     id: "Bladnoch-Distillery",
@@ -1304,7 +1304,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Explore how Techno Deviser can join e-commerce, storytelling and refined UX into a digital experience that fits your brand.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
   {
     id: "SPARK",
@@ -1438,7 +1438,7 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Speak with Techno Deviser about a digital platform that explains your mission and guides people toward meaningful participation.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
   {
     id: "The-Kids",
@@ -1576,6 +1576,6 @@ export const caseStudies: CaseStudy[] = [
     ctaDescription:
       "Ask Techno Deviser how clear brand messaging, audience-specific journeys and lead-generation planning can support your service business.",
     ctaButtonText: "Discuss Your Project With Techno Deviser",
-    ctaButtonLink: "/contact",
+    ctaButtonLink: "/contact-us",
   },
 ];

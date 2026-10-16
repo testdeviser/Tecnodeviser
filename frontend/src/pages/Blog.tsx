@@ -121,8 +121,8 @@ const Blog = () => {
 
                 {filteredBlogs.length > 0 ? (
                   currentBlogs.map((blog) => (
-                    <a
-                      href="#"
+                    <a   
+                      href={`/blog-details`}
                       key={blog.id}
                       className="w-[calc(50%-20px)] transition-all duration-300 ease-in-out group max-xl:w-[calc(50%-10px)] max-sm:w-[calc(50%-7.5px)] max-xs:w-full"
                     >

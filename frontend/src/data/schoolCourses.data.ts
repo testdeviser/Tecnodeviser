@@ -43,7 +43,7 @@ import learn42 from "../assets/images/learn-42.svg";
 import learn43 from "../assets/images/learn-43.svg";
 import learn44 from "../assets/images/learn-44.svg";
 import learn45 from "../assets/images/learn-45.svg";
-import sch2 from "../assets/images/sch-2.png";
+import sch2 from "/images/sch-1.png";
 
 import type { CourseBenefit, SyllabusModule } from "./types";
 
@@ -258,6 +258,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
   "web-designing": {
     "sourceUrl": "https://technodeviser.com/web-designing-course",
     "name": "Web Designing Course",
+     "images": [sch2],
     "tagline": "Web Designing Course",
     "descriptions": [
       "Techno Deviser offers top-notch web designing training in Mohali, focusing on practical, hands-on experience. Our courses are designed to equip students with real-world skills by working on live projects from offshore clients in the USA, UK, France, and Germany. Web designing involves developing webpage layouts, content creation, and optimization, and our Syllabus ensures students master these essential skills.",
@@ -409,6 +410,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     "sourceUrl": "https://technodeviser.com/qa-testing-course",
     "name": "QA Testing Course",
     "tagline": "QA Testing Course",
+     "images": [sch2],
     "descriptions": [
       "Quality Assurance (QA) is crucial to successful software development as it ensures that products meet the highest standards of quality and reliability. At Techno Deviser, we recognize the importance of QA in delivering exceptional software solutions. Our comprehensive QA program encompasses a range of processes, methods, and practices aimed at identifying, preventing, and correcting defects throughout the software development lifecycle.",
       "Our training provides in-depth knowledge and hands-on experience in Manual QA, equipping you with the skills necessary to excel in this field. You will learn how to rigorously test software, develop detailed test cases, and use various testing tools and techniques to ensure that software products are free from defects and perform as intended. With a focus on real-world applications and best practices, our program prepares you to contribute effectively to any software development team.",
@@ -555,6 +557,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     "sourceUrl": "https://technodeviser.com/full-stack-developer-course",
     "name": "Full Stack Developer Course",
     "tagline": "Full Stack Developer Course",
+     "images": [sch2],
     "descriptions": [
       "In today’s fast-paced technology landscape, the demand for skilled full stack developers is on the rise. At Techno Deviser, our comprehensive 6-month course provides the essential skills to excel in both front-end and back-end development. This course is designed for individuals who aspire to become versatile professionals in the tech industry, equipped to tackle every aspect of web development.",
       "Full stack development involves working on all layers of a web application or website. This includes the user interface (UI) and user experience (UX), server-side operations, and database management. A full stack developer has the capability to manage both the client-side and server-side aspects of a project. This means they can create interactive and visually appealing front-ends, while also handling the server logic and database interactions behind the scenes."
@@ -1392,6 +1395,6 @@ Object.entries(courseCurricula).forEach(([slug, curriculum]) => {
   );
 
   if (matchedCourse) {
-    curriculum.images = matchedCourse.icons;
+    curriculum.images ??= matchedCourse.icons;
   }
 });
