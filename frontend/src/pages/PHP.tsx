@@ -50,34 +50,6 @@ import {
   projectImg4,
 } from "../assets/images/home.images";
 
-const faqItems = [
-  {
-    question: "How much does it cost to develop a PHP website?",
-    answer:
-      "Costs vary by complexity—basic sites start around USD 5k, enterprise systems can exceed USD 50k",
-  },
-  {
-    question: "How do I hire dedicated PHP developers?",
-    answer:
-      "You can hire dedicated PHP developers by sharing your project requirements, required skills, timeline, and team size. We can then match you with experienced developers who fit your project needs.",
-  },
-  {
-    question: "Do you work with all PHP frameworks?",
-    answer:
-      "Yes, we work with popular PHP frameworks including Laravel, Symfony, CodeIgniter, Yii, and other PHP-based technologies.",
-  },
-  {
-    question: "Can you migrate my existing website to PHP?",
-    answer:
-      "Yes, we can migrate your existing website or application to PHP while preserving your data, functionality, and user experience, with minimal disruption",
-  },
-   {
-    question: "Do you offer PHP maintenance services?",
-    answer:
-      "Yes, we offer ongoing PHP maintenance and support, including bug fixes, security updates, performance optimization, feature enhancements, and regular monitoring.",
-  },
-];
-
 const PHP = ({ technology: propTechnology }: { technology?: TechnologyContent }) => {
   const { slug } = useParams<{ slug?: string }>();
   const technology =
@@ -1732,7 +1704,7 @@ const projects = [
            
             </div>
             <div className="accordion flex flex-col gap-4 max-sm:gap-[15px] max-w-[1080px] m-[0_auto]">
-              {(technology?.faqs ?? faqItems).map((faq, index) => {
+              {(technology?.faqs ?? []).map((faq, index) => {
                 const isOpen = openAccordion === index;
                 const buttonId = `accordion-button-${index}`;
                 const contentId = `accordion-content-${index}`;
