@@ -53,7 +53,7 @@ function App() {
         <Route path="/terms-and-conditions" element={<TermsandConditions />} />
         <Route path="/refund-policy" element={<RefundPolicy />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/php-development-services" element={<PHP />} />
+        <Route path="/technology/:slug" element={<PHP />} />
         {technologies.filter((technology) => technology.name !== "PHP").map((technology) => (
           <Route key={technology.slug} path={`/${technology.slug}`} element={<PHP key={technology.slug} technology={technology} />} />
         ))}
