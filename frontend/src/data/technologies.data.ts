@@ -24,7 +24,7 @@ export type TechnologyContent = {
 export const technologies: TechnologyContent[] = [
   {
     "name": "Shopify",
-    "slug": "shopify-development-services",
+    "slug": "technology/shopify-development-services",
     "icon": tech1,
     "summary": "Launch fast, secure, and conversion-focused eCommerce stores with Shopify. We build storefronts, integrate apps, and optimize the experience to help businesses sell more.",
     "heroTitle": "Launch a Shopify Store Built for Growth",
@@ -89,7 +89,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "WordPress",
-    "slug": "wordpress-development-services",
+    "slug": "technology/wordpress-development-services",
     "icon": tech2,
     "summary": "Create easy-to-manage and SEO-friendly websites with WordPress. From websites and blogs to themes and plugins, WordPress offers a solution for growing your online presence.",
     "heroTitle": "Create a WordPress Website Your Team Can Manage",
@@ -154,7 +154,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "React",
-    "slug": "react-development-services",
+    "slug": "technology/react-development-services",
     "icon": tech3,
     "summary": "Create fast, interactive, and responsive user experiences with React. Our team builds modern web applications with reusable components, smooth performance, and scalable architecture.",
     "heroTitle": "Build Interactive React Applications That Scale",
@@ -219,13 +219,13 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "PHP",
-    "slug": "php-development-services",
+    "slug": "technology/php-development-services",
     "icon": tech4,
     "summary": "Build secure, scalable, and high-performing web applications with PHP. We create custom websites, backend systems, APIs, and business solutions tailored to your requirements."
   },
   {
     "name": "Python",
-    "slug": "python-development-services",
+    "slug": "technology/python-development-services",
     "icon": tech5,
     "summary": "Build data-driven applications with Python. From web development and automation to AI, machine learning, and data solutions, Python helps turn ideas into powerful digital products.",
     "heroTitle": "Turn Data and Ideas into Powerful Python Applications",
@@ -290,7 +290,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "Node.js",
-    "slug": "nodejs-development-services",
+    "slug": "technology/nodejs-development-services",
     "icon": tech6,
     "summary": "Build backend solutions with Node.js. Its event-driven architecture makes it an option for applications requiring real-time functionality, data exchange, and scalable API infrastructure.",
     "heroTitle": "Build Connected Applications with Node.js",
@@ -355,7 +355,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "Next.js",
-    "slug": "nextjs-development-services",
+    "slug": "technology/nextjs-development-services",
     "icon": tech7,
     "summary": "Build fast, SEO-friendly, and scalable web applications with Next.js. Its React framework supports server-side rendering, optimized performance, and features for creating experiences.",
     "heroTitle": "Deliver Fast, Discoverable Experiences with Next.js",
@@ -420,7 +420,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "Laravel",
-    "slug": "laravel-development-services",
+    "slug": "technology/laravel-development-services",
     "icon": tech8,
     "summary": "Build high-performance web applications with Laravel. Its clean architecture and powerful features make it ideal for custom platforms, APIs, portals, and business solutions.",
     "heroTitle": "Build Reliable Business Platforms with Laravel",
@@ -485,7 +485,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "JavaScript",
-    "slug": "javascript-development-services",
+    "slug": "technology/javascript-development-services",
     "icon": tech9,
     "summary": "Interactive websites, application interfaces, and connected features that bring your digital experience to life.",
     "heroTitle": "Create Engaging Digital Products with JavaScript",
