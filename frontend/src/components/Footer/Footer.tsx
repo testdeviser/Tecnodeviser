@@ -123,7 +123,7 @@ const Footer = () => {
               <span className="block absolute right-0 h-[84px] w-px bg-white/30 max-sm:hidden"></span>
             </a>
             <a
-              href="https://maps.app.goo.gl/hUb9KBoHjQDYxLmD9"
+              href="https://maps.app.goo.gl/xPmWM2C6MWoyrRk78"
               target="_blank"
               rel="noreferrer"
               className=" flex max-sm:w-full items-center max-sm:justify-start justify-end gap-4 w-[calc(33.33%-13.33px)] max-lg:w-[calc(40%-13.33px)]  max-md:w-[calc(36%-13.33px)] max-md:gap-[10px]"
