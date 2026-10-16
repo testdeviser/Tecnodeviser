@@ -733,7 +733,7 @@ const handleInterestChange = (value: string) => {
                     type="submit"
                     disabled={isSubmitting}
                     className="
-                     rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px] cursor-pointer
+                    glb_btn-bl font-['Instrument_Sans'] not-italic font-medium text-[20px] leading-[30px] text-white text-center py-[12px] px-[32px] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] rounded-full transition-all duration-[400ms] ease-in-out hover:bg-gradient-to-l hover:from-[#3578F1] hover:to-[#00BFD0] focus:bg-gradient-to-l focus:from-[#3578F1] focus:to-[#00BFD0] active:bg-gradient-to-l active:from-[#3578F1] active:to-[#00BFD0] max-lg:py-[8.5px] max-md:py-[8px] max-sm:text-[16px] max-sm:px-[20px] max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:leading-[24px] max-xl:py-[10.5px] cursor-pointer
                     "
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
@@ -757,7 +757,7 @@ const handleInterestChange = (value: string) => {
 
   return (
     <section
-      className="
+      className=" 
         our_ready-section
         relative
         bg-cover
@@ -777,6 +777,7 @@ const handleInterestChange = (value: string) => {
         max-sm:py-[50px]
 
       "
+      id="busineid-in"
       style={{
         backgroundImage: `url(${readyBg})`,
       }}
@@ -850,6 +851,7 @@ const handleInterestChange = (value: string) => {
                 rounded-2xl
                 object-cover
                 max-sm:rounded-[10px]
+                max-md:hidden
               "
             />
           </div>

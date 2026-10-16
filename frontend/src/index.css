@@ -21,6 +21,10 @@
     --font-instrument: "Instrument Sans", sans-serif;
     
 }
+
+html {
+  scroll-behavior: smooth;
+}
 body { font-family: var(--font-instrument); }
 p,footer a{ font-family: var(--font-dm); }
 .logo-marquee { width: 100%; }

@@ -313,13 +313,13 @@ const Home = () => {
                   enterprise portals, and social media strategies turning your
                   goals into measurable digital growth.{" "}
                 </p>
-                <Link
-                  to="#busine_id-in"
+                <a
+                  href="#busineid-in"
                   className=" px-6 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-dm text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:px-5 max-lg:py-2  max-sm:text-[16px]"
                 >
                   {" "}
                   Start Your Project{" "}
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -457,7 +457,7 @@ const Home = () => {
                 </p>
               </div>
               <Link
-                to="/about"
+                to="/about-us"
                 className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px]"
               >
                 {" "}
@@ -882,7 +882,7 @@ const Home = () => {
       {/************* Businesses Grow end here *************/}
 
       {/**** Ready section start here ****/}
-      <ContactForm />
+       <ContactForm />
       {/**** Ready section end here ****/}
 
       {/**** Latest section start here ****/}

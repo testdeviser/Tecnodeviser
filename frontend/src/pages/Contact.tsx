@@ -126,8 +126,8 @@ const Contact = () => {
                       rel="noopener noreferrer"
                       className="font-['DM_Sans'] text-[18px] font-normal leading-[150%] text-[#111111] opacity-70 transition-all duration-300 ease-in-out hover:opacity-100 max-md:text-[16px] max-md:leading-[24px]"
                     >
-                      E-287 4th Floor, Sector 75, Industrial Area Phase 8-A,
-                      Sahibzada Ajit Singh Nagar, Punjab 160055, India
+                      Sector 75, Industrial Area Phase 8-A,<br/>
+                      Sahibzada Ajit Singh Nagar, Punjab 140307
                     </a>
                   </div>
                 </div>
@@ -239,8 +239,8 @@ const Contact = () => {
 
       {/********** Contact map section start from here  ***********/}
       <section className="contmap-outer py-[120px] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]">
-        <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
-          <div className="w-full h-[850px] rounded-[24px] overflow-hidden max-sm:rounded-[10px] max-md:h-[auto] max-md:aspect-[1/1]">
+        <div className="container w-full max-w-[1080px] px-5 mx-auto max-sm:px-[15px]">
+          <div className="w-full max-w-[1140px] h-[500px] rounded-[24px] m-[0_auto] overflow-hidden max-sm:rounded-[10px] max-md:h-[auto] max-md:aspect-[1/1]">
             <iframe
               src="https://www.google.com/maps?q=Techknow+Deviser+Professional+Pvt.+Ltd.&output=embed"
               className="w-full h-full border-0"

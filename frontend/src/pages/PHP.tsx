@@ -217,12 +217,12 @@ const projects = [
                   {technology ? technology.heroDescription : "Transform your business ideas into secure, scalable, and intelligent web applications with our PHP development expertise combined with AI capabilities. We build high-performance solutions that automate processes, enhance user experiences, and help businesses grow faster."}
                 </p>
                 <div className="btn_lat-nes flex w-full justify-start mt-[15px]">
-                  <Link
-                    to="/contact-us"
+                  <a
+                    href="#busineid-in"
                     className="glb_btn-bl font-['Instrument_Sans'] not-italic font-medium text-[20px] leading-[30px] text-white text-center py-[12px] px-[32px] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] rounded-full transition-all duration-[400ms] ease-in-out hover:bg-gradient-to-l hover:from-[#3578F1] hover:to-[#00BFD0] focus:bg-gradient-to-l focus:from-[#3578F1] focus:to-[#00BFD0] active:bg-gradient-to-l active:from-[#3578F1] active:to-[#00BFD0] max-lg:py-[8.5px] max-md:py-[8px] max-sm:text-[16px] max-sm:px-[20px] max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:leading-[24px] max-xl:py-[10.5px]"
                   >
                     Start Your {technology?.name ?? "PHP"} Project
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
@@ -469,12 +469,12 @@ const projects = [
                 </p>
               </div>
               <div className="btn_lat-nes flex w-full justify-start">
-                <Link
-                  to="/contact-us"
+                <a
+                  href="#busineid-in"
                   className="glb_btn-bl font-['Instrument_Sans'] not-italic font-medium text-[20px] leading-[30px] text-white text-center py-[12px] px-[32px] bg-gradient-to-r from-[#3578F1] to-[#00BFD0] rounded-full transition-all duration-[400ms] ease-in-out hover:bg-gradient-to-l hover:from-[#3578F1] hover:to-[#00BFD0] focus:bg-gradient-to-l focus:from-[#3578F1] focus:to-[#00BFD0] active:bg-gradient-to-l active:from-[#3578F1] active:to-[#00BFD0] max-lg:py-[8.5px] max-md:py-[8px] max-sm:text-[16px] max-sm:px-[20px] max-sm:text-[16px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:leading-[24px] max-xl:py-[10.5px]"
                 >
                   Get Started
-                </Link>
+                </a>
               </div>
             </div>
 
