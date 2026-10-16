@@ -852,6 +852,8 @@ const handleInterestChange = (value: string) => {
                 object-cover
                 max-sm:rounded-[10px]
                 max-md:hidden
+                aspect-[4/2.4] 
+                object-top
               "
             />
           </div>
