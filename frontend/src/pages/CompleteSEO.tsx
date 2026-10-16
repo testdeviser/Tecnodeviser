@@ -75,16 +75,16 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
     { id: 3, title: "Time to practise", description: "A commitment to complete exercises, explore the tools, and work on practical projects." },
   ] : SEO_PREREQUISITES);
 
-  const scrollToRegister = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const openCourseEnquiry = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    document.getElementById("register")?.scrollIntoView({ behavior: "smooth" });
+    setEnquiryOpen(true);
   };
 
   return (
     <>
       <Header />
 
-      <div className="min-h-screen text-[#111111] flex flex-col selection:text-white">
+      <div className="min-h-screen text-[#111111] flex flex-col">
         <main className="flex-1">
 
           <section
@@ -187,7 +187,8 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
 
                         <a
                           href="#register"
-                          onClick={(event) => { event.preventDefault(); setEnquiryOpen(true); }}
+                          onClick={openCourseEnquiry}
+                          aria-haspopup="dialog"
                           className=" px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 max-xl:px-[15px] max-lg:py-[8px] max-md:text-[16px] max-md:leading-[24px] max-md:py-[9.5px] max-sm:py-[8px] w-full mt-[15px]"
                         >
                           Reserve Your Seat Today
@@ -343,7 +344,8 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
                   <div className="flex">
                     <a
                       href="#register"
-                      onClick={scrollToRegister}
+                      onClick={openCourseEnquiry}
+                      aria-haspopup="dialog"
                       className="rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-8 py-3 text-center font-instrument text-[20px] font-medium leading-[30px] text-white transition-all duration-300 hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:py-[10.5px] max-lg:py-[8.5px] max-lg:text-[18px] max-lg:leading-[26px] max-sm:px-5 max-sm:py-2 max-sm:text-[16px] max-sm:leading-[24px]"
                     >
                       <span>Apply Now</span>
