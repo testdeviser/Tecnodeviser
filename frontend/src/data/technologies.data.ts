@@ -13,18 +13,18 @@ export type TechnologyContent = {
   slug: string;
   icon: string;
   summary: string;
-  heroTitle?: string;
-  heroDescription?: string;
-  stack?: string;
-  services?: { title: string; description: string }[];
-  industries?: string[];
-  faqs?: { question: string; answer: string }[];
+  heroTitle: string;
+  heroDescription: string;
+  stack: string;
+  services: { title: string; description: string }[];
+  industries: string[];
+  faqs: { question: string; answer: string }[];
 };
 
 export const technologies: TechnologyContent[] = [
   {
     "name": "Shopify",
-    "slug": "technology/shopify-development-services",
+    "slug": "shopify-development-services",
     "icon": tech1,
     "summary": "Launch fast, secure, and conversion-focused eCommerce stores with Shopify. We build storefronts, integrate apps, and optimize the experience to help businesses sell more.",
     "heroTitle": "Launch a Shopify Store Built for Growth",
@@ -89,7 +89,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "WordPress",
-    "slug": "technology/wordpress-development-services",
+    "slug": "wordpress-development-services",
     "icon": tech2,
     "summary": "Create easy-to-manage and SEO-friendly websites with WordPress. From websites and blogs to themes and plugins, WordPress offers a solution for growing your online presence.",
     "heroTitle": "Create a WordPress Website Your Team Can Manage",
@@ -154,7 +154,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "React",
-    "slug": "technology/react-development-services",
+    "slug": "react-development-services",
     "icon": tech3,
     "summary": "Create fast, interactive, and responsive user experiences with React. Our team builds modern web applications with reusable components, smooth performance, and scalable architecture.",
     "heroTitle": "Build Interactive React Applications That Scale",
@@ -219,13 +219,72 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "PHP",
-    "slug": "technology/php-development-services",
+    "slug": "php-development-services",
     "icon": tech4,
-    "summary": "Build secure, scalable, and high-performing web applications with PHP. We create custom websites, backend systems, APIs, and business solutions tailored to your requirements."
+    "summary": "Build secure, scalable, and high-performing web applications with PHP. We create custom websites, backend systems, APIs, and business solutions tailored to your requirements.",
+    "heroTitle": "Build Smarter PHP Applications with AI-Powered Development",
+    "heroDescription": "Transform your business ideas into secure, scalable, and intelligent web applications with our PHP development expertise combined with AI capabilities. We build high-performance solutions that automate processes, enhance user experiences, and help businesses grow faster.",
+    "stack": "Laravel, CodeIgniter, Symfony, CakePHP, and Zend.",
+    "services": [
+      {
+        "title": "Custom PHP Web Development",
+        "description": "Build unique, workflow-driven web apps with custom PHP web development."
+      },
+      {
+        "title": "Enterprise PHP Solutions",
+        "description": "Reliable, secure systems for large-scale businesses with compliance-ready architecture."
+      },
+      {
+        "title": "PHP E-commerce Development",
+        "description": "High-converting online stores with PHP e-commerce development on Magento, WooCommerce, or custom platforms."
+      },
+      {
+        "title": "PHP API Development & Integration",
+        "description": "Connect CRMs, ERPs, and third-party services seamlessly."
+      },
+      {
+        "title": "PHP CMS Development",
+        "description": "Tailored WordPress, Drupal, Joomla, or custom CMS solutions."
+      },
+      {
+        "title": "PHP Migration & Upgradation Services",
+        "description": "Upgrade legacy systems to modern PHP frameworks with zero downtime."
+      }
+    ],
+    "industries": [
+      "AI-powered healthcare platforms, HIPAA-compliant portals, and intelligent telemedicine solutions built with secure PHP technologies.",
+      "AI-driven e-commerce platforms with smart recommendations, automation, and scalable PHP solutions to enhance customer experiences.",
+      "Secure financial platforms with AI-powered analytics, automated workflows, and enterprise PHP solutions for modern banking needs.",
+      "Intelligent logistics platforms with AI-based tracking, predictive insights, and real-time PHP-powered management systems.",
+      "AI-enabled learning platforms, digital classrooms, and scalable PHP applications designed for personalized education experiences.",
+      "Smart property platforms with AI-powered search, automation, and custom PHP solutions for seamless real estate management."
+    ],
+    "faqs": [
+      {
+        "question": "How much does it cost to develop a PHP website?",
+        "answer": "Costs vary by complexity—basic sites start around USD 5k, enterprise systems can exceed USD 50k"
+      },
+      {
+        "question": "How do I hire dedicated PHP developers?",
+        "answer": "You can hire dedicated PHP developers by sharing your project requirements, required skills, timeline, and team size. We can then match you with experienced developers who fit your project needs."
+      },
+      {
+        "question": "Do you work with all PHP frameworks?",
+        "answer": "Yes, we work with popular PHP frameworks including Laravel, Symfony, CodeIgniter, Yii, and other PHP-based technologies."
+      },
+      {
+        "question": "Can you migrate my existing website to PHP?",
+        "answer": "Yes, we can migrate your existing website or application to PHP while preserving your data, functionality, and user experience, with minimal disruption"
+      },
+      {
+        "question": "Do you offer PHP maintenance services?",
+        "answer": "Yes, we offer ongoing PHP maintenance and support, including bug fixes, security updates, performance optimization, feature enhancements, and regular monitoring."
+      }
+    ]
   },
   {
     "name": "Python",
-    "slug": "technology/python-development-services",
+    "slug": "python-development-services",
     "icon": tech5,
     "summary": "Build data-driven applications with Python. From web development and automation to AI, machine learning, and data solutions, Python helps turn ideas into powerful digital products.",
     "heroTitle": "Turn Data and Ideas into Powerful Python Applications",
@@ -290,7 +349,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "Node.js",
-    "slug": "technology/nodejs-development-services",
+    "slug": "nodejs-development-services",
     "icon": tech6,
     "summary": "Build backend solutions with Node.js. Its event-driven architecture makes it an option for applications requiring real-time functionality, data exchange, and scalable API infrastructure.",
     "heroTitle": "Build Connected Applications with Node.js",
@@ -355,7 +414,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "Next.js",
-    "slug": "technology/nextjs-development-services",
+    "slug": "nextjs-development-services",
     "icon": tech7,
     "summary": "Build fast, SEO-friendly, and scalable web applications with Next.js. Its React framework supports server-side rendering, optimized performance, and features for creating experiences.",
     "heroTitle": "Deliver Fast, Discoverable Experiences with Next.js",
@@ -420,7 +479,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "Laravel",
-    "slug": "technology/laravel-development-services",
+    "slug": "laravel-development-services",
     "icon": tech8,
     "summary": "Build high-performance web applications with Laravel. Its clean architecture and powerful features make it ideal for custom platforms, APIs, portals, and business solutions.",
     "heroTitle": "Build Reliable Business Platforms with Laravel",
@@ -485,7 +544,7 @@ export const technologies: TechnologyContent[] = [
   },
   {
     "name": "JavaScript",
-    "slug": "technology/javascript-development-services",
+    "slug": "javascript-development-services",
     "icon": tech9,
     "summary": "Interactive websites, application interfaces, and connected features that bring your digital experience to life.",
     "heroTitle": "Create Engaging Digital Products with JavaScript",

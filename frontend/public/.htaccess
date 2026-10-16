@@ -3,8 +3,14 @@ DirectoryIndex index.html index.php
 RewriteEngine On
 RewriteBase /
 
+# Strip /technology/ from image and static asset requests
+RewriteRule ^technology/(images/.*)$ /$1 [L,NC]
+RewriteRule ^technology/(assets/.*)$ /$1 [L,NC]
+RewriteRule ^technology/(.*\.(?:png|jpg|jpeg|gif|webp|svg|ico|avif|css|js|woff|woff2))$ /$1 [L,NC]
+
 # API endpoints must reach PHP instead of the React router.
 RewriteRule ^api(?:/|$) - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [L]
+

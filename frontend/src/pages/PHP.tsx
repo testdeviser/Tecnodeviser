@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import type { TechnologyContent } from "../data/technologies.data";
+import { Link, useParams } from "react-router-dom";
+import { technologies, type TechnologyContent } from "../data/technologies.data";
 import Header from "../components/Header/Header";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
 import LatestNews from "../components/LatestNews/LatestNews.tsx";
@@ -50,35 +50,11 @@ import {
   projectImg4,
 } from "../assets/images/home.images";
 
-const faqItems = [
-  {
-    question: "How much does it cost to develop a PHP website?",
-    answer:
-      "Costs vary by complexity—basic sites start around USD 5k, enterprise systems can exceed USD 50k",
-  },
-  {
-    question: "How do I hire dedicated PHP developers?",
-    answer:
-      "You can hire dedicated PHP developers by sharing your project requirements, required skills, timeline, and team size. We can then match you with experienced developers who fit your project needs.",
-  },
-  {
-    question: "Do you work with all PHP frameworks?",
-    answer:
-      "Yes, we work with popular PHP frameworks including Laravel, Symfony, CodeIgniter, Yii, and other PHP-based technologies.",
-  },
-  {
-    question: "Can you migrate my existing website to PHP?",
-    answer:
-      "Yes, we can migrate your existing website or application to PHP while preserving your data, functionality, and user experience, with minimal disruption",
-  },
-   {
-    question: "Do you offer PHP maintenance services?",
-    answer:
-      "Yes, we offer ongoing PHP maintenance and support, including bug fixes, security updates, performance optimization, feature enhancements, and regular monitoring.",
-  },
-];
-
-const PHP = ({ technology }: { technology?: TechnologyContent }) => {
+const PHP = ({ technology: propTechnology }: { technology?: TechnologyContent }) => {
+  const { slug } = useParams<{ slug?: string }>();
+  const technology =
+    propTechnology ||
+    (slug ? technologies.find((t) => t.slug === slug) : undefined);
   const [openAccordion, setOpenAccordion] = useState<number | null>(null);
 
   const toggleAccordion = (index: number) => {
@@ -193,7 +169,15 @@ const projects = [
   const handleProjectChange = (projectId: string) => {
     setActiveProjectId(projectId);
   };
-
+  const normalizeImagePath = (path?: string) => {
+    if (!path) return "";
+    let cleaned = path.replace(/^(\/?technology\/)+/i, "/");
+    cleaned = cleaned.replace(/\/technology\/(images|assets)\//i, "/$1/");
+    if (!cleaned.startsWith("/") && !cleaned.startsWith("http") && !cleaned.startsWith("data:")) {
+      cleaned = "/" + cleaned;
+    }
+    return cleaned;
+  };
   return (
     <>
       <Header />
@@ -230,7 +214,7 @@ const projects = [
             <div className="abt_ryt-section relative z-[1] w-[690px] rounded-full flex items-center justify-center pt-[30px] px-[108px] max-xl:w-[600px] max-lg:w-[calc(50%-10px)] max-md:hidden">
               <div className="absolute top-0 left-1/2 w-[690px] h-[690px] max-xl:w-[600px] max-xl:h-[600px] max-lg:w-[470px] max-lg:h-[470px] bg-gradient-to-b from-[#0080BE] to-[rgba(0,128,190,0)] z-0 opacity-10 rounded-[500px] -translate-x-1/2"></div>
               <img
-                src={technology?.icon ?? "images/aws-bnnr-image.png"}
+                src={normalizeImagePath(technology?.icon ?? "/images/aws-bnnr-image.png")}
                 alt={technology ? `${technology.name} development` : "About TechnoDeviser"}
                 className="w-full h-full object-contain align-top aspect-[474/510]"
               />
@@ -262,7 +246,7 @@ const projects = [
               <div className="tp-success-box w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)]  max-lg:w-[calc(33.33%-10px)] shrink-0 rounded-[20px] border-2 border-[#CFE5FF] p-[30px] text-center flex flex-col gap-[15px] min-w-0 max-xl:p-[24px] max-[992px]:w-[calc(33.33%-13.33px)] max-[992px]:min-w-[300px] max-[992px]:p-[20px] max-sm:w-[calc(33.33%-10px)] max-sm:min-w-[280px] max-sm:gap-[12px] max-sm:rounded-[10px] max-sm:p-[15px]">
                 <div className="tp_s-iconBox w-[100px] h-[100px] flex items-center justify-center mx-auto rounded-full border border-[#CFE5FF] shadow-[inset_0_8px_24px_rgba(207,229,255,0.3)] max-lg:w-[80px] max-lg:h-[80px] max-sm:w-[70px] max-sm:h-[70px]">
                   <img
-                    src="images/trust-icon1.png"
+                    src={normalizeImagePath("/images/trust-icon1.png")}
                     alt="trust-icon1"
                     className="w-[60px] h-[60px] object-contain"
                   />
@@ -281,7 +265,7 @@ const projects = [
               <div className="tp-success-box w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)]  max-lg:w-[calc(33.33%-10px)] shrink-0 rounded-[20px] border-2 border-[#CFE5FF] p-[30px] text-center flex flex-col gap-[15px] min-w-0 max-xl:p-[24px] max-[992px]:w-[calc(33.33%-13.33px)] max-[992px]:min-w-[300px] max-[992px]:p-[20px] max-sm:w-[calc(33.33%-10px)] max-sm:min-w-[280px] max-sm:gap-[12px] max-sm:rounded-[10px] max-sm:p-[15px]">
                 <div className="tp_s-iconBox w-[100px] h-[100px] flex items-center justify-center mx-auto rounded-full border border-[#CFE5FF] shadow-[inset_0_8px_24px_rgba(207,229,255,0.3)] max-lg:w-[80px] max-lg:h-[80px] max-sm:w-[70px] max-sm:h-[70px]">
                   <img
-                    src="images/trust-icon2.png"
+                    src={normalizeImagePath("/images/trust-icon2.png")}
                     alt="trust-icon2"
                     className="w-[60px] h-[60px] object-contain"
                   />
@@ -301,7 +285,7 @@ const projects = [
               <div className="tp-success-box w-[calc(33.33%-20px)] max-lg:w-[calc(33.33%-13.33px)]  max-lg:w-[calc(33.33%-10px)] shrink-0 rounded-[20px] border-2 border-[#CFE5FF] p-[30px] text-center flex flex-col gap-[15px] min-w-0 max-xl:p-[24px] max-[992px]:w-[calc(33.33%-13.33px)] max-[992px]:min-w-[300px] max-[992px]:p-[20px] max-sm:w-[calc(33.33%-10px)] max-sm:min-w-[280px] max-sm:gap-[12px] max-sm:rounded-[10px] max-sm:p-[15px]">
                 <div className="tp_s-iconBox w-[100px] h-[100px] flex items-center justify-center mx-auto rounded-full border border-[#CFE5FF] shadow-[inset_0_8px_24px_rgba(207,229,255,0.3)] max-lg:w-[80px] max-lg:h-[80px] max-sm:w-[70px] max-sm:h-[70px]">
                   <img
-                    src="images/trust-icon3.png"
+                    src={normalizeImagePath("/images/trust-icon3.png")}
                     alt="trust-icon3"
                     className="w-[60px] h-[60px] object-contain"
                   />
@@ -324,7 +308,7 @@ const projects = [
       {/************* Trust Expertise End *************/}
       <section
         className="relative bg-cover bg-center bg-no-repeat py-[120px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:backdrop-blur-[12px] before:bg-[rgba(17,17,17,0.4)] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
-        style={{ backgroundImage: "url('./images/goal_bg-sec.jpg')" }}
+        style={{ backgroundImage: `url(${normalizeImagePath("/images/goal_bg-sec.jpg")})` }}
       >
         <div className="max-w-[1720px] mx-auto px-5 relative max-sm:px-[15px]">
           <div className="relative flex flex-col gap-[52px] max-xl:gap-[30px] max-sm:gap-[20px]">
@@ -344,7 +328,7 @@ const projects = [
               <div className="w-[calc(33.33%_-_26.66px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 max-xl:w-[calc(25%_-_22.5px)] max-xl:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:p-[15px] max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full">
                 <div className="inline-flex">
                   <img
-                    src="images/php-icon1.svg"
+                    src={normalizeImagePath("/images/php-icon1.svg")}
                     alt="php-icon1"
                     className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
@@ -361,7 +345,7 @@ const projects = [
               <div className="w-[calc(33.33%_-_26.66px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 max-xl:w-[calc(25%_-_22.5px)] max-xl:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:p-[15px] max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full">
                 <div className="inline-flex">
                   <img
-                    src="images/php-icon2.svg"
+                    src={normalizeImagePath("/images/php-icon2.svg")}
                     alt="php-icon2"
                     className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
@@ -378,7 +362,7 @@ const projects = [
               <div className="w-[calc(33.33%_-_26.66px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 max-xl:w-[calc(25%_-_22.5px)] max-xl:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:p-[15px] max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full">
                 <div className="inline-flex">
                   <img
-                    src="images/php-icon3.svg"
+                    src={normalizeImagePath("/images/php-icon3.svg")}
                     alt="php-icon3"
                     className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
@@ -395,7 +379,7 @@ const projects = [
               <div className="w-[calc(33.33%_-_26.66px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 max-xl:w-[calc(25%_-_22.5px)] max-xl:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:p-[15px] max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full">
                 <div className="inline-flex">
                   <img
-                    src="images/php-icon4.svg"
+                    src={normalizeImagePath("/images/php-icon4.svg")}
                     alt="php-icon4"
                     className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
@@ -412,7 +396,7 @@ const projects = [
               <div className="w-[calc(33.33%_-_26.66px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 max-xl:w-[calc(25%_-_22.5px)] max-xl:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:p-[15px] max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full">
                 <div className="inline-flex">
                   <img
-                    src="images/php-icon5.svg"
+                    src={normalizeImagePath("/images/php-icon5.svg")}
                     alt="php-icon5"
                     className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
@@ -429,7 +413,7 @@ const projects = [
               <div className="w-[calc(33.33%_-_26.66px)] p-8 bg-[rgba(33,126,185,0.5)] backdrop-blur-[16px] rounded-2xl flex flex-col gap-5 max-xl:w-[calc(25%_-_22.5px)] max-xl:p-[20px] max-lg:w-[calc(33.33%_-_13.33px)] max-md:w-[calc(50%_-_10px)] max-sm:p-[15px] max-sm:gap-[15px] max-sm:rounded-[10px] max-sm:w-[calc(50%_-_7.5px)] max-xs:w-full">
                 <div className="inline-flex">
                   <img
-                    src="images/php-icon6.svg"
+                    src={normalizeImagePath("/images/php-icon6.svg")}
                     alt="php-icon6"
                     className="w-[60px] h-[60px] object-contain  max-sm:w-[40px] max-sm:h-[40px]"
                   />
@@ -482,7 +466,7 @@ const projects = [
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0  max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pt-[0] max-sm:pb-[15px]">
                 <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
-                    src="images/why-choose-icon1.svg"
+                    src={normalizeImagePath("/images/why-choose-icon1.svg")}
                     alt="why-choose-icon1"
                     className="w-[50px] h-[50px] object-contain  max-lg:w-[40px] max-lg:h-[40px]"
                   />
@@ -500,7 +484,7 @@ const projects = [
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0] max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[15px]">
                 <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
-                    src="images/why-choose-icon2.svg"
+                    src={normalizeImagePath("/images/why-choose-icon2.svg")}
                     alt="why-choose-icon2"
                     className="w-[50px] h-[50px] object-contain  max-lg:w-[40px] max-lg:h-[40px]"
                   />
@@ -518,7 +502,7 @@ const projects = [
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0] max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[15px]">
                 <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
-                    src="images/why-choose-icon3.svg"
+                    src={normalizeImagePath("/images/why-choose-icon3.svg")}
                     alt="why-choose-icon3"
                     className="w-[50px] h-[50px] object-contain  max-lg:w-[40px] max-lg:h-[40px]"
                   />
@@ -536,7 +520,7 @@ const projects = [
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0] max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[15px]">
                 <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
-                    src="images/why-choose-icon4.svg"
+                    src={normalizeImagePath("/images/why-choose-icon4.svg")}
                     alt="why-choose-icon4"
                     className="w-[50px] h-[50px] object-contain  max-lg:w-[40px] max-lg:h-[40px]"
                   />
@@ -554,7 +538,7 @@ const projects = [
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0] max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[15px]">
                 <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
-                    src="images/why-choose-icon5.svg"
+                    src={normalizeImagePath("/images/why-choose-icon5.svg")}
                     alt="why-choose-icon5"
                     className="w-[50px] h-[50px] object-contain  max-lg:w-[40px] max-lg:h-[40px]"
                   />
@@ -572,7 +556,7 @@ const projects = [
               <div className="feature-item p-[20px] border-b border-[#e4e9f2] odd:border-r odd:border-[#e4e9f2] last:border-b-0 nth-last-[2]:border-b-0 min-w-0 max-sm:px-0 max-sm:py-[15px_0]  max-sm:odd:border-r-0 max-sm:[&:nth-last-child(2)]:border-b max-sm:pb-[0px]">
                 <div className="icon-box w-[80px] h-[80px] bg-[#eaf2ff] rounded-[18px] flex justify-center items-center mb-[25px] max-lg:w-[60px] max-lg:h-[60px] max-sm:w-[50px] max-sm:h-[50px] max-sm:mb-[15px] max-sm:[&>img]:w-[35px] max-sm:[&>img]:h-[35px] max-sm:rounded-[10px]">
                   <img
-                    src="images/why-choose-icon6.svg"
+                    src={normalizeImagePath("/images/why-choose-icon6.svg")}
                     alt="why-choose-icon6"
                     className="w-[50px] h-[50px] object-contain max-lg:w-[40px] max-lg:h-[40px]"
                   />
@@ -626,7 +610,7 @@ const projects = [
                 <ul className="flex flex-col gap-2">
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -636,7 +620,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -646,7 +630,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -656,7 +640,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -666,7 +650,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -703,7 +687,7 @@ const projects = [
                 <ul className="flex flex-col gap-2">
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -713,7 +697,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -723,7 +707,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -733,7 +717,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -743,7 +727,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -779,7 +763,7 @@ const projects = [
                 <ul className="flex flex-col gap-2">
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -789,7 +773,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -799,7 +783,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -809,7 +793,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -817,7 +801,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -853,7 +837,7 @@ const projects = [
                 <ul className="flex flex-col gap-2">
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -863,7 +847,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -873,7 +857,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -883,7 +867,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -893,7 +877,7 @@ const projects = [
                   </li>
                   <li className="flex gap-[10px] items-start text-[18px] leading-[26px] text-[#111111]/80 font-normal font-['DM_Sans']">
                     <img
-                      src="images/tick.svg"
+                      src={normalizeImagePath("/images/tick.svg")}
                       alt="tick"
                       className="w-[18px] h-[18px] relative top-1"
                     />
@@ -939,12 +923,12 @@ const projects = [
               <div className="wc_img-dv-lt flex gap-10 w-[calc(50%-20px)] max-xl:w-[calc(50%-15px)] max-xl:gap-7.5 max-lg:gap-5 max-md:w-full max-sm:gap-[15px]">
                 <img
                   className="wc_first-img w-[calc(100%-342px)] rounded-[16px] align-top object-cover max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:aspect-[1/1.2] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] aspect-[478/635]"
-                  src="images/why_choose-img1.jpg"
+                  src={normalizeImagePath("/images/why_choose-img1.jpg")}
                   alt="why_choose-img1"
                 />
                 <img
                   className="wc_sec-img w-[302px] rounded-[16px] align-top object-cover max-xl:w-[calc(50%-15px)] max-lg:w-[calc(50%-10px)] max-md:aspect-[1/1.2] max-sm:w-[calc(50%-7.5px)] max-sm:rounded-[10px] aspect-[302/635]"
-                  src="images/why_choose-img2.jpg"
+                  src={normalizeImagePath("/images/why_choose-img2.jpg")}
                   alt="why_choose-img2"
                 />
               </div>
@@ -1081,7 +1065,7 @@ const projects = [
                 {/* IMAGE */}
                 <div className="relative overflow-hidden bg-black">
                   <img
-                    src={activeProject.img}
+                    src={normalizeImagePath(activeProject.img)}
                     alt={activeProject.title}
                     className="w-full aspect-[892/534] object-cover transition-all duration-500 hover:scale-105"
                   />
@@ -1168,7 +1152,7 @@ const projects = [
                 `}
                       >
                         <img
-                          src={project.img}
+                          src={normalizeImagePath(project.img)}
                           alt={project.title}
                           className="w-[151px] h-[117px] shrink-0 object-cover rounded max-xl:w-[100px] max-xl:h-[80px] max-lg:w-[80px] max-lg:h-[60px]"
                         />
@@ -1227,7 +1211,7 @@ const projects = [
               {[
                 {
                   number: "01",
-                  icon: "images/process-icon1.svg",
+                  icon: normalizeImagePath("/images/process-icon1.svg"),
                   title: "Discovery &",
                   subtitle: "Requirements",
                   description:
@@ -1235,7 +1219,7 @@ const projects = [
                 },
                 {
                   number: "02",
-                  icon: "images/process-icon2.svg",
+                  icon: normalizeImagePath("/images/process-icon2.svg"),
                   title: "Architecture &",
                   subtitle: "Design",
                   description:
@@ -1243,7 +1227,7 @@ const projects = [
                 },
                 {
                   number: "03",
-                  icon: "images/process-icon3.svg",
+                  icon: normalizeImagePath("/images/process-icon3.svg"),
                   title: "Development &",
                   subtitle: "Testing",
                   description:
@@ -1251,7 +1235,7 @@ const projects = [
                 },
                 {
                   number: "04",
-                  icon: "images/process-icon4.svg",
+                  icon: normalizeImagePath("/images/process-icon4.svg"),
                   title: "Deployment &",
                   subtitle: "Optimization",
                   description:
@@ -1259,7 +1243,7 @@ const projects = [
                 },
                 {
                   number: "05",
-                  icon: "images/process-icon5.svg",
+                  icon: normalizeImagePath("/images/process-icon5.svg"),
                   title: "Maintenance &",
                   subtitle: "Growth",
                   description:
@@ -1272,7 +1256,7 @@ const projects = [
                 >
                   <div className="flex h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-[100px] bg-[#217EB9] max-sm:w-[50px] max-sm:h-[50px]">
                     <img
-                      src={step.icon}
+                      src={normalizeImagePath(step.icon)}
                       alt={`process-icon${Number(step.number)}`}
                       className="h-auto w-[30px] brightness-0 invert"
                     />
@@ -1720,7 +1704,7 @@ const projects = [
            
             </div>
             <div className="accordion flex flex-col gap-4 max-sm:gap-[15px] max-w-[1080px] m-[0_auto]">
-              {(technology?.faqs ?? faqItems).map((faq, index) => {
+              {(technology?.faqs ?? []).map((faq, index) => {
                 const isOpen = openAccordion === index;
                 const buttonId = `accordion-button-${index}`;
                 const contentId = `accordion-content-${index}`;
