@@ -30,11 +30,11 @@ import logo3 from "../assets/images/Logo-3-B-8sUp8L.svg";
 import logo4 from "../assets/images/Logo-4-B8amZX1S.svg";
 import logo5 from "../assets/images/Logo-5-3hMg7JWN.svg";
 
-import svcDesign from "../assets/images/svc-design.webp";
-import svcDevelopment from "../assets/images/svc-development.webp";
-import svcPlus from "../assets/images/svc-plus.webp";
+import svcDesign from "../assets/images/svc-design.jpg";
+import svcDevelopment from "../assets/images/svc-development.avif";
+import svcPlus from "../assets/images/svc-plus.png";
 import svcMigration from "../assets/images/svc-migration.webp";
-import svcApps from "../assets/images/svc-apps.webp";
+import svcApps from "../assets/images/svc-apps.avif";
 import svcCro from "../assets/images/svc-cro.webp";
 
 import goalIcon1 from "../assets/images/Icon_goal-1-DREsk7Gc.svg";

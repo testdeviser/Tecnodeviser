@@ -43,7 +43,14 @@ import learn42 from "../assets/images/learn-42.svg";
 import learn43 from "../assets/images/learn-43.svg";
 import learn44 from "../assets/images/learn-44.svg";
 import learn45 from "../assets/images/learn-45.svg";
-import sch2 from "/images/sch-1.png";
+import sch2 from "../assets/images/sch-2.png";
+import sch3 from "../assets/images/sch-3.png";
+import sch4 from "../assets/images/sch-4.png";
+import sch5 from "../assets/images/sch-5.png";
+import sch6 from "../assets/images/sch-6.png";
+import sch7 from "../assets/images/sch-7.png";
+import sch8 from "../assets/images/sch-8.png";
+import sch9 from "../assets/images/sch-9.png";
 
 import type { CourseBenefit, SyllabusModule } from "./types";
 
@@ -258,7 +265,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
   "web-designing": {
     "sourceUrl": "https://technodeviser.com/web-designing-course",
     "name": "Web Designing Course",
-     "images": [sch2],
+     "images": [sch3],
     "tagline": "Web Designing Course",
     "descriptions": [
       "Techno Deviser offers top-notch web designing training in Mohali, focusing on practical, hands-on experience. Our courses are designed to equip students with real-world skills by working on live projects from offshore clients in the USA, UK, France, and Germany. Web designing involves developing webpage layouts, content creation, and optimization, and our Syllabus ensures students master these essential skills.",
@@ -317,7 +324,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     ],
     "benefitsTitle": "What You Will Gain",
     "prerequisitesTitle": "Who Should Join in This Course",
-    "instructor": "QA Engineer",
+    "instructor": "Web Designing Instructor",
     "modules": [
       {
         "title": "Introduction to Web Design and IT Roles",
@@ -410,7 +417,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     "sourceUrl": "https://technodeviser.com/qa-testing-course",
     "name": "QA Testing Course",
     "tagline": "QA Testing Course",
-     "images": [sch2],
+     "images": [sch4],
     "descriptions": [
       "Quality Assurance (QA) is crucial to successful software development as it ensures that products meet the highest standards of quality and reliability. At Techno Deviser, we recognize the importance of QA in delivering exceptional software solutions. Our comprehensive QA program encompasses a range of processes, methods, and practices aimed at identifying, preventing, and correcting defects throughout the software development lifecycle.",
       "Our training provides in-depth knowledge and hands-on experience in Manual QA, equipping you with the skills necessary to excel in this field. You will learn how to rigorously test software, develop detailed test cases, and use various testing tools and techniques to ensure that software products are free from defects and perform as intended. With a focus on real-world applications and best practices, our program prepares you to contribute effectively to any software development team.",
@@ -557,7 +564,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     "sourceUrl": "https://technodeviser.com/full-stack-developer-course",
     "name": "Full Stack Developer Course",
     "tagline": "Full Stack Developer Course",
-     "images": [sch2],
+     "images": [sch5],
     "descriptions": [
       "In today’s fast-paced technology landscape, the demand for skilled full stack developers is on the rise. At Techno Deviser, our comprehensive 6-month course provides the essential skills to excel in both front-end and back-end development. This course is designed for individuals who aspire to become versatile professionals in the tech industry, equipped to tackle every aspect of web development.",
       "Full stack development involves working on all layers of a web application or website. This includes the user interface (UI) and user experience (UX), server-side operations, and database management. A full stack developer has the capability to manage both the client-side and server-side aspects of a project. This means they can create interactive and visually appealing front-ends, while also handling the server logic and database interactions behind the scenes."
@@ -616,7 +623,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     ],
     "benefitsTitle": "What will you get?",
     "prerequisitesTitle": "This Course is for You If You Have:",
-    "instructor": "Senior SEO Specialist",
+    "instructor": "Full Stack Developer Course",
     "modules": [
       {
         "title": "Introduction",
@@ -725,6 +732,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
   "mobile-app-development": {
     "sourceUrl": "https://technodeviser.com/mobile-app-development-course",
     "name": "Mobile App Development Course",
+    "images": [sch6],
     "tagline": "Mobile App Development Course",
     "descriptions": [
       "In the ever-evolving world of technology, the demand for skilled mobile app developers continues to grow. Techno Deviser’s 6-month Mobile App Development Course is designed to equip you with the essential skills needed to build innovative and user-friendly mobile applications. Whether you're looking to start a new career or advance your current skills, this course provides a comprehensive path to becoming a proficient mobile app developer.",
@@ -785,7 +793,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     ],
     "benefitsTitle": "What will you get?",
     "prerequisitesTitle": "This course is for you if you have:",
-    "instructor": "Senior SEO Specialist",
+    "instructor": "Mobile App Development Instructor ",
     "modules": [
       {
         "title": "Introduction",
@@ -893,6 +901,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
   "complete-ppc": {
     "sourceUrl": "https://technodeviser.com/complete-ppc-course",
     "name": "Complete PPC Course",
+     "images": [sch7],
     "tagline": "Develop Abilities to Run Effective Profit-Rich Ads",
     "descriptions": [
       "Your objective includes attracting targeted traffic as well as generating leads and achieving optimal return on investment (ROI) through your paid ads. PPC advertising stands as one of the quickest internet marketing methods to help businesses expand their operations efficiently. Our PPC course offers complete training for new users and experienced practitioners who require practical experience to operate efficient ad campaigns effectively.",
@@ -955,7 +964,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     ],
     "benefitsTitle": "What will you get?",
     "prerequisitesTitle": "This course is for you if you have:",
-    "instructor": "Senior SEO Specialist",
+    "instructor": "PPC Advertising Instructor",
     "modules": [
       {
         "title": "Introduction to PPC",
@@ -1091,6 +1100,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
   "ui-ux-graphic-design": {
     "sourceUrl": "https://technodeviser.com/graphic-design-course",
     "name": "Graphic Design Course",
+     "images": [sch8],
     "tagline": "Develop Abilities to Create Impactful, High-Quality Designs",
     "descriptions": [
       "A properly organized graphic design course trains students to develop important design competencies leading to visually striking output. The study of graphic design produces valuable career opportunities whether you are a beginner or a seasoned professional due to its ability to open doors in digital marketing alongside branding advertising web design and branding.",
@@ -1152,7 +1162,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     ],
     "benefitsTitle": "What will you get?",
     "prerequisitesTitle": "This course is for you if you have:",
-    "instructor": "Senior SEO Specialist",
+    "instructor": "Graphic Design Instructor",
     "modules": [
       {
         "title": "Introduction",
@@ -1259,6 +1269,7 @@ export const courseCurricula: Record<string, CourseCurriculum> = {
     "duration": "3 months"
   },
   "ai-tools-course": {
+     "images": [sch9],
     tagline: "Use AI Tools to Improve Everyday Creative and Digital Work",
     modules: [
       { title: "AI Foundations", topics: ["Capabilities and limitations of AI tools", "Write clear prompts and evaluate outputs", "Privacy, accuracy, and responsible use"] },

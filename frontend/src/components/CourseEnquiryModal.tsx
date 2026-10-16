@@ -65,7 +65,7 @@ export default function CourseEnquiryModal({ courseName, onClose }: { courseName
       onClick={(event) => { if (event.target === event.currentTarget && !pending.current) onClose(); }}
       className="fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-32px)] max-w-[520px] overflow-y-auto rounded-2xl border-0 bg-white p-0 text-[#111] shadow-2xl backdrop:bg-black/60 font-['DM_Sans']">
       <div className="relative p-7 max-sm:p-5">
-        <button type="button" onClick={onClose} disabled={sending} aria-label="Close enquiry form" className="absolute right-4 top-3 cursor-pointer rounded-full px-3 py-1 text-2xl text-[#217EB9] disabled:opacity-50">×</button>
+        <button type="button" onClick={onClose} disabled={sending} aria-label="Close enquiry form" className="absolute right-4 top-3 cursor-pointer rounded-full px-3 py-1 text-2xl text-[#217EB9] disabled:opacity-50 text-[25px] leading-[25px] w-[35px] h-[35px] flex justify-center items-center bg-[#217EB9]/11 text-[#217EB9]">×</button>
         <h2 id="course-enquiry-title" className="pr-9 font-['Instrument_Sans'] text-3xl font-semibold">Enquire About This Course</h2>
         <p id="course-enquiry-description" className="mb-5 mt-3 text-[#217EB9]">{courseName}</p>
         <form onSubmit={submit} aria-busy={sending} className="flex flex-col gap-4">
@@ -77,7 +77,7 @@ export default function CourseEnquiryModal({ courseName, onClose }: { courseName
 
             <label className="flex flex-col gap-1.5">Message<textarea name="message" placeholder="What would you like to know about this course?" rows={4} required minLength={10} maxLength={255} className={`${inputClass} resize-y`} /></label>
 
-            <button type="submit" className="mt-2 cursor-pointer rounded-full bg-gradient-to-r from-[#3578F1] to-[#00BFD0] px-6 py-3 font-medium text-white disabled:opacity-60">{sending ? "Sending…" : "Send Enquiry"}</button>
+            <button type="submit" className=" inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white cursor-pointer justify-center font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px]">{sending ? "Sending…" : "Send Enquiry"}</button>
           </fieldset>
           {status && <p role={status.success ? "status" : "alert"} className={status.success ? "text-green-700" : "text-red-700"}>{status.message}</p>}
         </form>
