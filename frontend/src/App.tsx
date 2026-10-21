@@ -27,7 +27,8 @@ import Technologies from "./pages/Technologies";
 import Shopify from "./pages/Shopify";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import NotFound from "./pages/NotFound";
-import Blog from "./pages/Blog";
+// import Blog from "./pages/Blog";
+import { Navigate } from "react-router-dom";
 
 function App() {
   return (
@@ -64,8 +65,8 @@ function App() {
         <Route path="/testimonial" element={<Testimonial />} />
          <Route path="/technologies" element={<Technologies />} />
          <Route path="/shopify" element={<Shopify/>} />
-        <Route path="/blog-new" element={<Blog />} />
-
+        {/* <Route path="/blog-new" element={<Blog />} /> */}
+        <Route path="/blog" element={<Navigate to="/blog/" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

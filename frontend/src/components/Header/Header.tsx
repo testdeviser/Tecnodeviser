@@ -57,6 +57,7 @@ type SubmenuItem = {
 type MenuItem = {
   label: string;
   to: string;
+  reloadDocument?: boolean;
   children?: SubmenuItem[];
 };
 
@@ -124,6 +125,11 @@ const Header = () => {
     {
       label: "Techno School",
       to: "/techno-school",
+    },
+    {
+      label: "Blog",
+      to: "/blog/",
+      reloadDocument: true,
     },
   ];
 
@@ -301,6 +307,7 @@ const Header = () => {
 
                     <NavLink
                       to={item.to}
+                      reloadDocument={item.reloadDocument}
                       end={item.to === "/"}
                       className={triggerClassName}
                       onClick={() => setOpenDesktopSubmenu(null)}
@@ -532,6 +539,7 @@ const Header = () => {
                     <div className="flex w-full items-center justify-between">
                       <NavLink
                         to={item.to}
+                        reloadDocument={item.reloadDocument}
                         end={item.to === "/"}
                         onClick={closeMobileMenu}
                         className={({ isActive }) =>
