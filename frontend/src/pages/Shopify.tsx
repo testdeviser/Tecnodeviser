@@ -73,7 +73,8 @@ const imageFallback = (event: SyntheticEvent<HTMLImageElement>) => {
 
 /* ------------------------------------------------------------------ Content */
 const STYLES = `
-.tdsl [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
+.tdsl [data-reveal]{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
+.tdsl.reveal-ready [data-reveal]{opacity:0;transform:translateY(26px)}
 .tdsl [data-reveal].is-visible{opacity:1;transform:none}
 
 .tdsl-hero{background:radial-gradient(60% 50% at 15% 10%,rgba(4,122,249,.12),transparent 70%),radial-gradient(55% 45% at 85% 15%,rgba(0,195,211,.12),transparent 70%),linear-gradient(180deg,#eaf4fb 0%,#f5fafd 55%,#fff 100%)}
@@ -362,7 +363,8 @@ const prefersReducedMotion = () =>
 /* Fades [data-reveal] elements in as they scroll into view */
 function useReveal(rootRef: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
-    const els = rootRef.current?.querySelectorAll("[data-reveal]") ?? [];
+    const root = rootRef.current;
+    const els = root?.querySelectorAll("[data-reveal]") ?? [];
     if (typeof IntersectionObserver === "undefined" || prefersReducedMotion()) {
       els.forEach((el) => el.classList.add("is-visible"));
       return;
@@ -376,8 +378,12 @@ function useReveal(rootRef: RefObject<HTMLDivElement | null>) {
         }),
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
+    root?.classList.add("reveal-ready");
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      root?.classList.remove("reveal-ready");
+    };
   }, [rootRef]);
 }
 
@@ -1082,11 +1088,11 @@ function Faq() {
           </div>
         </div>
         <div className="grid gap-4">
-          {FAQ[cat].items.map(([q, a], j) => {
-            const key = `${cat}-${j}`;
+          {FAQ.flatMap((group, groupIndex) => group.items.map(([q, a], j) => {
+            const key = `${groupIndex}-${j}`;
             const isOpen = open === key;
             return (
-              <div key={key} className={`rounded-xl transition-colors duration-300 ${isOpen ? "bg-white shadow-[0_0_0_1px_rgba(33,126,185,0.2),0_20px_40px_-30px_rgba(16,49,89,0.45)]" : "bg-[rgba(33,126,185,0.05)]"}`}>
+              <div key={key} hidden={cat !== groupIndex} className={`rounded-xl transition-colors duration-300 ${isOpen ? "bg-white shadow-[0_0_0_1px_rgba(33,126,185,0.2),0_20px_40px_-30px_rgba(16,49,89,0.45)]" : "bg-[rgba(33,126,185,0.05)]"}`}>
                 <h3>
                   <button
                     type="button"
@@ -1108,7 +1114,7 @@ function Faq() {
                 </div>
               </div>
             );
-          })}
+          }))}
         </div>
       </div>
     </section>

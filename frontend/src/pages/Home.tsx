@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { homeServices } from "../data/services.data";
 import Header from "../components/Header/Header.tsx";
@@ -500,17 +501,14 @@ const Home = () => {
                 <Link
                   key={item.slug}
                   to={item.link}
-                  className="relative w-[calc(25%_-_30px)] rounded-xl overflow-hidden group max-xl:w-[calc(25%_-_22.5px)] max-[992px]:box-border max-[992px]:w-[46%] max-[992px]:min-w-[46%] max-[992px]:shrink-0 max-[992px]:snap-start max-[768px]:w-[60%] max-[768px]:min-w-[60%] max-sm:rounded-[10px] max-xs:w-[86%] max-xs:min-w-[86%]"
+                  className="[mask-image:var(--service-mask)] [-webkit-mask-image:var(--service-mask)] max-[768px]:[mask-image:none] max-[768px]:[-webkit-mask-image:none] relative w-[calc(25%_-_30px)] rounded-xl overflow-hidden group max-xl:w-[calc(25%_-_22.5px)] max-[992px]:box-border max-[992px]:w-[46%] max-[992px]:min-w-[46%] max-[992px]:shrink-0 max-[992px]:snap-start max-[768px]:w-[60%] max-[768px]:min-w-[60%] max-sm:rounded-[10px] max-xs:w-[86%] max-xs:min-w-[86%]"
                   style={{
-                    WebkitMaskImage:
-                      window.innerWidth <= 768 ? "none" : `url(${item.mask})`,
-                    maskImage:
-                      window.innerWidth <= 768 ? "none" : `url(${item.mask})`,
+                    "--service-mask": `url(${item.mask})`,
                     WebkitMaskRepeat: "no-repeat",
                     maskRepeat: "no-repeat",
                     WebkitMaskSize: "100% 100%",
                     maskSize: "100% 100%",
-                  }}
+                  } as CSSProperties}
                 >
                   <img
                     src={item.img}

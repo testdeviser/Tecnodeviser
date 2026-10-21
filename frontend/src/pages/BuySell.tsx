@@ -67,15 +67,6 @@ function updateBgClass() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", updateBgClass);
-
-// Browser back/forward
-window.addEventListener("popstate", updateBgClass);
-
-// Link/navigation detect
-document.addEventListener("click", function () {
-    setTimeout(updateBgClass, 100);
-});
 
 // Add class on body
 
@@ -84,7 +75,7 @@ document.addEventListener("click", function () {
 
 // Counter Component
 const Counter = ({ end, duration = 1800 }: { end: number; duration?: number }) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(end);
 
   const counterRef = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
@@ -143,6 +134,10 @@ const Counter = ({ end, duration = 1800 }: { end: number; duration?: number }) =
 
 // BuySell Component
 const BuySell = () => {
+  useEffect(() => {
+    updateBgClass();
+    return () => document.body.classList.remove("bg-remove_class");
+  }, []);
   const [activeFeature, setActiveFeature] = useState(0);
   const [activeFaq, setActiveFaq] = useState(0);
   const managementSliderSettings = {
