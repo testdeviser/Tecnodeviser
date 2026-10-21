@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import Seo from "./seo/Seo";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import CaseStudies from "./pages/CaseStudies";
@@ -26,11 +27,13 @@ import Technologies from "./pages/Technologies";
 import Shopify from "./pages/Shopify";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import NotFound from "./pages/NotFound";
-import Blog from "./pages/Blog";
+// import Blog from "./pages/Blog";
+import { Navigate } from "react-router-dom";
 
 function App() {
   return (
-    <BrowserRouter basename="/">
+    <>
+      <Seo />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -62,11 +65,11 @@ function App() {
         <Route path="/testimonial" element={<Testimonial />} />
          <Route path="/technologies" element={<Technologies />} />
          <Route path="/shopify" element={<Shopify/>} />
-        <Route path="/blog-new" element={<Blog />} />
-
+        {/* <Route path="/blog-new" element={<Blog />} /> */}
+        <Route path="/blog" element={<Navigate to="/blog/" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }
 

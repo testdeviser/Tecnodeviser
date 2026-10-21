@@ -1,7 +1,23 @@
-Options -MultiViews
+Options -MultiViews -Indexes
 DirectoryIndex index.html index.php
 RewriteEngine On
 RewriteBase /
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+# Canonical aliases are generated from src/seo/metadata.ts during the build.
+# GENERATED_SEO_REDIRECTS
+
+# Redirect direct requests for generated HTML files to extensionless URLs.
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteCond %1 !^(?:index|404)$ [NC]
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# Keep one URL format for prerendered pages.
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
 
 # Strip /technology/ from image and static asset requests
 RewriteRule ^technology/(images/.*)$ /$1 [L,NC]
@@ -10,7 +26,15 @@ RewriteRule ^technology/(.*\.(?:png|jpg|jpeg|gif|webp|svg|ico|avif|css|js|woff|w
 
 # API endpoints must reach PHP instead of the React router.
 RewriteRule ^api(?:/|$) - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
+
+# Serve each page's own generated HTML before checking directories.
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [END]
+
+RewriteRule ^$ - [L]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Unknown pages and assets must return HTTP 404 rather than the homepage.
+RewriteRule ^ - [R=404,L]
 

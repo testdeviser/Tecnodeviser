@@ -15,7 +15,7 @@ const Counter = ({
   padStart = 0,
   className = "",
 }: CounterProps) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(end);
   const counterRef = useRef<HTMLSpanElement>(null);
   const hasStarted = useRef(false);
 
