@@ -203,5 +203,12 @@ export { default as reactIcon }      from "./log_fig-4.svg";
 export { default as photoshopIcon }  from "./log_fig-5.svg";
 export { default as shopifyIcon }    from "./log_fig-6.svg";
 
+export { default as magentoIcon } from "./magento.svg";
+export { default as phpIcon } from "./tech4.svg";
+export { default as javascriptIcon } from "./javascript.svg";
+export { default as laravelIcon } from "./tech8.svg";
+export { default as flutterIcon } from "./flutter.svg";
+
+
 // UI icons
 export { default as tickIcon } from "./tick_li-img.svg";

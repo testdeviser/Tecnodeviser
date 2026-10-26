@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Flutter icon</title>
+  <g fill="#42A5F5">
+    <path d="M72 10 24 58 44 78 112 10Z"/>
+    <path d="M72 64 44 92 64 112 112 64Z"/>
+  </g>
+  <path fill="#0D47A1" d="M44 92 64 72 84 92 64 112Z"/>
+  <path fill="#42A5F5" d="M64 112 84 92 104 112 84 128Z"/>
+</svg>

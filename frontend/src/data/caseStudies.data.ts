@@ -1,3 +1,4 @@
+
 import {
   caseStudyImages,
   figmaIcon,
@@ -6,7 +7,13 @@ import {
   reactIcon,
   shopifyIcon,
   tickIcon,
+  magentoIcon,
+  phpIcon,
+  javascriptIcon,
+  laravelIcon,
+  flutterIcon,
 } from "../assets/images/caseStudies.images";
+
 
 // Solution icons — reusing the project screenshots as card icons
 import solutionIcon1 from "../assets/images/solution-icon1.svg";
@@ -113,10 +120,9 @@ export const caseStudies: CaseStudy[] = [
       "UI/UX Design",
     ],
     tools: [
-      { icon: figmaIcon,     label: "Figma" },
-      { icon: wordpressIcon, label: "Wordpress" },
-      { icon: webflowIcon,   label: "Webflow" },
-      { icon: reactIcon,     label: "React Js" },
+      { icon: magentoIcon,    label: "Magento" },
+      { icon: phpIcon,        label: "PHP" },
+      { icon: javascriptIcon, label: "JavaScript" },
     ],
     ...caseStudyImages["Car-Cover-World"],
     liveLink: "https://carcoverworld.com/",
@@ -249,8 +255,7 @@ export const caseStudies: CaseStudy[] = [
     tools: [
       { icon: figmaIcon,     label: "Figma" },
       { icon: wordpressIcon, label: "Wordpress" },
-      { icon: webflowIcon,   label: "Webflow" },
-      { icon: reactIcon,     label: "React Js" },
+      { icon: phpIcon,        label: "PHP" },
     ],
     ...caseStudyImages.Clarisound,
     liveLink: "https://clarisound.com/",
@@ -383,8 +388,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     tools: [
       { icon: figmaIcon,   label: "Figma" },
-      { icon: shopifyIcon, label: "Shopify" },
-      { icon: reactIcon,   label: "React Js" },
+      { icon: wordpressIcon, label: "Wordpress" },
+      { icon: javascriptIcon,   label: "JavaScript" },
     ],
     ...caseStudyImages.Verive,
     liveLink: "https://verive.eu/",
@@ -520,8 +525,8 @@ export const caseStudies: CaseStudy[] = [
     tools: [
       { icon: figmaIcon,     label: "Figma" },
       { icon: wordpressIcon, label: "Wordpress" },
-      { icon: webflowIcon,   label: "Webflow" },
-      { icon: reactIcon,     label: "React Js" },
+      { icon: phpIcon,   label: "PHP" },
+      { icon: javascriptIcon,     label: "JavaScript" },
     ],
     ...caseStudyImages["Jupite-Consultants"],
     liveLink: "https://jupiterconsultants.in/",
@@ -656,9 +661,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     tools: [
       { icon: figmaIcon,     label: "Figma" },
-      { icon: reactIcon,     label: "React Native" },
-      { icon: wordpressIcon, label: "Wordpress" },
-      { icon: webflowIcon,   label: "Webflow" },
+      { icon: laravelIcon, label: "Laravel" },
+      { icon: flutterIcon, label: "Flutter" },
     ],
     ...caseStudyImages.AstroManch,
     liveLink: "https://astromanch.com/",
@@ -792,8 +796,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     tools: [
       { icon: figmaIcon,     label: "Figma" },
-      { icon: reactIcon,     label: "React Js" },
-      { icon: webflowIcon,   label: "Webflow" },
       { icon: wordpressIcon, label: "Wordpress" },
     ],
     ...caseStudyImages["Flytpath-Aviation"],
@@ -927,9 +929,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     tools: [
       { icon: figmaIcon,     label: "Figma" },
-      { icon: reactIcon,     label: "React Js" },
-      { icon: webflowIcon,   label: "Webflow" },
       { icon: wordpressIcon, label: "Wordpress" },
+      { icon: javascriptIcon, label: "JavaScript" },
     ],
     ...caseStudyImages["Epic-Outdoor-Kitchens"],
     liveLink: "https://www.yourepicventures.com/",
