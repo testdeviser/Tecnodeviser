@@ -74,9 +74,12 @@ const CaseStudies = ({ technology }: { technology?: TechnologyContent }) => {
   };
 
   // Scroll to section after page state updates and React re-renders
-  useEffect(() => {
-    document.getElementById("case-studies-section")?.scrollIntoView({ behavior: "smooth" });
-  }, [currentPage]);
+useEffect(() => {
+  document.getElementById("exp-main-inn")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+}, [currentPage]);
 
   // Build page number array with ellipsis: e.g. [1, 2, 3, "...", 10]
   const getPageNumbers = (): (number | "...")[] => {
@@ -139,7 +142,7 @@ const CaseStudies = ({ technology }: { technology?: TechnologyContent }) => {
 							<p className="font-['DM_Sans'] font-normal text-[18px] leading-[29px] text-[#111111] opacity-100 pl-[14px] border-l-[6px] border-[#217EB9] max-md:leading-[26px] max-sm:leading-[24px] max-sm:text-[16px] max-lg:border-l-2">Every business has a different audience and set of priorities. Browse projects spanning product discovery, service enquiries, technical storytelling, specialist directories and customer-focused online experiences.</p>
 						</div>
 					</div>
-            <div className="flex flex-col gap-16 max-xl:gap-[30px] max-sm:gap-[20px]">
+            <div className="flex flex-col gap-8 max-xl:gap-[30px] max-sm:gap-[20px]">
               {paginatedStudies.map((study, index) => (
                 <div key={study.id} className={`flex flex-wrap gap-10 max-xl:gap-[30px]  max-lg:gap-[20px] max-lg:flex-col-reverse max-sm:gap-[15px] ${ index % 2 !== 0 ? "flex-row-reverse" : "" }`} >
                   {/* Left Content */}
@@ -200,7 +203,7 @@ const CaseStudies = ({ technology }: { technology?: TechnologyContent }) => {
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 mt-12 flex-wrap max-sm:mt-[30px] max-sm:gap-[6px]">
+              <div className="flex items-center justify-center gap-2 mt-8 flex-wrap max-sm:mt-[20px] max-sm:gap-[6px]">
                 {/* Prev */}
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
