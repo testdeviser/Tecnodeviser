@@ -1,0 +1,47 @@
+export interface PlanFeature {
+  id: number;
+  name: string;
+  sort_order?: number;
+}
+
+export interface SubscriptionPlan {
+  id: number;
+  plan_name: string;
+  plan_price: string;
+  plan_duration: number;
+  features?: Array<PlanFeature | string>;
+  project: {
+    id: number;
+    name: string;
+    item_id: string;
+  };
+}
+
+interface PlansResponse {
+  data: SubscriptionPlan[];
+}
+
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
+
+export async function getPlans(signal?: AbortSignal): Promise<SubscriptionPlan[]> {
+  if (!apiBaseUrl) {
+    throw new Error("VITE_API_BASE_URL is not configured.");
+  }
+
+  const response = await fetch(`${apiBaseUrl}/api/plans`, {
+    headers: { Accept: "application/json" },
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Unable to load plans (${response.status}).`);
+  }
+
+  const payload = (await response.json()) as PlansResponse;
+
+  if (!Array.isArray(payload.data)) {
+    throw new Error("The plans API returned an invalid response.");
+  }
+
+  return payload.data;
+}

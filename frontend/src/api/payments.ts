@@ -1,0 +1,102 @@
+interface ProductPurchaseOrderRequest {
+  project_id: number;
+  plan_id: number;
+}
+
+export interface ProductPurchaseOrder {
+  key_id: string;
+  order_id: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+}
+
+export interface RazorpayPaymentResponse {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+interface ProductPurchaseVerification {
+  ok: boolean;
+  status: "paid";
+  message: string;
+  product: string;
+  plan: string;
+}
+
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
+
+const readApiError = async (response: Response, fallback: string) => {
+  const payload = (await response.json().catch(() => null)) as
+    | { message?: string; errors?: Record<string, string[]> }
+    | null;
+  const validationMessage = payload?.errors
+    ? Object.values(payload.errors).flat().find(Boolean)
+    : null;
+
+  return validationMessage || payload?.message || fallback;
+};
+
+export async function createProductPurchaseOrder(
+  request: ProductPurchaseOrderRequest,
+): Promise<ProductPurchaseOrder> {
+  if (!apiBaseUrl) {
+    throw new Error("VITE_API_BASE_URL is not configured.");
+  }
+
+  const response = await fetch(`${apiBaseUrl}/api/product-purchases/order`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(request),
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      await readApiError(response, `Unable to start checkout (${response.status}).`),
+    );
+  }
+
+  return (await response.json()) as ProductPurchaseOrder;
+}
+
+export async function verifyProductPurchase(
+  payment: RazorpayPaymentResponse,
+): Promise<ProductPurchaseVerification> {
+  if (!apiBaseUrl) {
+    throw new Error("VITE_API_BASE_URL is not configured.");
+  }
+
+  const response = await fetch(`${apiBaseUrl}/api/product-purchases/verify`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payment),
+  });
+
+  if (response.status === 202) {
+    throw new Error(
+      await readApiError(
+        response,
+        "Payment received; waiting for Razorpay confirmation.",
+      ),
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      await readApiError(
+        response,
+        `Unable to verify the payment (${response.status}).`,
+      ),
+    );
+  }
+
+  return (await response.json()) as ProductPurchaseVerification;
+}

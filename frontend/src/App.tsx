@@ -7,6 +7,7 @@ import SingleCaseStudy from "./pages/SingleCaseStudy";
 import Services from "./pages/Services";
 import SingleService from "./pages/SingleService";
 import Products from "./pages/Products";
+import ProductDetail from "./pages/ProductDetail";
 import BuySell from "./pages/BuySell";
 import Contact from "./pages/Contact";
 import Careers from "./pages/Careers";
@@ -45,6 +46,7 @@ function App() {
 
         {/* Products Page */}
         <Route path="/products" element={<Products />} />
+        <Route path="/products/:id" element={<ProductDetail />} />
         <Route path="/buysell" element={<BuySell />} />
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />

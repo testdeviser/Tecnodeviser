@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import Footer from "../components/Footer/Footer.tsx";
 import Header from "../components/Header/Header.tsx";
 import { getProjects, type Project } from "../api/projects.ts";
@@ -215,10 +216,8 @@ const Products = () => {
                       >
                         <div className="group relative overflow-hidden rounded-[5px]">
                           {image ? (
-                            <a
-                              href={product.landing_page_url ?? undefined}
-                              target={product.landing_page_url ? "_blank" : undefined}
-                              rel={product.landing_page_url ? "noopener noreferrer" : undefined}
+                            <Link
+                              to={`/products/${product.id}`}
                               className="block"
                             >
                               <img
@@ -226,7 +225,7 @@ const Products = () => {
                                 alt={product.name}
                                 className="block aspect-[331/265] w-full object-cover transition-transform duration-300 group-hover:scale-110"
                               />
-                            </a>
+                            </Link>
                           ) : (
                             <div
                               className="flex aspect-[331/265] w-full items-center justify-center bg-gradient-to-br from-[#047AF9]/10 to-[#00C3D3]/20 text-[48px] font-bold text-[#047AF9]"
@@ -274,14 +273,12 @@ const Products = () => {
 
                         <div className="flex flex-col gap-[15px] pt-[15px]">
                           <h2 className="m-0 text-[20px] font-normal leading-[28px] text-black">
-                            <a
-                              href={product.landing_page_url ?? undefined}
-                              target={product.landing_page_url ? "_blank" : undefined}
-                              rel={product.landing_page_url ? "noopener noreferrer" : undefined}
-                              className="text-black no-underline"
+                            <Link
+                              to={`/products/${product.id}`}
+                              className="text-black no-underline hover:text-[#047AF9] transition-colors"
                             >
                               {product.name}
-                            </a>
+                            </Link>
                           </h2>
 
                           {product.description && product.description !== product.name && (
