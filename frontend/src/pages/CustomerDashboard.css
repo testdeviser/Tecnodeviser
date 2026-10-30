@@ -1,0 +1,753 @@
+* {
+    box-sizing: border-box;
+}
+
+.customer-dashboard {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #172033;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.dashboard-sidebar {
+    background: #101b32;
+    color: #fff;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 6px 35px;
+}
+
+.brand-symbol {
+    background: #4169e1;
+    color: white;
+    border-radius: 12px;
+    padding: 12px;
+    font-weight: 800;
+}
+
+.dashboard-brand strong,
+.dashboard-brand small {
+    display: block;
+}
+
+.dashboard-brand small {
+    margin-top: 4px;
+    color: #a7b5d0;
+    font-size: 12px;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #8998b5;
+    margin: 20px 12px;
+}
+
+.sidebar-label-spaced {
+    margin-top: 30px;
+}
+
+.sidebar-item {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 10px;
+    color: #c6d0e2;
+    text-decoration: none;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.sidebar-item.active,
+.sidebar-item:hover {
+    background: #263b65;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 1px solid #2b3954;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.user-avatar,
+.header-avatar {
+    background: #dae4ff;
+    color: #3157be;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.sidebar-user-details {
+    min-width: 0;
+}
+
+.sidebar-user-details strong,
+.sidebar-user-details small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-user-details small {
+    font-size: 11px;
+    margin-top: 5px;
+    color: #9daec8;
+}
+
+.dashboard-logout {
+    width: 100%;
+    border: 1px solid #42516c;
+    background: transparent;
+    color: white;
+    padding: 12px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.dashboard-main {
+    min-width: 0;
+    padding: 35px;
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #4169e1;
+}
+
+.dashboard-header h1 {
+    font-size: clamp(24px, 3vw, 32px);
+    margin: 10px 0;
+}
+
+.dashboard-header p,
+.section-header p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.purchase-section,
+.profile-section {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(17, 32, 62, 0.025);
+}
+
+.purchase-section,
+.profile-section {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+}
+
+.section-header h2,
+.profile-section h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.purchase-toolbar {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.purchase-toolbar input,
+.purchase-toolbar select {
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    background: white;
+    padding: 13px 15px;
+    font-size: 14px;
+    color: #172033;
+}
+
+.purchase-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.refresh-button,
+.browse-button {
+    background: #315fd0;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.refresh-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.purchase-table-wrapper {
+    overflow-x: auto;
+}
+
+.purchase-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+.purchase-table th {
+    background: #f7f9fd;
+    color: #6c7890;
+    font-size: 12px;
+    padding: 17px;
+}
+
+.purchase-table td {
+    padding: 19px 17px;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0f6;
+}
+
+.order-id {
+    color: #68778f;
+    font-family: monospace;
+}
+
+.amount-cell {
+    font-weight: 700;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.status-badge.paid {
+    background: #e0f7e9;
+    color: #15803d;
+}
+
+.status-badge.pending {
+    background: #fff4d5;
+    color: #a16207;
+}
+
+.status-badge.other {
+    background: #fee7e7;
+    color: #b42318;
+}
+
+.dashboard-empty,
+.dashboard-loading {
+    padding: 60px 20px;
+    text-align: center;
+    color: #718096;
+}
+
+.dashboard-loading {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+.empty-icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.dashboard-empty h3 {
+    color: #172033;
+}
+
+.dashboard-empty p {
+    margin-bottom: 25px;
+}
+
+.dashboard-error {
+    padding: 14px;
+    margin: 15px 0;
+    border-radius: 8px;
+    color: #b42318;
+    background: #fff0f0;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.profile-grid label,
+.profile-grid strong {
+    display: block;
+}
+
+.profile-grid label {
+    color: #8793a6;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.profile-grid strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 991px) {
+    .customer-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-sidebar {
+        padding: 18px;
+    }
+
+    .dashboard-brand {
+        padding: 0;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar-navigation {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+        padding-bottom: 2px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .sidebar-label {
+        display: none;
+    }
+
+    .sidebar-nav-btn {
+        flex: 0 0 auto;
+        width: auto;
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+
+    .dashboard-main {
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    .purchase-toolbar {
+        flex-direction: column;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .purchase-section,
+    .profile-section {
+        padding: 18px;
+    }
+
+    .header-avatar {
+        display: none;
+    }
+}
+
+
+/* ENHANCED DASHBOARD STYLES FOR LICENSES & PDF */
+
+.sidebar-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    color: #c6d0e2;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    margin-bottom: 6px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-nav-btn:hover {
+    background: #1e2e4f;
+    color: #ffffff;
+}
+
+.sidebar-nav-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.nav-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+}
+
+.dashboard-notice {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+}
+
+.plan-badge {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 4px;
+}
+
+.table-license-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.license-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e40af;
+    background: #eff6ff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #bfdbfe;
+}
+
+.inline-copy-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.inline-copy-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.no-license-hint {
+    color: #94a3b8;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.payment-id {
+    display: block;
+    font-size: 10px;
+    color: #94a3b8;
+    font-family: monospace;
+    margin-top: 2px;
+}
+
+.download-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.download-pdf-btn,
+.download-product-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.download-product-btn {
+    background: #059669;
+}
+
+.download-product-btn:hover {
+    background: #047857;
+}
+
+.download-pdf-btn:hover {
+    background: #1d4ed8;
+}
+
+.download-pdf-btn:disabled,
+.download-product-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.action-disabled {
+    color: #cbd5e1;
+}
+
+/* LICENSES CARDS GRID */
+.licenses-grid-section {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.license-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 24px;
+}
+
+.license-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.license-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.license-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.license-card-tag {
+    font-size: 10px;
+    font-weight: 800;
+    color: #2563eb;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.license-card-header h3 {
+    margin: 0 0 2px 0;
+    font-size: 18px;
+    color: #0f172a;
+}
+
+.plan-name-label {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.purchase-code-card {
+    background: #f8fafc;
+    border: 2px dashed #93c5fd;
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.code-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    color: #3b82f6;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+}
+
+.code-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.code-value {
+    flex: 1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #ffffff;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    word-break: break-all;
+}
+
+.card-copy-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.card-copy-btn:hover {
+    background: #1d4ed8;
+}
+
+.license-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.license-meta-grid label {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 2px;
+}
+
+.license-meta-grid strong {
+    font-size: 12px;
+    color: #1e293b;
+}
+
+.license-card-footer {
+    margin-top: auto;
+    display: grid;
+    gap: 10px;
+}
+
+.download-certificate-btn,
+.download-product-card-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    transition: all 0.2s;
+}
+
+.download-product-card-btn {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.download-product-card-btn:hover {
+    background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+}
+
+.download-certificate-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+}
+
+.download-certificate-btn:disabled,
+.download-product-card-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 991px) {
+    .sidebar-nav-btn {
+        flex: 0 0 auto;
+        width: auto;
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+}

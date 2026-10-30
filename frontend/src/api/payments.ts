@@ -1,3 +1,5 @@
+import { getCustomerAccessToken } from "./auth.ts";
+
 interface ProductPurchaseOrderRequest {
   project_id: number;
   plan_id: number;
@@ -18,12 +20,22 @@ export interface RazorpayPaymentResponse {
   razorpay_signature: string;
 }
 
-interface ProductPurchaseVerification {
+export interface ProductPurchaseVerification {
   ok: boolean;
   status: "paid";
   message: string;
   product: string;
   plan: string;
+  license_key?: string;
+  license?: {
+    id: number;
+    key: string;
+    status: string;
+    license_type: string;
+    expires_at: string | null;
+    support_until: string | null;
+  } | null;
+  redirect_url?: string;
 }
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
@@ -39,6 +51,12 @@ const readApiError = async (response: Response, fallback: string) => {
   return validationMessage || payload?.message || fallback;
 };
 
+const authorizationHeader = () => {
+  const token = getCustomerAccessToken();
+  if (!token) throw new Error("Please sign in to continue to payment.");
+  return { Authorization: `Bearer ${token}` };
+};
+
 export async function createProductPurchaseOrder(
   request: ProductPurchaseOrderRequest,
 ): Promise<ProductPurchaseOrder> {
@@ -51,6 +69,7 @@ export async function createProductPurchaseOrder(
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
+      ...authorizationHeader(),
     },
     body: JSON.stringify(request),
   });
@@ -76,6 +95,7 @@ export async function verifyProductPurchase(
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
+      ...authorizationHeader(),
     },
     body: JSON.stringify(payment),
   });

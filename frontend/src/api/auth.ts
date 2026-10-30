@@ -1,0 +1,240 @@
+export interface Customer {
+  id: number;
+  full_name: string;
+  email: string;
+  mobile_number: string | null;
+  business_name: string | null;
+  business_email: string | null;
+}
+
+export interface CustomerSession {
+  access_token: string;
+  token_type: "Bearer";
+  user: Customer;
+}
+
+export interface RegisterCustomerRequest {
+  full_name: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+  mobile_number: string;
+  business_name: string;
+  business_email: string;
+}
+
+interface LoginCustomerRequest {
+  email: string;
+  password: string;
+}
+
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
+const storageKey = "technodeviser.customer-session";
+
+const readApiError = async (response: Response, fallback: string) => {
+  const payload = (await response.json().catch(() => null)) as
+    | { message?: string; errors?: Record<string, string[]> }
+    | null;
+  return (
+    (payload?.errors && Object.values(payload.errors).flat().find(Boolean)) ||
+    payload?.message ||
+    fallback
+  );
+};
+
+const request = async <T>(path: string, options: RequestInit): Promise<T> => {
+  if (!apiBaseUrl) throw new Error("VITE_API_BASE_URL is not configured.");
+
+  const response = await fetch(`${apiBaseUrl}${path}`, {
+    ...options,
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, "Unable to complete the request."));
+  }
+
+  return (await response.json()) as T;
+};
+
+export const getCustomerSession = (): CustomerSession | null => {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey) ?? "null") as CustomerSession | null;
+    return value?.access_token && value.user?.id ? value : null;
+  } catch {
+    localStorage.removeItem(storageKey);
+    return null;
+  }
+};
+
+export const getCustomerAccessToken = () => getCustomerSession()?.access_token ?? null;
+
+const saveCustomerSession = (session: CustomerSession) => {
+  localStorage.setItem(storageKey, JSON.stringify(session));
+  return session;
+};
+
+export const clearCustomerSession = () => {
+  if (typeof window !== "undefined") localStorage.removeItem(storageKey);
+};
+
+export const registerCustomer = async (payload: RegisterCustomerRequest) =>
+  saveCustomerSession(
+    await request<CustomerSession>("/api/customer/register", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  );
+export interface CustomerLicense {
+  id: number;
+  key: string;
+  status: string;
+  license_type: string;
+  max_installs?: number;
+  expires_at: string | null;
+  support_until: string | null;
+}
+
+export interface CustomerPurchase {
+  id: number;
+  order_id: string;
+  payment_id?: string | null;
+  product_name: string;
+  plan_name?: string | null;
+  amount: number;
+  currency: string;
+  status: string;
+  created_at: string | null;
+  paid_at?: string | null;
+  download?: {
+    available: boolean;
+    filename: string;
+  } | null;
+  license?: CustomerLicense | null;
+}
+export const loginCustomer = async (payload: LoginCustomerRequest) =>
+  saveCustomerSession(
+    await request<CustomerSession>("/api/customer/login", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  );
+
+export const validateCustomerSession = async (): Promise<CustomerSession | null> => {
+  const session = getCustomerSession();
+  if (!session) return null;
+
+  try {
+    const response = await request<{ user: Customer }>("/api/customer/me", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    });
+    return saveCustomerSession({ ...session, user: response.user });
+  } catch {
+    clearCustomerSession();
+    return null;
+  }
+};
+
+export const logoutCustomer = async () => {
+  const token = getCustomerAccessToken();
+  try {
+    if (token) {
+      await request<{ message: string }>("/api/customer/logout", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    }
+  } finally {
+    clearCustomerSession();
+  }
+};
+
+export const getCustomerPurchases = async (): Promise<
+  CustomerPurchase[]
+> => {
+  const token = getCustomerAccessToken();
+
+  if (!token) {
+    throw new Error("You must be logged in.");
+  }
+
+  const response = await request<{
+    purchases: CustomerPurchase[];
+  }>("/api/customer/purchases", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return response.purchases;
+};
+
+export const downloadPurchasePdf = async (
+  purchaseId: number | string,
+  filename = "license-certificate.pdf",
+) => {
+  if (!apiBaseUrl) throw new Error("VITE_API_BASE_URL is not configured.");
+
+  const token = getCustomerAccessToken();
+  if (!token) throw new Error("Please sign in to download your certificate.");
+
+  const response = await fetch(`${apiBaseUrl}/api/customer/purchases/${purchaseId}/pdf`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/pdf",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, "Unable to download certificate."));
+  }
+
+  const blob = await response.blob();
+  const url = window.URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.URL.revokeObjectURL(url);
+};
+
+export const downloadPurchasedProduct = async (
+  purchaseId: number | string,
+  filename: string,
+) => {
+  if (!apiBaseUrl) throw new Error("VITE_API_BASE_URL is not configured.");
+
+  const token = getCustomerAccessToken();
+  if (!token) throw new Error("Please sign in to download your product.");
+
+  const response = await fetch(`${apiBaseUrl}/api/customer/purchases/${purchaseId}/download`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/zip, application/octet-stream",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, "Unable to download the product."));
+  }
+
+  const blob = await response.blob();
+  const url = window.URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.URL.revokeObjectURL(url);
+};

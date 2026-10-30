@@ -1,0 +1,425 @@
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  getCustomerSession,
+  loginCustomer,
+  logoutCustomer,
+  registerCustomer,
+  validateCustomerSession,
+  type CustomerSession,
+  type RegisterCustomerRequest,
+} from "../api/auth.ts";
+import {
+  createProductPurchaseOrder,
+  verifyProductPurchase,
+  type RazorpayPaymentResponse,
+} from "../api/payments.ts";
+import { getPlans, type SubscriptionPlan } from "../api/plans.ts";
+import { getProject, type Project } from "../api/projects.ts";
+import Footer from "../components/Footer/Footer.tsx";
+import Header from "../components/Header/Header.tsx";
+import "./CheckoutAuth.css";
+
+type RazorpayCheckout = {
+  open: () => void;
+  on: (event: "payment.failed", handler: () => void) => void;
+};
+
+type RazorpayCheckoutConstructor = new (
+  options: Record<string, unknown>,
+) => RazorpayCheckout;
+
+declare global {
+  interface Window {
+    Razorpay?: RazorpayCheckoutConstructor;
+  }
+}
+
+let razorpayScriptPromise: Promise<void> | null = null;
+
+const loadRazorpayCheckout = () => {
+  if (window.Razorpay) return Promise.resolve();
+  if (razorpayScriptPromise) return razorpayScriptPromise;
+
+  razorpayScriptPromise = new Promise<void>((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[data-razorpay-checkout="true"]',
+    );
+    const script = existing ?? document.createElement("script");
+    script.addEventListener(
+      "load",
+      () =>
+        window.Razorpay
+          ? resolve()
+          : reject(new Error("Razorpay Checkout did not load correctly.")),
+      { once: true },
+    );
+    script.addEventListener(
+      "error",
+      () => {
+        razorpayScriptPromise = null;
+        reject(new Error("Unable to load Razorpay Checkout. Please try again."));
+      },
+      { once: true },
+    );
+    if (!existing) {
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      script.dataset.razorpayCheckout = "true";
+      document.body.appendChild(script);
+    }
+  });
+
+  return razorpayScriptPromise;
+};
+
+const formatMoney = (value: string) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(Number(value));
+
+const emptyRegistration: RegisterCustomerRequest = {
+  full_name: "",
+  email: "",
+  password: "",
+  password_confirmation: "",
+  mobile_number: "",
+  business_name: "",
+  business_email: "",
+};
+
+const CheckoutAuth = () => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const projectId = Number(searchParams.get("project"));
+  const planId = Number(searchParams.get("plan"));
+  const hasValidSelection =
+    Number.isInteger(projectId) &&
+    projectId > 0 &&
+    Number.isInteger(planId) &&
+    planId > 0;
+  const [project, setProject] = useState<Project | null>(null);
+  const [plan, setPlan] = useState<SubscriptionPlan | null>(null);
+  const [session, setSession] = useState<CustomerSession | null>(() => getCustomerSession());
+  const [mode, setMode] = useState<"register" | "login">("register");
+  const [registration, setRegistration] = useState(emptyRegistration);
+  const [login, setLogin] = useState({ email: "", password: "" });
+  const [isLoading, setIsLoading] = useState(hasValidSelection);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPaying, setIsPaying] = useState(false);
+  const [error, setError] = useState(
+    hasValidSelection ? "" : "The selected product or plan is invalid.",
+  );
+  const [paymentMessage, setPaymentMessage] = useState("");
+  const [paymentSucceeded, setPaymentSucceeded] = useState(false);
+  const [issuedLicenseKey, setIssuedLicenseKey] = useState("");
+  const [countdown, setCountdown] = useState(3);
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  useEffect(() => {
+    document.title = "Secure checkout | Techno Deviser";
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    if (!hasValidSelection) {
+      return () => controller.abort();
+    }
+
+    Promise.all([
+      getProject(String(projectId), controller.signal),
+      getPlans(controller.signal),
+      validateCustomerSession(),
+    ])
+      .then(([loadedProject, plans, activeSession]) => {
+        const selectedPlan = plans.find(
+          (item) => item.id === planId && item.project.id === loadedProject.id,
+        );
+        if (!selectedPlan) throw new Error("The selected plan is no longer available.");
+        setProject(loadedProject);
+        setPlan(selectedPlan);
+        setSession(activeSession);
+      })
+      .catch((requestError: unknown) => {
+        if (requestError instanceof DOMException && requestError.name === "AbortError") return;
+        setError(requestError instanceof Error ? requestError.message : "Unable to load checkout.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [hasValidSelection, planId, projectId]);
+
+  const backUrl = useMemo(
+    () => (project ? `/products/${project.id}#pricing` : "/products"),
+    [project],
+  );
+
+  const submitAuthentication = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError("");
+    setIsSubmitting(true);
+
+    try {
+      const authenticated =
+        mode === "register"
+          ? await registerCustomer(registration)
+          : await loginCustomer(login);
+      setSession(authenticated);
+      setPaymentMessage("Account confirmed. You can now continue to secure payment.");
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Unable to sign in.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const signOut = async () => {
+    await logoutCustomer();
+    setSession(null);
+    setPaymentMessage("");
+    setPaymentSucceeded(false);
+  };
+
+  const startPayment = async () => {
+    if (!project || !plan || !session || isPaying) return;
+
+    setError("");
+    setPaymentMessage("Opening secure Razorpay checkout…");
+    setIsPaying(true);
+
+    try {
+      await loadRazorpayCheckout();
+      const order = await createProductPurchaseOrder({
+        project_id: project.id,
+        plan_id: plan.id,
+      });
+      const Razorpay = window.Razorpay;
+      if (!Razorpay) throw new Error("Razorpay Checkout is unavailable.");
+
+      let paymentCompleted = false;
+      const checkout = new Razorpay({
+        key: order.key_id,
+        amount: order.amount,
+        currency: order.currency,
+        name: order.name,
+        description: order.description,
+        order_id: order.order_id,
+        prefill: {
+          name: session.user.full_name,
+          email: session.user.email,
+          contact: session.user.mobile_number ?? "",
+        },
+        handler: async (payment: RazorpayPaymentResponse) => {
+          setPaymentMessage("Verifying your payment and issuing your license…");
+          try {
+            const verification = await verifyProductPurchase(payment);
+            paymentCompleted = true;
+            setPaymentSucceeded(true);
+            const key = verification.license_key || verification.license?.key || "";
+            setIssuedLicenseKey(key);
+            setPaymentMessage(
+              verification.message ||
+                "Payment received successfully! Your license has been issued and sent to your email with PDF.",
+            );
+
+            let remaining = 3;
+            setCountdown(remaining);
+            const timer = setInterval(() => {
+              remaining -= 1;
+              setCountdown(remaining);
+              if (remaining <= 0) {
+                clearInterval(timer);
+                navigate("/account/dashboard");
+              }
+            }, 1000);
+          } catch (verificationError) {
+            setError(
+              verificationError instanceof Error
+                ? verificationError.message
+                : "Payment verification is pending. Please contact support.",
+            );
+            setPaymentMessage("");
+          } finally {
+            setIsPaying(false);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            if (!paymentCompleted) setPaymentMessage("Checkout closed. No payment was completed.");
+            setIsPaying(false);
+          },
+        },
+        theme: { color: "#217eb9" },
+      });
+
+      checkout.on("payment.failed", () => {
+        setError("The payment was not completed. Please try again or use another payment method.");
+        setPaymentMessage("");
+        setIsPaying(false);
+      });
+      checkout.open();
+    } catch (checkoutError) {
+      setError(checkoutError instanceof Error ? checkoutError.message : "Unable to open checkout.");
+      setPaymentMessage("");
+      setIsPaying(false);
+    }
+  };
+
+  return (
+    <>
+      <Header />
+      <main className="checkout-auth-page">
+        <div className="checkout-auth-shell">
+          <Link className="checkout-back" to={backUrl}>← Back to product</Link>
+          <div className="checkout-steps" aria-label="Checkout progress">
+            <span className="is-complete">1. Select plan</span>
+            <span className={session ? "is-complete" : "is-active"}>2. Account</span>
+            <span className={session ? "is-active" : ""}>3. Payment</span>
+          </div>
+
+          {isLoading ? (
+            <div className="checkout-loading">Preparing your secure checkout…</div>
+          ) : !project || !plan ? (
+            <div className="checkout-loading checkout-error-state">
+              <h1>We couldn’t prepare this checkout</h1>
+              <p>{error || "The selected product or plan is unavailable."}</p>
+              <Link className="checkout-primary" to="/products">Browse products</Link>
+            </div>
+          ) : (
+            <div className="checkout-auth-grid">
+              <section className="checkout-auth-card">
+                {!session ? (
+                  <>
+                    <p className="checkout-eyebrow">Secure checkout</p>
+                    <h1>{mode === "register" ? "Create your account" : "Welcome back"}</h1>
+                    <p className="checkout-intro">
+                      {mode === "register"
+                        ? "Add your details before continuing to payment."
+                        : "Sign in to continue with your selected plan."}
+                    </p>
+                    <div className="auth-tabs" role="tablist" aria-label="Account options">
+                      <button type="button" className={mode === "register" ? "is-active" : ""} onClick={() => setMode("register")}>Register</button>
+                      <button type="button" className={mode === "login" ? "is-active" : ""} onClick={() => setMode("login")}>Sign in</button>
+                    </div>
+                    <form className="checkout-form" onSubmit={submitAuthentication}>
+                      {mode === "register" ? (
+                        <>
+                          <label>Full name<input name="full_name" autoComplete="name" required value={registration.full_name} onChange={(event) => setRegistration({ ...registration, full_name: event.target.value })} /></label>
+                          <label>Email<input name="email" type="email" autoComplete="email" required value={registration.email} onChange={(event) => setRegistration({ ...registration, email: event.target.value })} /></label>
+                          <label>Mobile number<input name="mobile_number" type="tel" autoComplete="tel" required placeholder="+91 98765 43210" value={registration.mobile_number} onChange={(event) => setRegistration({ ...registration, mobile_number: event.target.value })} /></label>
+                          <label>Business name<input name="business_name" autoComplete="organization" required value={registration.business_name} onChange={(event) => setRegistration({ ...registration, business_name: event.target.value })} /></label>
+                          <label className="form-wide">Business email<input name="business_email" type="email" required value={registration.business_email} onChange={(event) => setRegistration({ ...registration, business_email: event.target.value })} /></label>
+                          <label>Password<input name="password" type="password" autoComplete="new-password" minLength={8} required value={registration.password} onChange={(event) => setRegistration({ ...registration, password: event.target.value })} /></label>
+                          <label>Confirm password<input name="password_confirmation" type="password" autoComplete="new-password" minLength={8} required value={registration.password_confirmation} onChange={(event) => setRegistration({ ...registration, password_confirmation: event.target.value })} /></label>
+                        </>
+                      ) : (
+                        <>
+                          <label className="form-wide">Email<input name="email" type="email" autoComplete="email" required value={login.email} onChange={(event) => setLogin({ ...login, email: event.target.value })} /></label>
+                          <label className="form-wide">Password<input name="password" type="password" autoComplete="current-password" required value={login.password} onChange={(event) => setLogin({ ...login, password: event.target.value })} /></label>
+                        </>
+                      )}
+                      {error && <p className="checkout-message is-error form-wide" role="alert">{error}</p>}
+                      <button className="checkout-primary form-wide" type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Please wait…" : mode === "register" ? "Create account & continue" : "Sign in & continue"}
+                      </button>
+                    </form>
+                  </>
+                ) : (
+                  <div className="account-confirmed">
+                    <span className={`account-check ${paymentSucceeded ? "is-success-pulse" : ""}`} aria-hidden="true">✓</span>
+                    <p className="checkout-eyebrow" style={paymentSucceeded ? { color: "#16a34a" } : undefined}>
+                      {paymentSucceeded ? "License Issued Successfully" : "Account confirmed"}
+                    </p>
+                    <h1>{paymentSucceeded ? "Payment Complete!" : "Ready for secure payment"}</h1>
+                    <p>
+                      {paymentSucceeded ? (
+                        <>
+                          Thank you for your purchase, <strong>{session.user.full_name}</strong>!<br />
+                          An email with your official License Certificate (PDF) containing your purchase code has been sent to <strong>{session.user.email}</strong>.
+                        </>
+                      ) : (
+                        <>
+                          Signed in as <strong>{session.user.full_name}</strong><br />{session.user.email}
+                        </>
+                      )}
+                    </p>
+
+                    {paymentSucceeded && issuedLicenseKey && (
+                      <div className="checkout-issued-license">
+                        <span className="issued-license-label">Your Software Purchase Code:</span>
+                        <div className="issued-license-row">
+                          <code className="issued-license-key">{issuedLicenseKey}</code>
+                          <button
+                            type="button"
+                            className="copy-license-button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(issuedLicenseKey);
+                              setCopiedCode(true);
+                              setTimeout(() => setCopiedCode(false), 2000);
+                            }}
+                          >
+                            {copiedCode ? "Copied!" : "Copy Code"}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {paymentMessage && <p className={`checkout-message ${paymentSucceeded ? "is-success" : ""}`} role="status">{paymentMessage}</p>}
+                    {error && <p className="checkout-message is-error" role="alert">{error}</p>}
+
+                    {paymentSucceeded ? (
+                      <div style={{ marginTop: "20px" }}>
+                        <p className="checkout-redirect-notice">
+                          Redirecting to your dashboard in <strong>{countdown}</strong> seconds…
+                        </p>
+                        <button
+                          className="checkout-primary"
+                          type="button"
+                          onClick={() => navigate("/account/dashboard")}
+                        >
+                          Go to Dashboard Now →
+                        </button>
+                      </div>
+                    ) : (
+                      <button className="checkout-primary" type="button" onClick={startPayment} disabled={isPaying}>
+                        {isPaying ? "Preparing payment…" : `Pay ${plan ? formatMoney(plan.plan_price) : "now"}`}
+                      </button>
+                    )}
+
+                    {!paymentSucceeded && (
+                      <button className="checkout-signout" type="button" onClick={signOut}>Use a different account</button>
+                    )}
+                  </div>
+                )}
+              </section>
+
+              <aside className="order-summary">
+                <p className="checkout-eyebrow">Your order</p>
+                <h2>{project?.name ?? "Product"}</h2>
+                {plan && (
+                  <>
+                    <div className="summary-line"><span>{plan.plan_name}</span><strong>{formatMoney(plan.plan_price)}</strong></div>
+                    <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(plan.plan_price)}</strong></div>
+                    <ul>
+                      {(plan.features ?? []).slice(0, 4).map((feature) => (
+                        <li key={typeof feature === "string" ? feature : feature.id}>✓ {typeof feature === "string" ? feature : feature.name}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <p className="secure-note">🔒 Your payment is processed securely by Razorpay.</p>
+              </aside>
+            </div>
+          )}
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+};
+
+export default CheckoutAuth;

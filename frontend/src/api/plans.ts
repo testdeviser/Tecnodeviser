@@ -45,3 +45,36 @@ export async function getPlans(signal?: AbortSignal): Promise<SubscriptionPlan[]
 
   return payload.data;
 }
+
+export async function getProjectPlans(
+  projectId: string | number,
+  signal?: AbortSignal,
+): Promise<SubscriptionPlan[]> {
+  if (!apiBaseUrl) {
+    throw new Error("VITE_API_BASE_URL is not configured.");
+  }
+
+  const response = await fetch(
+    `${apiBaseUrl}/api/projects/${encodeURIComponent(String(projectId))}/plans`,
+    {
+      headers: { Accept: "application/json" },
+      signal,
+    },
+  );
+
+  if (response.status === 404) {
+    throw new Error("Product plans not found.");
+  }
+
+  if (!response.ok) {
+    throw new Error(`Unable to load product plans (${response.status}).`);
+  }
+
+  const payload = (await response.json()) as PlansResponse;
+
+  if (!Array.isArray(payload.data)) {
+    throw new Error("The product plans API returned an invalid response.");
+  }
+
+  return payload.data;
+}

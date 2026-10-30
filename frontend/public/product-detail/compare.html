@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/compare-dynamic.css">
 </head>
 <body class="compare-page">
 
@@ -24,17 +25,17 @@
     <div class="hero-head">
       <div class="hero-intro">
         <span class="eyebrow">Full Plan Comparison</span>
-        <h1 class="h1">Compare Every <span class="grad-text">BuySell Plan</span> Side by Side.</h1>
+        <h1 class="h1">Compare Every <span class="grad-text"><span id="projectName">BuySell</span> Plan</span> Side by Side.</h1>
         <div class="chips">
-          <span class="chip stat"><b>4</b>Plans</span>
-          <span class="chip stat"><b>One-time</b>Payment</span>
-          <span class="chip stat is-accent"><span class="dot"></span>Super includes everything</span>
+          <span class="chip stat"><b id="planCount">—</b><span id="planCountLabel">Plans</span></span>
+          <span class="chip stat"><b>Live</b>Pricing</span>
+          <span class="chip stat is-accent"><span class="dot"></span>Features compared side by side</span>
         </div>
       </div>
       <div class="stack gap-16">
         <p class="lead">See exactly what each plan includes, from website launch to complete marketplace branding, then pick the one that fits your launch.</p>
         <div class="btn-row">
-          <a href="index.html?plan=super#pricing" class="btn btn-dark">Choose Super →</a>
+          <a href="index.html#pricing" class="btn btn-dark" id="featuredPlanLink">View Plans →</a>
           <a href="index.html#demo" class="btn btn-outline">Explore Live Demo</a>
         </div>
       </div>
@@ -43,7 +44,7 @@
 </div>
 
 <main class="wrap fc-wrap">
-  <div class="fc-table" role="table" aria-label="BuySell plan comparison">
+  <div class="fc-table" id="comparisonTable" role="table" aria-label="BuySell plan comparison" aria-busy="true" data-api-url="http://127.0.0.1:8001/api/projects/1/plans">
     <div class="fc-header">
       <div class="fc-corner"><span class="pc-label">Features</span></div>
         <div class="fc-plan">
@@ -178,7 +179,7 @@
         <span class="fc-cell is-pop"><span class="fc-mark yes" aria-label="Included"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg></span></span>
       </div>
   </div>
-  <p class="fine-print fc-note">*Each plan includes everything in the plans before it. Confirm actual deliverables, prices, and timelines before publishing.</p>
+  <p class="fine-print fc-note">*Prices, durations, and included features are loaded from the current plan catalogue.</p>
   <!-- SALES TEAM (dummy contacts: replace names, roles and numbers before publishing) -->
   <section class="team">
     <div class="team-head">
@@ -228,6 +229,7 @@
 </footer>
 
 <button type="button" id="toTop" class="to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+<script src="js/compare-plans.js"></script>
 <script src="js/scroll-top.js"></script>
 </body>
 </html>

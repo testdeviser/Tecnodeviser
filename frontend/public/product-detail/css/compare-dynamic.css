@@ -1,0 +1,78 @@
+.fc-table {
+  --plan-count: 4;
+  --table-min-width: 940px;
+  overflow-x: auto;
+}
+
+.fc-table[aria-busy="true"] > :not(.fc-status) {
+  display: none;
+}
+
+.fc-header,
+.fc-row {
+  grid-template-columns: minmax(220px, 1.5fr) repeat(var(--plan-count), minmax(180px, 1fr));
+  min-width: var(--table-min-width);
+}
+
+.fc-group,
+.fc-status {
+  min-width: var(--table-min-width);
+}
+
+.fc-status {
+  min-height: 220px;
+  padding: 56px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.fc-status strong {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.fc-status p {
+  max-width: 560px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.fc-loader {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--line);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: fc-spin 0.8s linear infinite;
+}
+
+.fc-retry {
+  margin-top: 4px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fc-retry:hover {
+  background: var(--blue-dark);
+}
+
+@keyframes fc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-loader { animation: none; }
+}

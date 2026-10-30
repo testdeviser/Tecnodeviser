@@ -32,6 +32,11 @@ export const siteUrl = new URL(import.meta.env.VITE_SITE_URL || 'https://technod
 // Add an entry here to override any generated field for any public page.
 // Images can be public paths or imported assets; they become absolute URLs.
 export const seoOverrides: Record<string, SeoOverrides> = {
+  '/account/dashboard': {
+    title: 'User Dashboard | Techno Deviser',
+    description: 'View and manage your Techno Deviser account.',
+    robots: 'noindex,nofollow',
+  },
   '/services/website-design-development': {
     title: 'Website Design & Development Services | Techno Deviser',
     description: 'Custom website design and development, eCommerce stores, and web applications built for performance and business growth.',

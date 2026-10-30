@@ -5,12 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Link, useParams } from "react-router-dom";
-import {
-  createProductPurchaseOrder,
-  verifyProductPurchase,
-  type RazorpayPaymentResponse,
-} from "../api/payments.ts";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   getPlans,
   type SubscriptionPlan,
@@ -132,7 +127,10 @@ const buildApprovedMarkup = (
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
     .replace(/<footer class="footer">[\s\S]*?<\/footer>/i, "")
     .replaceAll('src="images/', 'src="/product-detail/images/')
-    .replaceAll('href="compare.html', 'href="/product-detail/compare.html')
+    .replaceAll(
+      'href="compare.html"',
+      `href="/products/${product.id}/compare"`,
+    )
     .replaceAll("BuySell", () => productName)
     .replace("Classified Marketplace Solution", category)
     .replace(
@@ -192,7 +190,7 @@ const buildApprovedMarkup = (
 
   markup = markup
     .replace(
-      /<div class="plan-compare">[\s\S]*?<\/div>\s*(<a href="\/product-detail\/compare\.html" class="compare-link big">)/,
+      /<div class="plan-compare">[\s\S]*?<\/div>\s*(<a href="[^"]+" class="compare-link big">)/,
       `<div class="plan-compare" style="grid-template-columns:repeat(${Math.max(plans.length, 1)},minmax(0,1fr))">${planCards}</div>\n    $1`,
     )
     .replace(
@@ -213,59 +211,6 @@ const buildApprovedMarkup = (
   return markup;
 };
 
-type RazorpayCheckout = {
-  open: () => void;
-  on: (event: "payment.failed", handler: (response: unknown) => void) => void;
-};
-
-type RazorpayCheckoutConstructor = new (
-  options: Record<string, unknown>,
-) => RazorpayCheckout;
-
-declare global {
-  interface Window {
-    Razorpay?: RazorpayCheckoutConstructor;
-  }
-}
-
-let razorpayScriptPromise: Promise<void> | null = null;
-
-const loadRazorpayCheckout = () => {
-  if (window.Razorpay) return Promise.resolve();
-  if (razorpayScriptPromise) return razorpayScriptPromise;
-
-  razorpayScriptPromise = new Promise<void>((resolve, reject) => {
-    const existingScript = document.querySelector<HTMLScriptElement>(
-      'script[data-razorpay-checkout="true"]',
-    );
-    const script = existingScript ?? document.createElement("script");
-
-    const handleLoad = () => {
-      if (window.Razorpay) {
-        resolve();
-      } else {
-        reject(new Error("Razorpay Checkout did not load correctly."));
-      }
-    };
-    const handleError = () => {
-      razorpayScriptPromise = null;
-      reject(new Error("Unable to load Razorpay Checkout. Please try again."));
-    };
-
-    script.addEventListener("load", handleLoad, { once: true });
-    script.addEventListener("error", handleError, { once: true });
-
-    if (!existingScript) {
-      script.src = "https://checkout.razorpay.com/v1/checkout.js";
-      script.async = true;
-      script.dataset.razorpayCheckout = "true";
-      document.body.appendChild(script);
-    }
-  });
-
-  return razorpayScriptPromise;
-};
-
 const safeExternalUrl = (value?: string | null) => {
   if (!value) return null;
 
@@ -281,6 +226,7 @@ const safeExternalUrl = (value?: string | null) => {
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const rootRef = useRef<HTMLDivElement>(null);
   const [product, setProduct] = useState<Project | null>(null);
   const [productPlans, setProductPlans] = useState<SubscriptionPlan[]>([]);
@@ -443,8 +389,8 @@ const ProductDetail = () => {
     const demoUrls = [
       safeExternalUrl(product.google_play_url),
       safeExternalUrl(product.apple_app_store_url),
-      safeExternalUrl(product.landing_page_url),
-      safeExternalUrl(product.landing_page_url),
+      "https://buysell.tdcatalog.com/en",
+      "https://buyselladmin.tdcatalog.com",
     ];
     queryAll<HTMLAnchorElement>(".demo-grid .demo-card").forEach(
       (card, index) => {
@@ -472,14 +418,31 @@ const ProductDetail = () => {
       listen(tab, "click", () => scrollToId(tab.dataset.target ?? ""));
     });
 
-    queryAll<HTMLAnchorElement>('.hero-head a[href="#pricing"]').forEach(
-      (link) => {
-        listen(link, "click", (event) => {
-          event.preventDefault();
+    const checkoutSelector =
+      ".license-ctas .btn-grad, .final-cta .btn-blue";
+    queryAll<HTMLAnchorElement>(".compare-link").forEach((link) => {
+      listen(link, "click", (event) => {
+        event.preventDefault();
+        navigate(`/products/${product.id}/compare`);
+      });
+    });
+    queryAll<HTMLAnchorElement>(
+      'a[href^="#"]:not([href="#"]):not([data-scroll])',
+    ).forEach((link) => {
+      if (link.matches(checkoutSelector)) return;
+
+      listen(link, "click", (event) => {
+        const sectionId = link.getAttribute("href")?.slice(1) ?? "";
+        if (!sectionId) return;
+
+        event.preventDefault();
+        if (sectionId === "pricing") {
           scrollToPricing();
-        });
-      },
-    );
+          return;
+        }
+        scrollToId(sectionId);
+      });
+    });
 
     const handleScroll = () => {
       let active = -1;
@@ -589,20 +552,9 @@ const ProductDetail = () => {
         tone === "success" ? "#16803c" : tone === "error" ? "#b42318" : "#34506f";
     };
 
-    const checkoutButtons = queryAll<HTMLAnchorElement>(
-      ".license-ctas .btn-grad, .final-cta .btn-blue",
-    );
-    let isCreatingOrder = false;
-    const setCheckoutBusy = (busy: boolean) => {
-      checkoutButtons.forEach((button) => {
-        button.setAttribute("aria-disabled", String(busy));
-        button.style.pointerEvents = busy ? "none" : "";
-        button.style.opacity = busy ? "0.72" : "";
-      });
-    };
-    const startCheckout = async (event: Event) => {
+    const checkoutButtons = queryAll<HTMLAnchorElement>(checkoutSelector);
+    const startCheckout = (event: Event) => {
       event.preventDefault();
-      if (isCreatingOrder) return;
 
       const plan = plans.find((item) => item.key === selectedPlan);
       if (!plan) {
@@ -611,77 +563,7 @@ const ProductDetail = () => {
         return;
       }
 
-      isCreatingOrder = true;
-      setCheckoutBusy(true);
-      setPaymentStatus("Opening secure Razorpay checkout…");
-
-      try {
-        await loadRazorpayCheckout();
-        const order = await createProductPurchaseOrder({
-          project_id: product.id,
-          plan_id: plan.id,
-        });
-        const Razorpay = window.Razorpay;
-
-        if (!Razorpay) {
-          throw new Error("Razorpay Checkout is unavailable. Please try again.");
-        }
-
-        let paymentCompleted = false;
-        const checkout = new Razorpay({
-          key: order.key_id,
-          amount: order.amount,
-          currency: order.currency,
-          name: order.name,
-          description: order.description,
-          order_id: order.order_id,
-          handler: async (payment: RazorpayPaymentResponse) => {
-            setPaymentStatus("Verifying your payment…");
-
-            try {
-              const verification = await verifyProductPurchase(payment);
-              paymentCompleted = true;
-              setPaymentStatus(verification.message, "success");
-              scrollToPricing();
-            } catch (verificationError) {
-              setPaymentStatus(
-                verificationError instanceof Error
-                  ? verificationError.message
-                  : "Payment verification is pending. Please contact support.",
-                "error",
-              );
-              scrollToPricing();
-            }
-          },
-          modal: {
-            ondismiss: () => {
-              if (!paymentCompleted) {
-                setPaymentStatus("Checkout closed. No payment was completed.");
-              }
-            },
-          },
-          theme: { color: "#217EB9" },
-        });
-
-        checkout.on("payment.failed", () => {
-          setPaymentStatus(
-            "The payment was not completed. Please try again or use another payment method.",
-            "error",
-          );
-        });
-        checkout.open();
-      } catch (checkoutError) {
-        setPaymentStatus(
-          checkoutError instanceof Error
-            ? checkoutError.message
-            : "Unable to open checkout. Please try again.",
-          "error",
-        );
-        scrollToPricing();
-      } finally {
-        isCreatingOrder = false;
-        setCheckoutBusy(false);
-      }
+      navigate(`/checkout/auth?project=${product.id}&plan=${plan.id}`);
     };
 
     checkoutButtons.forEach((button) => {
@@ -892,7 +774,7 @@ const ProductDetail = () => {
       nav?.classList.remove("is-stuck");
       tabs.forEach((tab) => tab.classList.remove("is-active"));
     };
-  }, [markup, plans, product]);
+  }, [markup, navigate, plans, product]);
 
   if (isLoading) {
     return (

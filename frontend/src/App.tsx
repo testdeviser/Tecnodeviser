@@ -8,8 +8,12 @@ import Services from "./pages/Services";
 import SingleService from "./pages/SingleService";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
+import ProductComparison from "./pages/ProductComparison";
+import CheckoutAuth from "./pages/CheckoutAuth";
 import BuySell from "./pages/BuySell";
 import Contact from "./pages/Contact";
+import CustomerDashboard from "./pages/CustomerDashboard";
+import CustomerLogin from "./pages/CustomerLogin";
 import Careers from "./pages/Careers";
 import TechnoSchool from "./pages/TechnoSchool";
 import BlogDetails from "./pages/BlogDetails";
@@ -37,6 +41,13 @@ function App() {
       <Seo />
       <ScrollToTop />
       <Routes>
+        <Route
+          path="/account/dashboard"
+          element={<CustomerDashboard />}
+        />
+        <Route path="/login" element={<CustomerLogin />} />
+        <Route path="/account/login" element={<CustomerLogin />}
+        />
         <Route path="/" element={<Home />} />
         <Route path="/about-us" element={<About />} />
         <Route path="/case-studies" element={<CaseStudies />} />
@@ -46,7 +57,9 @@ function App() {
 
         {/* Products Page */}
         <Route path="/products" element={<Products />} />
+        <Route path="/products/:id/compare" element={<ProductComparison />} />
         <Route path="/products/:id" element={<ProductDetail />} />
+        <Route path="/checkout/auth" element={<CheckoutAuth />} />
         <Route path="/buysell" element={<BuySell />} />
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
@@ -65,8 +78,8 @@ function App() {
         <Route path="/complete-seo" element={<CompleteSEO />} />
         <Route path="/ppc-executive" element={<SingleCareer defaultSlug="ppc-executive" />} />
         <Route path="/testimonial" element={<Testimonial />} />
-         <Route path="/technologies" element={<Technologies />} />
-         <Route path="/shopify" element={<Shopify/>} />
+        <Route path="/technologies" element={<Technologies />} />
+        <Route path="/shopify" element={<Shopify />} />
         {/* <Route path="/blog-new" element={<Blog />} /> */}
         <Route path="/blog" element={<Navigate to="/blog/" replace />} />
         <Route path="*" element={<NotFound />} />
