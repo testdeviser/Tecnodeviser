@@ -10,7 +10,12 @@ import {
   getPlans,
   type SubscriptionPlan,
 } from "../api/plans.ts";
-import { getProject, type Project } from "../api/projects.ts";
+import {
+  getProject,
+  getProjectPath,
+  getProjectSlug,
+  type Project,
+} from "../api/projects.ts";
 import Footer from "../components/Footer/Footer.tsx";
 import Header from "../components/Header/Header.tsx";
 
@@ -129,7 +134,7 @@ const buildApprovedMarkup = (
     .replaceAll('src="images/', 'src="/product-detail/images/')
     .replaceAll(
       'href="compare.html"',
-      `href="/products/${product.id}/compare"`,
+      `href="${getProjectPath(product)}/compare"`,
     )
     .replaceAll("BuySell", () => productName)
     .replace("Classified Marketplace Solution", category)
@@ -225,7 +230,7 @@ const safeExternalUrl = (value?: string | null) => {
 };
 
 const ProductDetail = () => {
-  const { id } = useParams<{ id: string }>();
+  const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const rootRef = useRef<HTMLDivElement>(null);
   const [product, setProduct] = useState<Project | null>(null);
@@ -284,8 +289,8 @@ const ProductDetail = () => {
     const controller = new AbortController();
 
     Promise.all([
-      id
-        ? getProject(id, controller.signal)
+      slug
+        ? getProject(slug, controller.signal)
         : Promise.reject(new Error("Product not found.")),
       getPlans(controller.signal),
       fetch("/product-detail/index.html", { signal: controller.signal }).then(
@@ -327,7 +332,14 @@ const ProductDetail = () => {
       });
 
     return () => controller.abort();
-  }, [id]);
+  }, [slug]);
+
+  useEffect(() => {
+    if (!product || !slug || getProjectSlug(product) === slug) return;
+    navigate(`${getProjectPath(product)}${window.location.hash}`, {
+      replace: true,
+    });
+  }, [navigate, product, slug]);
 
   const plans = useMemo(
     () => (product ? createDisplayPlans(productPlans, product) : []),
@@ -423,7 +435,7 @@ const ProductDetail = () => {
     queryAll<HTMLAnchorElement>(".compare-link").forEach((link) => {
       listen(link, "click", (event) => {
         event.preventDefault();
-        navigate(`/products/${product.id}/compare`);
+        navigate(`${getProjectPath(product)}/compare`);
       });
     });
     queryAll<HTMLAnchorElement>(

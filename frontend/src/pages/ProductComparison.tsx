@@ -5,9 +5,14 @@ import {
   useMemo,
   useState,
 } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { getProjectPlans, type SubscriptionPlan } from "../api/plans.ts";
-import { getProject, type Project } from "../api/projects.ts";
+import {
+  getProject,
+  getProjectPath,
+  getProjectSlug,
+  type Project,
+} from "../api/projects.ts";
 import Footer from "../components/Footer/Footer.tsx";
 
 type ComparisonPlan = SubscriptionPlan & {
@@ -113,7 +118,8 @@ const WhatsAppIcon = () => (
 );
 
 const ProductComparison = () => {
-  const { id } = useParams<{ id: string }>();
+  const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
   const [product, setProduct] = useState<Project | null>(null);
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [requestError, setRequestError] = useState<{
@@ -168,12 +174,12 @@ const ProductComparison = () => {
 
   useEffect(() => {
     const controller = new AbortController();
-    const requestedId = id ?? "";
-    const request = id
-      ? Promise.all([
-        getProject(id, controller.signal),
-        getProjectPlans(id, controller.signal),
-      ])
+    const requestedSlug = slug ?? "";
+    const request = slug
+      ? getProject(slug, controller.signal).then(async (loadedProduct) => [
+        loadedProduct,
+        await getProjectPlans(loadedProduct.id, controller.signal),
+      ] as const)
       : Promise.reject(new Error("Product not found."));
 
     request
@@ -190,7 +196,7 @@ const ProductComparison = () => {
           return;
         }
         setRequestError({
-          projectId: requestedId,
+          projectId: requestedSlug,
           message:
             requestError instanceof Error
               ? requestError.message
@@ -199,7 +205,12 @@ const ProductComparison = () => {
       });
 
     return () => controller.abort();
-  }, [id, requestKey]);
+  }, [requestKey, slug]);
+
+  useEffect(() => {
+    if (!product || !slug || getProjectSlug(product) === slug) return;
+    navigate(`${getProjectPath(product)}/compare`, { replace: true });
+  }, [navigate, product, slug]);
 
   useEffect(() => {
     const handleScroll = () => setShowToTop(window.scrollY > 600);
@@ -298,11 +309,14 @@ const ProductComparison = () => {
       featuredIndex,
     };
   }, [plans]);
-  const productPath = `/products/${id ?? ""}`;
-  const error = requestError?.projectId === (id ?? "")
+  const productPath = product
+    ? getProjectPath(product)
+    : `/products/${encodeURIComponent(slug ?? "")}`;
+  const error = requestError?.projectId === (slug ?? "")
     ? requestError.message
     : "";
-  const isLoading = !error && (!product || String(product.id) !== id);
+  const isLoading =
+    !error && (!product || getProjectSlug(product) !== (slug ?? ""));
   const featuredPlan = comparison.plans[comparison.featuredIndex];
   const tableStyle = {
     "--plan-count": Math.max(comparison.plans.length, 1),
@@ -354,7 +368,7 @@ const ProductComparison = () => {
                 <div className="btn-row">
                   {featuredPlan ? (
                     <Link
-                      to={`/checkout/auth?project=${product?.id ?? id}&plan=${featuredPlan.id}`}
+                      to={`/checkout/auth?project=${product?.id ?? ""}&plan=${featuredPlan.id}`}
                       className="btn btn-dark"
                     >
                       Choose {featuredPlan.plan_name} →
@@ -437,7 +451,7 @@ const ProductComparison = () => {
                         </span>
                         <Link
                           className={`fc-btn${isFeatured ? " primary" : ""}`}
-                          to={`/checkout/auth?project=${product?.id ?? id}&plan=${plan.id}`}
+                          to={`/checkout/auth?project=${product?.id ?? ""}&plan=${plan.id}`}
                           aria-label={`Buy the ${plan.plan_name} plan`}
                         >
                           Buy Now

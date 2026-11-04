@@ -2,7 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer/Footer.tsx";
 import Header from "../components/Header/Header.tsx";
-import { getProjects, type Project } from "../api/projects.ts";
+import {
+  getProjectPath,
+  getProjects,
+  type Project,
+} from "../api/projects.ts";
 import globeIcon from "../assets/images/globe2.png";
 import googlePlayIcon from "../assets/images/googleplay_logo_icon_147281.webp";
 import appleIcon from "../assets/images/apple-logo.png";
@@ -18,10 +22,15 @@ const countFormatter = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 1,
 });
 
-const getPrice = (product: Project) => {
-  if (product.starting_price === null) return null;
-  const price = Number(product.starting_price);
+const getPrice = (value?: string | null) => {
+  if (value === null || value === undefined || value.trim() === "") return null;
+  const price = Number(value);
   return Number.isFinite(price) ? price : null;
+};
+
+const getDiscountPercentage = (product: Project) => {
+  const percentage = Number(product.discount_percentage);
+  return Number.isFinite(percentage) && percentage > 0 ? percentage : null;
 };
 
 const Products = () => {
@@ -85,8 +94,8 @@ const Products = () => {
       })
       .sort((a, b) => {
         if (sort === "low" || sort === "high") {
-          const aPrice = getPrice(a);
-          const bPrice = getPrice(b);
+          const aPrice = getPrice(a.starting_price);
+          const bPrice = getPrice(b.starting_price);
 
           if (aPrice === null) return 1;
           if (bPrice === null) return -1;
@@ -157,7 +166,7 @@ const Products = () => {
               <select
                 value={sort}
                 onChange={(event) => setSort(event.target.value)}
-                className="rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[26px] text-black outline-none [appearance:none] [background-image:url('/images/down-arrow.png')] [background-position:right_15px_center] [background-repeat:no-repeat] [background-size:12px] max-sm:h-[44px] max-sm:py-0"
+                className="w-[210px] rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[26px] text-black outline-none [appearance:none] [background-image:url('/images/down-arrow.png')] [background-position:right_15px_center] [background-repeat:no-repeat] [background-size:12px] max-sm:h-[44px] max-sm:py-0"
               >
                 <option value="">Name</option>
                 <option value="low">Price: Low To High</option>
@@ -166,24 +175,25 @@ const Products = () => {
               </select>
             </div>
           </div>
+          <aside className="flex w-[350px] shrink-0 flex-col gap-[15px] max-lg:w-[280px] max-md:w-full max-md:pb-[20px] max-sm:pb-[15px]">
+            <input
+              hidden
+              type="search"
+              placeholder="Search products..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              className="m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('/images/search.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none max-sm:h-[44px]"
+            />
 
+            {categories.length > 1 && (
+              <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#ddd] p-[20px] max-lg:gap-[15px] max-lg:p-[15px] max-md:hidden">
+                <h2 className="m-0 text-[24px] font-normal leading-[32px] text-black">Categories</h2>
+                {categoryOptions("category")}
+              </div>
+            )}
+          </aside>
           <div className="mt-[15px] flex gap-[30px] border-t border-[#ddd] pt-[50px] max-lg:gap-[20px] max-lg:pt-[25px] max-md:block max-sm:pt-[15px]">
-            <aside className="flex w-[350px] shrink-0 flex-col gap-[15px] max-lg:w-[280px] max-md:w-full max-md:pb-[20px] max-sm:pb-[15px]">
-              <input
-                type="search"
-                placeholder="Search products..."
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                className="m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('/images/search.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none max-sm:h-[44px]"
-              />
 
-              {categories.length > 1 && (
-                <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#ddd] p-[20px] max-lg:gap-[15px] max-lg:p-[15px] max-md:hidden">
-                  <h2 className="m-0 text-[24px] font-normal leading-[32px] text-black">Categories</h2>
-                  {categoryOptions("category")}
-                </div>
-              )}
-            </aside>
 
             <div className="min-w-0 flex-1 max-lg:w-[calc(100%_-_300px)] max-md:w-full">
               <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-2 max-sm:gap-[15px] max-xs:grid-cols-1">
@@ -204,7 +214,17 @@ const Products = () => {
                   </div>
                 ) : filteredProducts.length > 0 ? (
                   filteredProducts.map((product) => {
-                    const price = getPrice(product);
+                    const price = getPrice(product.starting_price);
+                    const discountPercentage = getDiscountPercentage(product);
+                    const strikethroughPrice = discountPercentage === null
+                      ? null
+                      : getPrice(product.strikethrough_price);
+                    const offerTag = discountPercentage === null
+                      ? null
+                      : product.offer_tag?.trim() && product.offer_tag.trim() !== "0"
+                        ? product.offer_tag.trim()
+                        : `${discountPercentage.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% Off`;
+                    const productPath = getProjectPath(product);
                     const image = product.images?.[0];
                     const rating = Math.min(5, Math.max(0, Number(product.overall_rating) || 0));
                     const filledStars = Math.round(rating);
@@ -217,7 +237,7 @@ const Products = () => {
                         <div className="group relative overflow-hidden rounded-[5px]">
                           {image ? (
                             <Link
-                              to={`/products/${product.id}`}
+                              to={productPath}
                               className="block"
                             >
                               <img
@@ -233,6 +253,12 @@ const Products = () => {
                             >
                               {product.name.charAt(0).toUpperCase()}
                             </div>
+                          )}
+
+                          {offerTag && (
+                            <span className="absolute left-0 top-0 z-10 rounded-br-[10px] bg-[#b9213f] px-[10px] py-[5px] text-[14px] font-medium leading-[20px] text-white">
+                              {offerTag}
+                            </span>
                           )}
 
                           {(product.landing_page_url || product.google_play_url || product.apple_app_store_url) && (
@@ -274,7 +300,7 @@ const Products = () => {
                         <div className="flex flex-col gap-[15px] pt-[15px]">
                           <h2 className="m-0 text-[20px] font-normal leading-[28px] text-black">
                             <Link
-                              to={`/products/${product.id}`}
+                              to={productPath}
                               className="text-black no-underline hover:text-[#047AF9] transition-colors"
                             >
                               {product.name}
@@ -287,15 +313,16 @@ const Products = () => {
 
                           <div className="flex flex-wrap items-end justify-between gap-[10px]">
                             <div className="flex min-w-0 flex-1 flex-col gap-[5px] max-sm:w-full max-sm:min-w-full">
-                              {product.offer_tag && (
-                                <span className="absolute left-0 top-0 z-10 rounded-br-[10px] bg-[#b9213f] px-[10px] py-[5px] text-[14px] font-medium leading-[20px] text-white">
-                                  {product.offer_tag}
+                              <div className="flex flex-wrap items-center gap-[8px]">
+                                <span className="text-[18px] leading-[26px] text-black">
+                                  {price === null ? "Contact for price" : currencyFormatter.format(price)}
                                 </span>
-                              )}
-
-                              <span className="text-[18px] leading-[26px] text-black">
-                                {price === null ? "Contact for price" : currencyFormatter.format(price)}
-                              </span>
+                                {strikethroughPrice !== null && (
+                                  <span className="text-[15px] leading-[22px] text-black/50 line-through">
+                                    {currencyFormatter.format(strikethroughPrice)}
+                                  </span>
+                                )}
+                              </div>
                               <span className="text-[14px] leading-[18px] text-black">
                                 {product.sales_count.toLocaleString("en-IN")} sales
                               </span>
@@ -310,16 +337,12 @@ const Products = () => {
                               </div>
                             </div>
 
-                            {product.landing_page_url && (
-                              <a
-                                href={product.landing_page_url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-2 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px] max-sm:text-[16px] max-sm:leading-[24px]"
-                              >
-                                {product.button_label || "More Info"}
-                              </a>
-                            )}
+                            <Link
+                              to={productPath}
+                              className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-2 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px] max-sm:text-[16px] max-sm:leading-[24px]"
+                            >
+                              More Info
+                            </Link>
                           </div>
                         </div>
                       </article>

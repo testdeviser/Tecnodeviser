@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 
 export default defineConfig({
 
-plugins:[
+  plugins: [
     react(),
     tailwindcss(),
     {
@@ -42,23 +42,24 @@ plugins:[
         })
       },
     },
-],
+  ],
 
-// Deploy at the domain root
-base: "/",
+  // Deploy at the domain root
+  base: "/",
 
-optimizeDeps: {
-  include: ["react-slick"],
-},
-build: {
-  commonjsOptions: {
-    include: [/react-slick/, /node_modules/],
-    transformMixedEsModules: true,
+  optimizeDeps: {
+    include: ["react-slick"],
   },
-  outDir: "dist",
-},
+  build: {
+    commonjsOptions: {
+      include: [/react-slick/, /node_modules/],
+      transformMixedEsModules: true,
+    },
+    outDir: "dist",
+  },
 
   server: {
+    host: '0.0.0.0',
     port: 5173,
     strictPort: true,
 

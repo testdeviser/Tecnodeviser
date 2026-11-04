@@ -15,7 +15,7 @@ import {
   type RazorpayPaymentResponse,
 } from "../api/payments.ts";
 import { getPlans, type SubscriptionPlan } from "../api/plans.ts";
-import { getProject, type Project } from "../api/projects.ts";
+import { getProject, getProjectPath, type Project } from "../api/projects.ts";
 import Footer from "../components/Footer/Footer.tsx";
 import Header from "../components/Header/Header.tsx";
 import "./CheckoutAuth.css";
@@ -154,7 +154,7 @@ const CheckoutAuth = () => {
   }, [hasValidSelection, planId, projectId]);
 
   const backUrl = useMemo(
-    () => (project ? `/products/${project.id}#pricing` : "/products"),
+    () => (project ? `${getProjectPath(project)}#pricing` : "/products"),
     [project],
   );
 

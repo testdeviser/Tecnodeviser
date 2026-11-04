@@ -1,11 +1,14 @@
 export interface Project {
   id: number;
   name: string;
+  slug?: string | null;
   key_prefix: string;
   item_id: string;
   images: string[];
   description: string | null;
   starting_price: string | null;
+  strikethrough_price?: string | null;
+  discount_percentage?: number | string | null;
   offer_tag: string | null;
   overall_rating: string;
   review_count: number;
@@ -26,6 +29,12 @@ interface ProjectResponse {
 }
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
+
+export const getProjectSlug = (project: Project) =>
+  project.slug?.trim() || String(project.id);
+
+export const getProjectPath = (project: Project) =>
+  `/products/${encodeURIComponent(getProjectSlug(project))}`;
 
 export async function getProjects(signal?: AbortSignal): Promise<Project[]> {
   if (!apiBaseUrl) {
@@ -51,15 +60,30 @@ export async function getProjects(signal?: AbortSignal): Promise<Project[]> {
 }
 
 export async function getProject(
-  id: string | number,
+  identifier: string | number,
   signal?: AbortSignal,
 ): Promise<Project> {
   if (!apiBaseUrl) {
     throw new Error("VITE_API_BASE_URL is not configured.");
   }
 
+  const normalizedIdentifier = String(identifier).trim();
+
+  // The API currently exposes slugs in the catalogue response, while its
+  // single-product route still uses a numeric ID. Resolve public slug URLs
+  // from the catalogue without leaking the internal ID into the browser URL.
+  if (!/^\d+$/.test(normalizedIdentifier)) {
+    const projects = await getProjects(signal);
+    const project = projects.find(
+      (item) => item.slug?.trim() === normalizedIdentifier,
+    );
+
+    if (!project) throw new Error("Product not found.");
+    return project;
+  }
+
   const response = await fetch(
-    `${apiBaseUrl}/api/projects/${encodeURIComponent(String(id))}`,
+    `${apiBaseUrl}/api/projects/${encodeURIComponent(normalizedIdentifier)}`,
     {
       headers: { Accept: "application/json" },
       signal,
