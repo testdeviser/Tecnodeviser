@@ -3,6 +3,7 @@ import {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -64,12 +65,9 @@ const formatDuration = (days: number) => {
   return `${duration} ${duration === 1 ? "day" : "days"}`;
 };
 
-const ComparisonMark = ({ included }: { included: boolean }) => (
-  <span
-    className={`fc-mark ${included ? "yes" : "no"}`}
-    aria-label={included ? "Included" : "Not included"}
-  >
-    {included ? (
+const ComparisonMark = ({ included }: { included: boolean }) =>
+  included ? (
+    <span className="fc-mark yes" role="img" aria-label="Included">
       <svg
         width="13"
         height="13"
@@ -83,22 +81,11 @@ const ComparisonMark = ({ included }: { included: boolean }) => (
       >
         <path d="M4 12.5l5 5L20 6.5" />
       </svg>
-    ) : (
-      <svg
-        width="10"
-        height="10"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        aria-hidden="true"
-      >
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
-    )}
-  </span>
-);
+    </span>
+  ) : (
+    // Short grey line (styled by .fc-mark.no), same as staging
+    <span className="fc-mark no" role="img" aria-label="Not included" />
+  );
 
 const WhatsAppIcon = () => (
   <svg
@@ -128,13 +115,12 @@ const ProductComparison = () => {
   } | null>(null);
   const [requestKey, setRequestKey] = useState(0);
   const [showToTop, setShowToTop] = useState(false);
+  const [teamIndex, setTeamIndex] = useState(0);
+  const [teamPerView, setTeamPerView] = useState(2);
+  const [teamPaused, setTeamPaused] = useState(false);
+  const teamSwipeStart = useRef<number | null>(null);
 
   useLayoutEffect(() => {
-    const viewport = document.head.querySelector<HTMLMetaElement>(
-      'meta[name="viewport"]',
-    );
-    const previousViewport = viewport?.content;
-    viewport?.setAttribute("content", "width=1280");
     document.body.classList.add("compare-page");
 
     const resources = [
@@ -166,7 +152,6 @@ const ProductComparison = () => {
     });
 
     return () => {
-      if (viewport && previousViewport) viewport.content = previousViewport;
       document.body.classList.remove("compare-page");
       addedLinks.forEach((link) => link.remove());
     };
@@ -219,6 +204,30 @@ const ProductComparison = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // "Talk to an Expert": slider at ≤1280px (2 per view, 1 on phones) as on staging;
+  // on desktop the CSS shows a plain grid and ignores the transform
+  useEffect(() => {
+    const phoneQuery = window.matchMedia("(max-width: 767px)");
+    const update = () => setTeamPerView(phoneQuery.matches ? 1 : 2);
+    update();
+    phoneQuery.addEventListener("change", update);
+    return () => phoneQuery.removeEventListener("change", update);
+  }, []);
+
+  const teamPositions = Math.max(1, salesTeam.length - teamPerView + 1);
+  const activeTeam = teamIndex % teamPositions;
+  const goToTeam = (index: number) =>
+    setTeamIndex(((index % teamPositions) + teamPositions) % teamPositions);
+
+  useEffect(() => {
+    if (teamPaused || teamPositions < 2) return;
+    const timer = window.setInterval(
+      () => setTeamIndex((index) => (index + 1) % teamPositions),
+      5_000,
+    );
+    return () => window.clearInterval(timer);
+  }, [teamPaused, teamPositions, teamIndex]);
+
   useEffect(() => {
     if (!product) return;
     const previousTitle = document.title;
@@ -230,69 +239,27 @@ const ProductComparison = () => {
   }, [product]);
 
   const comparison = useMemo(() => {
+    // Same rules as the product page's pricing table: cheapest plan first, one
+    // row per feature in first-seen order, ✓ only where the plan lists it
     const featureLabels = new Map<string, string>();
+    const sortedPlans = [...plans].sort(
+      (first, second) =>
+        (Number(first.plan_price) || 0) - (Number(second.plan_price) || 0),
+    );
 
-    // Define plan hierarchy
-    const getPlanRank = (name: string): number => {
-      const planName = name.toLowerCase();
-
-      if (/\bstarter\b/.test(planName)) return 1;
-      if (/\bpro\b/.test(planName)) return 2;
-      if (/\bpremium\b/.test(planName)) return 3;
-
-      return 999;
-    };
-
-    // Preserve existing feature row order
-    plans.forEach((plan) => {
+    sortedPlans.forEach((plan) => {
       (plan.features ?? []).forEach((feature) => {
         const label = featureName(feature);
-        if (!label) return;
-
-        const key = label.toLocaleLowerCase();
-
-        if (!featureLabels.has(key)) {
-          featureLabels.set(key, label);
-        }
+        if (label && !featureLabels.has(label)) featureLabels.set(label, label);
       });
     });
 
-    // Sort plans: Starter -> Pro -> Premium
-    const sortedPlans = [...plans].sort(
-      (a, b) =>
-        getPlanRank(a.plan_name) -
-        getPlanRank(b.plan_name)
-    );
-
-    // Inherit features from lower-level plans
-    const inheritedFeatureKeys = new Set<string>();
-
-    const comparisonPlans: ComparisonPlan[] = sortedPlans.map(
-      (plan) => {
-        const featureKeys = new Set<string>(
-          inheritedFeatureKeys
-        );
-
-        (plan.features ?? []).forEach((feature) => {
-          const label = featureName(feature);
-          if (!label) return;
-
-          const key = label.toLocaleLowerCase();
-
-          featureKeys.add(key);
-        });
-
-        // Pass current features to higher-level plans
-        featureKeys.forEach((key) => {
-          inheritedFeatureKeys.add(key);
-        });
-
-        return {
-          ...plan,
-          featureKeys,
-        };
-      }
-    );
+    const comparisonPlans: ComparisonPlan[] = sortedPlans.map((plan) => ({
+      ...plan,
+      featureKeys: new Set(
+        (plan.features ?? []).map(featureName).filter(Boolean),
+      ),
+    }));
 
     const featuredIndex = comparisonPlans.reduce(
       (bestIndex, plan, index) =>
@@ -305,7 +272,7 @@ const ProductComparison = () => {
 
     return {
       plans: comparisonPlans,
-      features: Array.from(featureLabels.entries()).reverse(),
+      features: Array.from(featureLabels.entries()),
       featuredIndex,
     };
   }, [plans]);
@@ -318,9 +285,14 @@ const ProductComparison = () => {
   const isLoading =
     !error && (!product || getProjectSlug(product) !== (slug ?? ""));
   const featuredPlan = comparison.plans[comparison.featuredIndex];
+  const featuredIncludesAll =
+    comparison.plans.length > 1 &&
+    comparison.features.length > 0 &&
+    comparison.features.every(([key]) => featuredPlan?.featureKeys.has(key));
+  const isFeatured = (index: number) =>
+    comparison.plans.length > 1 && index === comparison.featuredIndex;
   const tableStyle = {
     "--plan-count": Math.max(comparison.plans.length, 1),
-    "--table-min-width": `${Math.max(760, 220 + comparison.plans.length * 180)}px`,
   } as CSSProperties;
 
   return (
@@ -356,38 +328,33 @@ const ProductComparison = () => {
                   </span>
                   <span className="chip stat"><b>Live</b>Pricing</span>
                   <span className="chip stat is-accent">
-                    <span className="dot" />Features compared side by side
+                    <span className="dot" />
+                    {featuredIncludesAll && featuredPlan
+                      ? `${featuredPlan.plan_name} includes everything`
+                      : "Features compared side by side"}
                   </span>
                 </div>
               </div>
               <div className="stack gap-16">
                 <p className="lead">
-                  See exactly what each plan includes, then choose the option
-                  that best fits your launch.
+                  See exactly what each plan includes, from launch essentials to
+                  complete branding, then pick the one that fits your launch.
                 </p>
-                <div className="btn-row">
-                  {featuredPlan ? (
-                    <Link
-                      to={`/checkout/auth?project=${product?.id ?? ""}&plan=${featuredPlan.id}`}
-                      className="btn btn-dark"
-                    >
-                      Choose {featuredPlan.plan_name} →
-                    </Link>
-                  ) : (
-                    <Link to={`${productPath}#pricing`} className="btn btn-dark">
-                      View Plans →
-                    </Link>
-                  )}
-                  <Link to={`${productPath}#demo`} className="btn btn-outline">
-                    Explore Live Demo
-                  </Link>
-                </div>
               </div>
             </div>
           </div>
         </div>
 
         <main className="wrap fc-wrap">
+          <div className="stack pricing-head">
+            <h2 className="h2">Compare What’s Included</h2>
+            <p className="lead">
+              Let our expert team handle your installation from start to finish.
+              You get a secure, error-free setup, optimized for performance and
+              configured for your server, so you save time, avoid technical
+              issues and go live with confidence.
+            </p>
+          </div>
           <div
             className="fc-table"
             role="table"
@@ -429,38 +396,40 @@ const ProductComparison = () => {
                   <div className="fc-corner">
                     <span className="pc-label">Features</span>
                   </div>
-                  {comparison.plans.map((plan, index) => {
-                    const isFeatured =
-                      comparison.plans.length > 1 &&
-                      index === comparison.featuredIndex;
-                    return (
-                      <div
-                        key={plan.id}
-                        className={`fc-plan${isFeatured ? " is-pop" : ""}`}
-                        role="columnheader"
+                  {comparison.plans.map((plan, index) => (
+                    <div
+                      key={plan.id}
+                      className={`fc-plan${isFeatured(index) ? " is-pop" : ""}`}
+                      role="columnheader"
+                    >
+                      <span className="fc-name">{plan.plan_name}</span>
+                      <span className="fc-price">
+                        {formatMoney(plan.plan_price)}
+                      </span>
+                      <Link
+                        className={`fc-btn${isFeatured(index) ? " primary" : ""}`}
+                        to={`/checkout/auth?project=${product?.id ?? ""}&plan=${plan.id}`}
+                        aria-label={`Buy the ${plan.plan_name} plan`}
                       >
-                        <span className="fc-num">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="fc-name">{plan.plan_name}</span>
-                        <span className="fc-price">
-                          {formatMoney(plan.plan_price)}
-                        </span>
-                        <span className="fc-tag">
-                          {formatDuration(plan.plan_duration)}
-                        </span>
-                        <Link
-                          className={`fc-btn${isFeatured ? " primary" : ""}`}
-                          to={`/checkout/auth?project=${product?.id ?? ""}&plan=${plan.id}`}
-                          aria-label={`Buy the ${plan.plan_name} plan`}
-                        >
-                          Buy Now
-                        </Link>
-                      </div>
-                    );
-                  })}
+                        Buy Now
+                      </Link>
+                    </div>
+                  ))}
                 </div>
-                <div className="fc-group">Plan features</div>
+                <div className="fc-row" role="row">
+                  <span className="fc-feature">Plan Duration</span>
+                  {comparison.plans.map((plan, index) => (
+                    <span
+                      key={plan.id}
+                      className={`fc-cell${isFeatured(index) ? " is-pop" : ""}`}
+                      role="cell"
+                    >
+                      <span className="fc-duration">
+                        {formatDuration(plan.plan_duration)}
+                      </span>
+                    </span>
+                  ))}
+                </div>
                 {comparison.features.length > 0 ? (
                   comparison.features.map(([key, label]) => (
                     <div className="fc-row" role="row" key={key}>
@@ -468,11 +437,7 @@ const ProductComparison = () => {
                       {comparison.plans.map((plan, index) => (
                         <span
                           key={plan.id}
-                          className={`fc-cell${comparison.plans.length > 1 &&
-                            index === comparison.featuredIndex
-                            ? " is-pop"
-                            : ""
-                            }`}
+                          className={`fc-cell${isFeatured(index) ? " is-pop" : ""}`}
                           role="cell"
                         >
                           <ComparisonMark included={plan.featureKeys.has(key)} />
@@ -505,31 +470,97 @@ const ProductComparison = () => {
               </div>
               <p className="lead team-lead">
                 Tell us about your marketplace idea and we’ll suggest the plan
-                that fits your budget, timeline, and launch goals.
+                that fits your budget, timeline and launch goals. Reach us by
+                call or WhatsApp.
               </p>
             </div>
-            <div className="team-grid">
-              {salesTeam.map((member) => (
-                <div className="team-card" key={member.phoneValue}>
-                  <span className="team-avatar">{member.initials}</span>
-                  <div className="team-info">
-                    <span className="team-name">{member.name}</span>
-                    <span className="team-role">{member.role}</span>
-                    <a className="team-phone" href={`tel:${member.phoneValue}`}>
-                      {member.phone}
-                    </a>
-                  </div>
-                  <a
-                    className="team-wa"
-                    href={`https://wa.me/${member.phoneValue.replace("+", "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Chat with ${member.name} on WhatsApp`}
-                  >
-                    <WhatsAppIcon />
-                  </a>
+            <div
+              className="slider team-slider"
+              onMouseEnter={() => setTeamPaused(true)}
+              onMouseLeave={() => setTeamPaused(false)}
+              onPointerDown={(event) => {
+                teamSwipeStart.current = event.clientX;
+              }}
+              onPointerUp={(event) => {
+                if (teamSwipeStart.current === null) return;
+                const distance = event.clientX - teamSwipeStart.current;
+                if (Math.abs(distance) > 40) {
+                  goToTeam(activeTeam + (distance < 0 ? 1 : -1));
+                }
+                teamSwipeStart.current = null;
+              }}
+            >
+              <div className="slider-viewport">
+                <div
+                  className="slider-track team-grid"
+                  style={{
+                    transform: `translateX(calc(${-activeTeam} * (100% + 20px) / ${teamPerView}))`,
+                  }}
+                >
+                  {salesTeam.map((member) => (
+                    <div className="team-card slide" key={member.phoneValue}>
+                      <span className="team-avatar">{member.initials}</span>
+                      <div className="team-info">
+                        <span className="team-name">{member.name}</span>
+                        <span className="team-role">{member.role}</span>
+                        <a className="team-phone" href={`tel:${member.phoneValue}`}>
+                          {member.phone}
+                        </a>
+                      </div>
+                      <a
+                        className="team-wa"
+                        href={`https://wa.me/${member.phoneValue.replace("+", "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Chat with ${member.name} on WhatsApp`}
+                      >
+                        <WhatsAppIcon />
+                      </a>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+              <div className="slider-controls" hidden={teamPositions < 2}>
+                <div
+                  className="slider-dots"
+                  role="tablist"
+                  aria-label="Choose team member"
+                >
+                  {Array.from({ length: teamPositions }, (_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      role="tab"
+                      className={index === activeTeam ? "is-active" : undefined}
+                      aria-selected={index === activeTeam}
+                      aria-label={`Show team member ${index + 1}`}
+                      onClick={() => goToTeam(index)}
+                    />
+                  ))}
+                </div>
+                <div className="slider-arrows">
+                  <button
+                    type="button"
+                    className="slider-arrow"
+                    aria-label="Previous team member"
+                    onClick={() => goToTeam(activeTeam - 1)}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    className="slider-arrow"
+                    aria-label="Next team member"
+                    onClick={() => goToTeam(activeTeam + 1)}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M9 18l6-6-6-6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
             </div>
           </section>
         </main>
