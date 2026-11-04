@@ -1,8 +1,6 @@
-.fc-table {
-  --plan-count: 4;
-  --table-min-width: 940px;
-  overflow-x: auto;
-}
+/* The design's table is laid out for 4 plans; use the real plan count at every
+   breakpoint so the staging layout (incl. its responsive rules) still applies */
+.fc-table { --plan-count: 4; }
 
 .fc-table[aria-busy="true"] > :not(.fc-status) {
   display: none;
@@ -10,13 +8,21 @@
 
 .fc-header,
 .fc-row {
-  grid-template-columns: minmax(220px, 1.5fr) repeat(var(--plan-count), minmax(180px, 1fr));
-  min-width: var(--table-min-width);
+  grid-template-columns: minmax(0, 1.5fr) repeat(var(--plan-count), minmax(0, 1fr));
 }
 
-.fc-group,
-.fc-status {
-  min-width: var(--table-min-width);
+@media (max-width: 991px) {
+  .fc-header,
+  .fc-row {
+    grid-template-columns: minmax(0, 1.3fr) repeat(var(--plan-count), minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .fc-header,
+  .fc-row {
+    grid-template-columns: repeat(var(--plan-count), minmax(0, 1fr));
+  }
 }
 
 .fc-status {
@@ -75,4 +81,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fc-loader { animation: none; }
+}
+
+/* "Plan Duration" row values */
+.fc-duration {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+}
+
+@media (max-width: 575px) {
+  .fc-duration { font-size: 12px; }
 }

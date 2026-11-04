@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1500" viewBox="0 0 750 1500">
+  <rect width="750" height="1500" fill="#EEF3F9"/>
+  <rect x="9.4" y="9.4" width="731" height="1481" rx="22" fill="none" stroke="#B8C6D8" stroke-width="3" stroke-dasharray="22 13"/>
+  <g transform="translate(330.0 675.3) scale(3.75)" fill="none" stroke="#8A9AB0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+  </g>
+  <text x="375.0" y="814.8" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="33" font-weight="500" fill="#5B6B80">Mobile category screen</text>
+  <text x="375.0" y="861.0" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="25" fill="#7A8AA0">750 × 1500</text>
+</svg>

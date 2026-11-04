@@ -26,6 +26,7 @@ type DisplayPlan = {
   price: number;
   tagline: string;
   durationLabel: string;
+  features: string[];
   points: string[];
 };
 
@@ -97,6 +98,7 @@ const createDisplayPlans = (
         Number(plan.plan_duration) > 0
           ? `${durationLabel} access plan for ${product.name}.`
           : `Access plan for ${product.name} with no expiry.`,
+      features,
       points:
         features.length > 0
           ? features
@@ -110,6 +112,51 @@ const createDisplayPlans = (
 
 const checkIcon =
   '<span class="mk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>';
+
+const includedMark =
+  '<span class="pt-yes" role="img" aria-label="Included"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>';
+const notIncludedMark =
+  '<span class="pt-no" role="img" aria-label="Not included"></span>';
+
+// Comparison table: one column per plan, one row per feature offered by any plan
+const buildPriceTable = (plans: DisplayPlan[]) => {
+  if (plans.length === 0) {
+    return '<table class="price-table"><tbody><tr><th scope="row">No active plans available. Please contact our team for current pricing.</th></tr></tbody></table>';
+  }
+
+  const featureRows = [...new Set(plans.flatMap((plan) => plan.features))];
+  const head = plans
+    .map(
+      (plan) =>
+        `<th scope="col" class="pt-plan" data-col="${plan.key}" data-pick-plan="${plan.key}" role="button" tabindex="0" aria-label="Select the ${escapeHtml(plan.name)} plan"><span class="pc-name">${escapeHtml(plan.name)}</span><span class="pc-price">${escapeHtml(formatMoney(plan.price))}</span></th>`,
+    )
+    .join("");
+  const durationRow = `<tr><th scope="row">Plan Duration</th>${plans
+    .map(
+      (plan) =>
+        `<td data-col="${plan.key}"><span class="pt-text">${escapeHtml(plan.durationLabel)}</span></td>`,
+    )
+    .join("")}</tr>`;
+  const rows = featureRows
+    .map(
+      (feature) =>
+        `<tr><th scope="row">${escapeHtml(feature)}</th>${plans
+          .map(
+            (plan) =>
+              `<td data-col="${plan.key}">${plan.features.includes(feature) ? includedMark : notIncludedMark}</td>`,
+          )
+          .join("")}</tr>`,
+    )
+    .join("");
+  const foot = plans
+    .map(
+      (plan) =>
+        `<td data-col="${plan.key}"><button type="button" class="pc-btn" data-pick-plan="${plan.key}" aria-label="Select the ${escapeHtml(plan.name)} plan">Select</button></td>`,
+    )
+    .join("");
+
+  return `<table class="price-table"><thead><tr><th scope="col" class="pt-corner">Compare packages</th>${head}</tr></thead><tbody>${durationRow}${rows}</tbody><tfoot><tr><td></td>${foot}</tr></tfoot></table>`;
+};
 
 const buildApprovedMarkup = (
   template: string,
@@ -202,6 +249,9 @@ const buildApprovedMarkup = (
       /<div class="lic-options"[^>]*>[\s\S]*?<\/div>\s*(<!-- Selected plan details)/,
       `<div class="lic-options" role="radiogroup" aria-label="Plan" style="grid-template-columns:repeat(${Math.min(Math.max(plans.length, 1), 2)},minmax(0,1fr))">${planOptions}</div>\n        $1`,
     )
+    .replace(/<table class="price-table">[\s\S]*?<\/table>/, () =>
+      buildPriceTable(plans),
+    )
     .replace(
       /(<section id="pricing"[\s\S]*?<p class="lead">)[\s\S]*?(<\/p>)/,
       (_match, opening: string, closing: string) =>
@@ -240,12 +290,6 @@ const ProductDetail = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useLayoutEffect(() => {
-    const viewport = document.head.querySelector<HTMLMetaElement>(
-      'meta[name="viewport"]',
-    );
-    const previousViewport = viewport?.content;
-    viewport?.setAttribute("content", "width=1280");
-
     const resources = [
       {
         key: "product-detail-font",
@@ -275,11 +319,10 @@ const ProductDetail = () => {
     compatibilityStyle.dataset.approvedPage = "product-detail-compatibility";
     compatibilityStyle.textContent =
       ".product-detail-page p { font-family: inherit; }" +
-      ".product-detail-page .license-col { max-height: calc(100vh - 84px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }";
+      "header.scrolled { position: relative; box-shadow: none; background-color: transparent; }";
     document.head.appendChild(compatibilityStyle);
 
     return () => {
-      if (viewport && previousViewport) viewport.content = previousViewport;
       compatibilityStyle.remove();
       addedLinks.forEach((link) => link.remove());
     };
@@ -342,7 +385,17 @@ const ProductDetail = () => {
   }, [navigate, product, slug]);
 
   const plans = useMemo(
-    () => (product ? createDisplayPlans(productPlans, product) : []),
+    () =>
+      product
+        ? createDisplayPlans(
+          // Cheapest plan first (Basic → Super)
+          [...productPlans].sort(
+            (first, second) =>
+              (Number(first.plan_price) || 0) - (Number(second.plan_price) || 0),
+          ),
+          product,
+        )
+        : [],
     [product, productPlans],
   );
 
@@ -431,7 +484,8 @@ const ProductDetail = () => {
     });
 
     const checkoutSelector =
-      ".license-ctas .btn-grad, .final-cta .btn-blue";
+      ".license-ctas .btn-grad, .final-cta .btn-blue, .buy-ctas .btn-grad";
+    const desktopQuery = window.matchMedia("(min-width: 1281px)");
     queryAll<HTMLAnchorElement>(".compare-link").forEach((link) => {
       listen(link, "click", (event) => {
         event.preventDefault();
@@ -452,9 +506,69 @@ const ProductDetail = () => {
           scrollToPricing();
           return;
         }
+        // Desktop: the pre-sale contacts live inside the scrolling sidebar
+        const licenseColumn = query<HTMLElement>("#licenseCol");
+        const target = query<HTMLElement>(`#${sectionId}`);
+        if (
+          desktopQuery.matches &&
+          licenseColumn &&
+          target &&
+          licenseColumn.contains(target)
+        ) {
+          licenseColumn.scrollTo({ top: target.offsetTop, behavior: "smooth" });
+          return;
+        }
         scrollToId(sectionId);
       });
     });
+
+    // Phones: when the tab row overflows, show a slim scroll track and edge fades
+    const tabRow = nav ? query<HTMLElement>(".tabs", nav) : null;
+    if (nav && tabRow) {
+      const track = document.createElement("div");
+      track.className = "tabs-track";
+      track.setAttribute("aria-hidden", "true");
+      const thumb = document.createElement("span");
+      thumb.className = "tabs-thumb";
+      track.append(thumb);
+      nav.append(track);
+      cleanups.push(() => {
+        track.remove();
+        nav.classList.remove("can-scroll", "at-start", "at-end");
+      });
+
+      const updateTabTrack = () => {
+        const max = tabRow.scrollWidth - tabRow.clientWidth;
+        nav.classList.toggle("can-scroll", max > 2);
+        if (max <= 2) return;
+        const ratio = tabRow.clientWidth / tabRow.scrollWidth;
+        thumb.style.width = `${ratio * 100}%`;
+        thumb.style.left = `${(tabRow.scrollLeft / max) * (1 - ratio) * 100}%`;
+        nav.classList.toggle("at-start", tabRow.scrollLeft < 4);
+        nav.classList.toggle("at-end", tabRow.scrollLeft > max - 4);
+      };
+      listen(tabRow, "scroll", updateTabTrack, { passive: true });
+      listen(window, "resize", updateTabTrack);
+      updateTabTrack();
+
+      // Keep the active tab in view inside the row
+      let lastActive: Element | null = null;
+      listen(
+        window,
+        "scroll",
+        () => {
+          const current = query<HTMLElement>(".tab.is-active", nav);
+          if (current === lastActive) return;
+          lastActive = current;
+          if (!current || !nav.classList.contains("can-scroll")) return;
+          tabRow.scrollTo({
+            left: current.offsetLeft - (tabRow.clientWidth - current.offsetWidth) / 2,
+            behavior: "smooth",
+          });
+        },
+        { passive: true },
+      );
+    }
 
     const handleScroll = () => {
       let active = -1;
@@ -471,6 +585,21 @@ const ProductDetail = () => {
 
       const toTop = query<HTMLButtonElement>("#toTop");
       toTop?.classList.toggle("is-visible", window.scrollY > 600);
+
+      // Rewind the sidebar's own scroll as the page scrolls back up, so it is
+      // at its top again by the time it stops sticking (no cut-off card).
+      const licenseCol = query<HTMLElement>("#licenseCol");
+      const layout = licenseCol?.parentElement;
+      if (licenseCol && layout && licenseCol.scrollTop > 0) {
+        const colStyle = getComputedStyle(licenseCol);
+        const stickTop = Number.parseFloat(colStyle.top) || 0;
+        const naturalTop =
+          layout.getBoundingClientRect().top +
+          (Number.parseFloat(getComputedStyle(layout).paddingTop) || 0) +
+          (Number.parseFloat(colStyle.marginTop) || 0);
+        const maxScroll = Math.max(0, stickTop - naturalTop);
+        if (licenseCol.scrollTop > maxScroll) licenseCol.scrollTop = maxScroll;
+      }
     };
     listen(window, "scroll", handleScroll, { passive: true });
     handleScroll();
@@ -486,16 +615,28 @@ const ProductDetail = () => {
       queryAll<HTMLElement>("#pricing [data-col]").forEach((column) =>
         column.classList.toggle("featured", column.dataset.col === selectedPlan),
       );
+      queryAll<HTMLButtonElement>("#pricing .price-table .pc-btn").forEach(
+        (button) => {
+          button.textContent =
+            button.dataset.pickPlan === selectedPlan ? "Selected ✓" : "Select";
+        },
+      );
 
       const plan = plans.find((item) => item.key === selectedPlan);
       const tagline = query<HTMLElement>("#planTagline");
       const points = query<HTMLUListElement>("#planPoints");
       const summary = query<HTMLElement>("#totalSummary");
       const amount = query<HTMLElement>("#totalAmount");
+      const barPlan = query<HTMLElement>("#barPlan");
+      const barPrice = query<HTMLElement>("#barPrice");
+      const barNote = query<HTMLElement>("#buyBar .buy-price .s");
       if (!plan) {
         if (tagline) tagline.textContent = "No active plans available.";
         if (summary) summary.textContent = "Contact us for pricing";
         if (amount) amount.textContent = "";
+        if (barPlan) barPlan.textContent = "No plans";
+        if (barPrice) barPrice.textContent = "";
+        if (barNote) barNote.textContent = "Contact us for pricing";
         points?.replaceChildren();
         return;
       }
@@ -504,6 +645,9 @@ const ProductDetail = () => {
         summary.textContent = `${plan.name} plan · ${plan.durationLabel}`;
       }
       if (amount) amount.textContent = formatMoney(plan.price);
+      if (barPlan) barPlan.textContent = plan.name;
+      if (barPrice) barPrice.textContent = formatMoney(plan.price);
+      if (barNote) barNote.textContent = plan.durationLabel;
       if (points) {
         points.replaceChildren();
         plan.points.forEach((point) => {
@@ -582,11 +726,41 @@ const ProductDetail = () => {
       listen(button, "click", startCheckout);
     });
 
-    const cartButton = query<HTMLButtonElement>("#addToCart");
-    if (cartButton) {
+    const cartButtons = queryAll<HTMLButtonElement>("[data-add-cart]");
+    cartButtons.forEach((cartButton) => {
       listen(cartButton, "click", () => {
-        cartButton.textContent = "Added ✓";
+        cartButtons.forEach((button) => {
+          button.textContent = "Added ✓";
+        });
       });
+    });
+
+    // ≤1280px: the buy bar's plan button opens the sidebar plan card as a bottom sheet
+    const sheetButton = query<HTMLButtonElement>("#buyPlanBtn");
+    if (sheetButton) {
+      const toggleSheet = (open: boolean) => {
+        document.body.classList.toggle("sheet-open", open);
+        sheetButton.setAttribute("aria-expanded", String(open));
+      };
+      listen(sheetButton, "click", () =>
+        toggleSheet(!document.body.classList.contains("sheet-open")),
+      );
+      queryAll<HTMLElement>("[data-close-sheet], #license a").forEach((element) => {
+        listen(element, "click", () => toggleSheet(false));
+      });
+      listen(document, "keydown", (event) => {
+        if (
+          (event as KeyboardEvent).key === "Escape" &&
+          document.body.classList.contains("sheet-open")
+        ) {
+          toggleSheet(false);
+          sheetButton.focus();
+        }
+      });
+      listen(desktopQuery, "change", () => {
+        if (desktopQuery.matches) toggleSheet(false);
+      });
+      cleanups.push(() => document.body.classList.remove("sheet-open"));
     }
 
     queryAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
