@@ -5,6 +5,7 @@ import {
   loginCustomer,
   logoutCustomer,
   registerCustomer,
+  requestCustomerPasswordReset,
   validateCustomerSession,
   type CustomerSession,
   type RegisterCustomerRequest,
@@ -18,6 +19,7 @@ import { getPlans, type SubscriptionPlan } from "../api/plans.ts";
 import { getProject, getProjectPath, type Project } from "../api/projects.ts";
 import Footer from "../components/Footer/Footer.tsx";
 import Header from "../components/Header/Header.tsx";
+import PasswordInput from "../components/PasswordInput.tsx";
 import "./CheckoutAuth.css";
 
 type RazorpayCheckout = {
@@ -103,12 +105,13 @@ const CheckoutAuth = () => {
   const [project, setProject] = useState<Project | null>(null);
   const [plan, setPlan] = useState<SubscriptionPlan | null>(null);
   const [session, setSession] = useState<CustomerSession | null>(() => getCustomerSession());
-  const [mode, setMode] = useState<"register" | "login">("register");
+  const [mode, setMode] = useState<"register" | "login" | "forgot">("register");
   const [registration, setRegistration] = useState(emptyRegistration);
   const [login, setLogin] = useState({ email: "", password: "" });
   const [isLoading, setIsLoading] = useState(hasValidSelection);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isPaying, setIsPaying] = useState(false);
+  const [authenticationMessage, setAuthenticationMessage] = useState("");
   const [error, setError] = useState(
     hasValidSelection ? "" : "The selected product or plan is invalid.",
   );
@@ -161,9 +164,16 @@ const CheckoutAuth = () => {
   const submitAuthentication = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
+    setAuthenticationMessage("");
     setIsSubmitting(true);
 
     try {
+      if (mode === "forgot") {
+        const response = await requestCustomerPasswordReset(login.email);
+        setAuthenticationMessage(response.message);
+        return;
+      }
+
       const authenticated =
         mode === "register"
           ? await registerCustomer(registration)
@@ -295,15 +305,23 @@ const CheckoutAuth = () => {
                 {!session ? (
                   <>
                     <p className="checkout-eyebrow">Secure checkout</p>
-                    <h1>{mode === "register" ? "Create your account" : "Welcome back"}</h1>
+                    <h1>
+                      {mode === "register"
+                        ? "Create your account"
+                        : mode === "forgot"
+                          ? "Reset your password"
+                          : "Welcome back"}
+                    </h1>
                     <p className="checkout-intro">
                       {mode === "register"
                         ? "Add your details before continuing to payment."
-                        : "Sign in to continue with your selected plan."}
+                        : mode === "forgot"
+                          ? "Enter your account email and we’ll send you a secure reset link."
+                          : "Sign in to continue with your selected plan."}
                     </p>
                     <div className="auth-tabs" role="tablist" aria-label="Account options">
-                      <button type="button" className={mode === "register" ? "is-active" : ""} onClick={() => setMode("register")}>Register</button>
-                      <button type="button" className={mode === "login" ? "is-active" : ""} onClick={() => setMode("login")}>Sign in</button>
+                      <button type="button" className={mode === "register" ? "is-active" : ""} onClick={() => { setMode("register"); setError(""); setAuthenticationMessage(""); }}>Register</button>
+                      <button type="button" className={mode !== "register" ? "is-active" : ""} onClick={() => { setMode("login"); setError(""); setAuthenticationMessage(""); }}>Sign in</button>
                     </div>
                     <form className="checkout-form" onSubmit={submitAuthentication}>
                       {mode === "register" ? (
@@ -313,19 +331,30 @@ const CheckoutAuth = () => {
                           <label>Mobile number<input name="mobile_number" type="tel" autoComplete="tel" required placeholder="+91 98765 43210" value={registration.mobile_number} onChange={(event) => setRegistration({ ...registration, mobile_number: event.target.value })} /></label>
                           <label>Business name<input name="business_name" autoComplete="organization" required value={registration.business_name} onChange={(event) => setRegistration({ ...registration, business_name: event.target.value })} /></label>
                           <label className="form-wide">Business email<input name="business_email" type="email" required value={registration.business_email} onChange={(event) => setRegistration({ ...registration, business_email: event.target.value })} /></label>
-                          <label>Password<input name="password" type="password" autoComplete="new-password" minLength={8} required value={registration.password} onChange={(event) => setRegistration({ ...registration, password: event.target.value })} /></label>
-                          <label>Confirm password<input name="password_confirmation" type="password" autoComplete="new-password" minLength={8} required value={registration.password_confirmation} onChange={(event) => setRegistration({ ...registration, password_confirmation: event.target.value })} /></label>
+                          <label>Password<PasswordInput name="password" autoComplete="new-password" minLength={8} required value={registration.password} onChange={(event) => setRegistration({ ...registration, password: event.target.value })} /></label>
+                          <label>Confirm password<PasswordInput name="password_confirmation" autoComplete="new-password" minLength={8} required value={registration.password_confirmation} onChange={(event) => setRegistration({ ...registration, password_confirmation: event.target.value })} /></label>
                         </>
+                      ) : mode === "forgot" ? (
+                        <label className="form-wide">Email<input name="email" type="email" autoComplete="email" required value={login.email} onChange={(event) => setLogin({ ...login, email: event.target.value })} /></label>
                       ) : (
                         <>
                           <label className="form-wide">Email<input name="email" type="email" autoComplete="email" required value={login.email} onChange={(event) => setLogin({ ...login, email: event.target.value })} /></label>
-                          <label className="form-wide">Password<input name="password" type="password" autoComplete="current-password" required value={login.password} onChange={(event) => setLogin({ ...login, password: event.target.value })} /></label>
+                          <label className="form-wide">Password<PasswordInput name="password" autoComplete="current-password" required value={login.password} onChange={(event) => setLogin({ ...login, password: event.target.value })} /></label>
+                          <button className="forgot-password-link form-wide" type="button" onClick={() => { setMode("forgot"); setError(""); setAuthenticationMessage(""); }}>
+                            Forgot password?
+                          </button>
                         </>
                       )}
                       {error && <p className="checkout-message is-error form-wide" role="alert">{error}</p>}
+                      {authenticationMessage && <p className="checkout-message is-success form-wide" role="status">{authenticationMessage}</p>}
                       <button className="checkout-primary form-wide" type="submit" disabled={isSubmitting}>
-                        {isSubmitting ? "Please wait…" : mode === "register" ? "Create account & continue" : "Sign in & continue"}
+                        {isSubmitting ? "Please wait…" : mode === "register" ? "Create account & continue" : mode === "forgot" ? "Send reset link" : "Sign in & continue"}
                       </button>
+                      {mode === "forgot" && (
+                        <button className="forgot-password-link form-wide is-centered" type="button" onClick={() => { setMode("login"); setError(""); setAuthenticationMessage(""); }}>
+                          Back to sign in
+                        </button>
+                      )}
                     </form>
                   </>
                 ) : (

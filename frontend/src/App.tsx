@@ -14,6 +14,7 @@ import BuySell from "./pages/BuySell";
 import Contact from "./pages/Contact";
 import CustomerDashboard from "./pages/CustomerDashboard";
 import CustomerLogin from "./pages/CustomerLogin";
+import ResetPassword from "./pages/ResetPassword";
 import Careers from "./pages/Careers";
 import TechnoSchool from "./pages/TechnoSchool";
 import BlogDetails from "./pages/BlogDetails";
@@ -48,6 +49,7 @@ function App() {
         <Route path="/login" element={<CustomerLogin />} />
         <Route path="/account/login" element={<CustomerLogin />}
         />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/" element={<Home />} />
         <Route path="/about-us" element={<About />} />
         <Route path="/case-studies" element={<CaseStudies />} />

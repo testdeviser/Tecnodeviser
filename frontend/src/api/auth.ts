@@ -28,6 +28,13 @@ interface LoginCustomerRequest {
   password: string;
 }
 
+interface ResetCustomerPasswordRequest {
+  token: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+}
+
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 const storageKey = "technodeviser.customer-session";
 
@@ -125,6 +132,18 @@ export const loginCustomer = async (payload: LoginCustomerRequest) =>
       body: JSON.stringify(payload),
     }),
   );
+
+export const requestCustomerPasswordReset = (email: string) =>
+  request<{ message: string }>("/api/customer/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+
+export const resetCustomerPassword = (payload: ResetCustomerPasswordRequest) =>
+  request<{ message: string }>("/api/customer/reset-password", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 
 export const validateCustomerSession = async (): Promise<CustomerSession | null> => {
   const session = getCustomerSession();

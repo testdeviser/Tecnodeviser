@@ -14,6 +14,7 @@ import {
   getProjectSlug,
   type Project,
 } from "../api/projects.ts";
+import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 
 type ComparisonPlan = SubscriptionPlan & {
@@ -297,6 +298,7 @@ const ProductComparison = () => {
 
   return (
     <>
+      <Header />
       <div className="compare-page">
         <header className="fc-top">
           <div className="wrap fc-top-inner">

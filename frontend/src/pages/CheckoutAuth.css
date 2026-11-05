@@ -178,15 +178,56 @@
 .password-visibility-icon {
   position: absolute;
   top: 50%;
-  right: 15px;
+  right: 10px;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   color: #62778a;
-  pointer-events: none;
+  cursor: pointer;
   transform: translateY(-50%);
 }
 
 .password-field:hover .password-visibility-icon {
   color: #217eb9;
+}
+
+.password-visibility-icon:focus-visible {
+  outline: 2px solid #217eb9;
+  outline-offset: 2px;
+}
+
+.forgot-password-link {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  color: #217eb9;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.forgot-password-link.is-centered {
+  justify-self: center;
+}
+
+.password-reset-shell {
+  max-width: 620px;
+}
+
+.checkout-link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 .form-wide {
@@ -414,34 +455,6 @@
 .account-check.is-success-pulse {
   background: #16a34a;
   box-shadow: 0 0 0 8px rgba(22, 163, 74, 0.2);
-}
-
-.password-field {
-  position: relative;
-  display: block;
-}
-
-.password-field input {
-  width: 100%;
-  padding-right: 45px;
-}
-
-.password-visibility-icon {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 24px;
-  height: 24px;
-
-  cursor: pointer !important;
-  pointer-events: auto !important;
-  z-index: 2;
 }
 
 .password-visibility-icon svg {
