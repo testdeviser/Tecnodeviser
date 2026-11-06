@@ -98,6 +98,22 @@ export const registerCustomer = async (payload: RegisterCustomerRequest) =>
       body: JSON.stringify(payload),
     }),
   );
+
+export const checkCustomerEmailExists = async (
+  email: string,
+  signal?: AbortSignal,
+) => {
+  const response = await request<{ exists: boolean }>(
+    "/api/customer/email-exists",
+    {
+      method: "POST",
+      body: JSON.stringify({ email }),
+      signal,
+    },
+  );
+
+  return response.exists;
+};
 export interface CustomerLicense {
   id: number;
   key: string;

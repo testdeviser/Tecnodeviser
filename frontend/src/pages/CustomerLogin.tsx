@@ -9,6 +9,8 @@ import {
 } from "../api/auth";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
+import EmailValidationIcon from "../components/EmailValidationIcon";
+import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists";
 import "./CheckoutAuth.css";
 
 const emptyRegistration: RegisterCustomerRequest = {
@@ -29,6 +31,8 @@ export default function CustomerLogin() {
   const [isLoginPasswordVisible, setIsLoginPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const loginEmailStatus = useCustomerEmailExists(login.email);
+  const registrationEmailStatus = useCustomerEmailExists(registration.email);
 
   useEffect(() => {
     document.title = "Customer Portal | Techno Deviser";
@@ -111,16 +115,23 @@ export default function CustomerLogin() {
                   </label>
                   <label>
                     Email
-                    <input
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                      value={registration.email}
-                      onChange={(e) =>
-                        setRegistration({ ...registration, email: e.target.value })
-                      }
-                    />
+                    <span className="email-validation-field">
+                      <input
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        aria-invalid={registrationEmailStatus === "exists"}
+                        value={registration.email}
+                        onChange={(e) =>
+                          setRegistration({ ...registration, email: e.target.value })
+                        }
+                      />
+                      <EmailValidationIcon
+                        mode="register"
+                        status={registrationEmailStatus}
+                      />
+                    </span>
                   </label>
                   <label>
                     Mobile number
@@ -196,14 +207,17 @@ export default function CustomerLogin() {
                 <>
                   <label className="form-wide">
                     Email address
-                    <input
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                      value={login.email}
-                      onChange={(e) => setLogin({ ...login, email: e.target.value })}
-                    />
+                    <span className="email-validation-field">
+                      <input
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        value={login.email}
+                        onChange={(e) => setLogin({ ...login, email: e.target.value })}
+                      />
+                      <EmailValidationIcon mode="login" status={loginEmailStatus} />
+                    </span>
                   </label>
                   <label className="form-wide">
                     Password

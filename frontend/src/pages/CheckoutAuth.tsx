@@ -20,6 +20,10 @@ import { getProject, getProjectPath, type Project } from "../api/projects.ts";
 import Footer from "../components/Footer/Footer.tsx";
 import Header from "../components/Header/Header.tsx";
 import PasswordInput from "../components/PasswordInput.tsx";
+import CountryPhoneInput from "../components/CountryPhoneInput.tsx";
+import EmailValidationIcon from "../components/EmailValidationIcon.tsx";
+import { internationalPhone } from "../data/phoneCountries.ts";
+import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists.ts";
 import "./CheckoutAuth.css";
 
 type RazorpayCheckout = {
@@ -105,8 +109,9 @@ const CheckoutAuth = () => {
   const [project, setProject] = useState<Project | null>(null);
   const [plan, setPlan] = useState<SubscriptionPlan | null>(null);
   const [session, setSession] = useState<CustomerSession | null>(() => getCustomerSession());
-  const [mode, setMode] = useState<"register" | "login" | "forgot">("register");
+  const [mode, setMode] = useState<"register" | "login" | "forgot">("login");
   const [registration, setRegistration] = useState(emptyRegistration);
+  const [registrationCountryCode, setRegistrationCountryCode] = useState("IN");
   const [login, setLogin] = useState({ email: "", password: "" });
   const [isLoading, setIsLoading] = useState(hasValidSelection);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -120,6 +125,8 @@ const CheckoutAuth = () => {
   const [issuedLicenseKey, setIssuedLicenseKey] = useState("");
   const [countdown, setCountdown] = useState(3);
   const [copiedCode, setCopiedCode] = useState(false);
+  const loginEmailStatus = useCustomerEmailExists(login.email);
+  const registrationEmailStatus = useCustomerEmailExists(registration.email);
 
   useEffect(() => {
     document.title = "Secure checkout | Techno Deviser";
@@ -176,7 +183,13 @@ const CheckoutAuth = () => {
 
       const authenticated =
         mode === "register"
-          ? await registerCustomer(registration)
+          ? await registerCustomer({
+              ...registration,
+              mobile_number: internationalPhone(
+                registrationCountryCode,
+                registration.mobile_number,
+              ),
+            })
           : await loginCustomer(login);
       setSession(authenticated);
       setPaymentMessage("Account confirmed. You can now continue to secure payment.");
@@ -320,17 +333,30 @@ const CheckoutAuth = () => {
                           : "Sign in to continue with your selected plan."}
                     </p>
                     <div className="auth-tabs" role="tablist" aria-label="Account options">
-                      <button type="button" className={mode === "register" ? "is-active" : ""} onClick={() => { setMode("register"); setError(""); setAuthenticationMessage(""); }}>Register</button>
                       <button type="button" className={mode !== "register" ? "is-active" : ""} onClick={() => { setMode("login"); setError(""); setAuthenticationMessage(""); }}>Sign in</button>
+                      <button type="button" className={mode === "register" ? "is-active" : ""} onClick={() => { setMode("register"); setError(""); setAuthenticationMessage(""); }}>Register</button>
                     </div>
                     <form className="checkout-form" onSubmit={submitAuthentication}>
                       {mode === "register" ? (
                         <>
                           <label>Full name<input name="full_name" autoComplete="name" required value={registration.full_name} onChange={(event) => setRegistration({ ...registration, full_name: event.target.value })} /></label>
-                          <label>Email<input name="email" type="email" autoComplete="email" required value={registration.email} onChange={(event) => setRegistration({ ...registration, email: event.target.value })} /></label>
-                          <label>Mobile number<input name="mobile_number" type="tel" autoComplete="tel" required placeholder="+91 98765 43210" value={registration.mobile_number} onChange={(event) => setRegistration({ ...registration, mobile_number: event.target.value })} /></label>
+                          <label>
+                            Email
+                            <span className="email-validation-field">
+                              <input name="email" type="email" autoComplete="email" required aria-invalid={registrationEmailStatus === "exists"} value={registration.email} onChange={(event) => setRegistration({ ...registration, email: event.target.value })} />
+                              <EmailValidationIcon mode="register" status={registrationEmailStatus} />
+                            </span>
+                          </label>
+                          <div className="checkout-phone-field">
+                            <CountryPhoneInput
+                              countryCode={registrationCountryCode}
+                              onCountryChange={setRegistrationCountryCode}
+                              phoneValue={registration.mobile_number}
+                              onPhoneChange={(event) => setRegistration({ ...registration, mobile_number: event.target.value })}
+                              label="Mobile number"
+                            />
+                          </div>
                           <label>Business name<input name="business_name" autoComplete="organization" required value={registration.business_name} onChange={(event) => setRegistration({ ...registration, business_name: event.target.value })} /></label>
-                          <label className="form-wide">Business email<input name="business_email" type="email" required value={registration.business_email} onChange={(event) => setRegistration({ ...registration, business_email: event.target.value })} /></label>
                           <label>Password<PasswordInput name="password" autoComplete="new-password" minLength={8} required value={registration.password} onChange={(event) => setRegistration({ ...registration, password: event.target.value })} /></label>
                           <label>Confirm password<PasswordInput name="password_confirmation" autoComplete="new-password" minLength={8} required value={registration.password_confirmation} onChange={(event) => setRegistration({ ...registration, password_confirmation: event.target.value })} /></label>
                         </>
@@ -338,7 +364,13 @@ const CheckoutAuth = () => {
                         <label className="form-wide">Email<input name="email" type="email" autoComplete="email" required value={login.email} onChange={(event) => setLogin({ ...login, email: event.target.value })} /></label>
                       ) : (
                         <>
-                          <label className="form-wide">Email<input name="email" type="email" autoComplete="email" required value={login.email} onChange={(event) => setLogin({ ...login, email: event.target.value })} /></label>
+                          <label className="form-wide">
+                            Email
+                            <span className="email-validation-field">
+                              <input name="email" type="email" autoComplete="email" required value={login.email} onChange={(event) => setLogin({ ...login, email: event.target.value })} />
+                              <EmailValidationIcon mode="login" status={loginEmailStatus} />
+                            </span>
+                          </label>
                           <label className="form-wide">Password<PasswordInput name="password" autoComplete="current-password" required value={login.password} onChange={(event) => setLogin({ ...login, password: event.target.value })} /></label>
                           <button className="forgot-password-link form-wide" type="button" onClick={() => { setMode("forgot"); setError(""); setAuthenticationMessage(""); }}>
                             Forgot password?

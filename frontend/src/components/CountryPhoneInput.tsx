@@ -2,13 +2,14 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ChangeEventHandler } from "react";
 import { countries } from "../data/phoneCountries";
 
-export default function CountryPhoneInput({ countryCode, onCountryChange, phoneValue, onPhoneChange, invalid = false, showLabel = true }: {
+export default function CountryPhoneInput({ countryCode, onCountryChange, phoneValue, onPhoneChange, invalid = false, showLabel = true, label = "Phone number" }: {
   countryCode: string;
   onCountryChange: (code: string) => void;
   phoneValue?: string;
   onPhoneChange?: ChangeEventHandler<HTMLInputElement>;
   invalid?: boolean;
   showLabel?: boolean;
+  label?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -49,7 +50,7 @@ export default function CountryPhoneInput({ countryCode, onCountryChange, phoneV
         triggerRef.current?.focus();
       }
     }}>
-      <label htmlFor={`${id}-phone`} className={showLabel ? undefined : "sr-only"}>Phone number</label>
+      <label htmlFor={`${id}-phone`} className={showLabel ? undefined : "sr-only"}>{label}</label>
       <div className={`flex rounded-lg border bg-white focus-within:ring-1 ${invalid ? "border-red-500 focus-within:border-red-500 focus-within:ring-red-500" : "border-[#BFD9EB] focus-within:border-[#217EB9] focus-within:ring-[#217EB9]"}`}>
         <button ref={triggerRef} type="button" aria-expanded={open} aria-controls={`${id}-countries`}
           aria-label={`Country calling code: ${country.name} ${country.dialCode}`}
