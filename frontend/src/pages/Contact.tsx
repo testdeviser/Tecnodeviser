@@ -1,6 +1,8 @@
 import Header from "../components/Header/Header.tsx";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
 import Footer from "../components/Footer/Footer.tsx";
+import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
+import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import callIcon from "../assets/images/call-us.svg";
 import mailIcon from "../assets/images/mail.svg";
 import locationIcon from "../assets/images/location.svg";
@@ -11,10 +13,12 @@ import behanceIcon from "../assets/images/behance.svg";
 import instaNewIcon from "../assets/images/insta-new.svg";
 import dribbleIcon from "../assets/images/dribble.svg";
 
-const Contact = () => {
+// store = true renders the store version (/products/contact) with the store
+// header/footer. The main /contact-us page is unchanged.
+const Contact = ({ store = false }: { store?: boolean }) => {
   return (
     <div>
-      <Header />
+      {store ? <StoreHeader /> : <Header />}
       {/************* Hero Banner *************/}
       <section className="abt-main-scn overflow-hidden relative ">
         <div className="container w-full max-w-[1100px] px-5 mx-auto max-sm:px-[15px]">
@@ -28,16 +32,15 @@ const Contact = () => {
 
               <div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5 max-w-[1130px]">
                 <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px] text-center">
-                  Let's Build Something Extraordinary Together
+                  {store
+                    ? "Questions About Our Products?"
+                    : "Let's Build Something Extraordinary Together"}
                 </h1>
 
                 <p className="font-['DM_Sans'] font-normal text-[20px] leading-[120%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] text-center">
-                  Whether you're planning a new website, developing an
-                  AI-powered application, modernizing your existing platform, or
-                  exploring digital transformation, we're here to help. Tell us
-                  about your project, and our team will work with you to create
-                  intelligent digital solutions that drive measurable business
-                  growth.
+                  {store
+                    ? "Need help choosing a product, a licence, or installation support? Send us a message and our team will get back to you."
+                    : "Whether you're planning a new website, developing an AI-powered application, modernizing your existing platform, or exploring digital transformation, we're here to help. Tell us about your project, and our team will work with you to create intelligent digital solutions that drive measurable business growth."}
                 </p>
               </div>
             </div>
@@ -255,7 +258,7 @@ const Contact = () => {
 
       {/******* Contact map section end here ********/}
 
-      <Footer />
+      {store ? <StoreFooter /> : <Footer />}
     </div>
   );
 };

@@ -7,8 +7,8 @@ import {
   registerCustomer,
   type RegisterCustomerRequest,
 } from "../api/auth";
-import Header from "../components/Header/Header";
-import Footer from "../components/Footer/Footer";
+import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
+import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import EmailValidationIcon from "../components/EmailValidationIcon";
 import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists";
 import "./CheckoutAuth.css";
@@ -63,7 +63,7 @@ export default function CustomerLogin() {
 
   return (
     <>
-      <Header />
+      <StoreHeader />
       <main className="checkout-auth-page" style={{ minHeight: "80vh" }}>
         <div className="checkout-auth-shell" style={{ maxWidth: "600px" }}>
           <div className="checkout-auth-card">
@@ -276,7 +276,7 @@ export default function CustomerLogin() {
           </div>
         </div>
       </main>
-      <Footer />
+      <StoreFooter />
     </>
   );
 }

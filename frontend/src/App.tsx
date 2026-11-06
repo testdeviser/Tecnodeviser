@@ -59,6 +59,7 @@ function App() {
 
         {/* Products Page */}
         <Route path="/products" element={<Products />} />
+        <Route path="/products/contact" element={<Contact store />} />
         <Route path="/products/:slug/compare" element={<ProductComparison />} />
         <Route path="/products/:slug" element={<ProductDetail />} />
         <Route path="/checkout/auth" element={<CheckoutAuth />} />

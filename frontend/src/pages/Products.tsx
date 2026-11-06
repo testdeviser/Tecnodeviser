@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import Footer from "../components/Footer/Footer.tsx";
-import Header from "../components/Header/Header.tsx";
+import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
+import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import {
   getProjectPath,
   getProjects,
@@ -140,33 +140,59 @@ const Products = () => {
 
   return (
     <>
-      <Header />
+      <StoreHeader />
 
-      <section className="py-[80px_120px] max-xl:py-[80px_100px] max-lg:py-[70px] max-md:py-[50px] max-sm:py-[50px] devtest">
-        <div className="mx-auto w-full max-w-[1440px] px-[40px] max-lg:px-[20px] max-sm:px-[15px]">
-          <div className="mb-[50px] text-center max-xl:mb-[35px] max-lg:mb-[25px]">
-            <h1 className="m-0 text-center font-['Instrument_Sans'] text-[64px] font-bold leading-[120%] text-[#111111] max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px]">
-              Our Products
-            </h1>
+      {/* ================= HERO BANNER (same style as Techno School, compact) ================= */}
+      <section className="abt-main-scn relative overflow-hidden">
+        <div className="container mx-auto w-full max-w-[960px] px-5 max-sm:px-[15px]">
+          <div className="abt_lft-section flex w-full flex-col items-center gap-4 pt-[50px] pb-[40px] max-lg:pt-[40px] max-lg:pb-[30px] max-md:gap-[10px] max-md:pt-[30px] max-md:pb-[25px]">
+            <div className="tech-text_outer flex w-fit rounded-full border border-[#01BDD0] px-5 py-[7px] max-md:px-4 max-md:py-[5px] max-sm:px-[12px] max-sm:py-[4px]">
+              <span className="bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text font-['Instrument_Sans'] text-[14px] font-normal leading-[18px] tracking-[0.5px] text-transparent max-sm:text-[12px] max-sm:leading-[14px]">
+                BROWSE • BUY • LAUNCH
+              </span>
+            </div>
+
+            <div className="flex flex-col items-center gap-3 max-sm:gap-2">
+              <h1 className="m-0 text-center font-['Instrument_Sans'] text-[44px] font-bold leading-[120%] text-[#111111] max-xl:text-[40px] max-lg:text-[36px] max-md:text-[30px] max-sm:text-[28px] max-xs:text-[26px]">
+                Our Products
+              </h1>
+
+              <p className="m-0 max-w-[640px] text-balance text-center font-['DM_Sans'] text-[18px] font-normal leading-[28px] text-[#111111cc] max-lg:text-[17px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
+                Ready-to-launch digital products and business solutions built
+                by Techno Deviser. Pick a product, choose your plan, and get
+                started faster.
+              </p>
+            </div>
           </div>
+        </div>
 
-          <div className="flex items-center justify-end gap-[20px] max-md:justify-between">
+      </section>
+
+      <section className="pt-[10px] pb-[120px] max-xl:pb-[100px] max-lg:pb-[80px] max-md:pb-[60px] max-sm:pb-[50px] devtest">
+        <div className="mx-auto w-full max-w-[1440px] px-[40px] max-lg:px-[20px] max-sm:px-[15px]">
+          <div className="flex flex-wrap items-center justify-between gap-x-[20px] gap-y-[12px] border-b border-[#217EB9]/15 pb-[20px] max-sm:pb-[15px]">
+            <p className="m-0 font-['DM_Sans'] text-[16px] leading-[24px] text-[#111111]/70 max-sm:text-[14px] max-sm:leading-[20px]">
+              {isLoading || error
+                ? "\u00a0"
+                : `Showing ${filteredProducts.length} ${filteredProducts.length === 1 ? "product" : "products"}`}
+            </p>
+
             {categories.length > 1 && (
               <button
                 type="button"
                 onClick={() => setFilterOpen(true)}
-                className="hidden rounded-[5px] border border-black bg-white bg-[url('/images/filter-svgrepo-com-1.svg')] bg-[length:21px] bg-[position:center_right_20px] bg-no-repeat px-[20px] py-[11px] pr-[50px] text-[18px] font-normal capitalize leading-[24px] text-black max-md:block max-sm:h-[44px] max-sm:py-0"
+                className="hidden h-[44px] rounded-full border border-[#111111]/15 bg-white bg-[url('/images/filter-svgrepo-com-1.svg')] bg-[length:18px] bg-[position:center_right_18px] bg-no-repeat px-[20px] pr-[46px] text-[16px] font-normal capitalize leading-[24px] text-[#111111] max-md:block"
               >
                 Filter
               </button>
             )}
 
-            <div className="flex items-center gap-[20px]">
-              <span className="text-[18px] leading-[26px] text-black max-xs:hidden">Sort By:</span>
+            <div className="ml-auto flex items-center gap-[12px]">
+              <span className="text-[16px] leading-[24px] text-[#111111]/70 max-sm:hidden">Sort by:</span>
               <select
                 value={sort}
                 onChange={(event) => setSort(event.target.value)}
-                className="w-[210px] rounded-[5px] border border-black bg-white px-[20px] py-[11px] text-[18px] leading-[26px] text-black outline-none [appearance:none] [background-image:url('/images/down-arrow.png')] [background-position:right_15px_center] [background-repeat:no-repeat] [background-size:12px] max-sm:h-[44px] max-sm:py-0"
+                className="h-[44px] w-[210px] cursor-pointer rounded-full border border-[#111111]/15 bg-white px-[20px] pr-[40px] text-[16px] leading-[24px] text-[#111111] outline-none transition-colors [appearance:none] [background-image:url('/images/down-arrow.png')] [background-position:right_18px_center] [background-repeat:no-repeat] [background-size:11px] hover:border-[#217EB9]/50 focus:border-[#217EB9] max-sm:h-[40px] max-sm:w-[180px] max-sm:text-[15px] max-xs:w-[165px]"
               >
                 <option value="">Name</option>
                 <option value="low">Price: Low To High</option>
@@ -192,11 +218,11 @@ const Products = () => {
               </div>
             )}
           </aside>
-          <div className="mt-[15px] flex gap-[30px] border-t border-[#ddd] pt-[50px] max-lg:gap-[20px] max-lg:pt-[25px] max-md:block max-sm:pt-[15px]">
+          <div className="flex gap-[30px] pt-[30px] max-lg:gap-[20px] max-md:block max-sm:pt-[20px]">
 
 
             <div className="min-w-0 flex-1 max-lg:w-[calc(100%_-_300px)] max-md:w-full">
-              <div className="grid grid-cols-3 gap-[20px] max-xl:grid-cols-2 max-md:grid-cols-2 max-sm:gap-[15px] max-xs:grid-cols-1">
+              <div className="grid grid-cols-3 gap-[24px] max-lg:gap-[20px] max-md:grid-cols-2 max-sm:gap-[15px] max-xs:grid-cols-1">
                 {isLoading ? (
                   <div className="col-span-full py-[30px] text-center" role="status">
                     <p className="m-0 text-[20px] text-black">Loading products...</p>
@@ -232,9 +258,9 @@ const Products = () => {
                     return (
                       <article
                         key={product.id}
-                        className="group relative overflow-hidden rounded-[10px] border border-[#f1f1f1] bg-white p-[20px] transition-all duration-300 hover:shadow-[0_5px_20px_rgba(0,0,0,0.1)] max-lg:p-[15px]"
+                        className="group relative flex flex-col overflow-hidden rounded-[16px] border border-[#217EB9]/10 bg-white p-[16px] shadow-[0_2px_12px_rgba(17,17,17,0.04)] transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_12px_30px_rgba(33,126,185,0.14)] max-sm:rounded-[12px] max-sm:p-[12px]"
                       >
-                        <div className="group relative overflow-hidden rounded-[5px]">
+                        <div className="group relative overflow-hidden rounded-[10px] bg-[#eef6fb]">
                           {image ? (
                             <Link
                               to={productPath}
@@ -297,24 +323,24 @@ const Products = () => {
                           )}
                         </div>
 
-                        <div className="flex flex-col gap-[15px] pt-[15px]">
-                          <h2 className="m-0 text-[20px] font-normal leading-[28px] text-black">
+                        <div className="flex flex-1 flex-col gap-[12px] px-[4px] pt-[16px]">
+                          <h2 className="m-0 font-['Instrument_Sans'] text-[20px] font-semibold leading-[28px] text-[#111111]">
                             <Link
                               to={productPath}
-                              className="text-black no-underline hover:text-[#047AF9] transition-colors"
+                              className="text-[#111111] no-underline transition-colors hover:text-[#047AF9]"
                             >
                               {product.name}
                             </Link>
                           </h2>
 
                           {product.description && product.description !== product.name && (
-                            <p className="m-0 text-[14px] leading-[20px] text-black/70">{product.description}</p>
+                            <p className="m-0 line-clamp-2 text-[15px] leading-[22px] text-[#111111]/65">{product.description}</p>
                           )}
 
-                          <div className="flex flex-wrap items-end justify-between gap-[10px]">
+                          <div className="mt-auto flex flex-wrap items-end justify-between gap-[10px] border-t border-[#111111]/[0.06] pt-[14px]">
                             <div className="flex min-w-0 flex-1 flex-col gap-[5px] max-sm:w-full max-sm:min-w-full">
                               <div className="flex flex-wrap items-center gap-[8px]">
-                                <span className="text-[18px] leading-[26px] text-black">
+                                <span className="text-[20px] font-semibold leading-[28px] text-[#111111]">
                                   {price === null ? "Contact for price" : currencyFormatter.format(price)}
                                 </span>
                                 {strikethroughPrice !== null && (
@@ -339,7 +365,7 @@ const Products = () => {
 
                             <Link
                               to={productPath}
-                              className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-2 text-[18px] font-medium text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px] max-sm:text-[16px] max-sm:leading-[24px]"
+                              className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-5 py-[9px] text-[16px] font-medium leading-[22px] text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3]"
                             >
                               More Info
                             </Link>
@@ -385,7 +411,7 @@ const Products = () => {
         </div>
       )}
 
-      <Footer />
+      <StoreFooter />
     </>
   );
 };

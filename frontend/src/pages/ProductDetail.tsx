@@ -16,8 +16,8 @@ import {
   getProjectSlug,
   type Project,
 } from "../api/projects.ts";
-import Footer from "../components/Footer/Footer.tsx";
-import Header from "../components/Header/Header.tsx";
+import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
+import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 
 type DisplayPlan = {
   id: number;
@@ -965,20 +965,20 @@ const ProductDetail = () => {
   if (isLoading) {
     return (
       <>
-        <Header />
+        <StoreHeader />
         <div
           role="status"
           style={{
             minHeight: "70vh",
             display: "grid",
             placeItems: "center",
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            fontFamily: "'Instrument Sans', sans-serif",
             fontSize: 18,
           }}
         >
           Loading product…
         </div>
-        <Footer />
+        <StoreFooter />
       </>
     );
   }
@@ -986,21 +986,21 @@ const ProductDetail = () => {
   if (error || !product || !markup) {
     return (
       <>
-        <Header />
+        <StoreHeader />
         <main
           style={{
             minHeight: "70vh",
             display: "grid",
             placeItems: "center",
             padding: 32,
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            fontFamily: "'Instrument Sans', sans-serif",
           }}
         >
           <div style={{ textAlign: "center" }}>
             <h1 style={{ margin: "0 0 12px", fontSize: 38 }}>
               Product Not Found
             </h1>
-            <p style={{ margin: "0 0 24px", color: "#4A5B72" }}>
+            <p style={{ margin: "0 0 24px", color: "#444444", fontFamily: "'DM Sans', sans-serif" }}>
               {error || "Unable to load this product."}
             </p>
             <Link
@@ -1009,7 +1009,7 @@ const ProductDetail = () => {
                 display: "inline-flex",
                 padding: "13px 24px",
                 borderRadius: 999,
-                background: "#0A1426",
+                background: "linear-gradient(90deg, #047AF9, #00C3D3)",
                 color: "#fff",
                 fontWeight: 700,
               }}
@@ -1018,20 +1018,20 @@ const ProductDetail = () => {
             </Link>
           </div>
         </main>
-        <Footer />
+        <StoreFooter />
       </>
     );
   }
 
   return (
     <>
-      <Header />
+      <StoreHeader />
       <div
         ref={rootRef}
         className="product-detail-page"
         dangerouslySetInnerHTML={{ __html: markup }}
       />
-      <Footer />
+      <StoreFooter />
     </>
   );
 };
