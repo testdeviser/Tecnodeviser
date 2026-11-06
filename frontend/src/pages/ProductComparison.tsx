@@ -14,8 +14,8 @@ import {
   getProjectSlug,
   type Project,
 } from "../api/projects.ts";
-import Header from "../components/Header/Header.tsx";
-import Footer from "../components/Footer/Footer.tsx";
+import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
+import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 
 type ComparisonPlan = SubscriptionPlan & {
   featureKeys: Set<string>;
@@ -298,7 +298,7 @@ const ProductComparison = () => {
 
   return (
     <>
-      <Header />
+      <StoreHeader />
       <div className="compare-page">
         <header className="fc-top">
           <div className="wrap fc-top-inner">
@@ -568,7 +568,7 @@ const ProductComparison = () => {
         </main>
       </div>
 
-      <Footer />
+      <StoreFooter />
       <button
         type="button"
         className={`to-top${showToTop ? " is-visible" : ""}`}

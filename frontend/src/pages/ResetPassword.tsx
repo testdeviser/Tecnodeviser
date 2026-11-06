@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { resetCustomerPassword } from "../api/auth";
-import Footer from "../components/Footer/Footer";
-import Header from "../components/Header/Header";
+import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
+import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import PasswordInput from "../components/PasswordInput";
 import "./CheckoutAuth.css";
 
@@ -50,7 +50,7 @@ export default function ResetPassword() {
 
   return (
     <>
-      <Header />
+      <StoreHeader />
       <main className="checkout-auth-page">
         <div className="checkout-auth-shell password-reset-shell">
           <section className="checkout-auth-card">
@@ -119,7 +119,7 @@ export default function ResetPassword() {
           </section>
         </div>
       </main>
-      <Footer />
+      <StoreFooter />
     </>
   );
 }

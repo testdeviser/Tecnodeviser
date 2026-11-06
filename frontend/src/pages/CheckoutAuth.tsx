@@ -17,8 +17,8 @@ import {
 } from "../api/payments.ts";
 import { getPlans, type SubscriptionPlan } from "../api/plans.ts";
 import { getProject, getProjectPath, type Project } from "../api/projects.ts";
-import Footer from "../components/Footer/Footer.tsx";
-import Header from "../components/Header/Header.tsx";
+import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
+import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import PasswordInput from "../components/PasswordInput.tsx";
 import CountryPhoneInput from "../components/CountryPhoneInput.tsx";
 import EmailValidationIcon from "../components/EmailValidationIcon.tsx";
@@ -295,7 +295,7 @@ const CheckoutAuth = () => {
 
   return (
     <>
-      <Header />
+      <StoreHeader />
       <main className="checkout-auth-page">
         <div className="checkout-auth-shell">
           <Link className="checkout-back" to={backUrl}>← Back to product</Link>
@@ -496,7 +496,7 @@ const CheckoutAuth = () => {
           )}
         </div>
       </main>
-      <Footer />
+      <StoreFooter />
     </>
   );
 };
