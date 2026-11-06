@@ -28,6 +28,10 @@ interface LoginCustomerRequest {
   password: string;
 }
 
+interface FacebookCustomerRequest {
+  access_token: string;
+}
+
 interface ResetCustomerPasswordRequest {
   token: string;
   email: string;
@@ -35,7 +39,7 @@ interface ResetCustomerPasswordRequest {
   password_confirmation: string;
 }
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 const storageKey = "technodeviser.customer-session";
 
 const readApiError = async (response: Response, fallback: string) => {
@@ -50,8 +54,6 @@ const readApiError = async (response: Response, fallback: string) => {
 };
 
 const request = async <T>(path: string, options: RequestInit): Promise<T> => {
-  if (!apiBaseUrl) throw new Error("VITE_API_BASE_URL is not configured.");
-
   const response = await fetch(`${apiBaseUrl}${path}`, {
     ...options,
     headers: {
@@ -149,6 +151,16 @@ export const loginCustomer = async (payload: LoginCustomerRequest) =>
     }),
   );
 
+export const authenticateCustomerWithFacebook = async (
+  payload: FacebookCustomerRequest,
+) =>
+  saveCustomerSession(
+    await request<CustomerSession>("/api/customer/facebook", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  );
+
 export const requestCustomerPasswordReset = (email: string) =>
   request<{ message: string }>("/api/customer/forgot-password", {
     method: "POST",
@@ -216,8 +228,6 @@ export const downloadPurchasePdf = async (
   purchaseId: number | string,
   filename = "license-certificate.pdf",
 ) => {
-  if (!apiBaseUrl) throw new Error("VITE_API_BASE_URL is not configured.");
-
   const token = getCustomerAccessToken();
   if (!token) throw new Error("Please sign in to download your certificate.");
 
@@ -247,8 +257,6 @@ export const downloadPurchasedProduct = async (
   purchaseId: number | string,
   filename: string,
 ) => {
-  if (!apiBaseUrl) throw new Error("VITE_API_BASE_URL is not configured.");
-
   const token = getCustomerAccessToken();
   if (!token) throw new Error("Please sign in to download your product.");
 

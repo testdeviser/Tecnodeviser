@@ -22,6 +22,7 @@ import Header from "../components/Header/Header.tsx";
 import PasswordInput from "../components/PasswordInput.tsx";
 import CountryPhoneInput from "../components/CountryPhoneInput.tsx";
 import EmailValidationIcon from "../components/EmailValidationIcon.tsx";
+import FacebookAuthButton from "../components/FacebookAuthButton.tsx";
 import { internationalPhone } from "../data/phoneCountries.ts";
 import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists.ts";
 import "./CheckoutAuth.css";
@@ -388,6 +389,23 @@ const CheckoutAuth = () => {
                         </button>
                       )}
                     </form>
+                    {mode !== "forgot" && (
+                      <>
+                        <div className="auth-divider auth-divider-after-form" aria-hidden="true">
+                          <span>or</span>
+                        </div>
+                        <FacebookAuthButton
+                          mode={mode}
+                          disabled={isSubmitting}
+                          onAuthenticated={(authenticated) => {
+                            setSession(authenticated);
+                            setError("");
+                            setPaymentMessage("Account confirmed. You can now continue to secure payment.");
+                          }}
+                          onError={setError}
+                        />
+                      </>
+                    )}
                   </>
                 ) : (
                   <div className="account-confirmed">

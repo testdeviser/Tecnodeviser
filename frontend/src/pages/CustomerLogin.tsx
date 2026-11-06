@@ -10,6 +10,7 @@ import {
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import EmailValidationIcon from "../components/EmailValidationIcon";
+import FacebookAuthButton from "../components/FacebookAuthButton";
 import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists";
 import "./CheckoutAuth.css";
 
@@ -267,6 +268,16 @@ export default function CustomerLogin() {
                     : "Create Account & Continue"}
               </button>
             </form>
+
+            <div className="auth-divider auth-divider-after-form" aria-hidden="true">
+              <span>or</span>
+            </div>
+            <FacebookAuthButton
+              mode={mode}
+              disabled={isSubmitting}
+              onAuthenticated={() => navigate("/account/dashboard", { replace: true })}
+              onError={setError}
+            />
 
             <div style={{ textAlign: "center", marginTop: "24px" }}>
               <Link to="/products" style={{ color: "#217eb9", fontSize: "14px", fontWeight: "600" }}>
