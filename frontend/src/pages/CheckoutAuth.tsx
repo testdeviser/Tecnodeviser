@@ -23,6 +23,7 @@ import PasswordInput from "../components/PasswordInput.tsx";
 import CountryPhoneInput from "../components/CountryPhoneInput.tsx";
 import EmailValidationIcon from "../components/EmailValidationIcon.tsx";
 import FacebookAuthButton from "../components/FacebookAuthButton.tsx";
+import GoogleAuthButton from "../components/GoogleAuthButton.tsx";
 import { internationalPhone } from "../data/phoneCountries.ts";
 import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists.ts";
 import "./CheckoutAuth.css";
@@ -395,6 +396,16 @@ const CheckoutAuth = () => {
                           <span>or</span>
                         </div>
                         <FacebookAuthButton
+                          mode={mode}
+                          disabled={isSubmitting}
+                          onAuthenticated={(authenticated) => {
+                            setSession(authenticated);
+                            setError("");
+                            setPaymentMessage("Account confirmed. You can now continue to secure payment.");
+                          }}
+                          onError={setError}
+                        />
+                        <GoogleAuthButton
                           mode={mode}
                           disabled={isSubmitting}
                           onAuthenticated={(authenticated) => {

@@ -11,6 +11,7 @@ import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import EmailValidationIcon from "../components/EmailValidationIcon";
 import FacebookAuthButton from "../components/FacebookAuthButton";
+import GoogleAuthButton from "../components/GoogleAuthButton";
 import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists";
 import "./CheckoutAuth.css";
 
@@ -273,6 +274,12 @@ export default function CustomerLogin() {
               <span>or</span>
             </div>
             <FacebookAuthButton
+              mode={mode}
+              disabled={isSubmitting}
+              onAuthenticated={() => navigate("/account/dashboard", { replace: true })}
+              onError={setError}
+            />
+            <GoogleAuthButton
               mode={mode}
               disabled={isSubmitting}
               onAuthenticated={() => navigate("/account/dashboard", { replace: true })}

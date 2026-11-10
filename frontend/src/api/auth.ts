@@ -32,6 +32,10 @@ interface FacebookCustomerRequest {
   access_token: string;
 }
 
+interface GoogleCustomerRequest {
+  credential: string;
+}
+
 interface ResetCustomerPasswordRequest {
   token: string;
   email: string;
@@ -156,6 +160,16 @@ export const authenticateCustomerWithFacebook = async (
 ) =>
   saveCustomerSession(
     await request<CustomerSession>("/api/customer/facebook", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  );
+
+export const authenticateCustomerWithGoogle = async (
+  payload: GoogleCustomerRequest,
+) =>
+  saveCustomerSession(
+    await request<CustomerSession>("/api/customer/google", {
       method: "POST",
       body: JSON.stringify(payload),
     }),
