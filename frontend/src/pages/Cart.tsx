@@ -297,10 +297,7 @@ export default function Cart() {
     }
   };
 
-  const singleCheckoutItem = items.length === 1 ? items[0] : null;
-  const checkoutUrl = singleCheckoutItem
-    ? `/checkout/auth?project=${singleCheckoutItem.project.id}&plan=${singleCheckoutItem.selected_options.plan_id}&cartItem=${singleCheckoutItem.id}`
-    : "";
+  const checkoutUrl = "/checkout/auth?cart=1";
 
   return (
     <>
@@ -422,6 +419,7 @@ export default function Cart() {
                               disabled={pendingItemId !== null}
                               aria-label={`Remove ${item.project.name}`}
                               onClick={() => void runRemove(item.id)}
+                              hidden
                             >
                               <Trash2 size={17} aria-hidden="true" />
                             </button>
@@ -497,37 +495,36 @@ export default function Cart() {
                             {plans
                               .filter((plan) => plan.project.id === item.project.id)
                               .map((plan) => {
-                              const selected = item.selected_options.plan_id === plan.id;
-                              return (
-                                <button
-                                  key={plan.id}
-                                  type="button"
-                                  role="radio"
-                                  aria-checked={selected}
-                                  disabled={pendingItemId !== null}
-                                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-                                    selected
-                                      ? "border-[#217EB9] bg-[#217EB9] text-white"
-                                      : "border-[#217EB9]/20 bg-white text-[#111] hover:border-[#217EB9]"
-                                  }`}
-                                  onClick={() =>
-                                    void runOptionsChange(item.id, {
-                                      plan_id: plan.id,
-                                      installation_package: null,
-                                    })
-                                  }
-                                >
-                                  {selected && <CheckCircle2 size={13} aria-hidden="true" />}
-                                  {plan.plan_name}
-                                  <span className={selected ? "text-white/75" : "text-[#111]/50"}>
-                                    {planDuration(plan.plan_duration)}
-                                  </span>
-                                  <span className={selected ? "text-white/80" : "text-[#217EB9]"}>
-                                    {formatMoney(Number(plan.plan_price))}
-                                  </span>
-                                </button>
-                              );
-                            })}
+                                const selected = item.selected_options.plan_id === plan.id;
+                                return (
+                                  <button
+                                    key={plan.id}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={selected}
+                                    disabled={pendingItemId !== null}
+                                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected
+                                        ? "border-[#217EB9] bg-[#217EB9] text-white"
+                                        : "border-[#217EB9]/20 bg-white text-[#111] hover:border-[#217EB9]"
+                                      }`}
+                                    onClick={() =>
+                                      void runOptionsChange(item.id, {
+                                        plan_id: plan.id,
+                                        installation_package: null,
+                                      })
+                                    }
+                                  >
+                                    {selected && <CheckCircle2 size={13} aria-hidden="true" />}
+                                    {plan.plan_name}
+                                    <span className={selected ? "text-white/75" : "text-[#111]/50"}>
+                                      {planDuration(plan.plan_duration)}
+                                    </span>
+                                    <span className={selected ? "text-white/80" : "text-[#217EB9]"}>
+                                      {formatMoney(Number(plan.plan_price))}
+                                    </span>
+                                  </button>
+                                );
+                              })}
                           </div>
 
                           <div className="mt-3 flex items-end justify-between gap-4 border-t border-[#217EB9]/10 pt-3">
@@ -607,28 +604,13 @@ export default function Cart() {
                   </span>
                 </div>
 
-                {singleCheckoutItem ? (
-                  <Link
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-3.5 font-semibold text-white shadow-[0_8px_20px_rgba(4,122,249,0.18)] transition-transform hover:-translate-y-0.5"
-                    to={checkoutUrl}
-                  >
-                    Proceed to Checkout
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                ) : (
-                  <>
-                    <button
-                      className="w-full cursor-not-allowed rounded-full bg-[#111]/10 px-6 py-3.5 font-semibold text-[#111]/40"
-                      type="button"
-                      disabled
-                    >
-                      Proceed to Checkout
-                    </button>
-                    <p className="mb-0 mt-3 text-center text-xs leading-5 text-[#111]/55">
-                      Checkout currently supports one product at a time. Keep one cart item to proceed.
-                    </p>
-                  </>
-                )}
+                <Link
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-3.5 font-semibold text-white shadow-[0_8px_20px_rgba(4,122,249,0.18)] transition-transform hover:-translate-y-0.5"
+                  to={checkoutUrl}
+                >
+                  Proceed to Checkout
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
 
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-[#111]/50">
                   <ShieldCheck size={15} className="text-[#217EB9]" aria-hidden="true" />
@@ -679,23 +661,13 @@ export default function Cart() {
                 <strong className="block truncate text-lg text-[#111]">{formatMoney(summary.total)}</strong>
               </button>
 
-              {singleCheckoutItem ? (
-                <Link
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-5 py-3 text-sm font-semibold text-white"
-                  to={checkoutUrl}
-                >
-                  Proceed To Checkout
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  className="shrink-0 cursor-not-allowed rounded-full bg-[#111]/10 px-5 py-3 text-sm font-semibold text-[#111]/40"
-                >
-                  Select one item
-                </button>
-              )}
+              <Link
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-5 py-3 text-sm font-semibold text-white"
+                to={checkoutUrl}
+              >
+                Proceed To Checkout
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </section>
         )}

@@ -75,8 +75,8 @@ export default function CustomerDashboard() {
   const [filter, setFilter] = useState("all");
   const [activeTab, setActiveTab] = useState<"purchases" | "licenses" | "profile">("purchases");
   const [copiedId, setCopiedId] = useState<number | string | null>(null);
-  const [downloadingId, setDownloadingId] = useState<number | null>(null);
-  const [downloadingProductId, setDownloadingProductId] = useState<number | null>(null);
+  const [downloadingId, setDownloadingId] = useState<number | string | null>(null);
+  const [downloadingProductId, setDownloadingProductId] = useState<number | string | null>(null);
   const [notice, setNotice] = useState<string>("");
 
   useEffect(() => {
@@ -163,7 +163,7 @@ export default function CustomerDashboard() {
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "-");
       const filename = `${sanitizedName}-license-certificate.pdf`;
-      await downloadPurchasePdf(purchase.id, filename);
+      await downloadPurchasePdf(purchase.id, filename, purchase.purchase_item_id);
       setNotice("License certificate PDF downloaded successfully.");
       setTimeout(() => setNotice(""), 3000);
     } catch (err) {
@@ -183,7 +183,7 @@ export default function CustomerDashboard() {
     setDownloadingProductId(purchase.id);
     setError("");
     try {
-      await downloadPurchasedProduct(purchase.id, purchase.download.filename);
+      await downloadPurchasedProduct(purchase.id, purchase.download.filename, purchase.purchase_item_id);
       setNotice(`${purchase.product_name} downloaded successfully.`);
       setTimeout(() => setNotice(""), 3000);
     } catch (err) {

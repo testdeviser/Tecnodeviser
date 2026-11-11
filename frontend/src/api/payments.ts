@@ -1,9 +1,10 @@
 import { getCustomerAccessToken } from "./auth.ts";
 
 interface ProductPurchaseOrderRequest {
-  project_id: number;
-  plan_id: number;
+  project_id?: number;
+  plan_id?: number;
   cart_item_id?: number;
+  checkout_cart?: boolean;
 }
 
 export interface ProductPurchaseOrder {
@@ -36,6 +37,16 @@ export interface ProductPurchaseVerification {
     expires_at: string | null;
     support_until: string | null;
   } | null;
+  licenses?: Array<{
+    id: number;
+    key: string;
+    status: string;
+    license_type: string;
+    expires_at: string | null;
+    support_until: string | null;
+    product: string;
+    plan: string;
+  }>;
   redirect_url?: string;
 }
 

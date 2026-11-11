@@ -136,7 +136,8 @@ export interface CustomerLicense {
 }
 
 export interface CustomerPurchase {
-  id: number;
+  id: number | string;
+  purchase_item_id?: number;
   order_id: string;
   payment_id?: string | null;
   product_name: string;
@@ -246,11 +247,15 @@ export const getCustomerPurchases = async (): Promise<
 export const downloadPurchasePdf = async (
   purchaseId: number | string,
   filename = "license-certificate.pdf",
+  purchaseItemId?: number,
 ) => {
   const token = getCustomerAccessToken();
   if (!token) throw new Error("Please sign in to download your certificate.");
 
-  const response = await fetch(`${apiBaseUrl}/api/customer/purchases/${purchaseId}/pdf`, {
+  const path = purchaseItemId
+    ? `/api/customer/purchase-items/${purchaseItemId}/pdf`
+    : `/api/customer/purchases/${purchaseId}/pdf`;
+  const response = await fetch(`${apiBaseUrl}${path}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/pdf",
@@ -275,11 +280,15 @@ export const downloadPurchasePdf = async (
 export const downloadPurchasedProduct = async (
   purchaseId: number | string,
   filename: string,
+  purchaseItemId?: number,
 ) => {
   const token = getCustomerAccessToken();
   if (!token) throw new Error("Please sign in to download your product.");
 
-  const response = await fetch(`${apiBaseUrl}/api/customer/purchases/${purchaseId}/download`, {
+  const path = purchaseItemId
+    ? `/api/customer/purchase-items/${purchaseItemId}/download`
+    : `/api/customer/purchases/${purchaseId}/download`;
+  const response = await fetch(`${apiBaseUrl}${path}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/zip, application/octet-stream",

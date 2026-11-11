@@ -105,20 +105,24 @@ const CheckoutAuth = () => {
   const projectId = Number(searchParams.get("project"));
   const planId = Number(searchParams.get("plan"));
   const cartItemId = Number(searchParams.get("cartItem"));
-  const { items: cartItems, summary: cartSummary } = useCart();
+  const isCartCheckout = searchParams.get("cart") === "1";
+  const { items: cartItems, summary: cartSummary, isLoading: isCartLoading } = useCart();
   const selectedCartItem = Number.isInteger(cartItemId) && cartItemId > 0
     ? cartItems.find((item) => item.id === cartItemId)
     : undefined;
-  const hasValidSelection =
+  const hasValidSelection = isCartCheckout || (
     Number.isInteger(projectId) &&
     projectId > 0 &&
     Number.isInteger(planId) &&
-    planId > 0;
+    planId > 0
+  );
   const [project, setProject] = useState<Project | null>(null);
   const [plan, setPlan] = useState<SubscriptionPlan | null>(null);
-  const checkoutTotal = selectedCartItem && cartItems.length === 1
+  const checkoutTotal = isCartCheckout
     ? cartSummary.total
-    : Number(plan?.plan_price ?? 0);
+    : selectedCartItem && cartItems.length === 1
+      ? cartSummary.total
+      : Number(plan?.plan_price ?? 0);
   const [session, setSession] = useState<CustomerSession | null>(() => getCustomerSession());
   const [mode, setMode] = useState<"register" | "login" | "forgot">("login");
   const [registration, setRegistration] = useState(emptyRegistration);
@@ -149,6 +153,17 @@ const CheckoutAuth = () => {
       return () => controller.abort();
     }
 
+    if (isCartCheckout) {
+      validateCustomerSession()
+        .then(setSession)
+        .catch((requestError: unknown) => {
+          setError(requestError instanceof Error ? requestError.message : "Unable to load checkout.");
+        })
+        .finally(() => setIsLoading(false));
+
+      return () => controller.abort();
+    }
+
     Promise.all([
       getProject(String(projectId), controller.signal),
       getPlans(controller.signal),
@@ -172,11 +187,11 @@ const CheckoutAuth = () => {
       });
 
     return () => controller.abort();
-  }, [hasValidSelection, planId, projectId]);
+  }, [hasValidSelection, isCartCheckout, planId, projectId]);
 
   const backUrl = useMemo(
-    () => (project ? `${getProjectPath(project)}#pricing` : "/products"),
-    [project],
+    () => (isCartCheckout ? "/cart" : project ? `${getProjectPath(project)}#pricing` : "/products"),
+    [isCartCheckout, project],
   );
 
   const submitAuthentication = async (event: FormEvent<HTMLFormElement>) => {
@@ -219,7 +234,11 @@ const CheckoutAuth = () => {
   };
 
   const startPayment = async () => {
-    if (!project || !plan || !session || isPaying) return;
+    if (!session || isPaying || (!isCartCheckout && (!project || !plan))) return;
+    if (isCartCheckout && cartItems.length === 0) {
+      setError("Your cart is empty. Add a product before checking out.");
+      return;
+    }
 
     setError("");
     setPaymentMessage("Opening secure Razorpay checkout…");
@@ -227,11 +246,15 @@ const CheckoutAuth = () => {
 
     try {
       await loadRazorpayCheckout();
-      const order = await createProductPurchaseOrder({
-        project_id: project.id,
-        plan_id: plan.id,
-        ...(Number.isInteger(cartItemId) && cartItemId > 0 ? { cart_item_id: cartItemId } : {}),
-      });
+      const order = await createProductPurchaseOrder(
+        isCartCheckout
+          ? { checkout_cart: true }
+          : {
+              project_id: project!.id,
+              plan_id: plan!.id,
+              ...(Number.isInteger(cartItemId) && cartItemId > 0 ? { cart_item_id: cartItemId } : {}),
+            },
+      );
       const Razorpay = window.Razorpay;
       if (!Razorpay) throw new Error("Razorpay Checkout is unavailable.");
 
@@ -309,16 +332,16 @@ const CheckoutAuth = () => {
       <StoreHeader />
       <main className="checkout-auth-page">
         <div className="checkout-auth-shell">
-          <Link className="checkout-back" to={backUrl}>← Back to product</Link>
+          <Link className="checkout-back" to={backUrl}>← Back to {isCartCheckout ? "cart" : "product"}</Link>
           <div className="checkout-steps" aria-label="Checkout progress">
-            <span className="is-complete">1. Select plan</span>
+            <span className="is-complete">1. {isCartCheckout ? "Review cart" : "Select plan"}</span>
             <span className={session ? "is-complete" : "is-active"}>2. Account</span>
             <span className={session ? "is-active" : ""}>3. Payment</span>
           </div>
 
-          {isLoading ? (
+          {isLoading || (isCartCheckout && isCartLoading) ? (
             <div className="checkout-loading">Preparing your secure checkout…</div>
-          ) : !project || !plan ? (
+          ) : !isCartCheckout && (!project || !plan) ? (
             <div className="checkout-loading checkout-error-state">
               <h1>We couldn’t prepare this checkout</h1>
               <p>{error || "The selected product or plan is unavailable."}</p>
@@ -489,13 +512,15 @@ const CheckoutAuth = () => {
                         className="checkout-primary"
                         type="button"
                         onClick={startPayment}
-                        disabled={isPaying || (cartItemId > 0 && !selectedCartItem)}
+                        disabled={isPaying || (isCartCheckout ? cartItems.length === 0 : cartItemId > 0 && !selectedCartItem)}
                       >
                         {isPaying
                           ? "Preparing payment…"
-                          : cartItemId > 0 && !selectedCartItem
-                            ? "Loading cart selection…"
-                            : `Pay ${plan ? formatMoney(checkoutTotal) : "now"}`}
+                          : isCartCheckout && cartItems.length === 0
+                            ? "Your cart is empty"
+                            : cartItemId > 0 && !selectedCartItem
+                              ? "Loading cart selection…"
+                              : `Pay ${isCartCheckout || plan ? formatMoney(checkoutTotal) : "now"}`}
                       </button>
                     )}
 
@@ -508,8 +533,22 @@ const CheckoutAuth = () => {
 
               <aside className="order-summary">
                 <p className="checkout-eyebrow">Your order</p>
-                <h2>{project?.name ?? "Product"}</h2>
-                {plan && (
+                <h2>{isCartCheckout ? "Your cart" : project?.name ?? "Product"}</h2>
+                {isCartCheckout ? (
+                  <>
+                    {cartItems.map((item) => (
+                      <div className="summary-line" key={item.id}>
+                        <span>{item.project.name}<small>{item.selected_options.plan_name} × {item.quantity}</small></span>
+                        <strong>{formatMoney(item.line_total)}</strong>
+                      </div>
+                    ))}
+                    {cartSummary.discount > 0 && (
+                      <div className="summary-line"><span>Coupon discount</span><strong>-{formatMoney(cartSummary.discount)}</strong></div>
+                    )}
+                    <div className="summary-line"><span>GST ({cartSummary.gst_rate}%)</span><strong>{formatMoney(cartSummary.gst)}</strong></div>
+                    <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(checkoutTotal)}</strong></div>
+                  </>
+                ) : plan && (
                   <>
                     <div className="summary-line"><span>{plan.plan_name}{selectedCartItem && selectedCartItem.quantity > 1 ? ` × ${selectedCartItem.quantity}` : ""}</span><strong>{formatMoney(selectedCartItem ? selectedCartItem.unit_price * selectedCartItem.quantity : plan.plan_price)}</strong></div>
                     {selectedCartItem && cartSummary.discount > 0 && (
