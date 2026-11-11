@@ -3,9 +3,14 @@ import tocloseImg from "../../assets/images/close.svg";
 import openImg from "../../assets/images/open.svg";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { ShoppingCart } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { getCustomerSession } from "../../api/auth";
+import {
+  customerSessionChangedEvent,
+  getCustomerSession,
+} from "../../api/auth";
 import { storeLinks } from "./storeLinks";
+import { useCart } from "../../context/CartContext";
 
 // ============================================
 // STORE HEADER
@@ -54,7 +59,11 @@ const storeMenuItems: StoreMenuItem[] = [
 // and React then switches to the real value in the browser.
 const subscribeToSession = (onChange: () => void) => {
   window.addEventListener("storage", onChange);
-  return () => window.removeEventListener("storage", onChange);
+  window.addEventListener(customerSessionChangedEvent, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(customerSessionChangedEvent, onChange);
+  };
 };
 const useIsCustomerLoggedIn = () =>
   useSyncExternalStore(
@@ -68,6 +77,7 @@ const StoreHeader = () => {
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const loggedIn = useIsCustomerLoggedIn();
+  const { summary } = useCart();
 
   const accountLink = loggedIn
     ? { label: "My Account", to: storeLinks.account }
@@ -134,6 +144,19 @@ const StoreHeader = () => {
             >
               Main Website
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M5 4H10V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </Link>
+
+            <Link
+              to={storeLinks.cart}
+              aria-label={`Cart with ${summary.item_count} items`}
+              className="relative grid h-10 w-10 place-items-center rounded-full border border-[#111111]/15 bg-white text-[#111111] transition-colors hover:border-[#217EB9] hover:text-[#217EB9]"
+            >
+              <ShoppingCart size={19} aria-hidden="true" />
+              {summary.item_count > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 grid min-h-5 min-w-5 place-items-center rounded-full bg-[#047AF9] px-1 text-[10px] font-bold leading-none text-white">
+                  {summary.item_count > 99 ? "99+" : summary.item_count}
+                </span>
+              )}
             </Link>
 
             <Link
@@ -218,6 +241,14 @@ const StoreHeader = () => {
           </nav>
 
           <div className="flex flex-col items-start gap-[20px]">
+            <Link
+              to={storeLinks.cart}
+              onClick={closeMobileMenu}
+              className="flex items-center gap-2 text-[17px] font-semibold text-[#111111]/80 transition-colors hover:text-[#217EB9]"
+            >
+              <ShoppingCart size={19} aria-hidden="true" />
+              Cart ({summary.item_count})
+            </Link>
             <Link
               to={accountLink.to}
               onClick={closeMobileMenu}

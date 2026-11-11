@@ -3,6 +3,7 @@ import { getCustomerAccessToken } from "./auth.ts";
 interface ProductPurchaseOrderRequest {
   project_id: number;
   plan_id: number;
+  cart_item_id?: number;
 }
 
 export interface ProductPurchaseOrder {

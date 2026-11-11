@@ -33,12 +33,14 @@ import Technologies from "./pages/Technologies";
 import Shopify from "./pages/Shopify";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import NotFound from "./pages/NotFound";
+import Cart from "./pages/Cart";
+import { CartProvider } from "./context/CartContext";
 // import Blog from "./pages/Blog";
 import { Navigate } from "react-router-dom";
 
 function App() {
   return (
-    <>
+    <CartProvider>
       <Seo />
       <ScrollToTop />
       <Routes>
@@ -63,6 +65,7 @@ function App() {
         <Route path="/products/:slug/compare" element={<ProductComparison />} />
         <Route path="/products/:slug" element={<ProductDetail />} />
         <Route path="/checkout/auth" element={<CheckoutAuth />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/buysell" element={<BuySell />} />
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
@@ -87,7 +90,7 @@ function App() {
         <Route path="/blog" element={<Navigate to="/blog/" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </>
+    </CartProvider>
   );
 }
 

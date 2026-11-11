@@ -26,6 +26,7 @@ import FacebookAuthButton from "../components/FacebookAuthButton.tsx";
 import GoogleAuthButton from "../components/GoogleAuthButton.tsx";
 import { internationalPhone } from "../data/phoneCountries.ts";
 import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists.ts";
+import { useCart } from "../context/CartContext.tsx";
 import "./CheckoutAuth.css";
 
 type RazorpayCheckout = {
@@ -81,7 +82,7 @@ const loadRazorpayCheckout = () => {
   return razorpayScriptPromise;
 };
 
-const formatMoney = (value: string) =>
+const formatMoney = (value: string | number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
@@ -103,6 +104,11 @@ const CheckoutAuth = () => {
   const [searchParams] = useSearchParams();
   const projectId = Number(searchParams.get("project"));
   const planId = Number(searchParams.get("plan"));
+  const cartItemId = Number(searchParams.get("cartItem"));
+  const { items: cartItems, summary: cartSummary } = useCart();
+  const selectedCartItem = Number.isInteger(cartItemId) && cartItemId > 0
+    ? cartItems.find((item) => item.id === cartItemId)
+    : undefined;
   const hasValidSelection =
     Number.isInteger(projectId) &&
     projectId > 0 &&
@@ -110,6 +116,9 @@ const CheckoutAuth = () => {
     planId > 0;
   const [project, setProject] = useState<Project | null>(null);
   const [plan, setPlan] = useState<SubscriptionPlan | null>(null);
+  const checkoutTotal = selectedCartItem && cartItems.length === 1
+    ? cartSummary.total
+    : Number(plan?.plan_price ?? 0);
   const [session, setSession] = useState<CustomerSession | null>(() => getCustomerSession());
   const [mode, setMode] = useState<"register" | "login" | "forgot">("login");
   const [registration, setRegistration] = useState(emptyRegistration);
@@ -221,6 +230,7 @@ const CheckoutAuth = () => {
       const order = await createProductPurchaseOrder({
         project_id: project.id,
         plan_id: plan.id,
+        ...(Number.isInteger(cartItemId) && cartItemId > 0 ? { cart_item_id: cartItemId } : {}),
       });
       const Razorpay = window.Razorpay;
       if (!Razorpay) throw new Error("Razorpay Checkout is unavailable.");
@@ -475,8 +485,17 @@ const CheckoutAuth = () => {
                         </button>
                       </div>
                     ) : (
-                      <button className="checkout-primary" type="button" onClick={startPayment} disabled={isPaying}>
-                        {isPaying ? "Preparing payment…" : `Pay ${plan ? formatMoney(plan.plan_price) : "now"}`}
+                      <button
+                        className="checkout-primary"
+                        type="button"
+                        onClick={startPayment}
+                        disabled={isPaying || (cartItemId > 0 && !selectedCartItem)}
+                      >
+                        {isPaying
+                          ? "Preparing payment…"
+                          : cartItemId > 0 && !selectedCartItem
+                            ? "Loading cart selection…"
+                            : `Pay ${plan ? formatMoney(checkoutTotal) : "now"}`}
                       </button>
                     )}
 
@@ -492,8 +511,14 @@ const CheckoutAuth = () => {
                 <h2>{project?.name ?? "Product"}</h2>
                 {plan && (
                   <>
-                    <div className="summary-line"><span>{plan.plan_name}</span><strong>{formatMoney(plan.plan_price)}</strong></div>
-                    <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(plan.plan_price)}</strong></div>
+                    <div className="summary-line"><span>{plan.plan_name}{selectedCartItem && selectedCartItem.quantity > 1 ? ` × ${selectedCartItem.quantity}` : ""}</span><strong>{formatMoney(selectedCartItem ? selectedCartItem.unit_price * selectedCartItem.quantity : plan.plan_price)}</strong></div>
+                    {selectedCartItem && cartSummary.discount > 0 && (
+                      <div className="summary-line"><span>Coupon discount</span><strong>-{formatMoney(cartSummary.discount)}</strong></div>
+                    )}
+                    {selectedCartItem && (
+                      <div className="summary-line"><span>GST ({cartSummary.gst_rate}%)</span><strong>{formatMoney(cartSummary.gst)}</strong></div>
+                    )}
+                    <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(checkoutTotal)}</strong></div>
                     <ul>
                       {(plan.features ?? []).slice(0, 4).map((feature) => (
                         <li key={typeof feature === "string" ? feature : feature.id}>✓ {typeof feature === "string" ? feature : feature.name}</li>

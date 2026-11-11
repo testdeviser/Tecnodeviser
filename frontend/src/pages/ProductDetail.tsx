@@ -18,6 +18,9 @@ import {
 } from "../api/projects.ts";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
+import { getCustomerSession } from "../api/auth.ts";
+import { savePendingCartAction, type CartItem } from "../api/cart.ts";
+import { useCart } from "../context/CartContext.tsx";
 
 type DisplayPlan = {
   id: number;
@@ -283,6 +286,8 @@ const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const rootRef = useRef<HTMLDivElement>(null);
+  const selectedPlanKeyRef = useRef<string | null>(null);
+  const { items: cartItems, add, setQuantity, remove } = useCart();
   const [product, setProduct] = useState<Project | null>(null);
   const [productPlans, setProductPlans] = useState<SubscriptionPlan[]>([]);
   const [template, setTemplate] = useState("");
@@ -319,7 +324,13 @@ const ProductDetail = () => {
     compatibilityStyle.dataset.approvedPage = "product-detail-compatibility";
     compatibilityStyle.textContent =
       ".product-detail-page p { font-family: inherit; }" +
-      "header.scrolled { position: relative; box-shadow: none; background-color: transparent; }";
+      "header.scrolled { position: relative; box-shadow: none; background-color: transparent; }" +
+      ".cart-quantity-controls{display:grid;grid-template-columns:40px minmax(42px,1fr) 40px;height:46px;overflow:hidden;border:1px solid rgba(17,17,17,.18);border-radius:999px;background:#fff}" +
+      ".cart-quantity-controls button,.cart-quantity-controls input{height:44px;border:0;background:#fff;color:#111;text-align:center;font:700 16px/1 inherit}" +
+      ".cart-quantity-controls button{cursor:pointer;font-size:21px}.cart-quantity-controls button:hover{background:#eef6fb}.cart-quantity-controls button:disabled,.cart-quantity-controls input:disabled{cursor:not-allowed;opacity:.5}" +
+      ".cart-quantity-controls input{min-width:0;width:100%;border-left:1px solid rgba(17,17,17,.12);border-right:1px solid rgba(17,17,17,.12);outline:0;-moz-appearance:textfield}" +
+      ".cart-quantity-controls input::-webkit-outer-spin-button,.cart-quantity-controls input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}" +
+      ".buy-ctas .cart-quantity-controls{width:132px}.license-ctas .cart-quantity-controls{width:100%}";
     document.head.appendChild(compatibilityStyle);
 
     return () => {
@@ -604,8 +615,58 @@ const ProductDetail = () => {
     listen(window, "scroll", handleScroll, { passive: true });
     handleScroll();
 
-    let selectedPlan = plans[0]?.key ?? null;
+    const existingProductItem = cartItems.find(
+      (item) =>
+        item.project.id === product.id &&
+        plans.some((plan) => plan.id === item.selected_options.plan_id),
+    );
+    let selectedPlan =
+      selectedPlanKeyRef.current && plans.some((plan) => plan.key === selectedPlanKeyRef.current)
+        ? selectedPlanKeyRef.current
+        : existingProductItem
+          ? `plan-${existingProductItem.selected_options.plan_id}`
+          : plans[0]?.key ?? null;
+
+    const renderCartActions = () => {
+      const selected = plans.find((item) => item.key === selectedPlan);
+      const cartItem = selected
+        ? cartItems.find(
+          (item) =>
+            item.project.id === product.id &&
+            item.selected_options.plan_id === selected.id,
+        )
+        : undefined;
+
+      queryAll<HTMLElement>(".license-ctas, .buy-ctas").forEach((actions) => {
+        query<HTMLElement>(".cart-quantity-controls", actions)?.remove();
+        const addButton = query<HTMLButtonElement>("[data-add-cart]", actions);
+        const checkoutButton = query<HTMLAnchorElement>(".btn-grad", actions);
+        if (!addButton || !checkoutButton) return;
+
+        checkoutButton.dataset.originalLabel ??=
+          checkoutButton.textContent?.trim() || "Buy Now";
+        if (!cartItem) {
+          addButton.style.removeProperty("display");
+          addButton.disabled = false;
+          checkoutButton.textContent = checkoutButton.dataset.originalLabel;
+          return;
+        }
+
+        addButton.style.display = "none";
+        checkoutButton.textContent = "Checkout now";
+        const controls = document.createElement("div");
+        controls.className = "cart-quantity-controls";
+        controls.setAttribute("aria-label", `Quantity for ${product.name}`);
+        controls.innerHTML = `
+          <button type="button" data-cart-decrease="${cartItem.id}" aria-label="${cartItem.quantity === 1 ? "Remove from cart" : "Decrease quantity"}">−</button>
+          <input type="number" inputmode="numeric" min="1" max="${cartItem.max_quantity}" value="${cartItem.quantity}" data-cart-quantity="${cartItem.id}" aria-label="Quantity" />
+          <button type="button" data-cart-increase="${cartItem.id}" aria-label="Increase quantity" ${cartItem.quantity >= cartItem.max_quantity ? "disabled" : ""}>+</button>`;
+        actions.insertBefore(controls, checkoutButton);
+      });
+    };
+
     const renderPlan = () => {
+      selectedPlanKeyRef.current = selectedPlan;
       queryAll<HTMLButtonElement>(".lic-opt[data-plan]").forEach((button) => {
         const selected = button.dataset.plan === selectedPlan;
         button.classList.toggle("is-on", selected);
@@ -638,6 +699,7 @@ const ProductDetail = () => {
         if (barPrice) barPrice.textContent = "";
         if (barNote) barNote.textContent = "Contact us for pricing";
         points?.replaceChildren();
+        renderCartActions();
         return;
       }
       if (tagline) tagline.textContent = plan.tagline;
@@ -658,6 +720,7 @@ const ProductDetail = () => {
           points.append(item);
         });
       }
+      renderCartActions();
     };
 
     queryAll<HTMLElement>("[data-pick-plan]").forEach((element) => {
@@ -726,13 +789,118 @@ const ProductDetail = () => {
       listen(button, "click", startCheckout);
     });
 
+    let cartRequestPending = false;
+    const setCartControlsDisabled = (disabled: boolean) => {
+      queryAll<HTMLInputElement | HTMLButtonElement>(
+        "[data-add-cart], [data-cart-increase], [data-cart-decrease], [data-cart-quantity]",
+      ).forEach((control) => {
+        control.disabled = disabled;
+      });
+    };
+    const selectedCartItem = () => {
+      const selected = plans.find((item) => item.key === selectedPlan);
+      return selected
+        ? cartItems.find(
+          (item) =>
+            item.project.id === product.id &&
+            item.selected_options.plan_id === selected.id,
+        )
+        : undefined;
+    };
+
     const cartButtons = queryAll<HTMLButtonElement>("[data-add-cart]");
     cartButtons.forEach((cartButton) => {
       listen(cartButton, "click", () => {
-        cartButtons.forEach((button) => {
-          button.textContent = "Added ✓";
-        });
+        if (cartRequestPending) return;
+        const plan = plans.find((item) => item.key === selectedPlan);
+        if (!plan) {
+          setPaymentStatus("Select an available plan before adding this product.", "error");
+          return;
+        }
+
+        if (!getCustomerSession()) {
+          savePendingCartAction({
+            project_id: product.id,
+            plan_id: plan.id,
+            quantity: 1,
+            return_to: getProjectPath(product),
+          });
+          navigate("/login?returnTo=%2Fcart");
+          return;
+        }
+
+        cartRequestPending = true;
+        cartRequestPending = true;
+        setCartControlsDisabled(true);
+        setPaymentStatus("Adding product to your cart…");
+
+        void add(product.id, plan.id)
+          .then(() => {
+            setPaymentStatus("Product added to your cart successfully.");
+          })
+          .catch((requestError: unknown) => {
+            setPaymentStatus(
+              requestError instanceof Error
+                ? requestError.message
+                : "Unable to add this product.",
+              "error",
+            );
+          })
+          .finally(() => {
+            cartRequestPending = false;
+            setCartControlsDisabled(false);
+          });
       });
+    });
+
+    const updateExistingCartItem = async (item: CartItem, nextQuantity: number | null) => {
+      if (cartRequestPending) return;
+      cartRequestPending = true;
+      setCartControlsDisabled(true);
+      setPaymentStatus(nextQuantity === null ? "Removing product…" : "Updating quantity…");
+      try {
+        if (nextQuantity === null) await remove(item.id);
+        else await setQuantity(item.id, nextQuantity);
+        setPaymentStatus(nextQuantity === null ? "Removed from cart." : "Cart updated.", "success");
+      } catch (requestError) {
+        setPaymentStatus(
+          requestError instanceof Error ? requestError.message : "Unable to update your cart.",
+          "error",
+        );
+        renderCartActions();
+      } finally {
+        cartRequestPending = false;
+        setCartControlsDisabled(false);
+      }
+    };
+
+    listen(root, "click", (event) => {
+      const target = event.target as Element | null;
+      const decrease = target?.closest<HTMLElement>("[data-cart-decrease]");
+      const increase = target?.closest<HTMLElement>("[data-cart-increase]");
+      if (!decrease && !increase) return;
+
+      const item = selectedCartItem();
+      if (!item) return;
+      if (decrease) {
+        void updateExistingCartItem(item, item.quantity === 1 ? null : item.quantity - 1);
+      } else if (item.quantity < item.max_quantity) {
+        void updateExistingCartItem(item, item.quantity + 1);
+      }
+    });
+
+    listen(root, "change", (event) => {
+      const input = (event.target as Element | null)?.closest<HTMLInputElement>("[data-cart-quantity]");
+      if (!input) return;
+      const item = selectedCartItem();
+      if (!item) return;
+      const quantity = Number.parseInt(input.value, 10);
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > item.max_quantity) {
+        input.value = String(item.quantity);
+        setPaymentStatus(`Quantity must be between 1 and ${item.max_quantity}.`, "error");
+        return;
+      }
+      if (quantity !== item.quantity) void updateExistingCartItem(item, quantity);
     });
 
     // ≤1280px: the buy bar's plan button opens the sidebar plan card as a bottom sheet
@@ -960,7 +1128,7 @@ const ProductDetail = () => {
       nav?.classList.remove("is-stuck");
       tabs.forEach((tab) => tab.classList.remove("is-active"));
     };
-  }, [markup, navigate, plans, product]);
+  }, [add, cartItems, markup, navigate, plans, product, remove, setQuantity]);
 
   if (isLoading) {
     return (

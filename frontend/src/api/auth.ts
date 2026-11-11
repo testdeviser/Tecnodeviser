@@ -45,6 +45,7 @@ interface ResetCustomerPasswordRequest {
 
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 const storageKey = "technodeviser.customer-session";
+export const customerSessionChangedEvent = "technodeviser:customer-session-changed";
 
 const readApiError = async (response: Response, fallback: string) => {
   const payload = (await response.json().catch(() => null)) as
@@ -90,11 +91,15 @@ export const getCustomerAccessToken = () => getCustomerSession()?.access_token ?
 
 const saveCustomerSession = (session: CustomerSession) => {
   localStorage.setItem(storageKey, JSON.stringify(session));
+  window.dispatchEvent(new Event(customerSessionChangedEvent));
   return session;
 };
 
 export const clearCustomerSession = () => {
-  if (typeof window !== "undefined") localStorage.removeItem(storageKey);
+  if (typeof window !== "undefined") {
+    localStorage.removeItem(storageKey);
+    window.dispatchEvent(new Event(customerSessionChangedEvent));
+  }
 };
 
 export const registerCustomer = async (payload: RegisterCustomerRequest) =>

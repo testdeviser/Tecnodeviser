@@ -1,12 +1,16 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   getCustomerSession,
   loginCustomer,
   registerCustomer,
   type RegisterCustomerRequest,
 } from "../api/auth";
+import {
+  getPendingCartAction,
+  resumePendingCartAction,
+} from "../api/cart.ts";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import EmailValidationIcon from "../components/EmailValidationIcon";
@@ -27,22 +31,54 @@ const emptyRegistration: RegisterCustomerRequest = {
 
 export default function CustomerLogin() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [login, setLogin] = useState({ email: "", password: "" });
   const [registration, setRegistration] = useState(emptyRegistration);
   const [isLoginPasswordVisible, setIsLoginPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [canRetryPendingCart, setCanRetryPendingCart] = useState(false);
   const loginEmailStatus = useCustomerEmailExists(login.email);
   const registrationEmailStatus = useCustomerEmailExists(registration.email);
 
+  const continueAfterAuthentication = useCallback(async () => {
+    if (getPendingCartAction()) {
+      await resumePendingCartAction();
+      navigate("/cart", { replace: true });
+      return;
+    }
+
+    const requestedPath = searchParams.get("returnTo");
+    const safePath = requestedPath?.startsWith("/") && !requestedPath.startsWith("//")
+      ? requestedPath
+      : "/account/dashboard";
+    navigate(safePath, { replace: true });
+  }, [navigate, searchParams]);
+
+  const handleAuthenticationCompleted = useCallback(async () => {
+    setCanRetryPendingCart(false);
+    setError("");
+    try {
+      await continueAfterAuthentication();
+    } catch (requestError) {
+      setCanRetryPendingCart(Boolean(getPendingCartAction()));
+      setError(
+        requestError instanceof Error
+          ? `You are signed in, but the cart could not be updated: ${requestError.message}`
+          : "You are signed in, but the cart could not be updated.",
+      );
+    }
+  }, [continueAfterAuthentication]);
+
   useEffect(() => {
     document.title = "Customer Portal | Techno Deviser";
-    const session = getCustomerSession();
-    if (session) {
-      navigate("/account/dashboard", { replace: true });
-    }
-  }, [navigate]);
+    const existingSession = getCustomerSession();
+    const redirect = existingSession
+      ? window.setTimeout(() => void handleAuthenticationCompleted(), 0)
+      : undefined;
+    return () => window.clearTimeout(redirect);
+  }, [handleAuthenticationCompleted]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -55,7 +91,7 @@ export default function CustomerLogin() {
       } else {
         await registerCustomer(registration);
       }
-      navigate("/account/dashboard", { replace: true });
+      await handleAuthenticationCompleted();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in.");
     } finally {
@@ -257,6 +293,17 @@ export default function CustomerLogin() {
                 </p>
               )}
 
+              {canRetryPendingCart && (
+                <button
+                  className="checkout-primary form-wide"
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => void handleAuthenticationCompleted()}
+                >
+                  Retry Add to Cart
+                </button>
+              )}
+
               <button
                 className="checkout-primary form-wide"
                 type="submit"
@@ -276,13 +323,13 @@ export default function CustomerLogin() {
             <FacebookAuthButton
               mode={mode}
               disabled={isSubmitting}
-              onAuthenticated={() => navigate("/account/dashboard", { replace: true })}
+              onAuthenticated={() => void handleAuthenticationCompleted()}
               onError={setError}
             />
             <GoogleAuthButton
               mode={mode}
               disabled={isSubmitting}
-              onAuthenticated={() => navigate("/account/dashboard", { replace: true })}
+              onAuthenticated={() => void handleAuthenticationCompleted()}
               onError={setError}
             />
 
