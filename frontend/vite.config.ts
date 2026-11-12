@@ -60,7 +60,7 @@ export default defineConfig({
 
   server: {
     host: '0.0.0.0',
-    port: 5173,
+    port: 5175,
     strictPort: true,
     allowedHosts: ["9600-223-178-216-130.ngrok-free.app"],
     proxy: {

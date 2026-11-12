@@ -1,0 +1,440 @@
+/* Login presentation only; authentication behavior remains in CustomerLogin.tsx. */
+body:has(.customer-login-page) {
+  --customer-login-background: #f6fafc;
+  background: var(--customer-login-background);
+}
+
+body:has(.customer-login-page)::before {
+  content: none;
+}
+
+.store-header:has(+ .customer-login-page) {
+  background: var(--customer-login-background);
+}
+
+.customer-login-page {
+  min-height: 0;
+  padding: 60px 40px 60px;
+  background: var(--customer-login-background);
+}
+
+.customer-login-page .customer-login-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  max-width: 1180px;
+  overflow: hidden;
+  border: 1px solid #e0e9f0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 80px -24px rgb(16 40 63 / 18%);
+}
+
+.customer-login-page .checkout-auth-card {
+  min-width: 0;
+  padding: 30px clamp(30px, 3.5vw, 48px) 24px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.customer-login-page .checkout-eyebrow {
+  margin-bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.customer-login-page .checkout-auth-card h1 {
+  font-size: clamp(27px, 2.15vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.customer-login-page .checkout-intro {
+  max-width: 100%;
+  margin: 10px 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.customer-login-page .auth-tabs {
+  gap: 4px;
+  margin-bottom: 18px;
+  padding: 4px;
+  border: 1px solid #dde8f0;
+  border-radius: 13px;
+  background: #f0f5f9;
+}
+
+.customer-login-page .auth-tabs button {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  color: #65788b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.customer-login-page .auth-tabs button:hover {
+  color: #146da5;
+  background: #f6fafc;
+}
+
+.customer-login-page .auth-tabs button.is-active {
+  color: #fff;
+  background: linear-gradient(90deg, #047af9, #00c3d3);
+  box-shadow: 0 3px 8px rgb(20 109 165 / 18%);
+}
+
+.customer-login-page .auth-tabs button.is-active:hover {
+  background: linear-gradient(180deg, #047af9, #00c3d3);
+}
+
+.customer-login-page .checkout-form {
+  gap: 14px;
+}
+
+.customer-login-page .checkout-form label {
+  min-width: 0;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.customer-login-page .checkout-form input {
+  min-width: 0;
+  min-height: 46px;
+  border-color: #d9e3ec;
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 14px;
+  font-weight: 400;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.customer-login-page .checkout-form input:focus {
+  border-color: #217eb9;
+  background: #fff;
+}
+
+.customer-login-page .checkout-phone-field {
+  min-width: 0;
+}
+
+.customer-login-page .checkout-phone-field input[autocomplete="tel-national"],
+.customer-login-page .checkout-phone-field input[autocomplete="tel-national"]:focus {
+  min-height: 44px;
+  border: 0;
+  border-radius: 0 8px 8px 0;
+  background: #f8fafc;
+  box-shadow: none;
+}
+
+.customer-login-page .checkout-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.customer-login-page .checkout-primary {
+  min-height: 46px;
+  margin-top: 2px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #047af9, #00c3d3);
+  box-shadow: 0 5px 14px rgb(33 126 185 / 18%);
+  font-size: 14px;
+  font-weight: 700;
+  transition: box-shadow 160ms ease, background 160ms ease;
+}
+
+.customer-login-page .checkout-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #047af9, #00c3d3);
+  box-shadow: 0 7px 18px rgb(33 126 185 / 26%);
+}
+
+.customer-login-page .auth-tabs button:focus-visible,
+.customer-login-page .checkout-primary:focus-visible,
+.customer-login-page .customer-login-catalog-link:focus-visible {
+  outline: 3px solid #217eb9;
+  outline-offset: 3px;
+}
+
+.customer-login-page .auth-divider {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.customer-login-page .auth-divider-after-form {
+  margin-top: 14px;
+}
+
+.customer-login-page .facebook-auth-button {
+  min-height: 44px;
+  margin: 12px 0;
+  border-color: #d9e3ec;
+  border-radius: 8px;
+  color: #27475f;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.customer-login-page .facebook-auth-button svg {
+  width: 20px;
+  height: 20px;
+  color: #1877f2;
+}
+
+.customer-login-page .facebook-auth-button:hover:not(:disabled) {
+  border-color: #b5d0e3;
+  background: #f6fafc;
+  box-shadow: 0 3px 10px rgb(33 126 185 / 8%);
+  transform: none;
+}
+
+.customer-login-page .google-auth-button-container {
+  margin-bottom: 0;
+}
+
+.customer-login-page .google-auth-button-fallback {
+  width: 100%;
+  min-height: 44px;
+  border-color: #d9e3ec;
+  border-radius: 8px;
+  color: #62778a;
+  font-family: inherit;
+}
+
+.customer-login-page .customer-login-catalog {
+  margin-top: 16px;
+}
+
+.customer-login-page .customer-login-catalog-link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border: 1px solid #d5e7f2;
+  border-radius: 9px;
+  color: #146da5;
+  background: #f0f7fb;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.customer-login-page .customer-login-catalog-link:hover {
+  border-color: #a9cee5;
+  background: #e5f2fa;
+}
+
+.customer-login-page .customer-login-catalog-link svg,
+.customer-login-page .auth-tabs button svg {
+  flex-shrink: 0;
+}
+
+.customer-login-visual {
+  position: relative;
+  display: flex;
+  min-height: 600px;
+  flex-direction: column;
+  justify-content: flex-end;
+  isolation: isolate;
+  padding: 30px 36px;
+  overflow: hidden;
+  color: #fff;
+  background: #102e47;
+}
+
+.customer-login-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% center;
+}
+
+.customer-login-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(8 32 51 / 58%) 0%, rgb(8 32 51 / 8%) 32%, rgb(8 32 51 / 80%) 66%, #0b2942 100%);
+  content: "";
+}
+
+.customer-login-visual-copy {
+  margin-top: 100px;
+}
+
+.customer-login-visual-eyebrow {
+  margin: 0 0 12px;
+  color: #b8e2ff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.customer-login-visual-copy h2 {
+  margin: 0;
+  font-size: clamp(32px, 2.8vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.customer-login-visual-copy > p:not(.customer-login-visual-eyebrow) {
+  max-width: 340px;
+  margin: 14px 0 20px;
+  color: #deebf5;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.customer-login-visual-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 22%);
+  color: #d4e6f3;
+  font-size: 12px;
+}
+
+.customer-login-visual-note svg {
+  flex-shrink: 0;
+  color: #a5dcff;
+}
+
+@media (max-width: 1023px) {
+  .customer-login-page {
+    padding: 24px 24px 40px;
+  }
+
+  .customer-login-page .customer-login-shell {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
+    border-radius: 20px;
+  }
+
+  .customer-login-page .checkout-auth-card {
+    padding: 28px 36px;
+  }
+
+  .customer-login-page .checkout-auth-card h1 {
+    font-size: 30px;
+  }
+
+  .customer-login-page .checkout-intro {
+    max-width: 100%;
+  }
+
+  .customer-login-visual {
+    order: -1;
+    min-height: 270px;
+    gap: 36px;
+    padding: 24px 30px;
+  }
+
+  .customer-login-image {
+    object-position: center 44%;
+  }
+
+  .customer-login-visual::before {
+    background: linear-gradient(100deg, rgb(8 32 51 / 88%), rgb(8 32 51 / 60%) 55%, rgb(8 32 51 / 12%));
+  }
+
+  .customer-login-visual-copy {
+    margin-top: 0;
+  }
+
+  .customer-login-visual-copy h2 {
+    font-size: 30px;
+  }
+
+  .customer-login-visual-copy > p:not(.customer-login-visual-eyebrow) {
+    max-width: 360px;
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .customer-login-visual-eyebrow,
+  .customer-login-visual-note {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .customer-login-page {
+    padding: 16px 14px 28px;
+  }
+
+  .customer-login-page .customer-login-shell {
+    border-radius: 18px;
+    box-shadow: 0 12px 36px -16px rgb(16 40 63 / 18%);
+  }
+
+  .customer-login-page .checkout-auth-card {
+    padding: 24px 20px;
+  }
+
+  .customer-login-page .checkout-auth-card h1 {
+    font-size: clamp(24px, 6.5vw, 29px);
+    line-height: 1.25;
+  }
+
+  .customer-login-page .checkout-intro {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .customer-login-page .checkout-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .customer-login-page .checkout-form input {
+    font-size: 16px;
+  }
+
+  .customer-login-page .auth-tabs button {
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+
+  .customer-login-visual {
+    min-height: 220px;
+    gap: 32px;
+    padding: 20px;
+  }
+
+  .customer-login-visual-copy h2 {
+    font-size: 26px;
+  }
+
+  .customer-login-visual-copy > p:not(.customer-login-visual-eyebrow) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-login-page .auth-tabs button,
+  .customer-login-page .customer-login-catalog-link {
+    transition: none;
+  }
+}

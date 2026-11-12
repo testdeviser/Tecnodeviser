@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { ArrowLeft, Check, CreditCard, LockKeyhole, LogIn, ShoppingBag, UserRound, UserRoundPlus } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   getCustomerSession,
@@ -28,7 +29,9 @@ import GoogleAuthButton from "../components/GoogleAuthButton.tsx";
 import { internationalPhone } from "../data/phoneCountries.ts";
 import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists.ts";
 import { useCart } from "../context/CartContext.tsx";
+import checkoutCartIllustration from "../assets/images/checkout-cart.svg";
 import "./CheckoutAuth.css";
+import "./CheckoutAuthPage.css";
 
 type RazorpayCheckout = {
   open: () => void;
@@ -330,9 +333,9 @@ const CheckoutAuth = () => {
   return (
     <>
       <StoreHeader />
-      <main className="checkout-auth-page">
+      <main className="checkout-auth-page checkout-auth-refresh">
         <div className="checkout-auth-shell">
-          <Link className="checkout-back" to={backUrl}>← Back to {isCartCheckout ? "cart" : "product"}</Link>
+          <Link className="checkout-back" to={backUrl}><ArrowLeft size={16} aria-hidden="true" />Back to {isCartCheckout ? "cart" : "product"}</Link>
           <div className="checkout-steps" aria-label="Checkout progress">
             <span className="is-complete">1. {isCartCheckout ? "Review cart" : "Select plan"}</span>
             <span className={session ? "is-complete" : "is-active"}>2. Account</span>
@@ -352,7 +355,7 @@ const CheckoutAuth = () => {
               <section className="checkout-auth-card">
                 {!session ? (
                   <>
-                    <p className="checkout-eyebrow">Secure checkout</p>
+                    <p className="checkout-eyebrow checkout-auth-kicker"><LockKeyhole size={14} aria-hidden="true" />Secure checkout</p>
                     <h1>
                       {mode === "register"
                         ? "Create your account"
@@ -368,8 +371,8 @@ const CheckoutAuth = () => {
                           : "Sign in to continue with your selected plan."}
                     </p>
                     <div className="auth-tabs" role="tablist" aria-label="Account options">
-                      <button type="button" className={mode !== "register" ? "is-active" : ""} onClick={() => { setMode("login"); setError(""); setAuthenticationMessage(""); }}>Sign in</button>
-                      <button type="button" className={mode === "register" ? "is-active" : ""} onClick={() => { setMode("register"); setError(""); setAuthenticationMessage(""); }}>Register</button>
+                      <button type="button" className={mode !== "register" ? "is-active" : ""} onClick={() => { setMode("login"); setError(""); setAuthenticationMessage(""); }}><LogIn size={17} aria-hidden="true" /><span>Sign in</span></button>
+                      <button type="button" className={mode === "register" ? "is-active" : ""} onClick={() => { setMode("register"); setError(""); setAuthenticationMessage(""); }}><UserRoundPlus size={17} aria-hidden="true" /><span>Register</span></button>
                     </div>
                     <form className="checkout-form" onSubmit={submitAuthentication}>
                       {mode === "register" ? (
@@ -453,12 +456,26 @@ const CheckoutAuth = () => {
                   </>
                 ) : (
                   <div className="account-confirmed">
+                    <div className="checkout-payment-hero">
+                      <div className="checkout-payment-hero-copy">
+                        <p className="checkout-eyebrow" style={paymentSucceeded ? { color: "#16a34a" } : undefined}>
+                          {paymentSucceeded ? "License Issued Successfully" : "Account confirmed"}
+                        </p>
+                        <h1>{paymentSucceeded ? "Payment Complete!" : "Ready for secure payment"}</h1>
+                      </div>
+                      <img src={checkoutCartIllustration} alt="" width={300} height={210} />
+                    </div>
+                    <div className="checkout-payment-content">
                     <span className={`account-check ${paymentSucceeded ? "is-success-pulse" : ""}`} aria-hidden="true">✓</span>
-                    <p className="checkout-eyebrow" style={paymentSucceeded ? { color: "#16a34a" } : undefined}>
-                      {paymentSucceeded ? "License Issued Successfully" : "Account confirmed"}
-                    </p>
-                    <h1>{paymentSucceeded ? "Payment Complete!" : "Ready for secure payment"}</h1>
-                    <p>
+                    <div className="checkout-payment-section-heading">
+                      <span><CreditCard size={21} aria-hidden="true" /></span>
+                      <div>
+                        <h2>Account &amp; payment</h2>
+                        <p>Review your account, then continue securely.</p>
+                      </div>
+                    </div>
+                    <p className="checkout-payment-account">
+                      <UserRound size={19} aria-hidden="true" />
                       {paymentSucceeded ? (
                         <>
                           Thank you for your purchase, <strong>{session.user.full_name}</strong>!<br />
@@ -509,11 +526,12 @@ const CheckoutAuth = () => {
                       </div>
                     ) : (
                       <button
-                        className="checkout-primary"
+                        className="checkout-primary checkout-payment-button"
                         type="button"
                         onClick={startPayment}
                         disabled={isPaying || (isCartCheckout ? cartItems.length === 0 : cartItemId > 0 && !selectedCartItem)}
                       >
+                        <LockKeyhole size={17} aria-hidden="true" />
                         {isPaying
                           ? "Preparing payment…"
                           : isCartCheckout && cartItems.length === 0
@@ -524,16 +542,25 @@ const CheckoutAuth = () => {
                       </button>
                     )}
 
+                    <p className="checkout-payment-assurance"><LockKeyhole size={14} aria-hidden="true" />Secure checkout with Razorpay</p>
                     {!paymentSucceeded && (
                       <button className="checkout-signout" type="button" onClick={signOut}>Use a different account</button>
                     )}
+                    </div>
                   </div>
                 )}
               </section>
 
               <aside className="order-summary">
-                <p className="checkout-eyebrow">Your order</p>
-                <h2>{isCartCheckout ? "Your cart" : project?.name ?? "Product"}</h2>
+                <div className="checkout-order-heading">
+                  <div className="checkout-order-heading-row">
+                    <p className="checkout-eyebrow">Your order</p>
+                    <span className="checkout-order-icon"><ShoppingBag size={22} aria-hidden="true" /></span>
+                  </div>
+                  <h2>{isCartCheckout ? "Your cart" : project?.name ?? "Product"}</h2>
+                  <p className="checkout-order-caption">Review your selection before continuing.</p>
+                </div>
+                <div className="checkout-order-details">
                 {isCartCheckout ? (
                   <>
                     {cartItems.map((item) => (
@@ -560,12 +587,32 @@ const CheckoutAuth = () => {
                     <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(checkoutTotal)}</strong></div>
                     <ul>
                       {(plan.features ?? []).slice(0, 4).map((feature) => (
-                        <li key={typeof feature === "string" ? feature : feature.id}>✓ {typeof feature === "string" ? feature : feature.name}</li>
+                        <li key={typeof feature === "string" ? feature : feature.id}><Check size={16} aria-hidden="true" /><span>{typeof feature === "string" ? feature : feature.name}</span></li>
                       ))}
                     </ul>
                   </>
                 )}
-                <p className="secure-note">🔒 Your payment is processed securely by Razorpay.</p>
+                {session && !paymentSucceeded && (
+                  <div className="checkout-order-pay-action">
+                    <button
+                      className="checkout-primary checkout-payment-button"
+                      type="button"
+                      onClick={startPayment}
+                      disabled={isPaying || (isCartCheckout ? cartItems.length === 0 : cartItemId > 0 && !selectedCartItem)}
+                    >
+                      <LockKeyhole size={17} aria-hidden="true" />
+                      {isPaying
+                        ? "Preparing payment…"
+                        : isCartCheckout && cartItems.length === 0
+                          ? "Your cart is empty"
+                          : cartItemId > 0 && !selectedCartItem
+                            ? "Loading cart selection…"
+                            : `Pay ${isCartCheckout || plan ? formatMoney(checkoutTotal) : "now"}`}
+                    </button>
+                  </div>
+                )}
+                <p className="secure-note"><LockKeyhole size={18} aria-hidden="true" /><span>Your payment is processed securely by Razorpay.</span></p>
+                </div>
               </aside>
             </div>
           )}
