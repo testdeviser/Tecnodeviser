@@ -17,6 +17,7 @@ import {
 } from "../api/payments.ts";
 import { getPlans, type SubscriptionPlan } from "../api/plans.ts";
 import { getProject, getProjectPath, type Project } from "../api/projects.ts";
+import { getDisplayErrorMessage } from "../utils/errors.ts";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import PasswordInput from "../components/PasswordInput.tsx";
@@ -157,7 +158,7 @@ const CheckoutAuth = () => {
       validateCustomerSession()
         .then(setSession)
         .catch((requestError: unknown) => {
-          setError(requestError instanceof Error ? requestError.message : "Unable to load checkout.");
+          setError(getDisplayErrorMessage(requestError, "Unable to load checkout."));
         })
         .finally(() => setIsLoading(false));
 
@@ -180,7 +181,7 @@ const CheckoutAuth = () => {
       })
       .catch((requestError: unknown) => {
         if (requestError instanceof DOMException && requestError.name === "AbortError") return;
-        setError(requestError instanceof Error ? requestError.message : "Unable to load checkout.");
+        setError(getDisplayErrorMessage(requestError, "Unable to load checkout."));
       })
       .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false);
@@ -220,7 +221,7 @@ const CheckoutAuth = () => {
       setSession(authenticated);
       setPaymentMessage("Account confirmed. You can now continue to secure payment.");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to sign in.");
+      setError(getDisplayErrorMessage(requestError, "Unable to sign in."));
     } finally {
       setIsSubmitting(false);
     }
@@ -295,11 +296,10 @@ const CheckoutAuth = () => {
               }
             }, 1000);
           } catch (verificationError) {
-            setError(
-              verificationError instanceof Error
-                ? verificationError.message
-                : "Payment verification is pending. Please contact support.",
-            );
+            setError(getDisplayErrorMessage(
+              verificationError,
+              "Payment verification is pending. Please contact support.",
+            ));
             setPaymentMessage("");
           } finally {
             setIsPaying(false);
@@ -321,7 +321,7 @@ const CheckoutAuth = () => {
       });
       checkout.open();
     } catch (checkoutError) {
-      setError(checkoutError instanceof Error ? checkoutError.message : "Unable to open checkout.");
+      setError(getDisplayErrorMessage(checkoutError, "Unable to open checkout."));
       setPaymentMessage("");
       setIsPaying(false);
     }

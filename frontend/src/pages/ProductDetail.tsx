@@ -18,6 +18,7 @@ import {
 } from "../api/projects.ts";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
+import { getDisplayErrorMessage } from "../utils/errors.ts";
 import { getCustomerSession } from "../api/auth.ts";
 import { savePendingCartAction, type CartItem } from "../api/cart.ts";
 import { useCart } from "../context/CartContext.tsx";
@@ -375,11 +376,7 @@ const ProductDetail = () => {
           return;
         }
 
-        setError(
-          requestError instanceof Error
-            ? requestError.message
-            : "Unable to load product.",
-        );
+        setError(getDisplayErrorMessage(requestError, "Unable to load product."));
       })
       .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false);
@@ -840,9 +837,7 @@ const ProductDetail = () => {
           })
           .catch((requestError: unknown) => {
             setPaymentStatus(
-              requestError instanceof Error
-                ? requestError.message
-                : "Unable to add this product.",
+              getDisplayErrorMessage(requestError, "Unable to add this product."),
               "error",
             );
           })
@@ -864,7 +859,7 @@ const ProductDetail = () => {
         setPaymentStatus(nextQuantity === null ? "Removed from cart." : "Cart updated.", "success");
       } catch (requestError) {
         setPaymentStatus(
-          requestError instanceof Error ? requestError.message : "Unable to update your cart.",
+          getDisplayErrorMessage(requestError, "Unable to update your cart."),
           "error",
         );
         renderCartActions();

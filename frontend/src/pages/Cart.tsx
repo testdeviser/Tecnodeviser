@@ -28,6 +28,7 @@ import { getPlans, type SubscriptionPlan } from "../api/plans.ts";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import { useCart } from "../context/CartContext.tsx";
+import { getDisplayErrorMessage, isHiddenNetworkErrorMessage } from "../utils/errors.ts";
 import type { CartSummary } from "../api/cart.ts";
 
 const formatMoney = (value: number) =>
@@ -105,7 +106,7 @@ function CouponSection({ summary, busy, onApply, onRemove }: CouponSectionProps)
             }
             setMessage("");
             void onApply(code.trim()).catch((requestError: unknown) => {
-              setMessage(requestError instanceof Error ? requestError.message : "Unable to apply coupon.");
+              setMessage(getDisplayErrorMessage(requestError, "Unable to apply coupon."));
             });
           }}
         >
@@ -187,9 +188,7 @@ export default function Cart() {
       .then(setPlans)
       .catch((requestError: unknown) => {
         if (requestError instanceof DOMException && requestError.name === "AbortError") return;
-        setOperationError(
-          requestError instanceof Error ? requestError.message : "Unable to load license options.",
-        );
+        setOperationError(getDisplayErrorMessage(requestError, "Unable to load license options."));
       });
     return () => controller.abort();
   }, []);
@@ -208,11 +207,7 @@ export default function Cart() {
       setDrafts((current) => ({ ...current, [itemId]: String(nextQuantity) }));
     } catch (requestError) {
       setDrafts((current) => ({ ...current, [itemId]: String(item.quantity) }));
-      setOperationError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Unable to update quantity.",
-      );
+      setOperationError(getDisplayErrorMessage(requestError, "Unable to update quantity."));
     } finally {
       setPendingItemId(null);
     }
@@ -231,11 +226,7 @@ export default function Cart() {
         return next;
       });
     } catch (requestError) {
-      setOperationError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Unable to remove this product.",
-      );
+      setOperationError(getDisplayErrorMessage(requestError, "Unable to remove this product."));
     } finally {
       setPendingItemId(null);
     }
@@ -265,9 +256,7 @@ export default function Cart() {
     try {
       await updateOptions(itemId, options);
     } catch (requestError) {
-      setOperationError(
-        requestError instanceof Error ? requestError.message : "Unable to update this cart item.",
-      );
+      setOperationError(getDisplayErrorMessage(requestError, "Unable to update this cart item."));
     } finally {
       setPendingItemId(null);
     }
@@ -289,9 +278,7 @@ export default function Cart() {
     try {
       await removeCoupon();
     } catch (requestError) {
-      setOperationError(
-        requestError instanceof Error ? requestError.message : "Unable to remove the coupon.",
-      );
+      setOperationError(getDisplayErrorMessage(requestError, "Unable to remove the coupon."));
     } finally {
       setIsCouponBusy(false);
     }
@@ -327,7 +314,7 @@ export default function Cart() {
         </section>
 
         <div className="mx-auto max-w-[1200px] px-5 py-10 max-sm:px-[15px] max-sm:py-7">
-          {(operationError || error) && (
+          {(operationError || error) && !isHiddenNetworkErrorMessage(operationError || error) && (
             <p
               className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
               role="alert"
@@ -369,7 +356,7 @@ export default function Cart() {
                     Your Cart Items
                   </h2>
                   <span className="whitespace-nowrap text-sm font-semibold text-[#111]/60">
-                    {summary.item_count} {summary.item_count === 1 ? "Item" : "Items"}
+                    {items.length} {items.length === 1 ? "Item" : "Items"}
                   </span>
                 </div>
 

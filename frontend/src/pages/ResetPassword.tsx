@@ -4,6 +4,7 @@ import { resetCustomerPassword } from "../api/auth";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import PasswordInput from "../components/PasswordInput";
+import { getDisplayErrorMessage } from "../utils/errors.ts";
 import "./CheckoutAuth.css";
 
 export default function ResetPassword() {
@@ -38,11 +39,7 @@ export default function ResetPassword() {
       setPassword("");
       setPasswordConfirmation("");
     } catch (requestError) {
-      setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Unable to reset your password.",
-      );
+      setError(getDisplayErrorMessage(requestError, "Unable to reset your password."));
     } finally {
       setIsSubmitting(false);
     }

@@ -23,6 +23,7 @@ import {
   type CartSummary,
   type InstallationPackage,
 } from "../api/cart.ts";
+import { getDisplayErrorMessage } from "../utils/errors.ts";
 
 const emptySummary: CartSummary = {
   item_count: 0,
@@ -80,7 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setCart(await getCart());
       setError("");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unable to load your cart.");
+      setError(getDisplayErrorMessage(requestError, "Unable to load your cart."));
     } finally {
       setIsLoading(false);
     }

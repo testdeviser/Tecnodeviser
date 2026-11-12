@@ -10,6 +10,7 @@ import {
 import globeIcon from "../assets/images/globe2.png";
 import googlePlayIcon from "../assets/images/googleplay_logo_icon_147281.webp";
 import appleIcon from "../assets/images/apple-logo.png";
+import { getDisplayErrorMessage } from "../utils/errors.ts";
 
 const currencyFormatter = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -53,11 +54,7 @@ const Products = () => {
           return;
         }
 
-        setError(
-          requestError instanceof Error
-            ? requestError.message
-            : "Unable to load products.",
-        );
+        setError(getDisplayErrorMessage(requestError, "Unable to load products."));
       })
       .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false);

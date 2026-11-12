@@ -16,6 +16,7 @@ import {
 } from "../api/projects.ts";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
+import { getDisplayErrorMessage } from "../utils/errors.ts";
 
 type ComparisonPlan = SubscriptionPlan & {
   featureKeys: Set<string>;
@@ -183,10 +184,7 @@ const ProductComparison = () => {
         }
         setRequestError({
           projectId: requestedSlug,
-          message:
-            requestError instanceof Error
-              ? requestError.message
-              : "Unable to load product plans.",
+          message: getDisplayErrorMessage(requestError, "Unable to load product plans."),
         });
       });
 

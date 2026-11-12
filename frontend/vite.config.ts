@@ -62,7 +62,7 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     strictPort: true,
-    allowedHosts: ["eda3-223-178-216-130.ngrok-free.app"],
+    allowedHosts: ["9600-223-178-216-130.ngrok-free.app"],
     proxy: {
       "/api/course.php": {
         target: "http://127.0.0.1:5001",
