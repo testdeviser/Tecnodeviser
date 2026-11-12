@@ -1052,7 +1052,8 @@ main { min-width: 0; }
      drop shadow, so the scroll area doesn't clip it into a grey box */
   .license-col {
     top: 32px;
-    margin: -36px -40px 0;
+    margin: -36px -28px 0;
+    box-sizing: border-box;
     padding: 36px 40px 84px;
     max-height: calc(100vh - 32px);
     overflow-y: auto;

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LogIn, ShieldCheck, UserRoundPlus } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   getCustomerSession,
@@ -13,11 +13,15 @@ import {
 } from "../api/cart.ts";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
+import CountryPhoneInput from "../components/CountryPhoneInput";
 import EmailValidationIcon from "../components/EmailValidationIcon";
 import FacebookAuthButton from "../components/FacebookAuthButton";
 import GoogleAuthButton from "../components/GoogleAuthButton";
 import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists";
+import { internationalPhone } from "../data/phoneCountries";
+import customerWorkspaceImage from "../assets/images/professionals-team.png";
 import "./CheckoutAuth.css";
+import "./CustomerLogin.css";
 
 const emptyRegistration: RegisterCustomerRequest = {
   full_name: "",
@@ -35,6 +39,7 @@ export default function CustomerLogin() {
   const [mode, setMode] = useState<"login" | "register">("login");
   const [login, setLogin] = useState({ email: "", password: "" });
   const [registration, setRegistration] = useState(emptyRegistration);
+  const [registrationCountryCode, setRegistrationCountryCode] = useState("IN");
   const [isLoginPasswordVisible, setIsLoginPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -89,7 +94,10 @@ export default function CustomerLogin() {
       if (mode === "login") {
         await loginCustomer(login);
       } else {
-        await registerCustomer(registration);
+        await registerCustomer({
+          ...registration,
+          mobile_number: internationalPhone(registrationCountryCode, registration.mobile_number),
+        });
       }
       await handleAuthenticationCompleted();
     } catch (err) {
@@ -102,8 +110,8 @@ export default function CustomerLogin() {
   return (
     <>
       <StoreHeader />
-      <main className="checkout-auth-page" style={{ minHeight: "80vh" }}>
-        <div className="checkout-auth-shell" style={{ maxWidth: "600px" }}>
+      <main className="checkout-auth-page customer-login-page">
+        <div className="checkout-auth-shell customer-login-shell">
           <div className="checkout-auth-card">
             <p className="checkout-eyebrow">Customer Portal</p>
             <h1>{mode === "login" ? "Sign In to Your Account" : "Create Customer Account"}</h1>
@@ -122,7 +130,8 @@ export default function CustomerLogin() {
                   setError("");
                 }}
               >
-                Sign In
+                <LogIn size={17} aria-hidden="true" />
+                <span>Sign In</span>
               </button>
               <button
                 type="button"
@@ -132,7 +141,8 @@ export default function CustomerLogin() {
                   setError("");
                 }}
               >
-                Register
+                <UserRoundPlus size={17} aria-hidden="true" />
+                <span>Register</span>
               </button>
             </div>
 
@@ -171,20 +181,17 @@ export default function CustomerLogin() {
                       />
                     </span>
                   </label>
-                  <label>
-                    Mobile number
-                    <input
-                      name="mobile_number"
-                      type="tel"
-                      autoComplete="tel"
-                      required
-                      placeholder="+91 98765 43210"
-                      value={registration.mobile_number}
-                      onChange={(e) =>
+                  <div className="checkout-phone-field">
+                    <CountryPhoneInput
+                      countryCode={registrationCountryCode}
+                      onCountryChange={setRegistrationCountryCode}
+                      phoneValue={registration.mobile_number}
+                      onPhoneChange={(e) =>
                         setRegistration({ ...registration, mobile_number: e.target.value })
                       }
+                      label="Mobile number"
                     />
-                  </label>
+                  </div>
                   <label>
                     Business name
                     <input
@@ -333,12 +340,31 @@ export default function CustomerLogin() {
               onError={setError}
             />
 
-            <div style={{ textAlign: "center", marginTop: "24px" }}>
-              <Link to="/products" style={{ color: "#217eb9", fontSize: "14px", fontWeight: "600" }}>
-                ← Browse Products Catalog
+            <div className="customer-login-catalog">
+              <Link to="/products" className="customer-login-catalog-link">
+                <ArrowLeft size={17} aria-hidden="true" />
+                <span>Browse Products Catalog</span>
               </Link>
             </div>
           </div>
+          <aside className="customer-login-visual" aria-labelledby="customer-login-visual-title">
+            <img
+              className="customer-login-image"
+              src={customerWorkspaceImage}
+              alt=""
+              width={1344}
+              height={768}
+            />
+            <div className="customer-login-visual-copy">
+              <p className="customer-login-visual-eyebrow">One account. Endless possibilities.</p>
+              <h2 id="customer-login-visual-title">Everything you need.<br />All in one place.</h2>
+              <p>Your software licenses, purchase codes, and certificates — ready when you are.</p>
+              <div className="customer-login-visual-note">
+                <ShieldCheck size={20} aria-hidden="true" />
+                <span>Your next project starts here.</span>
+              </div>
+            </div>
+          </aside>
         </div>
       </main>
       <StoreFooter />

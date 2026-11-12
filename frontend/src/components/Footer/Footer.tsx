@@ -76,7 +76,7 @@ const Footer = ({ store = false }: { store?: boolean }) => {
     { name: "Pricing", href: storeLinks.pricing },
     { name: "FAQ", href: storeLinks.faq },
     { name: "Contact Us", href: storeLinks.contact },
-    { name: "Main Website ↗", href: storeLinks.mainWebsite },
+    { name: "Main\u00a0Website\u00a0↗", href: storeLinks.mainWebsite },
   ];
 
   const storePolicyLinks = [

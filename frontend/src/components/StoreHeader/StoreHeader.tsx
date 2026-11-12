@@ -11,6 +11,7 @@ import {
 } from "../../api/auth";
 import { storeLinks } from "./storeLinks";
 import { useCart } from "../../context/CartContext";
+import AccountDropdown from "./AccountDropdown";
 
 // ============================================
 // STORE HEADER
@@ -159,12 +160,16 @@ const StoreHeader = () => {
               )}
             </Link>
 
+            {loggedIn ? (
+              <div className="max-md:hidden"><AccountDropdown /></div>
+            ) : (
             <Link
               to={accountLink.to}
               className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-[9px] text-[16px] font-medium leading-[22px] text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-xl:px-[15px] max-md:hidden"
             >
               {accountLink.label}
             </Link>
+            )}
 
             <button
               type="button"
@@ -249,6 +254,9 @@ const StoreHeader = () => {
               <ShoppingCart size={19} aria-hidden="true" />
               Cart ({summary.item_count})
             </Link>
+            {loggedIn ? (
+              <AccountDropdown mobile onNavigate={closeMobileMenu} />
+            ) : (
             <Link
               to={accountLink.to}
               onClick={closeMobileMenu}
@@ -256,6 +264,7 @@ const StoreHeader = () => {
             >
               {accountLink.label}
             </Link>
+            )}
 
             <Link
               to={storeLinks.mainWebsite}

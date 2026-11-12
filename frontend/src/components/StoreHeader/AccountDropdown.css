@@ -1,0 +1,220 @@
+.store-account {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.store-account-trigger {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(90deg, #047af9, #00c3d3);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.store-account-trigger:hover,
+.store-account-trigger[aria-expanded="true"] {
+  background: linear-gradient(180deg, #047af9, #00c3d3);
+}
+
+.store-account-avatar {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(255 255 255 / 22%);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.store-account-chevron {
+  transition: transform 160ms ease;
+}
+
+.store-account-trigger[aria-expanded="true"] .store-account-chevron {
+  transform: rotate(180deg);
+}
+
+.store-account-panel {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 280px;
+  overflow: hidden;
+  border: 1px solid #dfe9f1;
+  border-radius: 16px;
+  color: #17394f;
+  background: #fff;
+  box-shadow: 0 16px 48px -12px rgb(16 40 63 / 24%), 0 4px 12px rgb(16 40 63 / 4%);
+}
+
+.store-account-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-bottom: 1px solid #e9f0f5;
+  background: linear-gradient(120deg, #f0f8fd, #fff);
+}
+
+.store-account-heading-avatar {
+  width: 42px;
+  height: 42px;
+  border-color: #cfe6f5;
+  color: #146da5;
+  background: linear-gradient(135deg, #e3f0ff, #e2f8fa);
+  font-size: 19px;
+}
+
+.store-account-identity {
+  min-width: 0;
+}
+
+.store-account-greeting {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 5px;
+  color: #17394f;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.store-account-greeting svg {
+  flex-shrink: 0;
+  color: #d59b32;
+  transform: rotate(-15deg);
+}
+
+.store-account-email {
+  margin: 0;
+  color: #647f92;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.store-account-options {
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+}
+
+.store-account-option {
+  display: flex;
+  width: 100%;
+  min-height: 60px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  color: #27475f;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.store-account-option:hover {
+  color: #146da5;
+  background: #f0f7fc;
+}
+
+.store-account-option-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #deebf5;
+  border-radius: 10px;
+  color: #217eb9;
+  background: #edf6fc;
+}
+
+.store-account-option-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.store-account-option-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.store-account-option-copy small {
+  color: #7a8d9c;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.store-account-signout-row {
+  padding: 8px;
+  border-top: 1px solid #e9f0f5;
+}
+
+.store-account-signout {
+  color: #b94b45;
+}
+
+.store-account-signout .store-account-option-icon {
+  border-color: #f5e3e1;
+  color: #bf5a51;
+  background: #fff3f1;
+}
+
+.store-account-signout:hover {
+  color: #a4322e;
+  background: #fff4f2;
+}
+
+.store-account-signout:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.store-account-trigger:focus-visible,
+.store-account-option:focus-visible {
+  outline: 3px solid #217eb9;
+  outline-offset: 2px;
+}
+
+.store-account-mobile {
+  width: 100%;
+}
+
+.store-account-mobile .store-account-panel {
+  position: static;
+  width: 100%;
+  margin-top: 12px;
+  box-shadow: 0 6px 20px rgb(16 40 63 / 5%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-account-chevron,
+  .store-account-option {
+    transition: none;
+  }
+}
