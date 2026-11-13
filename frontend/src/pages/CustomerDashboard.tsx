@@ -1,10 +1,16 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
+  ArrowUpRight,
+  ChevronRight,
   FileDown,
   KeyRound,
+  LogOut,
+  Mail,
+  ReceiptText,
+  RefreshCw,
+  Search,
   ShoppingBag,
-  ShoppingCart,
   UserRound,
 } from "lucide-react";
 import {
@@ -17,6 +23,8 @@ import {
   type CustomerLicense,
   type CustomerPurchase,
 } from "../api/auth";
+import StoreHeader from "../components/StoreHeader/StoreHeader";
+import StoreFooter from "../components/StoreFooter/StoreFooter";
 import "./CustomerDashboard.css";
 
 const DOCUMENTATION_PDF_PATH = "/documentation/techno-deviser-documentation.pdf";
@@ -66,6 +74,11 @@ const getStatusType = (status: string) => {
 
 export default function CustomerDashboard() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const requestedTab = searchParams.get("tab");
+  const activeTab = requestedTab === "transactions" || requestedTab === "profile" || requestedTab === "settings"
+    ? requestedTab
+    : "purchases";
 
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [purchases, setPurchases] = useState<CustomerPurchase[]>([]);
@@ -73,11 +86,15 @@ export default function CustomerDashboard() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
-  const [activeTab, setActiveTab] = useState<"purchases" | "licenses" | "profile">("purchases");
   const [copiedId, setCopiedId] = useState<number | string | null>(null);
   const [downloadingId, setDownloadingId] = useState<number | string | null>(null);
   const [downloadingProductId, setDownloadingProductId] = useState<number | string | null>(null);
   const [notice, setNotice] = useState<string>("");
+
+  useEffect(() => {
+    setSearch("");
+    setFilter("all");
+  }, [activeTab]);
 
   useEffect(() => {
     let active = true;
@@ -211,430 +228,365 @@ export default function CustomerDashboard() {
     return matchesSearch && matchesFilter;
   });
 
+  // The views share the existing order data; only the purchase view hides unpaid orders.
+  const displayedPurchases = activeTab === "purchases"
+    ? filteredPurchases.filter((purchase) => isPaid(purchase.status))
+    : filteredPurchases;
+
   if (!customer) {
     return (
-      <div className="dashboard-loading">
-        Checking your customer account…
-      </div>
+      <>
+        <StoreHeader />
+        <main className="customer-dashboard dashboard-loading" role="status">
+          Checking your customer account…
+        </main>
+        <StoreFooter />
+      </>
     );
   }
 
   return (
-    <div className="customer-dashboard">
-      {/* Sidebar */}
-      <aside className="dashboard-sidebar">
-        <div className="dashboard-brand">
-          <span className="brand-symbol">TD</span>
-          <div>
-            <strong>Techno Deviser</strong>
-            <small>Customer License Portal</small>
-          </div>
-        </div>
+    <>
+      <StoreHeader />
+      <main className="customer-dashboard">
+        <div className="account-shell">
+          <nav className="account-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/products">Store</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">My Account</span>
+          </nav>
 
-        <nav className="sidebar-navigation" aria-label="Customer account navigation">
-          <div className="sidebar-label">YOUR ACCOUNT</div>
-
-          <button
-            type="button"
-            className={`sidebar-nav-btn ${activeTab === "purchases" ? "active" : ""}`}
-            onClick={() => setActiveTab("purchases")}
-            aria-current={activeTab === "purchases" ? "page" : undefined}
-          >
-            <ShoppingBag className="nav-icon" aria-hidden="true" />
-            <span>My Purchases ({totalPurchases})</span>
-          </button>
-
-          <button
-            type="button"
-            className={`sidebar-nav-btn ${activeTab === "licenses" ? "active" : ""}`}
-            onClick={() => setActiveTab("licenses")}
-            aria-current={activeTab === "licenses" ? "page" : undefined}
-          >
-            <KeyRound className="nav-icon" aria-hidden="true" />
-            <span>Issued Licenses ({activeLicenses.length})</span>
-          </button>
-
-          <button
-            type="button"
-            className={`sidebar-nav-btn ${activeTab === "profile" ? "active" : ""}`}
-            onClick={() => setActiveTab("profile")}
-            aria-current={activeTab === "profile" ? "page" : undefined}
-          >
-            <UserRound className="nav-icon" aria-hidden="true" />
-            <span>Profile</span>
-          </button>
-
-          <div className="sidebar-label sidebar-label-spaced">STORE</div>
-          <Link to="/products" className="sidebar-nav-btn">
-            <ShoppingCart className="nav-icon" aria-hidden="true" />
-            <span>Browse Products</span>
-          </Link>
-
-          <div className="sidebar-label sidebar-label-spaced">RESOURCES</div>
-          <a
-            href={DOCUMENTATION_PDF_PATH}
-            download="techno-deviser-documentation.pdf"
-            className="sidebar-nav-btn"
-          >
-            <FileDown className="nav-icon" aria-hidden="true" />
-            <span>Documentation</span>
-          </a>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="sidebar-user">
-            <div className="user-avatar">
-              {customer.full_name.charAt(0).toUpperCase()}
+          <header className="dashboard-header">
+            <div>
+              <span className="dashboard-eyebrow">YOUR PERSONAL SPACE</span>
+              <h1>My Account<span>.</span></h1>
+              <p>Your products, licenses, and account details. All in one place.</p>
             </div>
-            <div className="sidebar-user-details">
-              <strong>{customer.full_name}</strong>
-              <small>{customer.email}</small>
-            </div>
-          </div>
+            <Link to="/products" className="account-store-link">
+              Explore Products <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </header>
 
-          <button
-            type="button"
-            className="dashboard-logout"
-            onClick={handleLogout}
-          >
-            Sign Out
-          </button>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <main className="dashboard-main">
-        <header className="dashboard-header">
-          <div>
-            <span className="dashboard-eyebrow">CUSTOMER DASHBOARD</span>
-            <h1>Welcome back, {customer.full_name}!</h1>
-            <p>
-              View your software licenses, download official PDF certificates, and manage orders.
-            </p>
-          </div>
-
-          <div className="header-avatar" title={customer.full_name}>
-            {customer.full_name.charAt(0).toUpperCase()}
-          </div>
-        </header>
-
-        {notice && (
-          <div className="dashboard-notice" role="status">
-            ✓ {notice}
-          </div>
-        )}
-
-        {error && (
-          <div className="dashboard-error" role="alert">
-            ✕ {error}
-          </div>
-        )}
-
-        {/* VIEW 1: MY PURCHASES TABLE */}
-        {activeTab === "purchases" && (
-          <section className="purchase-section">
-            <div className="section-header">
-              <div>
-                <h2>Purchase History &amp; Issued Keys</h2>
-                <p>
-                  View your orders, copy purchase codes, or download PDF certificates.
-                </p>
+          <section className="account-welcome" aria-label="Account overview">
+            <div className="account-identity">
+              <div className="user-avatar" aria-hidden="true">
+                {customer.full_name.charAt(0).toUpperCase()}
               </div>
+              <div className="account-user-details">
+                <span className="account-welcome-label">Welcome back,</span>
+                <h2>{customer.full_name}</h2>
+                <p><Mail size={14} aria-hidden="true" />{customer.email}</p>
+              </div>
+            </div>
+            <div className="account-overview">
+              <div className="account-stat">
+                <ShoppingBag size={20} aria-hidden="true" />
+                <div><strong>{totalPurchases}</strong><span>Purchases</span></div>
+              </div>
+              <div className="account-stat">
+                <KeyRound size={20} aria-hidden="true" />
+                <div><strong>{activeLicenses.length}</strong><span>Active licenses</span></div>
+              </div>
+            </div>
+          </section>
 
-              <button
-                type="button"
-                className="refresh-button"
-                onClick={refreshPurchases}
-                disabled={loading}
+          <div className="account-navigation">
+            <nav className="account-tabs" aria-label="Customer account navigation">
+              <Link
+                to="?tab=purchases"
+                className={`sidebar-nav-btn ${activeTab === "purchases" ? "active" : ""}`}
+                aria-current={activeTab === "purchases" ? "page" : undefined}
               >
-                {loading ? "Refreshing…" : "Refresh Orders"}
-              </button>
-            </div>
-
-            <div className="purchase-toolbar">
-              <input
-                type="search"
-                placeholder="Search by product, order ID, or purchase code…"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-              />
-
-              <select
-                value={filter}
-                onChange={(event) => setFilter(event.target.value)}
+                <ShoppingBag className="nav-icon" aria-hidden="true" />
+                <span>My Purchases</span><span className="account-tab-count">{purchases.filter((purchase) => isPaid(purchase.status)).length}</span>
+              </Link>
+              <Link
+                to="?tab=transactions"
+                className={`sidebar-nav-btn ${activeTab === "transactions" ? "active" : ""}`}
+                aria-current={activeTab === "transactions" ? "page" : undefined}
               >
-                <option value="all">All Orders</option>
-                <option value="licensed">With Active License</option>
-                <option value="paid">Completed</option>
-                <option value="pending">Pending</option>
-              </select>
+                <ReceiptText className="nav-icon" aria-hidden="true" />
+                <span>Transaction History</span>
+              </Link>
+              <Link
+                to="?tab=profile"
+                className={`sidebar-nav-btn ${activeTab === "profile" ? "active" : ""}`}
+                aria-current={activeTab === "profile" ? "page" : undefined}
+              >
+                <UserRound className="nav-icon" aria-hidden="true" />
+                <span>My Profile</span>
+              </Link>
+            </nav>
+            <div className="account-nav-actions">
+              <a
+                href={DOCUMENTATION_PDF_PATH}
+                download="techno-deviser-documentation.pdf"
+                className="account-documentation"
+              >
+                <FileDown className="nav-icon" aria-hidden="true" />
+                <span>Documentation</span>
+              </a>
             </div>
+          </div>
+          <div className="dashboard-main">
 
-            {loading ? (
-              <div className="dashboard-empty">
-                Loading your purchases &amp; licenses…
+            {notice && (
+              <div className="dashboard-notice" role="status">
+                ✓ {notice}
               </div>
-            ) : filteredPurchases.length === 0 ? (
-              <div className="dashboard-empty">
-                <div className="empty-icon">📦</div>
-                <h3>No purchases found</h3>
-                <p>Your purchases and software license keys will appear here after checkout.</p>
-                <Link to="/products" className="browse-button">Browse Available Products</Link>
+            )}
+
+            {error && (
+              <div className="dashboard-error" role="alert">
+                ✕ {error}
               </div>
-            ) : (
-              <div className="purchase-table-wrapper">
-                <table className="purchase-table">
-                  <thead>
-                    <tr>
-                      <th>Product &amp; Plan</th>
-                      <th>Purchase Code / License</th>
-                      <th>Order ID</th>
-                      <th>Date</th>
-                      <th>Amount</th>
-                      <th>Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
+            )}
 
-                  <tbody>
-                    {filteredPurchases.map((purchase) => (
-                      <tr key={purchase.id}>
-                        <td>
-                          <strong>{purchase.product_name}</strong>
-                          {purchase.plan_name && (
-                            <div className="plan-badge">{purchase.plan_name}</div>
-                          )}
-                        </td>
+            {/* Purchase and transaction views use the same existing order data. */}
+            {(activeTab === "purchases" || activeTab === "transactions") && (
+              <section className={`purchase-section ${activeTab === "transactions" ? "transaction-section" : ""}`}>
+                <div className="section-header">
+                  <div>
+                    <h2>{activeTab === "transactions" ? "Transaction History" : "My Purchases"}</h2>
+                    <p>
+                      {activeTab === "transactions"
+                        ? "View all your orders, payment details, and transaction statuses."
+                        : "Access your paid purchases, copy purchase codes, and download your products."}
+                    </p>
+                  </div>
 
-                        <td>
-                          {purchase.license?.key ? (
-                            <div className="table-license-box">
-                              <code className="license-code">{purchase.license.key}</code>
-                              <button
-                                type="button"
-                                className="inline-copy-btn"
-                                onClick={() => handleCopyCode(purchase.id, purchase.license!.key)}
-                                title="Copy Purchase Code"
-                              >
-                                {copiedId === purchase.id ? "✓ Copied" : "Copy"}
-                              </button>
-                            </div>
-                          ) : (
-                            <span className="no-license-hint">
-                              {isPending(purchase.status) ? "Pending payment" : "No license issued"}
-                            </span>
-                          )}
-                        </td>
+                  <button
+                    type="button"
+                    className="refresh-button"
+                    onClick={refreshPurchases}
+                    disabled={loading}
+                  >
+                    <RefreshCw size={15} aria-hidden="true" />
+                    {loading ? "Refreshing…" : "Refresh Orders"}
+                  </button>
+                </div>
 
-                        <td className="order-id">
-                          <div>{purchase.order_id}</div>
-                          {purchase.payment_id && (
-                            <small className="payment-id">{purchase.payment_id}</small>
-                          )}
-                        </td>
+                <div className="purchase-toolbar">
+                  <label className="purchase-search">
+                    <Search size={18} aria-hidden="true" />
+                    <span className="account-sr-only">Search purchases</span>
+                    <input
+                      type="search"
+                      placeholder={activeTab === "transactions" ? "Search by product or order ID…" : "Search by product, order ID, or purchase code…"}
+                      value={search}
+                      onChange={(event) => setSearch(event.target.value)}
+                    />
+                  </label>
 
-                        <td>{formatDate(purchase.paid_at || purchase.created_at)}</td>
+                  <select
+                    aria-label="Filter purchases by status"
+                    value={filter}
+                    onChange={(event) => setFilter(event.target.value)}
+                  >
+                    <option value="all">{activeTab === "transactions" ? "All Orders" : "All Purchases"}</option>
+                    {activeTab === "purchases" && <option value="licensed">With Active License</option>}
+                    <option value="paid">Completed</option>
+                    {activeTab === "transactions" && <option value="pending">Pending</option>}
+                  </select>
+                </div>
 
-                        <td className="amount-cell">
-                          {formatPrice(purchase.amount, purchase.currency)}
-                        </td>
+                {loading ? (
+                  <div className="dashboard-empty">
+                    Loading your purchases &amp; licenses…
+                  </div>
+                ) : displayedPurchases.length === 0 ? (
+                  <div className="dashboard-empty">
+                    <div className="empty-icon"><ShoppingBag size={30} strokeWidth={1.5} aria-hidden="true" /></div>
+                    <h3>{activeTab === "transactions" ? "No transactions found" : "No purchases found"}</h3>
+                    <p>{activeTab === "transactions" ? "Your order and payment history will appear here. Try another search or status filter." : "Your paid purchases and software license keys will appear here after checkout."}</p>
+                    <Link to="/products" className="browse-button">Browse Available Products</Link>
+                  </div>
+                ) : (
+                  <div className="purchase-table-wrapper">
+                    <table className="purchase-table">
+                      <thead>
+                        <tr>
+                          <th>Product &amp; Plan</th>
+                          {activeTab === "purchases" && <th>Purchase Code / License</th>}
+                          <th>Order ID</th>
+                          <th>Date</th>
+                          <th>Amount</th>
+                          <th>Status</th>
+                          {activeTab === "purchases" && <th>Actions</th>}
+                        </tr>
+                      </thead>
 
-                        <td>
-                          <span className={`status-badge ${getStatusType(purchase.status)}`}>
-                            {purchase.status || "Unknown"}
-                          </span>
-                        </td>
-
-                        <td>
-                          {purchase.license || purchase.download?.available ? (
-                            <div className="download-actions">
-                              {purchase.download?.available && (
-                                <button
-                                  type="button"
-                                  className="download-product-btn"
-                                  onClick={() => handleDownloadProduct(purchase)}
-                                  disabled={downloadingProductId === purchase.id}
-                                  title={`Download ${purchase.download.filename}`}
-                                >
-                                  {downloadingProductId === purchase.id ? "Downloading…" : "⬇ Download Product"}
-                                </button>
+                      <tbody>
+                        {displayedPurchases.map((purchase) => (
+                          <tr key={purchase.id}>
+                            <td>
+                              <strong>{purchase.product_name}</strong>
+                              {purchase.plan_name && (
+                                <div className="plan-badge">{purchase.plan_name}</div>
                               )}
-                              {purchase.license && (
-                                <button
-                                  type="button"
-                                  className="download-pdf-btn"
-                                  onClick={() => handleDownloadPdf(purchase)}
-                                  disabled={downloadingId === purchase.id}
-                                  title="Download official PDF certificate"
-                                >
-                                  {downloadingId === purchase.id ? (
-                                    "Generating…"
-                                  ) : (
-                                    <><span>📥</span> PDF Certificate</>
+                            </td>
+
+                            {activeTab === "purchases" && <td>
+                              {purchase.license?.key ? (
+                                <div className="table-license-box">
+                                  <code className="license-code">{purchase.license.key}</code>
+                                  <button
+                                    type="button"
+                                    className="inline-copy-btn"
+                                    onClick={() => handleCopyCode(purchase.id, purchase.license!.key)}
+                                    title="Copy Purchase Code"
+                                  >
+                                    {copiedId === purchase.id ? "✓ Copied" : "Copy"}
+                                  </button>
+                                </div>
+                              ) : (
+                                <span className="no-license-hint">
+                                  {isPending(purchase.status) ? "Pending payment" : "No license issued"}
+                                </span>
+                              )}
+                            </td>}
+
+                            <td className="order-id">
+                              <div>{purchase.order_id}</div>
+                              {purchase.payment_id && (
+                                <small className="payment-id">{purchase.payment_id}</small>
+                              )}
+                            </td>
+
+                            <td>{formatDate(purchase.paid_at || purchase.created_at)}</td>
+
+                            <td className="amount-cell">
+                              {formatPrice(purchase.amount, purchase.currency)}
+                            </td>
+
+                            <td>
+                              <span className={`status-badge ${getStatusType(purchase.status)}`}>
+                                {purchase.status || "Unknown"}
+                              </span>
+                            </td>
+
+                            {activeTab === "purchases" && <td>
+                              {purchase.license || purchase.download?.available ? (
+                                <div className="download-actions">
+                                  {purchase.download?.available && (
+                                    <button
+                                      type="button"
+                                      className="download-product-btn"
+                                      onClick={() => handleDownloadProduct(purchase)}
+                                      disabled={downloadingProductId === purchase.id}
+                                      title={`Download ${purchase.download.filename}`}
+                                    >
+                                      {downloadingProductId === purchase.id ? "Downloading…" : "⬇ Download Product"}
+                                    </button>
                                   )}
-                                </button>
+                                  {purchase.license && (
+                                    <button
+                                      type="button"
+                                      className="download-pdf-btn"
+                                      onClick={() => handleDownloadPdf(purchase)}
+                                      disabled={downloadingId === purchase.id}
+                                      title="Download official PDF certificate"
+                                    >
+                                      {downloadingId === purchase.id ? (
+                                        "Generating…"
+                                      ) : (
+                                        <><span>📥</span> PDF Certificate</>
+                                      )}
+                                    </button>
+                                  )}
+                                </div>
+                              ) : (
+                                <span className="action-disabled">—</span>
                               )}
-                            </div>
-                          ) : (
-                            <span className="action-disabled">—</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                            </td>}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
             )}
-          </section>
-        )}
 
-        {/* VIEW 2: ACTIVE LICENSES CARD GRID */}
-        {activeTab === "licenses" && (
-          <section className="licenses-grid-section">
-            <div className="section-header" style={{ marginBottom: "20px" }}>
-              <div>
-                <h2>Active Software Licenses &amp; Purchase Codes</h2>
-                <p>
-                  Official licenses issued to your account. Use your purchase code to activate software deployments.
+            {activeTab === "settings" && (
+              <section className="account-settings" aria-labelledby="account-settings-title">
+                <div className="settings-header">
+                  <h2 id="account-settings-title">Settings</h2>
+                </div>
+                <div className="settings-body">
+                  <section className="settings-card" aria-labelledby="settings-signout-title">
+                    <h3 id="settings-signout-title">Sign Out</h3>
+                    <p>Sign out from your account on this device.</p>
+                    <button
+                      type="button"
+                      className="settings-signout-button"
+                      onClick={handleLogout}
+                    >
+                      <LogOut size={15} aria-hidden="true" />
+                      Sign Out
+                    </button>
+                  </section>
+                  <section className="settings-card settings-danger" aria-labelledby="settings-delete-title">
+                    <h3 id="settings-delete-title">Delete Account</h3>
+                    <p>Permanently delete your account and all associated data. This action cannot be undone.</p>
+                    <button
+                      type="button"
+                      className="settings-delete-button"
+                      disabled
+                      aria-describedby="account-deletion-availability"
+                    >
+                      Delete Account
+                    </button>
+                    <p className="settings-availability" id="account-deletion-availability">Account deletion is currently unavailable.</p>
+                  </section>
+                </div>
+              </section>
+            )}
+
+            {/* VIEW 3: PROFILE INFORMATION */}
+            {activeTab === "profile" && (
+              <section className="profile-section">
+                <h2>My Profile</h2>
+                <p className="profile-description">
+                  Information associated with your purchases and software licenses.
                 </p>
-              </div>
 
-              <button
-                type="button"
-                className="refresh-button"
-                onClick={refreshPurchases}
-                disabled={loading}
-              >
-                Refresh
-              </button>
-            </div>
-
-            {activeLicenses.length === 0 ? (
-              <div className="dashboard-empty" style={{ background: "white", borderRadius: "16px", border: "1px solid #e8edf5" }}>
-                <div className="empty-icon">🔑</div>
-                <h3>No active licenses yet</h3>
-                <p>When you purchase a product, your purchase code and certificate will appear here.</p>
-                <Link to="/products" className="browse-button">Browse Software Catalog</Link>
-              </div>
-            ) : (
-              <div className="license-cards-grid">
-                {activeLicenses.map((purchase) => {
-                  const license = purchase.license!;
-                  return (
-                    <div className="license-card" key={`card-${purchase.id}`}>
-                      <div className="license-card-header">
-                        <div>
-                          <span className="license-card-tag">{license.license_type.toUpperCase()} LICENSE</span>
-                          <h3>{purchase.product_name}</h3>
-                          <small className="plan-name-label">{purchase.plan_name || "Standard Plan"}</small>
-                        </div>
-                        <span className="status-badge paid">Active</span>
-                      </div>
-
-                      <div className="purchase-code-card">
-                        <span className="code-label">Purchase Code:</span>
-                        <div className="code-row">
-                          <code className="code-value">{license.key}</code>
-                          <button
-                            type="button"
-                            className="card-copy-btn"
-                            onClick={() => handleCopyCode(`card-${purchase.id}`, license.key)}
-                          >
-                            {copiedId === `card-${purchase.id}` ? "✓ Copied!" : "Copy Code"}
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="license-meta-grid">
-                        <div>
-                          <label>Allowed Installs</label>
-                          <strong>{license.max_installs ?? 1} Domain / Host</strong>
-                        </div>
-                        <div>
-                          <label>License Validity</label>
-                          <strong>{license.expires_at ? formatDate(license.expires_at) : "Lifetime"}</strong>
-                        </div>
-                        <div>
-                          <label>Support Coverage</label>
-                          <strong>{license.support_until ? formatDate(license.support_until) : "Standard"}</strong>
-                        </div>
-                        <div>
-                          <label>Order Reference</label>
-                          <strong className="order-id">{purchase.order_id}</strong>
-                        </div>
-                      </div>
-
-                      <div className="license-card-footer">
-                        {purchase.download?.available && (
-                          <button
-                            type="button"
-                            className="download-product-card-btn"
-                            onClick={() => handleDownloadProduct(purchase)}
-                            disabled={downloadingProductId === purchase.id}
-                          >
-                            {downloadingProductId === purchase.id
-                              ? "Downloading Product…"
-                              : `⬇ Download ${purchase.download.filename}`}
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          className="download-certificate-btn"
-                          onClick={() => handleDownloadPdf(purchase)}
-                          disabled={downloadingId === purchase.id}
-                        >
-                          {downloadingId === purchase.id ? (
-                            "Generating PDF…"
-                          ) : (
-                            <>📄 Download License Certificate (PDF)</>
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+                <div className="profile-grid">
+                  <div>
+                    <label>Full Name</label>
+                    <strong>{customer.full_name}</strong>
+                  </div>
+                  <div>
+                    <label>Email Address</label>
+                    <strong>{customer.email}</strong>
+                  </div>
+                  <div>
+                    <label>Mobile Number</label>
+                    <strong>{customer.mobile_number || "Not provided"}</strong>
+                  </div>
+                  <div>
+                    <label>Business Name</label>
+                    <strong>{customer.business_name || "Individual Licensee"}</strong>
+                  </div>
+                  <div>
+                    <label>Business Email</label>
+                    <strong>{customer.business_email || "Same as primary email"}</strong>
+                  </div>
+                  <div>
+                    <label>Total Active Licenses</label>
+                    <strong>{activeLicenses.length} software licenses</strong>
+                  </div>
+                </div>
+              </section>
             )}
-          </section>
-        )}
-
-        {/* VIEW 3: PROFILE INFORMATION */}
-        {activeTab === "profile" && (
-          <section className="profile-section">
-            <h2>Customer Account Details</h2>
-            <p style={{ color: "#718096", marginBottom: "20px" }}>
-              Information associated with your purchases and software licenses.
-            </p>
-
-            <div className="profile-grid">
-              <div>
-                <label>Full Name</label>
-                <strong>{customer.full_name}</strong>
-              </div>
-              <div>
-                <label>Email Address</label>
-                <strong>{customer.email}</strong>
-              </div>
-              <div>
-                <label>Mobile Number</label>
-                <strong>{customer.mobile_number || "Not provided"}</strong>
-              </div>
-              <div>
-                <label>Business Name</label>
-                <strong>{customer.business_name || "Individual Licensee"}</strong>
-              </div>
-              <div>
-                <label>Business Email</label>
-                <strong>{customer.business_email || "Same as primary email"}</strong>
-              </div>
-              <div>
-                <label>Total Active Licenses</label>
-                <strong>{activeLicenses.length} software licenses</strong>
-              </div>
-            </div>
-          </section>
-        )}
+          </div>
+          {/* <div className="account-help">
+            <div><span className="account-help-icon"><ShoppingCart size={20} aria-hidden="true" /></span><p>Ready for your next project? <span>Find something great in our store.</span></p></div>
+            <Link to="/products">Browse Products <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div> */}
+        </div>
       </main>
-    </div>
+      <StoreFooter />
+    </>
   );
 }

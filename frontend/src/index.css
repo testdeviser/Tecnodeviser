@@ -27,6 +27,7 @@ html {
 }
 body { font-family: var(--font-instrument); }
 p,footer a{ font-family: var(--font-dm); }
+footer a{ transition:all 0.3s ease; }
 .logo-marquee { width: 100%; }
 .logo-marquee-track { display: flex; width: max-content; will-change: transform; animation: logoMarqueeLeft 28s linear infinite; }
 .logo-marquee-group { display: flex; align-items: center; gap: 72px; padding-right: 72px; flex-shrink: 0; }
