@@ -150,10 +150,11 @@ export default function CustomerLogin() {
               {mode === "register" ? (
                 <>
                   <label>
-                    Full name
+                    Full Name*
                     <input
                       name="full_name"
                       autoComplete="name"
+                      placeholder="Your full name"
                       required
                       value={registration.full_name}
                       onChange={(e) =>
@@ -162,12 +163,13 @@ export default function CustomerLogin() {
                     />
                   </label>
                   <label>
-                    Email
+                    Email*
                     <span className="email-validation-field">
                       <input
                         name="email"
                         type="email"
                         autoComplete="email"
+                        placeholder="Your email address"
                         required
                         aria-invalid={registrationEmailStatus === "exists"}
                         value={registration.email}
@@ -189,14 +191,15 @@ export default function CustomerLogin() {
                       onPhoneChange={(e) =>
                         setRegistration({ ...registration, mobile_number: e.target.value })
                       }
-                      label="Mobile number"
+                      label="Mobile number*"
                     />
                   </div>
                   <label>
-                    Business name
+                    Business name*
                     <input
                       name="business_name"
                       autoComplete="organization"
+                      placeholder="Your business name"
                       required
                       value={registration.business_name}
                       onChange={(e) =>
@@ -204,7 +207,7 @@ export default function CustomerLogin() {
                       }
                     />
                   </label>
-                  <label className="form-wide">
+                  {/* <label className="form-wide">
                     Business email
                     <input
                       name="business_email"
@@ -215,13 +218,14 @@ export default function CustomerLogin() {
                         setRegistration({ ...registration, business_email: e.target.value })
                       }
                     />
-                  </label>
+                  </label> */}
                   <label>
-                    Password
+                    Password*
                     <input
                       name="password"
                       type="password"
                       autoComplete="new-password"
+                      placeholder="At least 8 characters"
                       minLength={8}
                       required
                       value={registration.password}
@@ -231,11 +235,12 @@ export default function CustomerLogin() {
                     />
                   </label>
                   <label>
-                    Confirm password
+                    Confirm password*
                     <input
                       name="password_confirmation"
                       type="password"
                       autoComplete="new-password"
+                      placeholder="Repeat new password"
                       minLength={8}
                       required
                       value={registration.password_confirmation}

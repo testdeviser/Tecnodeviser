@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ChangeEventHandler } from "react";
 import { countries } from "../data/phoneCountries";
 
-export default function CountryPhoneInput({ countryCode, onCountryChange, phoneValue, onPhoneChange, invalid = false, showLabel = true, label = "Phone number" }: {
+export default function CountryPhoneInput({ countryCode, onCountryChange, phoneValue, onPhoneChange, invalid = false, showLabel = true, label = "Phone number", name = "phone", placeholder = "Phone No.", required = true, defaultValue }: {
   countryCode: string;
   onCountryChange: (code: string) => void;
   phoneValue?: string;
@@ -10,6 +10,10 @@ export default function CountryPhoneInput({ countryCode, onCountryChange, phoneV
   invalid?: boolean;
   showLabel?: boolean;
   label?: string;
+  name?: string;
+  placeholder?: string;
+  required?: boolean;
+  defaultValue?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -58,10 +62,10 @@ export default function CountryPhoneInput({ countryCode, onCountryChange, phoneV
           className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-l-lg border-r border-[#BFD9EB] px-3 py-3 text-sm text-[#217EB9] focus-visible:outline-2 focus-visible:outline-[#217EB9]">
           <span>{country.code}</span><span>{country.dialCode}</span><span aria-hidden="true">▾</span>
         </button>
-        <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel-national" required
-          value={phoneValue} onChange={onPhoneChange} aria-invalid={invalid}
+        <input id={`${id}-phone`} name={name} type="tel" autoComplete="tel-national" required={required}
+          value={phoneValue} defaultValue={defaultValue} onChange={onPhoneChange} aria-invalid={invalid}
           pattern="[0-9 ()\-]+" maxLength={24} title="Enter your phone number without the country code."
-          placeholder="Phone No." className="min-w-0 w-full rounded-r-lg bg-white px-3 py-3 text-[#111] outline-none" />
+          placeholder={placeholder} className="min-w-0 w-full rounded-r-lg bg-white px-3 py-3 text-[#111] outline-none" />
       </div>
       {open && (
         <div id={`${id}-countries`} role="group" aria-label="Choose a country calling code"
