@@ -23,6 +23,12 @@ export interface RegisterCustomerRequest {
   business_email: string;
 }
 
+export type UpdateCustomerProfileRequest = Omit<RegisterCustomerRequest, "email" | "business_email" | "password" | "password_confirmation"> & {
+  business_email?: string;
+  password?: string;
+  password_confirmation?: string;
+};
+
 interface LoginCustomerRequest {
   email: string;
   password: string;
@@ -207,6 +213,25 @@ export const validateCustomerSession = async (): Promise<CustomerSession | null>
     clearCustomerSession();
     return null;
   }
+};
+
+export const updateCustomerProfile = async (payload: UpdateCustomerProfileRequest) => {
+  const session = getCustomerSession();
+  if (!session) throw new Error("Please sign in to update your profile.");
+
+  const headers = { Authorization: `Bearer ${session.access_token}` };
+  const response = await request<{ user?: Customer }>("/api/customer/profile", {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify(payload),
+  });
+  const user = response.user ?? (await request<{ user: Customer }>("/api/customer/me", {
+    method: "GET",
+    headers,
+  })).user;
+
+  saveCustomerSession({ ...session, user });
+  return user;
 };
 
 export const logoutCustomer = async () => {

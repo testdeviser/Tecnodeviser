@@ -377,11 +377,12 @@ const CheckoutAuth = () => {
                     <form className="checkout-form" onSubmit={submitAuthentication}>
                       {mode === "register" ? (
                         <>
-                          <label>Full name<input name="full_name" autoComplete="name" required value={registration.full_name} onChange={(event) => setRegistration({ ...registration, full_name: event.target.value })} /></label>
+                          <label>Full Name*
+                            <input name="full_name" placeholder="Your full name" autoComplete="name" required value={registration.full_name} onChange={(event) => setRegistration({ ...registration, full_name: event.target.value })} /></label>
                           <label>
-                            Email
+                            Email*
                             <span className="email-validation-field">
-                              <input name="email" type="email" autoComplete="email" required aria-invalid={registrationEmailStatus === "exists"} value={registration.email} onChange={(event) => setRegistration({ ...registration, email: event.target.value })} />
+                              <input name="email" placeholder="Your email address" type="email" autoComplete="email" required aria-invalid={registrationEmailStatus === "exists"} value={registration.email} onChange={(event) => setRegistration({ ...registration, email: event.target.value })} />
                               <EmailValidationIcon mode="register" status={registrationEmailStatus} />
                             </span>
                           </label>
@@ -391,12 +392,14 @@ const CheckoutAuth = () => {
                               onCountryChange={setRegistrationCountryCode}
                               phoneValue={registration.mobile_number}
                               onPhoneChange={(event) => setRegistration({ ...registration, mobile_number: event.target.value })}
-                              label="Mobile number"
+                              label="Mobile Number*"
                             />
                           </div>
-                          <label>Business name<input name="business_name" autoComplete="organization" required value={registration.business_name} onChange={(event) => setRegistration({ ...registration, business_name: event.target.value })} /></label>
-                          <label>Password<PasswordInput name="password" autoComplete="new-password" minLength={8} required value={registration.password} onChange={(event) => setRegistration({ ...registration, password: event.target.value })} /></label>
-                          <label>Confirm password<PasswordInput name="password_confirmation" autoComplete="new-password" minLength={8} required value={registration.password_confirmation} onChange={(event) => setRegistration({ ...registration, password_confirmation: event.target.value })} /></label>
+                          <label>Business Name*<input name="business_name" placeholder="Your business name" autoComplete="organization" required value={registration.business_name} onChange={(event) => setRegistration({ ...registration, business_name: event.target.value })} /></label>
+
+                          <label>Password*<PasswordInput name="password" autoComplete="new-password" placeholder="At least 8 characters" minLength={8} required value={registration.password} onChange={(event) => setRegistration({ ...registration, password: event.target.value })} /></label>
+
+                          <label>Confirm Password*<PasswordInput name="password_confirmation" autoComplete="new-password" minLength={8} placeholder="Repeat new password" required value={registration.password_confirmation} onChange={(event) => setRegistration({ ...registration, password_confirmation: event.target.value })} /></label>
                         </>
                       ) : mode === "forgot" ? (
                         <label className="form-wide">Email<input name="email" type="email" autoComplete="email" required value={login.email} onChange={(event) => setLogin({ ...login, email: event.target.value })} /></label>

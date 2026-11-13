@@ -665,16 +665,87 @@ body:has(.customer-dashboard)::before {
   background: #fbfcfd;
 }
 .customer-dashboard .profile-grid label {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--account-muted);
-  font-size: 12px;
+    display: block;
+    margin-bottom: 6px;
+    color: #27475f;
+    font-size: 13px;
+    font-weight: 600;
 }
 .customer-dashboard .profile-grid strong {
   display: block;
   font-size: 14px;
   font-weight: 500;
   overflow-wrap: anywhere;
+}
+.customer-dashboard .profile-fields {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.customer-dashboard .profile-grid input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d4e2eb;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--account-ink);
+  font-size: 14px;
+}
+.customer-dashboard .profile-grid input:read-only {
+  background: #edf2f5;
+  color: var(--account-muted);
+}
+.customer-dashboard .profile-grid input::placeholder {
+  color: #7e929e;
+}
+.customer-dashboard .profile-phone-field label {
+  margin-bottom: 0;
+}
+.customer-dashboard .profile-phone-field input[type="tel"] {
+  border: 0;
+  border-radius: 0 7px 7px 0;
+}
+.customer-dashboard .profile-password-note {
+  margin: 26px 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.customer-dashboard .profile-password-note span {
+  color: var(--account-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.customer-dashboard .profile-password-grid {
+  margin-top: 0;
+}
+.customer-dashboard .profile-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+.customer-dashboard .profile-save-button {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #047af9, #00c3d3);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+.customer-dashboard .profile-save-button:hover {
+  background: linear-gradient(180deg, #047af9, #00c3d3);
+}
+.customer-dashboard .profile-feedback {
+  margin: 0;
+  color: #226645;
+  font-size: 13px;
+}
+.customer-dashboard .profile-feedback.is-error {
+  color: #a23c2f;
 }
 .customer-dashboard .account-help {
   display: flex;

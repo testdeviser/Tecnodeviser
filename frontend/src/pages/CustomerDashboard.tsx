@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -19,15 +19,41 @@ import {
   logoutCustomer,
   downloadPurchasePdf,
   downloadPurchasedProduct,
+  updateCustomerProfile,
   type Customer,
   type CustomerLicense,
   type CustomerPurchase,
 } from "../api/auth";
 import StoreHeader from "../components/StoreHeader/StoreHeader";
 import StoreFooter from "../components/StoreFooter/StoreFooter";
+import CountryPhoneInput from "../components/CountryPhoneInput";
+import { countries, internationalPhone } from "../data/phoneCountries";
 import "./CustomerDashboard.css";
 
 const DOCUMENTATION_PDF_PATH = "/documentation/techno-deviser-documentation.pdf";
+
+function ProfilePhoneField({ number }: { number: string | null }) {
+  const phone = (number ?? "").replace(/[^\d+]/g, "");
+  const country = countries.filter(({ dialCode }) => phone.startsWith(dialCode))
+    .sort((a, b) => b.dialCode.length - a.dialCode.length
+      || Number(["US", "GB"].includes(b.code)) - Number(["US", "GB"].includes(a.code)))[0];
+  const [countryCode, setCountryCode] = useState(country?.code ?? "IN");
+
+  return (
+    <>
+      <input type="hidden" name="phone_country" value={countryCode} />
+      <CountryPhoneInput
+        countryCode={countryCode}
+        onCountryChange={setCountryCode}
+        defaultValue={country ? phone.slice(country.dialCode.length) : number ?? ""}
+        name="mobile_number"
+        label="Mobile Number"
+        placeholder="Your Mobile Number"
+        required={false}
+      />
+    </>
+  );
+}
 
 const isPaid = (status: string) =>
   ["paid", "completed", "success", "active"].includes(status.toLowerCase());
@@ -90,6 +116,8 @@ export default function CustomerDashboard() {
   const [downloadingId, setDownloadingId] = useState<number | string | null>(null);
   const [downloadingProductId, setDownloadingProductId] = useState<number | string | null>(null);
   const [notice, setNotice] = useState<string>("");
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [profileStatus, setProfileStatus] = useState<{ error: boolean; message: string } | null>(null);
 
   useEffect(() => {
     setSearch("");
@@ -207,6 +235,40 @@ export default function CustomerDashboard() {
       setError(err instanceof Error ? err.message : "Unable to download the product.");
     } finally {
       setDownloadingProductId(null);
+    }
+  };
+
+  const handleSaveProfile = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (savingProfile) return;
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+    const password = String(data.get("password") ?? "");
+    const confirmation = String(data.get("password_confirmation") ?? "");
+    setProfileStatus(null);
+
+    if (password !== confirmation) {
+      setProfileStatus({ error: true, message: "The passwords do not match." });
+      return;
+    }
+
+    setSavingProfile(true);
+    try {
+      const user = await updateCustomerProfile({
+        full_name: field("full_name"),
+        mobile_number: field("mobile_number") ? internationalPhone(field("phone_country"), field("mobile_number")) : "",
+        business_name: field("business_name"),
+        ...(password ? { password, password_confirmation: confirmation } : {}),
+      });
+      form.reset();
+      setCustomer(user);
+      setProfileStatus({ error: false, message: "Profile updated successfully." });
+    } catch (err) {
+      setProfileStatus({ error: true, message: err instanceof Error ? err.message : "Unable to update your profile." });
+    } finally {
+      setSavingProfile(false);
     }
   };
 
@@ -551,32 +613,56 @@ export default function CustomerDashboard() {
                   Information associated with your purchases and software licenses.
                 </p>
 
-                <div className="profile-grid">
-                  <div>
-                    <label>Full Name</label>
-                    <strong>{customer.full_name}</strong>
-                  </div>
-                  <div>
-                    <label>Email Address</label>
-                    <strong>{customer.email}</strong>
-                  </div>
-                  <div>
-                    <label>Mobile Number</label>
-                    <strong>{customer.mobile_number || "Not provided"}</strong>
-                  </div>
-                  <div>
-                    <label>Business Name</label>
-                    <strong>{customer.business_name || "Individual Licensee"}</strong>
-                  </div>
-                  <div>
-                    <label>Business Email</label>
-                    <strong>{customer.business_email || "Same as primary email"}</strong>
-                  </div>
-                  <div>
-                    <label>Total Active Licenses</label>
-                    <strong>{activeLicenses.length} software licenses</strong>
-                  </div>
-                </div>
+                <form key={JSON.stringify(customer)} onSubmit={handleSaveProfile} aria-busy={savingProfile}>
+                  <fieldset className="profile-fields" disabled={savingProfile}>
+                    <legend className="account-sr-only">Profile details</legend>
+                    <div className="profile-grid">
+                      {([
+                        ["full_name", "Full Name*", "text", "name", "Your full name"],
+                        ["email", "Email Address*", "email", "email", "Your email address"],
+                        ["mobile_number*", "Mobile Number*", "tel", "tel", "Your mobile number"],
+                        ["business_name", "Business Name*", "text", "organization", "Your business name"],
+                      ] as const).map(([name, label, type, autoComplete, placeholder]) => (
+                        <div key={name} className={name === "mobile_number" ? "profile-phone-field" : undefined}>
+                          {name === "mobile_number" ? <ProfilePhoneField number={customer.mobile_number} /> : <>
+                          <label htmlFor={`profile-${name}`}>{label}</label>
+                          <input
+                            id={`profile-${name}`}
+                            name={name}
+                            type={type}
+                            autoComplete={autoComplete}
+                            defaultValue={customer[name] ?? ""}
+                            readOnly={name === "email"}
+                            required={name === "full_name"}
+                            placeholder={placeholder}
+                          />
+                          </>}
+                        </div>
+                      ))}
+                    </div>
+                    <p className="profile-password-note">Change password <span>(optional — leave blank to keep your current password)</span></p>
+                    <div className="profile-grid profile-password-grid">
+                      <div>
+                        <label htmlFor="profile-password">New Password*</label>
+                        <input id="profile-password" name="password" type="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" />
+                      </div>
+                      <div>
+                        <label htmlFor="profile-password-confirmation">Confirm New Password*</label>
+                        <input id="profile-password-confirmation" name="password_confirmation" type="password" autoComplete="new-password" minLength={8} placeholder="Repeat new password" />
+                      </div>
+                    </div>
+                    <div className="profile-form-actions">
+                      <button type="submit" className="profile-save-button" disabled={savingProfile}>
+                        {savingProfile ? "Saving…" : "Save Changes"}
+                      </button>
+                      {profileStatus && (
+                        <p className={`profile-feedback ${profileStatus.error ? "is-error" : ""}`} role={profileStatus.error ? "alert" : "status"}>
+                          {profileStatus.message}
+                        </p>
+                      )}
+                    </div>
+                  </fieldset>
+                </form>
               </section>
             )}
           </div>
