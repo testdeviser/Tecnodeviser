@@ -103,7 +103,7 @@ export default function AccountDropdown({ onNavigate, mobile = false }: {
           <div className="store-account-heading">
             <span className="store-account-avatar store-account-heading-avatar" aria-hidden="true">{accountInitial}</span>
             <div className="store-account-identity">
-              <p className="store-account-greeting">Hye! <Hand size={16} aria-hidden="true" /></p>
+              <p className="store-account-greeting">Hey! <Hand size={16} aria-hidden="true" /></p>
               <p className="store-account-email">{accountEmail}</p>
             </div>
           </div>
