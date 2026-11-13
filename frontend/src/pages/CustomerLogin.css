@@ -42,7 +42,9 @@ body:has(.customer-login-page)::before {
   font-size: 11px;
   letter-spacing: 0.16em;
 }
-
+.customer-login-page .checkout-auth-card p.checkout-eyebrow {
+    display: none;
+}
 .customer-login-page .checkout-auth-card h1 {
   font-size: clamp(27px, 2.15vw, 32px);
   font-weight: 700;
@@ -225,25 +227,21 @@ p.checkout-message.is-error.form-wide, p.checkout-message.is-error.form-wide {
 
 .customer-login-page .customer-login-catalog-link {
   display: flex;
-  min-height: 44px;
+
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 10px 16px;
-  border: 1px solid #d5e7f2;
-  border-radius: 9px;
   color: #146da5;
-  background: #f0f7fb;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
   text-decoration: none;
-  transition: border-color 160ms ease, background 160ms ease;
+  transition:0.5s all ease;
 }
 
 .customer-login-page .customer-login-catalog-link:hover {
-  border-color: #a9cee5;
-  background: #e5f2fa;
+ color: #01bad8;
+
 }
 
 .customer-login-page .customer-login-catalog-link svg,
