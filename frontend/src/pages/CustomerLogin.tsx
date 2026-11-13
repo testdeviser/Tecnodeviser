@@ -13,6 +13,7 @@ import {
 } from "../api/cart.ts";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
+import PasswordInput from "../components/PasswordInput.tsx";
 import CountryPhoneInput from "../components/CountryPhoneInput";
 import EmailValidationIcon from "../components/EmailValidationIcon";
 import FacebookAuthButton from "../components/FacebookAuthButton";
@@ -221,9 +222,8 @@ export default function CustomerLogin() {
                   </label> */}
                   <label>
                     Password*
-                    <input
+                    <PasswordInput
                       name="password"
-                      type="password"
                       autoComplete="new-password"
                       placeholder="At least 8 characters"
                       minLength={8}
@@ -236,9 +236,8 @@ export default function CustomerLogin() {
                   </label>
                   <label>
                     Confirm password*
-                    <input
+                    <PasswordInput
                       name="password_confirmation"
-                      type="password"
                       autoComplete="new-password"
                       placeholder="Repeat new password"
                       minLength={8}

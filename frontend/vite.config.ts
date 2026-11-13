@@ -60,9 +60,9 @@ export default defineConfig({
 
   server: {
     host: '0.0.0.0',
-    port: 5175,
+    port: 5173,
     strictPort: true,
-    allowedHosts: ["9600-223-178-216-130.ngrok-free.app"],
+    allowedHosts: ["1b17-223-178-216-130.ngrok-free.app"],
     proxy: {
       "/api/course.php": {
         target: "http://127.0.0.1:5001",
@@ -77,7 +77,7 @@ export default defineConfig({
         changeOrigin: true,
       },
       "/api": {
-        target: "http://192.168.1.25:8001",
+        target: "http://192.168.1.21:8001",
         changeOrigin: true,
         secure: false,
       },

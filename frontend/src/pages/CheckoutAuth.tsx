@@ -122,11 +122,15 @@ const CheckoutAuth = () => {
   );
   const [project, setProject] = useState<Project | null>(null);
   const [plan, setPlan] = useState<SubscriptionPlan | null>(null);
+  const directPlanPrice = Number(plan?.plan_price ?? 0);
+  const directGstRate = cartSummary.gst_rate || 18;
+  const directGst = Math.round(directPlanPrice * directGstRate) / 100;
+  const directTotal = directPlanPrice + directGst;
   const checkoutTotal = isCartCheckout
     ? cartSummary.total
     : selectedCartItem && cartItems.length === 1
       ? cartSummary.total
-      : Number(plan?.plan_price ?? 0);
+      : directTotal;
   const [session, setSession] = useState<CustomerSession | null>(() => getCustomerSession());
   const [mode, setMode] = useState<"register" | "login" | "forgot">("login");
   const [registration, setRegistration] = useState(emptyRegistration);
@@ -214,12 +218,12 @@ const CheckoutAuth = () => {
       const authenticated =
         mode === "register"
           ? await registerCustomer({
-              ...registration,
-              mobile_number: internationalPhone(
-                registrationCountryCode,
-                registration.mobile_number,
-              ),
-            })
+            ...registration,
+            mobile_number: internationalPhone(
+              registrationCountryCode,
+              registration.mobile_number,
+            ),
+          })
           : await loginCustomer(login);
       setSession(authenticated);
       setPaymentMessage("Account confirmed. You can now continue to secure payment.");
@@ -254,10 +258,10 @@ const CheckoutAuth = () => {
         isCartCheckout
           ? { checkout_cart: true }
           : {
-              project_id: project!.id,
-              plan_id: plan!.id,
-              ...(Number.isInteger(cartItemId) && cartItemId > 0 ? { cart_item_id: cartItemId } : {}),
-            },
+            project_id: project!.id,
+            plan_id: plan!.id,
+            ...(Number.isInteger(cartItemId) && cartItemId > 0 ? { cart_item_id: cartItemId } : {}),
+          },
       );
       const Razorpay = window.Razorpay;
       if (!Razorpay) throw new Error("Razorpay Checkout is unavailable.");
@@ -285,7 +289,7 @@ const CheckoutAuth = () => {
             setIssuedLicenseKey(key);
             setPaymentMessage(
               verification.message ||
-                "Payment received successfully! Your license has been issued and sent to your email with PDF.",
+              "Payment received successfully! Your license has been issued and sent to your email with PDF.",
             );
 
             let remaining = 3;
@@ -469,86 +473,86 @@ const CheckoutAuth = () => {
                       <img src={checkoutCartIllustration} alt="" width={300} height={210} />
                     </div>
                     <div className="checkout-payment-content">
-                    <span className={`account-check ${paymentSucceeded ? "is-success-pulse" : ""}`} aria-hidden="true">✓</span>
-                    <div className="checkout-payment-section-heading">
-                      <span><CreditCard size={21} aria-hidden="true" /></span>
-                      <div>
-                        <h2>Account &amp; payment</h2>
-                        <p>Review your account, then continue securely.</p>
-                      </div>
-                    </div>
-                    <p className="checkout-payment-account">
-                      <UserRound size={19} aria-hidden="true" />
-                      {paymentSucceeded ? (
-                        <>
-                          Thank you for your purchase, <strong>{session.user.full_name}</strong>!<br />
-                          An email with your official License Certificate (PDF) containing your purchase code has been sent to <strong>{session.user.email}</strong>.
-                        </>
-                      ) : (
-                        <>
-                          Signed in as <strong>{session.user.full_name}</strong><br />{session.user.email}
-                        </>
-                      )}
-                    </p>
-
-                    {paymentSucceeded && issuedLicenseKey && (
-                      <div className="checkout-issued-license">
-                        <span className="issued-license-label">Your Software Purchase Code:</span>
-                        <div className="issued-license-row">
-                          <code className="issued-license-key">{issuedLicenseKey}</code>
-                          <button
-                            type="button"
-                            className="copy-license-button"
-                            onClick={() => {
-                              navigator.clipboard.writeText(issuedLicenseKey);
-                              setCopiedCode(true);
-                              setTimeout(() => setCopiedCode(false), 2000);
-                            }}
-                          >
-                            {copiedCode ? "Copied!" : "Copy Code"}
-                          </button>
+                      <span className={`account-check ${paymentSucceeded ? "is-success-pulse" : ""}`} aria-hidden="true">✓</span>
+                      <div className="checkout-payment-section-heading">
+                        <span><CreditCard size={21} aria-hidden="true" /></span>
+                        <div>
+                          <h2>Account &amp; payment</h2>
+                          <p>Review your account, then continue securely.</p>
                         </div>
                       </div>
-                    )}
+                      <p className="checkout-payment-account">
+                        <UserRound size={19} aria-hidden="true" />
+                        {paymentSucceeded ? (
+                          <>
+                            Thank you for your purchase, <strong>{session.user.full_name}</strong>!<br />
+                            An email with your official License Certificate (PDF) containing your purchase code has been sent to <strong>{session.user.email}</strong>.
+                          </>
+                        ) : (
+                          <>
+                            Signed in as <strong>{session.user.full_name}</strong><br />{session.user.email}
+                          </>
+                        )}
+                      </p>
 
-                    {paymentMessage && <p className={`checkout-message ${paymentSucceeded ? "is-success" : ""}`} role="status">{paymentMessage}</p>}
-                    {error && <p className="checkout-message is-error" role="alert">{error}</p>}
+                      {paymentSucceeded && issuedLicenseKey && (
+                        <div className="checkout-issued-license">
+                          <span className="issued-license-label">Your Software Purchase Code:</span>
+                          <div className="issued-license-row">
+                            <code className="issued-license-key">{issuedLicenseKey}</code>
+                            <button
+                              type="button"
+                              className="copy-license-button"
+                              onClick={() => {
+                                navigator.clipboard.writeText(issuedLicenseKey);
+                                setCopiedCode(true);
+                                setTimeout(() => setCopiedCode(false), 2000);
+                              }}
+                            >
+                              {copiedCode ? "Copied!" : "Copy Code"}
+                            </button>
+                          </div>
+                        </div>
+                      )}
 
-                    {paymentSucceeded ? (
-                      <div style={{ marginTop: "20px" }}>
-                        <p className="checkout-redirect-notice">
-                          Redirecting to your dashboard in <strong>{countdown}</strong> seconds…
-                        </p>
+                      {paymentMessage && <p className={`checkout-message ${paymentSucceeded ? "is-success" : ""}`} role="status">{paymentMessage}</p>}
+                      {error && <p className="checkout-message is-error" role="alert">{error}</p>}
+
+                      {paymentSucceeded ? (
+                        <div style={{ marginTop: "20px" }}>
+                          <p className="checkout-redirect-notice">
+                            Redirecting to your dashboard in <strong>{countdown}</strong> seconds…
+                          </p>
+                          <button
+                            className="checkout-primary"
+                            type="button"
+                            onClick={() => navigate("/account/dashboard")}
+                          >
+                            Go to Dashboard Now →
+                          </button>
+                        </div>
+                      ) : (
                         <button
-                          className="checkout-primary"
+                          className="checkout-primary checkout-payment-button"
                           type="button"
-                          onClick={() => navigate("/account/dashboard")}
+                          onClick={startPayment}
+                          disabled={isPaying || (isCartCheckout ? cartItems.length === 0 : cartItemId > 0 && !selectedCartItem)}
                         >
-                          Go to Dashboard Now →
+                          <LockKeyhole size={17} aria-hidden="true" />
+                          {isPaying
+                            ? "Preparing payment…"
+                            : isCartCheckout && cartItems.length === 0
+                              ? "Your cart is empty"
+                              : cartItemId > 0 && !selectedCartItem
+                                ? "Loading cart selection…"
+                                : `Pay ${isCartCheckout || plan ? formatMoney(checkoutTotal) : "now"}`}
                         </button>
-                      </div>
-                    ) : (
-                      <button
-                        className="checkout-primary checkout-payment-button"
-                        type="button"
-                        onClick={startPayment}
-                        disabled={isPaying || (isCartCheckout ? cartItems.length === 0 : cartItemId > 0 && !selectedCartItem)}
-                      >
-                        <LockKeyhole size={17} aria-hidden="true" />
-                        {isPaying
-                          ? "Preparing payment…"
-                          : isCartCheckout && cartItems.length === 0
-                            ? "Your cart is empty"
-                            : cartItemId > 0 && !selectedCartItem
-                              ? "Loading cart selection…"
-                              : `Pay ${isCartCheckout || plan ? formatMoney(checkoutTotal) : "now"}`}
-                      </button>
-                    )}
+                      )}
 
-                    <p className="checkout-payment-assurance"><LockKeyhole size={14} aria-hidden="true" />Secure checkout with Razorpay</p>
-                    {!paymentSucceeded && (
-                      <button className="checkout-signout" type="button" onClick={signOut}>Use a different account</button>
-                    )}
+                      <p className="checkout-payment-assurance"><LockKeyhole size={14} aria-hidden="true" />Secure checkout with Razorpay</p>
+                      {!paymentSucceeded && (
+                        <button className="checkout-signout" type="button" onClick={signOut}>Use a different account</button>
+                      )}
                     </div>
                   </div>
                 )}
@@ -564,57 +568,59 @@ const CheckoutAuth = () => {
                   <p className="checkout-order-caption">Review your selection before continuing.</p>
                 </div>
                 <div className="checkout-order-details">
-                {isCartCheckout ? (
-                  <>
-                    {cartItems.map((item) => (
-                      <div className="summary-line" key={item.id}>
-                        <span>{item.project.name}<small>{item.selected_options.plan_name} × {item.quantity}</small></span>
-                        <strong>{formatMoney(item.line_total)}</strong>
-                      </div>
-                    ))}
-                    {cartSummary.discount > 0 && (
-                      <div className="summary-line"><span>Coupon discount</span><strong>-{formatMoney(cartSummary.discount)}</strong></div>
-                    )}
-                    <div className="summary-line"><span>GST ({cartSummary.gst_rate}%)</span><strong>{formatMoney(cartSummary.gst)}</strong></div>
-                    <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(checkoutTotal)}</strong></div>
-                  </>
-                ) : plan && (
-                  <>
-                    <div className="summary-line"><span>{plan.plan_name}{selectedCartItem && selectedCartItem.quantity > 1 ? ` × ${selectedCartItem.quantity}` : ""}</span><strong>{formatMoney(selectedCartItem ? selectedCartItem.unit_price * selectedCartItem.quantity : plan.plan_price)}</strong></div>
-                    {selectedCartItem && cartSummary.discount > 0 && (
-                      <div className="summary-line"><span>Coupon discount</span><strong>-{formatMoney(cartSummary.discount)}</strong></div>
-                    )}
-                    {selectedCartItem && (
-                      <div className="summary-line"><span>GST ({cartSummary.gst_rate}%)</span><strong>{formatMoney(cartSummary.gst)}</strong></div>
-                    )}
-                    <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(checkoutTotal)}</strong></div>
-                    <ul>
-                      {(plan.features ?? []).slice(0, 4).map((feature) => (
-                        <li key={typeof feature === "string" ? feature : feature.id}><Check size={16} aria-hidden="true" /><span>{typeof feature === "string" ? feature : feature.name}</span></li>
+                  {isCartCheckout ? (
+                    <>
+                      {cartItems.map((item) => (
+                        <div className="summary-line" key={item.id}>
+                          <span>{item.project.name}<small>{item.selected_options.plan_name} × {item.quantity}</small></span>
+                          <strong>{formatMoney(item.line_total)}</strong>
+                        </div>
                       ))}
-                    </ul>
-                  </>
-                )}
-                {session && !paymentSucceeded && (
-                  <div className="checkout-order-pay-action">
-                    <button
-                      className="checkout-primary checkout-payment-button"
-                      type="button"
-                      onClick={startPayment}
-                      disabled={isPaying || (isCartCheckout ? cartItems.length === 0 : cartItemId > 0 && !selectedCartItem)}
-                    >
-                      <LockKeyhole size={17} aria-hidden="true" />
-                      {isPaying
-                        ? "Preparing payment…"
-                        : isCartCheckout && cartItems.length === 0
-                          ? "Your cart is empty"
-                          : cartItemId > 0 && !selectedCartItem
-                            ? "Loading cart selection…"
-                            : `Pay ${isCartCheckout || plan ? formatMoney(checkoutTotal) : "now"}`}
-                    </button>
-                  </div>
-                )}
-                <p className="secure-note"><LockKeyhole size={18} aria-hidden="true" /><span>Your payment is processed securely by Razorpay.</span></p>
+                      {cartSummary.discount > 0 && (
+                        <div className="summary-line"><span>Coupon discount</span><strong>-{formatMoney(cartSummary.discount)}</strong></div>
+                      )}
+                      <div className="summary-line"><span>GST ({cartSummary.gst_rate}%)</span><strong>{formatMoney(cartSummary.gst)}</strong></div>
+                      <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(checkoutTotal)}</strong></div>
+                    </>
+                  ) : plan && (
+                    <>
+                      <div className="summary-line"><span>{plan.plan_name}{selectedCartItem && selectedCartItem.quantity > 1 ? ` × ${selectedCartItem.quantity}` : ""}</span><strong>{formatMoney(selectedCartItem ? selectedCartItem.unit_price * selectedCartItem.quantity : plan.plan_price)}</strong></div>
+                      {selectedCartItem && cartSummary.discount > 0 && (
+                        <div className="summary-line"><span>Coupon discount</span><strong>-{formatMoney(cartSummary.discount)}</strong></div>
+                      )}
+                      {selectedCartItem ? (
+                        <div className="summary-line"><span>GST ({cartSummary.gst_rate}%)</span><strong>{formatMoney(cartSummary.gst)}</strong></div>
+                      ) : (
+                        <div className="summary-line"><span>GST ({directGstRate}%)</span><strong>{formatMoney(directGst)}</strong></div>
+                      )}
+                      <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(checkoutTotal)}</strong></div>
+                      <ul>
+                        {(plan.features ?? []).slice(0, 4).map((feature) => (
+                          <li key={typeof feature === "string" ? feature : feature.id}><Check size={16} aria-hidden="true" /><span>{typeof feature === "string" ? feature : feature.name}</span></li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {session && !paymentSucceeded && (
+                    <div className="checkout-order-pay-action">
+                      <button
+                        className="checkout-primary checkout-payment-button"
+                        type="button"
+                        onClick={startPayment}
+                        disabled={isPaying || (isCartCheckout ? cartItems.length === 0 : cartItemId > 0 && !selectedCartItem)}
+                      >
+                        <LockKeyhole size={17} aria-hidden="true" />
+                        {isPaying
+                          ? "Preparing payment…"
+                          : isCartCheckout && cartItems.length === 0
+                            ? "Your cart is empty"
+                            : cartItemId > 0 && !selectedCartItem
+                              ? "Loading cart selection…"
+                              : `Pay ${isCartCheckout || plan ? formatMoney(checkoutTotal) : "now"}`}
+                      </button>
+                    </div>
+                  )}
+                  <p className="secure-note"><LockKeyhole size={18} aria-hidden="true" /><span>Your payment is processed securely by Razorpay.</span></p>
                 </div>
               </aside>
             </div>
