@@ -120,9 +120,9 @@
 .store-account-option {
   display: flex;
   width: 100%;
-  min-height: 60px;
+  min-height: 48px;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding: 10px;
   border: 0;
   border-radius: 10px;
@@ -135,19 +135,20 @@
   transition: background 160ms ease, color 160ms ease;
 }
 
-.store-account-option:hover {
+.store-account-option:hover,
+.store-account-option[aria-current="page"] {
   color: #146da5;
   background: #f0f7fc;
 }
 
 .store-account-option-icon {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   place-items: center;
   border: 1px solid #deebf5;
-  border-radius: 10px;
+  border-radius: 8px;
   color: #217eb9;
   background: #edf6fc;
 }
@@ -161,12 +162,6 @@
 .store-account-option-copy strong {
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.4;
-}
-
-.store-account-option-copy small {
-  color: #7a8d9c;
-  font-size: 11px;
   line-height: 1.4;
 }
 

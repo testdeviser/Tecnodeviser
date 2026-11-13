@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { ChevronDown, Hand, LogOut, ShoppingBag, ShoppingCart } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { ChevronDown, Hand, LogOut, ReceiptText, ShoppingBag, ShoppingCart, UserRound } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { customerSessionChangedEvent, getCustomerSession, logoutCustomer } from "../../api/auth";
 import { storeLinks } from "./storeLinks";
 import "./AccountDropdown.css";
@@ -16,6 +16,12 @@ const subscribeToAccount = (onChange: () => void) => {
 
 const getAccountEmail = () => getCustomerSession()?.user.email?.trim() ?? "";
 
+const accountTabs = [
+  { id: "purchases", label: "My Purchases", Icon: ShoppingBag },
+  { id: "transactions", label: "Transaction History", Icon: ReceiptText },
+  { id: "profile", label: "My Profile", Icon: UserRound },
+] as const;
+
 export default function AccountDropdown({ onNavigate, mobile = false }: {
   onNavigate?: () => void;
   mobile?: boolean;
@@ -26,6 +32,10 @@ export default function AccountDropdown({ onNavigate, mobile = false }: {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  const requestedTab = new URLSearchParams(search).get("tab");
+  const activeTab = accountTabs.some((tab) => tab.id === requestedTab) ? requestedTab : "purchases";
+  const isAccountPage = pathname.replace(/\/+$/, "") === storeLinks.account;
   const accountEmail = useSyncExternalStore(subscribeToAccount, getAccountEmail, () => "");
   const accountInitial = accountEmail.charAt(0).toUpperCase() || "?";
 
@@ -98,13 +108,21 @@ export default function AccountDropdown({ onNavigate, mobile = false }: {
             </div>
           </div>
           <div className="store-account-options">
-            <Link to={storeLinks.account} className="store-account-option" onClick={followLink}>
-              <span className="store-account-option-icon"><ShoppingBag size={18} aria-hidden="true" /></span>
-              <span className="store-account-option-copy"><strong>My Purchases</strong><small>Orders &amp; purchase codes</small></span>
-            </Link>
+            {accountTabs.map(({ id, label, Icon }) => (
+              <Link
+                key={id}
+                to={`${storeLinks.account}?tab=${id}`}
+                className="store-account-option"
+                aria-current={isAccountPage && activeTab === id ? "page" : undefined}
+                onClick={followLink}
+              >
+                <span className="store-account-option-icon"><Icon size={16} aria-hidden="true" /></span>
+                <span className="store-account-option-copy"><strong>{label}</strong></span>
+              </Link>
+            ))}
             <Link to={storeLinks.products} className="store-account-option" onClick={followLink}>
-              <span className="store-account-option-icon"><ShoppingCart size={18} aria-hidden="true" /></span>
-              <span className="store-account-option-copy"><strong>Browse Products</strong><small>Explore software &amp; plans</small></span>
+              <span className="store-account-option-icon"><ShoppingCart size={16} aria-hidden="true" /></span>
+              <span className="store-account-option-copy"><strong>Browse Products</strong></span>
             </Link>
           </div>
           <div className="store-account-signout-row">
@@ -115,8 +133,8 @@ export default function AccountDropdown({ onNavigate, mobile = false }: {
               aria-busy={isSigningOut}
               onClick={() => void signOut()}
             >
-              <span className="store-account-option-icon"><LogOut size={18} aria-hidden="true" /></span>
-              <span className="store-account-option-copy"><strong>{isSigningOut ? "Signing out…" : "Sign Out"}</strong><small>End your current session</small></span>
+              <span className="store-account-option-icon"><LogOut size={16} aria-hidden="true" /></span>
+              <span className="store-account-option-copy"><strong>{isSigningOut ? "Signing out…" : "Sign Out"}</strong></span>
             </button>
           </div>
         </nav>

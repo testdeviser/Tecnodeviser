@@ -143,7 +143,12 @@ body:has(.customer-login-page)::before {
   font-weight: 500;
   line-height: 1.5;
 }
-
+p.checkout-message.is-error.form-wide {
+    display: none;
+}
+.google-auth-button-container {
+    display: none;
+}
 .customer-login-page .checkout-primary {
   min-height: 46px;
   margin-top: 2px;
