@@ -260,6 +260,7 @@ export default function CustomerLogin() {
                       <input
                         name="email"
                         type="email"
+                        placeholder="Your email address"
                         autoComplete="email"
                         required
                         value={login.email}
@@ -277,6 +278,7 @@ export default function CustomerLogin() {
                         autoComplete="current-password"
                         required
                         value={login.password}
+                        placeholder="Enter your password"
                         onChange={(e) =>
                           setLogin({ ...login, password: e.target.value })
                         }

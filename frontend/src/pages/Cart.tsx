@@ -85,7 +85,7 @@ function CouponSection({ summary, busy, onApply, onRemove }: CouponSectionProps)
     <div>
       <button
         type="button"
-        className="flex items-center gap-2 text-sm font-semibold text-[#217EB9] hover:underline"
+        className="flex items-center gap-2 text-sm font-semibold text-[#217EB9] hover:underline cursor-pointer"
         aria-expanded={isOpen}
         onClick={() => {
           setIsOpen((current) => !current);
@@ -417,7 +417,7 @@ export default function Cart() {
                             >
                               <button
                                 type="button"
-                                className="grid h-10 w-10 place-items-center text-[#111] transition-colors hover:bg-[#eef6fb] disabled:cursor-not-allowed disabled:opacity-40"
+                                className="grid h-10 w-10 place-items-center text-[#111] transition-colors hover:bg-[#eef6fb] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
                                 disabled={pendingItemId !== null}
                                 aria-label={item.quantity === 1 ? "Remove item" : "Decrease quantity"}
                                 onClick={() =>
@@ -453,7 +453,7 @@ export default function Cart() {
                               />
                               <button
                                 type="button"
-                                className="grid h-10 w-10 place-items-center text-[#111] transition-colors hover:bg-[#eef6fb] disabled:cursor-not-allowed disabled:opacity-40"
+                                className="grid h-10 w-10 place-items-center text-[#111] transition-colors hover:bg-[#eef6fb] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer "
                                 disabled={pendingItemId !== null || item.quantity >= item.max_quantity}
                                 aria-label="Increase quantity"
                                 onClick={() => void runQuantityChange(item.id, item.quantity + 1)}
@@ -490,7 +490,7 @@ export default function Cart() {
                                     role="radio"
                                     aria-checked={selected}
                                     disabled={pendingItemId !== null}
-                                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected
+                                    className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected
                                         ? "border-[#217EB9] bg-[#217EB9] text-white"
                                         : "border-[#217EB9]/20 bg-white text-[#111] hover:border-[#217EB9]"
                                       }`}
@@ -592,7 +592,7 @@ export default function Cart() {
                 </div>
 
                 <Link
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-3.5 font-semibold text-white shadow-[0_8px_20px_rgba(4,122,249,0.18)] transition-transform hover:-translate-y-0.5"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-3.5 font-semibold text-white shadow-[0_8px_20px_rgba(4,122,249,0.18)] transition-transform hover:-translate-y-0.5 cursor-pointer"
                   to={checkoutUrl}
                 >
                   Proceed to Checkout

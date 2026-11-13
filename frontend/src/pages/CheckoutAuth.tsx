@@ -412,11 +412,11 @@ const CheckoutAuth = () => {
                           <label className="form-wide">
                             Email
                             <span className="email-validation-field">
-                              <input name="email" type="email" autoComplete="email" required value={login.email} onChange={(event) => setLogin({ ...login, email: event.target.value })} />
+                              <input name="email"  placeholder="Your email address" type="email" autoComplete="email" required value={login.email} onChange={(event) => setLogin({ ...login, email: event.target.value })} />
                               <EmailValidationIcon mode="login" status={loginEmailStatus} />
                             </span>
                           </label>
-                          <label className="form-wide">Password<PasswordInput name="password" autoComplete="current-password" required value={login.password} onChange={(event) => setLogin({ ...login, password: event.target.value })} /></label>
+                          <label className="form-wide">Password<PasswordInput name="password" autoComplete="current-password" placeholder="Enter your password"  required value={login.password} onChange={(event) => setLogin({ ...login, password: event.target.value })} /></label>
                           <button className="forgot-password-link form-wide" type="button" onClick={() => { setMode("forgot"); setError(""); setAuthenticationMessage(""); }}>
                             Forgot password?
                           </button>
