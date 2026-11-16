@@ -1057,7 +1057,7 @@ main { min-width: 0; }
     padding: 36px 40px 84px;
     max-height: calc(100vh - 32px);
     overflow-y: auto;
-    overscroll-behavior: contain;
+    /* overscroll-behavior: contain; */
     scrollbar-width: none;
   }
   .license-col::-webkit-scrollbar { display: none; }
