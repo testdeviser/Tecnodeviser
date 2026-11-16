@@ -75,14 +75,13 @@ body.bg-remove_class::before { content: unset; }
 .scrolled { position: sticky; top: 0; box-shadow: 0 5px 30px rgb(0 0 0 / 20%); z-index: 9999; background-color: #e7f3f8; }
 .menu-technologies .menu_innr-itm { max-width: 1080px; margin: 0 auto; }
 .hder_main-listing > li:nth-last-child(-n + 3) { border-bottom: none; padding-bottom: 0; }
-.trusted_partners-dv .slick-slide {
-    height: inherit;
-}
-
-.trusted_partners-dv .slick-slide div {
-    height: 100%;
-}
-
+.trusted_partners-dv .slick-slide { height: inherit; }
+.trusted_partners-dv .slick-slide div { height: 100%; }
+main.job-detail-page ul li { list-style: none; padding-left: 36px; position: relative; }
+main.job-detail-page ul { padding: 0; }
+main.job-detail-page ul[aria-label="Job tags"] li { padding-left: 24px; }
+main.job-detail-page ul[aria-label="Job tags"] li::before { content: unset !important; }
+main.job-detail-page ul li::before { content: ''; top: 1px; left: 0; width: 24px; height: 24px; background-size: 24px; background-image: url('https://technodeviser.com/blog/wp-content/uploads/2026/11/download.svg'); position: absolute; }
 /* Hero background */
 .shopify-hero {
   background:
@@ -277,6 +276,9 @@ body.bg-remove_class::before { content: unset; }
 .container {  padding: 0 20px; }
 }
 @media (max-width: 991px) {
+  main.job-detail-page ul[aria-label="Job tags"] li { padding-left: 16px; }
+  main.job-detail-page ul li::before { top: 3px; width: 20px; height: 20px; background-size: 20px; }
+  main.job-detail-page ul li { padding-left: 30px; }
 	.logo-marquee-group { gap: 20px; padding-right: 20px; } 
 	.glb_sc-hd br { display: none; }
 	.sol_growth-dv .growth_imgBox-dv:nth-child(2)::after { content: unset; }
@@ -290,6 +292,8 @@ body.bg-remove_class::before { content: unset; }
 }
 
 @media (max-width: 767px) {
+    main.job-detail-page ul[aria-label="Job tags"] li { padding-left: 15px; }
+  main.job-detail-page ul li::before { width: 18px; height: 18px; background-size: 18px; }
 	.trusted_partners-dv .trusted_slide-item > div { padding: 8px 15px; }
 	.trusted_partners-dv .trusted_slide-item { padding: 0 7.5px; }
 	.logo-marquee-group { gap: 15px; padding-right: 15px; }

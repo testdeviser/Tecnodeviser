@@ -1,40 +1,56 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, useLocation, Link } from "react-router-dom";
+import Seo from "../seo/Seo";
+import { getCareerMetadata } from "../seo/metadata";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
-import { tickIcon } from "../data/caseStudies.data";
 import { caseBanner } from "../assets/images/caseStudies.images";
-import { jobOpenings } from "../data/careers.data";
+import { useCareerOpenings } from "../hooks/useCareerOpenings";
+import { jobSectionContent } from "../utils/jobSectionContent";
+import CareerLoader from "../components/CareerLoader";
 
 interface SingleCareerProps {
   defaultSlug?: string;
 }
 
+const sectionHeadings = [
+  ["responsibilities", "Responsibilities"],
+  ["requirements", "Requirements"],
+  ["preferredQualifications", "Preferred Qualifications (Optional)"],
+] as const;
+
+const contentClassName = "space-y-6 text-[18px] leading-[29px] text-[#111111]/80 [&_h2]:font-semibold [&_h2]:text-[32px] [&_h3]:font-semibold [&_h3]:text-[24px] [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-2 [&_a]:text-[#217EB9] [&_a]:underline max-sm:text-[16px] max-sm:leading-[24px]";
+
 const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
+  const { pathname } = useLocation();
   const { slug } = useParams<{ slug: string }>();
   const activeSlug = slug || defaultSlug;
 
-  const job = jobOpenings.find(
-    (item) => item.slug === activeSlug || item.id === activeSlug
-  );
+  const { jobs, loading, error, retry } = useCareerOpenings(activeSlug);
+  const job = jobs.find((item) => item.slug === activeSlug);
+  const metadata = getCareerMetadata(pathname, job, loading ? "loading" : error ? "error" : job ? "ready" : "missing");
 
   if (!job) {
     return (
       <>
+        <Seo metadata={metadata} />
         <Header />
-        <div className="min-h-[60vh] flex flex-col items-center justify-center gap-6 px-5 py-20 text-center">
+        <main className="job-detail-page min-h-[60vh] flex flex-col items-center justify-center gap-6 px-5 py-20 text-center">
           <h1 className="font-['Instrument_Sans'] font-bold text-[48px] leading-[58px] text-[#111111] max-sm:text-[32px] max-sm:leading-[40px]">
-            Job Opening Not Found
+            {loading ? "Loading job opening…" : error ? "Unable to load job opening" : "Job Opening Not Found"}
           </h1>
-          <p className="font-['DM_Sans'] text-[18px] leading-[29px] text-[#111111]/70 max-sm:text-[16px]">
-            The position you're looking for doesn't exist or has been filled.
-          </p>
+          {loading ? <CareerLoader label="Loading job details…" /> : (
+            <p className="font-['DM_Sans'] text-[18px] leading-[29px] text-[#111111]/70 max-sm:text-[16px]">
+              {error || "The position you're looking for doesn't exist or has been filled."}
+            </p>
+          )}
+          {error && <button type="button" onClick={retry} className="rounded-full border border-[#217EB9] px-6 py-2 text-[#217EB9]">Try again</button>}
           <Link
             to="/careers"
             className="px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] font-medium text-[18px] text-white transition-all duration-300 hover:opacity-90"
           >
             Back to Careers
           </Link>
-        </div>
+        </main>
         <Footer />
       </>
     );
@@ -42,17 +58,25 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
 
   return (
     <>
+      <Seo metadata={metadata} />
       <Header />
+      <main className="job-detail-page">
       {/************ Hero Banner *************/}
       <section className="abt-main-scn overflow-hidden relative ">
         <div className="container w-full max-w-[1720px] px-5 mx-auto max-sm:px-[15px]">
           <div className="abt_outer-main flex items-end pr-[87px] gap-[74px] max-xxl:pr-0 max-xl:gap-7.5 max-lg:gap-5">
             <div className="abt_lft-section w-[calc(100%-764px)] pt-[84px] pb-[126px] flex flex-col gap-5 max-xl:w-[calc(100%-630px)] max-xl:pb-[90px] max-lg:w-[calc(50%-10px)] max-lg:pb-[50px] max-lg:pt-[50px] max-md:w-full max-md:gap-[10px] max-md:pb-[50px] max-md:pt-[30px]">
-              <div className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px]">
-                <span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sn:leading-[14px]">
-                  {job.category}
-                </span>
-              </div>
+              {Boolean(job.tags?.length) && (
+                <ul aria-label="Job tags" className="flex flex-wrap gap-3 max-sm:gap-2">
+                  {job.tags?.map((tag) => (
+                    <li key={tag.id} className="tech-text_outer w-fit py-[15px] px-[31px] border border-[#01BDD0] rounded-full max-xl:py-2.5 max-xl:px-6 max-md:py-2 max-md:px-4 max-sm:py-[5px] max-sm:px-[15px]">
+                      <span className="font-['Instrument_Sans'] not-italic font-normal text-[18px] leading-[120%] bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text text-transparent max-xl:text-[16px] max-xl:leading-[20px] max-md:text-[14px] max-md:leading-[16px] max-sm:text-[12px] max-sm:leading-[14px]">
+                        {tag.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <div className="visi_on-outer flex flex-col gap-4 max-sm:gap-2.5">
                 <h1 className="font-['Instrument_Sans'] font-bold text-[64px] leading-[120%] text-[#111111] m-0 max-xl:text-[54px] max-xl:leading-[64px] max-lg:text-[44px] max-lg:leading-[54px] max-md:text-[36px] max-md:leading-[44px] max-sm:text-[32px] max-sm:leading-[40px] max-xs:text-[28px] max-xs:leading-[36px]">
@@ -86,9 +110,11 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                     </span>
                   </div>
                 </div>
-                <p className="font-['DM_Sans'] font-normal text-[20px] leading-[160%] text-[#111111cc] m-0 max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
-                  {job.fullDescription}
-                </p>
+                {/* Sanitized main-editor description; cards use the excerpt separately. */}
+                {job.content && <div
+                  className="font-['DM_Sans'] font-normal text-[20px] leading-[160%] text-[#111111cc] m-0 space-y-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-[#217EB9] [&_a]:underline max-lg:text-[18px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]"
+                  dangerouslySetInnerHTML={{ __html: job.content }}
+                />}
               </div>
             </div>
 
@@ -115,100 +141,25 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
             <div className="w-full lg:w-[calc(100%-520px)] space-y-8 max-xl:lg:w-[calc(100%-470px)] max-sm:space-y-6">
               {/* Main Content */}
               <div className="space-y-6 text-[16px] leading-[26px] text-black max-sm:text-[15px] max-sm:leading-[24px]">
-                {/* Responsibilities */}
-                <div className="space-y-3">
-                  <h2 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-[#111] max-xl:text-[34px] max-lg:text-[30px] max-md:text-[26px] max-sm:text-[22px] mb-[20px] max-sm:[15px]">
-                    Responsibilities:
-                  </h2>
-
-                  <ul className="m-0 list-none space-y-2.5 p-0">
-                    {job.responsibilities.map((item, index) => (
-                      <li key={index} className="flex items-start gap-3 ">
-                        <span>
-                          <img
-                            src={tickIcon}
-                            alt="tick"
-                            className="w-6 h-6 max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px] mt-[3px]"
-                          />
-                        </span>
-                        <span className="text-[18px] leading-[29px] text-[#111111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] w-[calc(100%-36px)]">
-                          {item}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Requirements */}
-                <div className="space-y-3">
-                  <h2 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-[#111] max-xl:text-[34px] max-lg:text-[30px] max-md:text-[26px] max-sm:text-[22px] mb-[20px] max-sm:mb-[15px]">
-                    Requirements:
-                  </h2>
-
-                  <ul className="m-0 list-none space-y-2.5 p-0">
-                    {job.requirements.map((item, index) => (
-                      <li key={index} className="flex items-start gap-3">
-                        <span>
-                          <img
-                            src={tickIcon}
-                            alt="tick"
-                            className="w-6 h-6 max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px] mt-[3px]"
-                          />
-                        </span>
-                        <span className="text-[18px] leading-[29px] text-[#111111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] w-[calc(100%-36px)]">
-                          {item}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Preferred Qualifications */}
-                {job.preferredQualifications && job.preferredQualifications.length > 0 && (
-                  <div className="space-y-3">
-                    <h2 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-[#111] max-xl:text-[34px] max-lg:text-[30px] max-md:text-[26px] max-sm:text-[22px] mb-[20px] max-sm:mb-[15px]">
-                      Preferred Qualifications (Optional):
-                    </h2>
-
-                    <ul className="m-0 list-none space-y-2.5 p-0">
-                      {job.preferredQualifications.map((item, index) => (
-                        <li key={index} className="flex items-start gap-3">
-                          <span>
-                            <img
-                              src={tickIcon}
-                              alt="tick"
-                              className="w-6 h-6 max-md:w-[20px] max-md:h-[20px] max-sm:w-[18px] max-sm:h-[18px] mt-[3px]"
-                            />
-                          </span>
-                          <span className="text-[18px] leading-[29px] text-[#111111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px] w-[calc(100%-36px)]">
-                            {item}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                {/* HTML is sanitized by wp_kses_post in the WordPress API. */}
+                {sectionHeadings.map(([key, label]) => (
+                  job.sections?.[key] ? (
+                    <div key={key} className="space-y-3">
+                      <h2 className="font-['Instrument_Sans'] text-[40px] font-semibold leading-[120%] text-[#111] max-xl:text-[34px] max-lg:text-[30px] max-md:text-[26px] max-sm:text-[22px] mb-[20px]">
+                        {label}:
+                      </h2>
+                      <div className={contentClassName} dangerouslySetInnerHTML={{ __html: jobSectionContent(job.sections[key], label, key === "preferredQualifications" && Boolean(job.sections.note)) }} />
+                    </div>
+                  ) : null
+                ))}
 
                 {/* Note */}
-                <div className="space-y-2 rounded-[10px] border border-[#217EB9]/20 bg-[#217EB9]/[4%] p-[20px] max-lg:p-5 max-sm:rounded-[10px] max-sm:p-[15px]">
-                  <h3 className="text-[32px] leading-[45px] font-semibold text-[#111111] max-lg:text-[26px] max-lg:leading-[34px] max-md:text-[22px] max-md:leading-[30px] max-sm:text-[22px] max-md:leading-[30px]">
+                {job.sections?.note && <div className="space-y-2 rounded-[10px] border border-[#217EB9]/20 bg-[#217EB9]/[4%] p-[20px] max-lg:p-5 max-sm:rounded-[10px] max-sm:p-[15px]">
+                  <h3 className="text-[32px] leading-[45px] font-semibold text-[#111111] max-lg:text-[26px] max-lg:leading-[34px] max-md:text-[22px] max-md:leading-[30px] max-sm:text-[22px]">
                     Note:
                   </h3>
-
-                  <p className="text-[18px] leading-[29px] text-[#111111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
-                    All interested and qualified candidates are encouraged to
-                    send their CVs to{" "}
-                    <a
-                      href="mailto:hr@technodeviser.com"
-                      className="font-medium text-[#217EB9] underline transition-colors duration-300 hover:text-[#047AF9]"
-                    >
-                      hr@technodeviser.com
-                    </a>{" "}
-                    with the position title in the subject line. We appreciate
-                    all applications; however, only shortlisted candidates will
-                    be contacted for an interview.
-                  </p>
-                </div>
+                  <div className={contentClassName} dangerouslySetInnerHTML={{ __html: jobSectionContent(job.sections.note, "Note") }} />
+                </div>}
               </div>
             </div>
 
@@ -325,6 +276,7 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </>
   );
