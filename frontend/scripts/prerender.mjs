@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir, rm, access } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'vite'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -11,8 +11,11 @@ try {
   // Public assets are already copied by the client build. The temporary server
   // bundle only renders HTML and must not duplicate those assets on disk.
   await build({ root, build: { ssr: 'src/entry-server.tsx', outDir: serverOutput, emptyOutDir: true, copyPublicDir: false } })
-  const { render, publicPaths, routeAliases, siteUrl, getMetadata, renderMetadata, escapeHtml } = await import(`${serverOutput}/entry-server.js`)
+  const { render, publicPaths, routeAliases, siteUrl, getMetadata, renderMetadata, escapeHtml } = await import(pathToFileURL(resolve(serverOutput, 'entry-server.js')).href)
   const template = await readFile(resolve(output, 'index.html'), 'utf8')
+  // New WordPress job slugs need a React entry page without a rebuild.
+  // Keep its root empty so the client renders the actual requested route.
+  await writeFile(resolve(output, 'career-detail.html'), template.replace(/<title>[^<]*<\/title>/, renderMetadata(getMetadata('/careers/job'))))
   const paths = [...new Set(publicPaths)]
   for (const path of [...paths, '/404']) {
     const metadata = getMetadata(path)

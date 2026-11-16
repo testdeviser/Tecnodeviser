@@ -1,11 +1,14 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { getMetadata, getMetaTags } from './metadata'
+import { getMetadata, getMetaTags, isCareerDetailPath } from './metadata'
+import type { PageMetadata } from './metadata'
 
-export default function Seo() {
+export default function Seo({ metadata: suppliedMetadata }: { metadata?: PageMetadata } = {}) {
   const { pathname } = useLocation()
   useEffect(() => {
-    const metadata = getMetadata(pathname)
+    // Job detail pages own their metadata because their content loads from WP.
+    if (!suppliedMetadata && isCareerDetailPath(pathname)) return
+    const metadata = suppliedMetadata || getMetadata(pathname)
     document.title = metadata.title
     for (const tag of getMetaTags(metadata)) {
       const attribute = 'name' in tag ? 'name' : 'property'
@@ -26,6 +29,6 @@ export default function Seo() {
       document.head.append(canonical)
     }
     canonical.href = metadata.canonical
-  }, [pathname])
+  }, [pathname, suppliedMetadata])
   return null
 }

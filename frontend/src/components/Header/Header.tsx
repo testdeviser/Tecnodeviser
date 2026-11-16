@@ -265,7 +265,7 @@ const Header = () => {
                   "transition-all duration-300",
                   "max-xxl:px-[12px] max-xxl:py-[10px]",
                   "max-xxl:text-[18px] max-xxl:leading-[120%]",
-                  "max-xl:text-[16px]",
+                  "max-xl:text-[15px]",
                   hasSubmenu ? "cursor-pointer border-0 pr-8 max-xxl:pr-8" : "",
                   isActive || isSubmenuOpen
                     ? "active bg-[#eef6fb] text-[#111111]"
