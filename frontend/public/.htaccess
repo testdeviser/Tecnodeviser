@@ -31,6 +31,9 @@ RewriteRule ^api(?:/|$) - [L]
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ $1.html [END]
 
+# WordPress can create new job slugs after the React build.
+RewriteRule ^careers/[^/.]+/?$ career-detail.html [END]
+
 RewriteRule ^$ - [L]
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]

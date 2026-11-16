@@ -30,6 +30,11 @@ plugins:[
             response.end(readFileSync(resolve(output, path === '/' ? 'index.html' : `${path.slice(1)}.html`)))
             return
           }
+          if (/^\/careers\/[^/.]+$/.test(path)) {
+            response.setHeader('Content-Type', 'text/html; charset=utf-8')
+            response.end(readFileSync(resolve(output, 'career-detail.html')))
+            return
+          }
           // Let Vite serve real assets; avoid its SPA fallback for missing URLs.
           const file = resolve(output, `.${url.pathname}`)
           if (file.startsWith(output + '/')) {
@@ -63,6 +68,11 @@ build: {
     strictPort: true,
 
     proxy: {
+      // Local React reads the existing live WordPress backend.
+      "/blog/wp-json": {
+        target: "https://technodeviser.com",
+        changeOrigin: true,
+      },
       "/api/course.php": {
         target: "http://127.0.0.1:5001",
         changeOrigin: true,

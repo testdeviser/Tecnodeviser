@@ -85,6 +85,11 @@ export function normalizePath(pathname: string) {
   return pathname.replace(/\/+$/, '') || '/'
 }
 
+export function isCareerDetailPath(pathname: string) {
+  const path = normalizePath(pathname)
+  return /^\/careers\/[^/]+$/.test(path) || path === '/ppc-executive'
+}
+
 export function getMetadata(pathname: string): PageMetadata {
   const path = normalizePath(pathname)
   const canonicalPath = routeAliases[path] || path
@@ -107,6 +112,11 @@ export function getMetadata(pathname: string): PageMetadata {
     type = 'article'
   } else if (job) {
     page = [`${job.title} Careers`, job.shortDescription]
+  } else if (isCareerDetailPath(canonicalPath)) {
+    // WordPress job slugs need not exist in the original build-time job array.
+    const slug = canonicalPath.split('/').pop() || 'job'
+    const label = slug.replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
+    page = [`${label} Careers`, 'Explore this job opportunity at Techno Deviser.']
   } else if (course) {
     page = [course.title, course.description]
   } else if (technology) {
@@ -131,6 +141,28 @@ export function getMetadata(pathname: string): PageMetadata {
     type,
     robots: page ? (override.robots ?? 'index,follow') : 'noindex,follow',
   }
+}
+
+export function getCareerMetadata(
+  pathname: string,
+  job: { title: string; shortDescription: string } | undefined,
+  state: 'loading' | 'ready' | 'missing' | 'error',
+): PageMetadata {
+  const base = getMetadata(pathname)
+  const path = normalizePath(pathname)
+  const canonicalPath = routeAliases[path] || path
+  const override = { ...seoOverrides[canonicalPath], ...seoOverrides[path] }
+  if (state === 'ready' && job) {
+    const title = override.title || `${job.title} Careers | Techno Deviser`
+    const description = override.description || job.shortDescription || `Explore the ${job.title} opportunity at Techno Deviser.`
+    return { ...base, title, description, ogTitle: override.ogTitle || title, ogDescription: override.ogDescription || description, robots: override.robots || 'index,follow' }
+  }
+  if (state === 'missing' || state === 'error') {
+    const title = state === 'missing' ? 'Job Opening Not Found | Techno Deviser' : 'Job Opening Unavailable | Techno Deviser'
+    const description = state === 'missing' ? 'This job opening is unavailable or has been filled.' : 'We could not load this job opening. Please try again.'
+    return { ...base, title, description, ogTitle: title, ogDescription: description, robots: 'noindex,follow' }
+  }
+  return base
 }
 
 export function getMetaTags(metadata: PageMetadata) {
