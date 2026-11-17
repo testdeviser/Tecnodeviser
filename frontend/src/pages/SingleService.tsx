@@ -174,6 +174,7 @@ const SingleService = () => {
                 const projectImages = [pro1, pro2, pro3, pro4, pro5, pro6];
                 const img = projectImages[idx % projectImages.length];
                 const desc =
+                  service.offerDescriptions?.[idx] ||
                   service.descriptions[idx % service.descriptions.length] ||
                   "Comprehensive, tailored solutions designed to drive long-term growth and high performance.";
 
