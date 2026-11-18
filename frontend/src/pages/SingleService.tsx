@@ -163,8 +163,7 @@ const SingleService = () => {
               </div>
               <div className=" w-[740px] flex flex-col gap-5 max-xxl:w-[650px] max-xl:w-[calc(50%-15px)] max-sm:w-full">
                 <p className=" font-dm font-normal text-[18px] leading-[29px] text-white pl-[14px] border-l-2 border-[#217EB9] max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
-                  Tailored solutions designed to meet your business
-                  goals, engage your audience, and drive long-term growth.
+                    {service.heroSubDescription}
                 </p>
               </div>
             </div>

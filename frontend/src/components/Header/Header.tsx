@@ -24,8 +24,20 @@ const serviceImages: Record<string, string> = {
   "Social Media Management": "/images/social-media-management.svg",
   "Data Analysis & Business Consulting": "/images/data-analysis.svg",
   "Pay-Per-Click (PPC) Advertising": "/images/ppc.svg",
+  "Mobile App Development": "/images/mobile-app-development.svg",
 };
-
+// Services dropdown ka order (left → right, phir next row)
+const serviceMenuOrder: string[] = [
+  "Website Design & Development",
+  "Mobile App Development",
+  "UI/UX & Graphics Design",
+  "SEO & Digital Growth",
+  "Pay-Per-Click (PPC) Advertising",
+  "Social Media Management",
+  "AI Social Media Marketing",
+  "Data Analysis & Business Consulting",
+  "Web Hosting & Maintenance",
+];
 // Technology images
 // Add your technology name and image path here.
 const technologyImages: Record<string, string> = {
@@ -99,16 +111,19 @@ const Header = () => {
       label: "Services",
       to: "/our-services",
 
-      children: serviceTabs.map((service) => {
-        console.log("Service Label:", JSON.stringify(service.label));
-        console.log("Image:", serviceImages[service.label]);
-
-        return {
+      children: [...serviceTabs]
+        .sort((a, b) => {
+          const indexA = serviceMenuOrder.indexOf(a.label);
+          const indexB = serviceMenuOrder.indexOf(b.label);
+          return (
+            (indexA === -1 ? 999 : indexA) - (indexB === -1 ? 999 : indexB)
+          );
+        })
+        .map((service) => ({
           label: service.label,
           to: `/services/${service.slug}`,
           image: serviceImages[service.label] || defaultSubmenuImage,
-        };
-      }),
+        })),
     },
     {
       label: "Technologies",
