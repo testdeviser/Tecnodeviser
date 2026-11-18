@@ -15,6 +15,7 @@ export type ServiceTab = {
   icon: string;
   heading: string;
   heroDescription: string;
+  heroSubDescription: string;
   heroCta: string;
   descriptions: string[];
   offersLeft: string[];
@@ -45,6 +46,8 @@ export const serviceTabs: ServiceTab[] = [
     },
     icon: "/images/tab-1.svg",
     heading: "Website Design & Development",
+    heroSubDescription:
+    "Tailored solutions designed to meet your business goals, engage your audience, and drive long-term growth.",
     heroDescription:
       "Your website is more than a digital presence—it's your most valuable business asset. At TechnoDeviser, we design and develop intelligent, high-performance websites that combine stunning design, seamless user experiences, and AI-powered innovation to help businesses attract customers, generate leads, and accelerate growth.",
     heroCta: "Let's build a website that works as hard as you do.",
@@ -229,6 +232,8 @@ export const serviceTabs: ServiceTab[] = [
     },
     icon: "/images/tab-1.svg",
     heading: "UI/UX & Graphics Design",
+    heroSubDescription:
+  "Build powerful mobile experiences that connect with your customers, simplify operations, and support business growth.",
     heroDescription:
       "Great design is more than aesthetics — it's how people feel when they interact with your brand. We craft intuitive, visually compelling interfaces that guide users effortlessly, reduce friction, and turn browsers into buyers.",
     heroCta: "Let's design experiences your users will love.",
@@ -334,6 +339,8 @@ export const serviceTabs: ServiceTab[] = [
     },
     icon: "/images/tab-1.svg",
     heading: "SEO & Digital Growth",
+    heroSubDescription:
+  "Build powerful mobile experiences that connect with your customers, simplify operations, and support business growth.",
     heroDescription:
       "Visibility drives growth. We help your business climb search rankings, attract qualified traffic, and convert more visitors with a comprehensive SEO and digital growth strategy built entirely around your goals.",
     heroCta: "Let's grow your organic presence together.",
@@ -444,6 +451,8 @@ export const serviceTabs: ServiceTab[] = [
     },
     icon: "/images/tab-1.svg",
     heading: "AI Social Media Marketing",
+    heroSubDescription:
+  "Build powerful mobile experiences that connect with your customers, simplify operations, and support business growth.",
     heroDescription:
       "Social media is your most direct channel to your audience. We combine creative strategy with AI-powered tools to build meaningful engagement, grow your following, and drive real business outcomes — consistently.",
     heroCta: "Let's build a social presence that converts.",
@@ -549,6 +558,8 @@ export const serviceTabs: ServiceTab[] = [
     },
     icon: "/images/tab-1.svg",
     heading: "Web Hosting & Maintenance",
+    heroSubDescription:
+  "Build powerful mobile experiences that connect with your customers, simplify operations, and support business growth.",
     heroDescription:
       "Your website needs a reliable home and a proactive team behind it. We provide secure, fast, and scalable hosting solutions backed by 24/7 monitoring, regular maintenance, and expert support — so you can focus on running your business.",
     heroCta: "Let's keep your website fast, secure, and always online.",
@@ -654,6 +665,8 @@ export const serviceTabs: ServiceTab[] = [
     },
     icon: "/images/tab-1.svg",
     heading: "Social Media Management",
+    heroSubDescription:
+  "Build powerful mobile experiences that connect with your customers, simplify operations, and support business growth.",
     heroDescription:
       "Consistent, high-quality social media takes time and expertise. We handle every aspect of your social channels — from content planning and creation to publishing and community engagement — so your brand shows up at its best, every day.",
     heroCta: "Let's make your brand impossible to scroll past.",
@@ -759,6 +772,8 @@ export const serviceTabs: ServiceTab[] = [
     },
     icon: "/images/tab-1.svg",
     heading: "Data Analysis & Business Consulting",
+    heroSubDescription:
+  "Build powerful mobile experiences that connect with your customers, simplify operations, and support business growth.",
     heroDescription:
       "Data is only valuable when it drives action. We help you collect, structure, and analyse the right data to uncover insights that lead to smarter business decisions, stronger strategies, and faster growth.",
     heroCta: "Let's turn your data into your competitive advantage.",
@@ -864,6 +879,8 @@ export const serviceTabs: ServiceTab[] = [
     },
     icon: "/images/tab-1.svg",
     heading: "Pay-Per-Click (PPC) Advertising",
+    heroSubDescription:
+  "Build powerful mobile experiences that connect with your customers, simplify operations, and support business growth.",
     heroDescription:
       "PPC done right delivers immediate, measurable results. We design and manage high-performing paid campaigns across Google, Meta, LinkedIn, and more — ensuring every pound of your budget is spent on reaching the right people at the right moment.",
     heroCta: "Let's put your brand in front of the right audience today.",
@@ -956,6 +973,159 @@ export const serviceTabs: ServiceTab[] = [
       },
     ],
   },
+
+
+{
+  // ─── Mobile App Development ─────────────────────────────
+  label: "Mobile App Development",
+  slug: "mobile-app-development",
+
+  homeCard: {
+    title: "Mobile App Development",
+    image: image1,
+    mask: imgMask1,
+    order: 1.5,
+  },
+
+  icon: "/images/tab-1.svg",
+  heading: "Mobile App Development",
+  heroSubDescription:
+  "From innovative startups to established enterprises, we build mobile applications tailored to your business objectives, user expectations, and future growth.",
+
+  // ─── Hero Section ──────────────────────────────────────
+  heroDescription:
+    "Your next big business opportunity could start with a mobile app. At Techno Deviser, we design and develop powerful, intuitive, and scalable mobile applications for iOS and Android. From customer-facing apps to custom business solutions, we combine creative design, modern technology, and AI-driven innovation to transform your ideas into meaningful digital experiences.",
+
+  heroCta: "Let's Build Your App",
+
+  descriptions: [
+    "Let's build an app your customers will love to use.",
+
+    "Mobile applications have transformed how customers shop, communicate, book services, and interact with businesses. A well-designed mobile app creates more convenient customer experiences, strengthens brand engagement, and opens new opportunities for business growth.",
+
+    "However, successful mobile applications require more than attractive interfaces. Users expect fast performance, intuitive navigation, reliable functionality, and secure access to their information.",
+
+    "At Techno Deviser, we combine user-centered design, modern development practices, and intelligent automation to create mobile applications that address real business needs. From AI-powered personalization to seamless integrations, our approach focuses on delivering practical features that improve usability and support long-term growth.",
+  ],
+
+  // ─── 12 Custom Mobile App Development Solutions ────────
+  offersLeft: [
+    "iOS App Development",
+    "Android App Development",
+    "Cross-Platform App Development",
+    "Custom Business Mobile Apps",
+    "E-Commerce & Shopping Apps",
+    "On-Demand Service Apps",
+  ],
+
+  offersRight: [
+    "Booking & Appointment Apps",
+    "Healthcare & Wellness Apps",
+    "Education & eLearning Apps",
+    "AI-Enhanced Mobile Apps",
+    "MVP & Startup App Development",
+    "Mobile App Modernization & Maintenance",
+  ],
+
+  offerDescriptions: [
+    "Create intuitive, high-performing mobile applications designed specifically for Apple's iOS ecosystem. We focus on smooth navigation, responsive interfaces, reliable functionality, and user experiences that feel natural on iPhone and iPad. Whether you're launching a new product or expanding your digital services, our iOS development solutions are designed around your business goals.",
+
+    "Reach Android users with feature-rich mobile applications built for usability, performance, and compatibility. Our development approach considers different screen sizes, devices, and user needs to deliver consistent experiences. From customer applications to specialized business tools, we create Android solutions that support engagement, efficiency, and sustainable growth.",
+
+    "Build applications for iOS and Android with a shared development approach that improves efficiency and simplifies ongoing maintenance. Cross-platform development allows businesses to reach users across multiple operating systems while maintaining a consistent interface and core functionality. We help identify the right architecture for your product requirements, budget, and future plans.",
+
+    "Improve internal operations with mobile applications tailored to your business processes. From employee management and task tracking to customer relationship workflows and reporting, custom business apps help teams access essential information and complete tasks more efficiently. Our solutions are designed to integrate with your operations and adapt as your organization grows.",
+
+    "Turn mobile shopping into a convenient, engaging customer experience. We create eCommerce applications with intuitive product discovery, organized catalogs, shopping carts, secure payment integrations, and order management capabilities. Whether you operate an established online store or are launching a new retail brand, our solutions are designed to simplify purchasing and encourage repeat engagement.",
+
+    "Connect customers with services through intuitive mobile experiences. We develop on-demand applications for businesses offering deliveries, home services, transportation, and other appointment-based or immediate services. Depending on your requirements, features can include service requests, real-time status updates, location integrations, payment processing, and communication between customers and providers.",
+
+    "Simplify reservations and scheduling with mobile applications built around convenience. We develop booking solutions that help customers view availability, schedule appointments, receive confirmations, and manage upcoming reservations. For businesses, integrated scheduling tools and automated notifications can reduce manual administration while creating a smoother customer experience.",
+
+    "Create accessible digital experiences for healthcare and wellness services. We develop applications for appointment scheduling, wellness tracking, patient engagement, and communication workflows. Our approach prioritizes intuitive interfaces, appropriate data protection, and reliable functionality, with privacy and regulatory requirements evaluated according to the application's intended use.",
+
+    "Make learning more accessible through engaging mobile education platforms. We build applications that support digital lessons, course management, progress tracking, quizzes, and interactive learning experiences. Whether for educational institutions, training providers, or independent learning platforms, our solutions help deliver structured content and improve access to educational resources.",
+
+    "Introduce intelligent features that make your application more useful and responsive. From conversational assistants and personalized recommendations to smart search and workflow automation, we integrate AI capabilities where they provide practical value. Every feature is planned around your audience, data requirements, and business objectives rather than technology trends alone.",
+
+    "Bring your app concept to market with a focused minimum viable product (MVP). We help startups prioritize essential features, validate product assumptions, and develop a functional first release without unnecessary complexity. Our iterative approach creates opportunities to gather user feedback, refine the experience, and plan future improvements based on real customer needs.",
+
+    "Keep your mobile application secure, reliable, and ready for evolving user expectations. We support existing applications through performance improvements, interface updates, bug fixes, compatibility updates, and functionality enhancements. Whether your app needs a visual refresh or technical improvements, our approach focuses on extending its value while minimizing disruption to users.",
+  ],
+
+  // ─── Why Modern Businesses Need Smarter Mobile Apps ────
+  whyTitle: "Why Modern Businesses Need Smarter Mobile Apps",
+
+  whyParagraphs: [
+    "Mobile applications have transformed how customers shop, communicate, book services, and interact with businesses. A well-designed mobile app creates more convenient customer experiences, strengthens brand engagement, and opens new opportunities for business growth.",
+
+    "However, successful mobile applications require more than attractive interfaces. Users expect fast performance, intuitive navigation, reliable functionality, and secure access to their information.",
+
+    "At Techno Deviser, we combine user-centered design, modern development practices, and intelligent automation to create mobile applications that address real business needs. From AI-powered personalization to seamless integrations, our approach focuses on delivering practical features that improve usability and support long-term growth.",
+  ],
+
+  whyImage: "/images/robot_img-lt.png",
+
+  // ─── Mobile App Features ───────────────────────────────
+  featuresTitle: "Everything Your Mobile App Needs to Succeed",
+
+  featuresLeft: [
+    "Custom Mobile App UI/UX Design",
+    "iOS & Android Compatibility",
+    "Fast & Responsive Performance",
+    "Secure Authentication & Data Protection",
+    "Push Notifications & User Engagement",
+    "Payment Gateway Integration",
+  ],
+
+  featuresRight: [
+    "API & Third-Party Integrations",
+    "Offline Functionality Where Required",
+    "In-App Analytics & User Tracking",
+    "Accessibility & Usability Best Practices",
+    "App Testing & Store Deployment Support",
+    "Scalable Architecture & Ongoing Maintenance",
+  ],
+
+  featuresImage: "/images/ser-4.png",
+
+
+  // ─── AI-Powered Mobile App Capabilities ────────────────
+  capabilitiesTitle: "AI-Powered Mobile App Capabilities",
+
+  capabilitiesDescription:
+    "Enhance your mobile application with intelligent features that simplify interactions, personalize experiences, and automate everyday tasks.",
+
+  capabilities: [
+    {
+      icon: "/images/solution-icon1.svg",
+      title: "AI Chatbots & Virtual Assistants",
+      description:
+        "Help users find information, receive instant answers, and complete common tasks through conversational assistance within your application.",
+    },
+    {
+      icon: "/images/solution-icon2.svg",
+      title: "Personalized Recommendations",
+      description:
+        "Use relevant user preferences and behavior signals to suggest products, content, or services that match individual interests.",
+    },
+    {
+      icon: "/images/solution-icon3.svg",
+      title: "Intelligent Search & Discovery",
+      description:
+        "Make information easier to find with smarter search experiences that help users navigate products, services, and application content.",
+    },
+    {
+      icon: "/images/solution-icon4.svg",
+      title: "Smart Automation & Insights",
+      description:
+        "Simplify repetitive processes, support timely notifications, and turn application data into useful insights for better business decisions.",
+    },
+  ],
+
+},
+
+
 ];
 
 // Home cards share the service catalog and generate links from each service slug.
