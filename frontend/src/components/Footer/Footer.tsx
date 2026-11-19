@@ -218,7 +218,7 @@ const Footer = () => {
                     />{" "}
                   </a>
                 </li>
-                <li>
+                {/* <li>
                   <a
                     href="https://dribbble.com/TechnoDeviser/"
                     target="_blank"
@@ -232,7 +232,7 @@ const Footer = () => {
                       className="w-6 h-6 max-lg:w-[20px] max-lg:h-[20px]"
                     />{" "}
                   </a>
-                </li>
+                </li> */}
               </ul>
             </div>
             {/* Company */}
@@ -340,7 +340,7 @@ const Footer = () => {
                   className="max-md:text-[16px] max-md:leading-[24px] font-dm font-normal text-[18px] leading-[29px] text-white transition-all duration-300 hover:text-[#217EB9] "
                 >
                   {" "}
-                  Privacy Policies{" "}
+                  Privacy Policy{" "}
                 </Link>
               </li>
             </ul>
