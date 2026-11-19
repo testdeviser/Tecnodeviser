@@ -65,6 +65,7 @@ const Services = () => {
     new URL("../assets/images/sv-tab-6.svg", import.meta.url).href,
     new URL("../assets/images/sv-tab-7.svg", import.meta.url).href,
     new URL("../assets/images/sv-tab-8.svg", import.meta.url).href,
+    new URL("../assets/images/sv-tab-9.svg", import.meta.url).href,
   ];
 
   return (
