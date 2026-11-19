@@ -266,7 +266,7 @@ const Products = () => {
                               <img
                                 src={image}
                                 alt={product.name}
-                                className="block aspect-[331/265] w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                className="block aspect-[1/1] w-full object-cover transition-transform duration-300 group-hover:scale-110"
                               />
                             </Link>
                           ) : (

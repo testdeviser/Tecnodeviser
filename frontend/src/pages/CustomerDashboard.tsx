@@ -620,7 +620,7 @@ export default function CustomerDashboard() {
                       {([
                         ["full_name", "Full Name*", "text", "name", "Your full name"],
                         ["email", "Email Address*", "email", "email", "Your email address"],
-                        ["mobile_number*", "Mobile Number*", "tel", "tel", "Your mobile number"],
+                        ["mobile_number", "Mobile Number*", "tel", "tel", "Your mobile number"],
                         ["business_name", "Business Name*", "text", "organization", "Your business name"],
                       ] as const).map(([name, label, type, autoComplete, placeholder]) => (
                         <div key={name} className={name === "mobile_number" ? "profile-phone-field" : undefined}>
