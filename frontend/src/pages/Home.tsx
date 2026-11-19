@@ -55,6 +55,11 @@ import {
   projectImg3,
   projectImg4,
 } from "../assets/images/home.images";
+import {
+  wrapImage as wrapmeisterImg,
+  EmparoImage as emparoImg,
+  projectImg9 as bladnochImg,
+} from "../assets/images/caseStudies.images";
 
 const Home = () => {
   const logoupdate = [
@@ -156,6 +161,39 @@ const Home = () => {
         "An overseas education website guiding students through study destinations, counselling, admissions and visa assistance.",
       tags: ["Lead Generation", "Brand", "Meta Ads"],
       link: "/case-studies/Jupite-Consultants",
+    },
+    {
+      id: "wrapmeister",
+      title: "Wrapmeister",
+      sub: "E-commerce Platform",
+      category: "ecommerce",
+      img: wrapmeisterImg,
+      description:
+        "A kitchen-wrapping website bringing design inspiration, decorative finishes and service information together for homeowners.",
+      tags: ["Website Design", "E-Commerce", "Digital Marketing"],
+      link: "/case-studies/Wrapmeister",
+    },
+    {
+      id: "bladnoch-distillery",
+      title: "Bladnoch Distillery",
+      sub: "E-commerce Platform",
+      category: "ecommerce",
+      img: bladnochImg,
+      description:
+        "A premium distillery website combining whisky collections, Scottish heritage, gifting and visitor experiences.",
+      tags: ["Premium E-Commerce", "Brand Storytelling", "UI/UX Design"],
+      link: "/case-studies/Bladnoch-Distillery",
+    },
+    {
+      id: "emparo",
+      title: "Emparo",
+      sub: "E-commerce Platform",
+      category: "ecommerce",
+      img: emparoImg,
+      description:
+        "A multi-category online store connecting product discovery, detailed information and a streamlined shopping experience.",
+      tags: ["E-Commerce", "Product Catalogue", "Digital Marketing"],
+      link: "/case-studies/Emparo",
     },
     // {
     //   id: "operations-hub",

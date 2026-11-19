@@ -1610,7 +1610,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: webflowIcon,   label: "Webflow" },
       { icon: wordpressIcon, label: "Wordpress" },
     ],
-    ...caseStudyImages["The-Kids"],
+    ...caseStudyImages["Wrapmeister"],
     liveLink: "https://www.wrapmeister.nl/",
     challengeSubtitle:
       "Kitchen wrapping is a visual purchase that also requires practical reassurance. Homeowners need to picture the finished result, understand the process and explore suitable materials before discussing their own kitchen.",
@@ -1751,7 +1751,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: webflowIcon,   label: "Webflow" },
       { icon: wordpressIcon, label: "Wordpress" },
     ],
-    ...caseStudyImages["The-Kids"],
+    ...caseStudyImages["Mohe-Roots"],
     liveLink: "https://moheroots.com/",
     challengeSubtitle:
       "Food shoppers need to understand what they are buying, how products differ and which options suit their household. Mohe Roots also needed to present personalised blends without making the shopping journey feel complicated.",
@@ -1891,7 +1891,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: webflowIcon,   label: "Webflow" },
       { icon: wordpressIcon, label: "Wordpress" },
     ],
-    ...caseStudyImages["The-Kids"],
+    ...caseStudyImages["Emparo"],
     liveLink: "https://emparo.ch/en/",
     challengeSubtitle:
       "A multi-category retailer serves shoppers with very different needs. The website must accommodate quick searches for specific items while allowing other visitors to explore categories, compare choices and discover relevant offers.",
@@ -2032,7 +2032,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: webflowIcon,   label: "Webflow" },
       { icon: wordpressIcon, label: "Wordpress" },
     ],
-    ...caseStudyImages["The-Kids"],
+    ...caseStudyImages["Hafendorfer"],
     liveLink: "https://www.hafendorfer.com/",
     challengeSubtitle:
       "Manufacturing buyers need to assess whether a supplier can handle their requirements before starting a quotation conversation. The website needed to explain individual processes while communicating the value of an integrated manufacturing partner.",
@@ -2172,7 +2172,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: webflowIcon,   label: "Webflow" },
       { icon: wordpressIcon, label: "Wordpress" },
     ],
-    ...caseStudyImages["The-Kids"],
+    ...caseStudyImages["WWAbstract"],
     liveLink: "https://wwabstract.com/",
     challengeSubtitle:
       "An artist’s website must communicate work that people would ideally experience in person. Visitors need space to explore each painting while finding useful details and understanding the person behind the collection.",
@@ -2314,7 +2314,7 @@ export const caseStudies: CaseStudy[] = [
       { icon: webflowIcon,   label: "Webflow" },
       { icon: wordpressIcon, label: "Wordpress" },
     ],
-    ...caseStudyImages["The-Kids"],
+    ...caseStudyImages["Times-News-Group"],
     liveLink: "https://timesnewsgroup.com.au/",
     challengeSubtitle:
       "A regional publishing group needs to communicate its wider identity without making readers search through information unrelated to their community. The central website must introduce the network and help visitors identify their next destination.",

@@ -76,6 +76,42 @@ import kidskmob from "./kids-mob.png";
 import kidskMac from "./kids-mac.png";
 import kidskbusiness from "./we_build-ryt-img.jpg";
 
+import EmparoImage from "./Emparo_main.png";
+import Emparobanner from "./Emparo_banner.png";
+import Emparomob from "./Emparo-mob.png";
+import EmparoMac from "./Emparo-mac.png";
+import approachMac from "./Emparo-approach.png";
+
+import wrapImage from "./wrap_main.png";
+import wrapbanner from "./wrap_banner.png"; 
+import wrapmob from "./wrap-mob.png";
+import wrapMac from "./wrap-mac.png";
+import wrapapproach from "./wrap-approach.png";
+
+import moheImage from "./mohe_main.png";
+import mohebanner from "./mohe_banner.png"; 
+import mohemob from "./mohe-mob.png";
+import moheMac from "./mohe-mac.png";
+import moheapproach from "./mohe-approach.png";
+
+import hafendorferImage from "./hafendorfer_main.png";
+import hafendorferbanner from "./hafendorfer_banner.png"; 
+import hafendorfermob from "./hafendorfer-mob.png";
+import hafendorferMac from "./hafendorfer-mac.png";
+import hafendorferapproach from "./hafendorfer-approach.png";
+
+import WWAbstractImage from "./WWAbstract_main.png";
+import WWAbstractbanner from "./WWAbstract_banner.png"; 
+import WWAbstractmob from "./WWAbstract-mob.png";
+import WWAbstractMac from "./WWAbstract-mac.png";
+import WWAbstractapproach from "./WWAbstract-approach.png";
+
+import timesnewsImage from "./timesnews_main.png";
+import timesnewsbanner from "./timesnews_banner.png"; 
+import timesnewsmob from "./timesnews-mob.png";
+import timesnewsMac from "./timesnews-mac.png";
+import timesnewsapproach from "./timesnews-approach.png";
+
 
 export {
   projectImg1,
@@ -90,6 +126,8 @@ export {
   projectImg10,
   projectImg11,
   projectImg12,
+  EmparoImage,
+  wrapImage,
 };
 
 // Replace each project's image paths here; the listing and detail pages use this map.
@@ -193,6 +231,66 @@ export const caseStudyImages = {
     businessValueImage: kidskbusiness,
     fullImage: projectImg11,
   },
+      "Emparo": {
+    image: EmparoImage,
+    heroImage: Emparobanner,
+    overviewImage: Emparomob,
+    challengeImage:EmparoMac,
+    approachImage: approachMac,
+    businessValueImage: bladbusiness,
+    fullImage: EmparoImage,
+  },
+     "Wrapmeister": {
+    image: wrapImage,
+    heroImage: wrapbanner,
+    overviewImage: wrapmob,
+    challengeImage:wrapMac,
+    approachImage: wrapapproach,
+    businessValueImage: businessfly,
+    fullImage: wrapImage,
+  },
+
+    "Mohe-Roots": {
+    image: moheImage,
+    heroImage: mohebanner,
+    overviewImage: mohemob,
+    challengeImage:moheMac,
+    approachImage: moheapproach,
+    businessValueImage: kidskbusiness,
+    fullImage: moheImage,
+  },
+
+      "Hafendorfer": {
+    image: hafendorferImage,
+    heroImage: hafendorferbanner,
+    overviewImage: hafendorfermob,
+    challengeImage:hafendorferMac,
+    approachImage: hafendorferapproach,
+    businessValueImage: businessfly,
+    fullImage: hafendorferImage,
+  },
+
+      "WWAbstract": {
+    image: WWAbstractImage,
+    heroImage: WWAbstractbanner,
+    overviewImage: WWAbstractmob,
+    challengeImage:WWAbstractMac,
+    approachImage: WWAbstractapproach,
+    businessValueImage: kidskbusiness,
+    fullImage: WWAbstractImage,
+  },
+
+      "Times-News-Group": {
+    image: timesnewsImage,
+    heroImage: timesnewsbanner,
+    overviewImage: timesnewsmob,
+    challengeImage:timesnewsMac,
+    approachImage: timesnewsapproach,
+    businessValueImage: businessfly,
+    fullImage: timesnewsImage,
+  },
+
+  
 } as const;
 
 // Tool / technology icons
