@@ -11,7 +11,7 @@ import fbIcon from "../../assets/images/fb-new.svg";
 import linkedinIcon from "../../assets/images/linkedin.svg";
 import beIcon from "../../assets/images/be.svg";
 import instagramIcon from "../../assets/images/Vector.svg";
-import ball from "../../assets/images/ball.svg";
+// import ball from "../../assets/images/ball.svg";
 
 const Footer = () => {
   const [newsletterEmail, setNewsletterEmail] = useState("");

@@ -9,7 +9,7 @@ import facebookIcon from "../assets/images/facebook.svg";
 import linkedinNewIcon from "../assets/images/linkedin-new.svg";
 import behanceIcon from "../assets/images/behance.svg";
 import instaNewIcon from "../assets/images/insta-new.svg";
-import dribbleIcon from "../assets/images/dribble.svg";
+// import dribbleIcon from "../assets/images/dribble.svg";
 
 const Contact = () => {
   return (
@@ -208,7 +208,7 @@ const Contact = () => {
                   />
                 </a>
 
-                <a
+                {/* <a
                   href="https://dribbble.com/TechnoDeviser/"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -219,7 +219,7 @@ const Contact = () => {
                     alt="Dribbble"
                     className="h-full w-full"
                   />
-                </a>
+                </a> */}
               </div>
             </div>
 
