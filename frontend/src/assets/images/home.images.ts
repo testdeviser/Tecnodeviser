@@ -38,7 +38,7 @@ export { default as servicesBg } from "./Services.png";
 export { default as image1 }     from "./image-1.png";
 export { default as image2 }     from "./image-2.png";
 export { default as image3 }     from "./image-3.png";
-export { default as image4 }     from "./image-4.png";
+export { default as image4 }     from "./Image-4.png";
 export { default as image5 }     from "./image-5.png";
 export { default as image6 }     from "./image-6.png";
 export { default as image7 }     from "./image-7.png";
@@ -53,7 +53,7 @@ export { default as imgMask4 } from "./Img-4.png";
 export { default as imgMask5 } from "./Img-5.png";
 export { default as imgMask6 } from "./Img-6.png";
 export { default as imgMask7 } from "./Img-7.png";
-export { default as imgMask8 } from "./Img-8.png";
+export { default as imgMask8 } from "./img-8.png";
 
 // Portfolio / projects section
 export { default as PortfolioOption } from "./Portfolio-Option.png";

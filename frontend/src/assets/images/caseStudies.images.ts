@@ -40,8 +40,8 @@ import flytpathMission from "./flytpath-mission.png";
 import businessfly from "./lat_ew-2.png";
 import jupiterConsultantsBanner from "./jupiter-consultants-banner.png";
 import jupiterConsultantsoverview from "./jupiter-1.png";
-import jupiterLocations from "./jupiter-2.png";
-import jupiterapproach from "./jupiter-2.png";
+import jupiterLocations from "./Jupiter-2.png";
+import jupiterapproach from "./Jupiter-2.png";
 import jupiterbusiness from "./we_build-ryt-img.jpg";
 
 // Car Cover World detail-page section images

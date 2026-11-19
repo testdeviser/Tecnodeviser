@@ -16,10 +16,10 @@ import pro5 from "../assets/images/pro-5.png";
 import pro6 from "../assets/images/pro-6.png";
 import succeed from "../assets/images/Succeed.png";
 import tick from "../assets/images/tick.svg";
-import singleServiceIcon from "../assets/images/icon.svg";
-import singleServiceIcon1 from "../assets/images/icons-1.svg";
-import singleServiceIcon2 from "../assets/images/icons-2.svg";
-import singleServiceIcon4 from "../assets/images/icons-4.svg";
+import singleServiceIcon from "../assets/images/Icon.svg";
+import singleServiceIcon1 from "../assets/images/Icons-1.svg";
+import singleServiceIcon2 from "../assets/images/Icons-2.svg";
+import singleServiceIcon4 from "../assets/images/Icons-4.svg";
 
 import front1 from "../assets/images/front-1.svg";
 import front2 from "../assets/images/front-2.svg";

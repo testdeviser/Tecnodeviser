@@ -13,7 +13,7 @@ export { default as partnerLogo1 } from "./Logo-1.svg";
 export { default as partnerLogo2 } from "./Logo-2.svg";
 export { default as partnerLogo3 } from "./Logo-3.svg";
 export { default as partnerLogo4 } from "./Logo-4.svg";
-export { default as partnerLogo5 } from "./Logo-5.svg";
+export { default as partnerLogo5 } from "./logo-5.svg";
 export { default as partnerLogo6 } from "./Logo-3.svg";
 
 // Stat icons (used in Home + About)
