@@ -122,7 +122,17 @@ const CompleteSEO = ({ course }: { course?: SchoolCourse }) => {
                             ? "m-0 pl-[14px] border-l-[3px] border-[#217EB9] text-[18px] leading-[29px] text-[#111111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]"
                             : "m-0 text-[18px] leading-[29px] text-[#111111]/80 max-md:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]"}
                         >
-                          {description}
+                          {description.split(/(info@technodeviser\.com)/gi).map((text, partIndex) => (
+                            text.toLowerCase() === "info@technodeviser.com" ? (
+                              <a
+                                key={partIndex}
+                                href="mailto:info@technodeviser.com"
+                                className="underline underline-offset-4 hover:text-[#217EB9]"
+                              >
+                                {text}
+                              </a>
+                            ) : text
+                          ))}
                         </p>
                       ))}
                     </div>
