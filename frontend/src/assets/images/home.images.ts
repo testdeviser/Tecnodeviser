@@ -43,6 +43,7 @@ export { default as image5 }     from "./image-5.png";
 export { default as image6 }     from "./image-6.png";
 export { default as image7 }     from "./image-7.png";
 export { default as image8 }     from "./image-8.png";
+export { default as image9 }     from "./image-9.png";
 export { default as arrow }      from "./arrow.svg";
 
 // Service masks

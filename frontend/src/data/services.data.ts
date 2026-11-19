@@ -1,5 +1,5 @@
 import {
-  image1, image2, image3, image4, image5, image6, image7, image8,
+  image1, image2, image3, image4, image5, image6, image7, image8, image9,
   imgMask1, imgMask2, imgMask3, imgMask4, imgMask5, imgMask6, imgMask7, imgMask8,
 } from "../assets/images/home.images";
 
@@ -982,9 +982,9 @@ export const serviceTabs: ServiceTab[] = [
 
   homeCard: {
     title: "Mobile App Development",
-    image: image1,
+    image: image9,
     mask: imgMask1,
-    order: 1.5,
+    order: 9,
   },
 
   icon: "/images/tab-1.svg",
