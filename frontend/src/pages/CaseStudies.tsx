@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/Header/Header.tsx";
 import Footer from "../components/Footer/Footer.tsx";
 import ContactForm from "../components/ContactForm/ContactForm.tsx";
@@ -60,9 +60,20 @@ const CaseStudies = ({ technology }: { technology?: TechnologyContent }) => {
     setOpenAccordion((currentIndex) => (currentIndex === index ? null : index));
   };
 
-  const [currentPage, setCurrentPage] = useState(1);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const totalPages = Math.ceil(caseStudies.length / ITEMS_PER_PAGE);
+
+  // Page number history state se aata hai, URL mein nahi dikhta
+  const pageFromState = Number(
+    (location.state as { page?: number } | null)?.page ?? 1
+  );
+  const currentPage =
+    Number.isNaN(pageFromState) || pageFromState < 1
+      ? 1
+      : Math.min(pageFromState, totalPages);
+
   const paginatedStudies = caseStudies.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
@@ -70,16 +81,24 @@ const CaseStudies = ({ technology }: { technology?: TechnologyContent }) => {
 
   const handlePageChange = (page: number) => {
     if (page < 1 || page > totalPages) return;
-    setCurrentPage(page);
+
+    // Same URL rehta hai, sirf state badalti hai
+    navigate(location.pathname, { state: { page } });
   };
 
   // Scroll to section after page state updates and React re-renders
-useEffect(() => {
-  document.getElementById("exp-main-inn")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start",
-  });
-}, [currentPage]);
+const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    document.getElementById("exp-main-inn")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [currentPage]);
 
   // Build page number array with ellipsis: e.g. [1, 2, 3, "...", 10]
   const getPageNumbers = (): (number | "...")[] => {
