@@ -24,6 +24,21 @@ const Footer = () => {
     event.preventDefault();
     if (newsletterRequestPending.current) return;
 
+    const email = newsletterEmail.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!email) {
+      setNewsletterSucceeded(false);
+      setNewsletterMessage("Please enter your email address.");
+      return;
+    }
+
+    if (!emailRegex.test(email)) {
+      setNewsletterSucceeded(false);
+      setNewsletterMessage("Please enter a valid email address.");
+      return;
+    }
+
     newsletterRequestPending.current = true;
     setNewsletterSubmitting(true);
     setNewsletterMessage("");
@@ -277,7 +292,7 @@ const Footer = () => {
               <h4 className="text-white text-2xl font-bold  max-xl:text-[20px] max-xl:leading-[28px] max-lg:text-[18px] max-lg:leading-[26px]">
                 Subscribe Our Newsletter
               </h4>
-              <form onSubmit={handleNewsletterSubmit} aria-busy={newsletterSubmitting} className="flex flex-col gap-5 max-lg:gap-[10px] items-start max-sm:flex-row">
+              <form onSubmit={handleNewsletterSubmit} noValidate aria-busy={newsletterSubmitting} className="flex flex-col gap-5 max-lg:gap-[10px] items-start max-sm:flex-row">
                 <input
                   type="email"
                   name="email"
@@ -287,21 +302,33 @@ const Footer = () => {
                   maxLength={255}
                   value={newsletterEmail}
                   onChange={(event) => {
-                    setNewsletterEmail(event.target.value);
-                    setNewsletterMessage("");
+                    const value = event.target.value;
+                    setNewsletterEmail(value);
+
+                    if (newsletterMessage) {
+                      const email = value.trim();
+                      if (!email) {
+                        setNewsletterMessage("Please enter your email address.");
+                      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        setNewsletterMessage("Please enter a valid email address.");
+                      } else {
+                        setNewsletterMessage("");
+                      }
+                    }
                   }}
+                  aria-invalid={!!newsletterMessage && !newsletterSucceeded}
                   disabled={newsletterSubmitting}
                   placeholder="Your Email Here..."
                   className=" px-5 py-4 rounded-lg bg-white/5 border border-white/30 text-white max-lg:py-[8px] max-lg:px-[15px] w-full"
                 />
-                <button type="submit" disabled={newsletterSubmitting} className="  inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
-                  {newsletterSubmitting ? "Submitting..." : "Submit"}
-                </button>
                 {newsletterMessage && (
                   <p role={newsletterSucceeded ? "status" : "alert"} className={`text-sm ${newsletterSucceeded ? "text-green-300" : "text-red-300"}`}>
                     {newsletterMessage}
                   </p>
                 )}
+                <button type="submit" disabled={newsletterSubmitting} className="  inline-flex px-8 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3] max-lg:py-2 max-sm:text-[16px] max-sm:px-[20px] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                  {newsletterSubmitting ? "Submitting..." : "Submit"}
+                </button>
               </form>
             </div>
           </div>

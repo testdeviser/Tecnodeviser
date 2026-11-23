@@ -3,6 +3,8 @@
 // Tailwind v3+ needed; for full styles ensure Tailwind content scans src/pages.
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
+import CountryPhoneInput from "../components/CountryPhoneInput";
+import { internationalPhone } from "../data/phoneCountries";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ChangeEvent, CSSProperties, FormEvent, MouseEvent, ReactNode, Ref, RefObject, SyntheticEvent } from "react";
@@ -1124,29 +1126,99 @@ function Faq() {
 /* =============================================================== Lead form */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const NAME_MAX = 100;
+const normalizeWhitespace = (value: string) => value.replace(/\s+/g, " ").trim();
+
+/**
+ * final = false -> typing ke time (min-length ka error nahi dikhayega)
+ * final = true  -> blur / submit ke time (full validation)
+ */
+function validateName(raw: string, final = false): string | undefined {
+  const name = raw.trim();
+
+  if (!name) return final ? "Please enter your name." : undefined;
+
+  if (raw !== raw.trimStart()) return "Name cannot start with a space.";
+
+  if (/\d/.test(name)) return "Name cannot contain numbers.";
+
+  if (/[^\p{L}\p{M} '’.-]/u.test(name)) {
+    return "Only letters, spaces, hyphen (-), apostrophe (') and dot (.) are allowed.";
+  }
+
+
+  if (/[’.-]{2,}/.test(name)) {
+    return "Please don't use consecutive special characters.";
+  }
+
+  if (name.length > NAME_MAX) {
+    return `Name cannot be longer than ${NAME_MAX} characters.`;
+  }
+
+  if (final) {
+    if (/^[ '’.-]|[ '’.-]$/.test(name)) {
+      return "Name must start and end with a letter.";
+    }
+    if (name.replace(/[^\p{L}\p{M}]/gu, "").length < 2) {
+      return "Name must contain at least 2 letters.";
+    }
+  }
+
+  return undefined;
+}
 
 function LeadForm({ idPrefix, inputRef }: { idPrefix: string; inputRef?: Ref<HTMLInputElement> }) {
   const [values, setValues] = useState<LeadValues>({ name: "", email: "", phone: "", message: "" });
+  const [countryCode, setCountryCode] = useState("IN");
   const [interests, setInterests] = useState<string[]>([]);
   const [errors, setErrors] = useState<LeadErrors>({});
   const [status, setStatus] = useState<LeadStatus | null>(null);
   const [sending, setSending] = useState(false);
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { value } = e.target;
     const name = e.target.name as keyof LeadValues;
+    const raw = e.target.value;
+    const hasInvalidPhoneCharacters = name === "phone" && /[^0-9]/.test(raw);
+
+    let value = raw;
+    let error = "";
+
+    if (name === "phone") {
+      value = raw.replace(/[^0-9]/g, "");
+      error = hasInvalidPhoneCharacters ? "Please enter numbers only." : "";
+    } else if (name === "name") {
+      if (raw !== raw.trimStart()) {
+        // Pehla space type nahi hone dena
+        value = raw.trimStart();
+        error = "Name cannot start with a space.";
+      } else {
+        error = validateName(raw, false) ?? "";
+      }
+    } else if (name === "message") {
+      const message = normalizeWhitespace(value);
+      error = message.length > 0 && message.length < 10
+        ? "Message must contain at least 10 characters."
+        : "";
+    }
     setValues((v) => ({ ...v, [name]: value }));
-    if (errors[name]) setErrors((er) => ({ ...er, [name]: "" }));
+    setErrors((previous) => ({ ...previous, [name]: error }));
+  };
+
+  const onNameBlur = () => {
+    const cleaned = values.name.trim();
+    setValues((v) => ({ ...v, name: cleaned }));
+    setErrors((previous) => ({ ...previous, name: validateName(cleaned, true) ?? "" }));
   };
   const toggleInterest = (value: string) =>
     setInterests((list) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]));
 
   const validate = (d: LeadValues) => {
     const err: LeadErrors = {};
-    if (!d.name) err.name = "Name is required.";
+     const nameError = validateName(d.name, true);
+    if (nameError) err.name = nameError;
     if (!d.email) err.email = "Email is required.";
     else if (!EMAIL_RE.test(d.email)) err.email = "Please enter a valid email address.";
-    if (d.phone && !/^[+\d][\d\s()-]{6,}$/.test(d.phone)) err.phone = "Please enter a valid phone number.";
+    if (!d.phone) err.phone = "Phone number is required.";
     if (!d.message) err.message = "Message is required.";
     else if (d.message.length < 10) err.message = "Message must contain at least 10 characters.";
     return err;
@@ -1154,7 +1226,12 @@ function LeadForm({ idPrefix, inputRef }: { idPrefix: string; inputRef?: Ref<HTM
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const d = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, v.trim()])) as LeadValues;
+    const d: LeadValues = {
+      name: normalizeWhitespace(values.name),
+      email: values.email.trim(),
+      phone: values.phone.trim(),
+      message: normalizeWhitespace(values.message),
+    };
     const err = validate(d);
     setErrors(err);
     if (Object.keys(err).length) {
@@ -1168,12 +1245,17 @@ function LeadForm({ idPrefix, inputRef }: { idPrefix: string; inputRef?: Ref<HTM
       const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ interests: interests.length ? interests : ["Shopify Development"], ...d }),
+        body: JSON.stringify({
+          interests: interests.length ? interests : ["Shopify Development"],
+          ...d,
+          phone: internationalPhone(countryCode, d.phone),
+        }),
       });
       if (!(res.headers.get("content-type") || "").includes("application/json")) throw new Error("backend");
       const body = await res.json().catch(() => null);
       if (!res.ok) throw new Error(body?.message || "failed");
       setValues({ name: "", email: "", phone: "", message: "" });
+      setCountryCode("IN");
       setInterests([]);
       setStatus({ type: "success", msg: "Thank you! Your message has been sent. Our team will get back to you shortly." });
     } catch (error) {
@@ -1222,7 +1304,7 @@ function LeadForm({ idPrefix, inputRef }: { idPrefix: string; inputRef?: Ref<HTM
       <div className="grid grid-cols-2 gap-4 max-[767px]:grid-cols-1">
         <div>
           <label htmlFor={`${idPrefix}-name`} className="sr-only">Name</label>
-          <input ref={inputRef} id={`${idPrefix}-name`} name="name" type="text" autoComplete="name" placeholder="Name" value={values.name} onChange={onChange} aria-invalid={!!errors.name} className={fieldClass("name")} />
+          <input ref={inputRef} id={`${idPrefix}-name`} name="name" type="text" autoComplete="name" placeholder="Name" value={values.name} onChange={onChange} onBlur={onNameBlur} maxLength={NAME_MAX} aria-invalid={!!errors.name} className={fieldClass("name")} />
           {fieldError("name")}
         </div>
         <div>
@@ -1232,8 +1314,14 @@ function LeadForm({ idPrefix, inputRef }: { idPrefix: string; inputRef?: Ref<HTM
         </div>
       </div>
       <div>
-        <label htmlFor={`${idPrefix}-phone`} className="sr-only">Phone number</label>
-        <input id={`${idPrefix}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="Phone Number" value={values.phone} onChange={onChange} aria-invalid={!!errors.phone} className={fieldClass("phone")} />
+        <CountryPhoneInput
+          countryCode={countryCode}
+          onCountryChange={setCountryCode}
+          phoneValue={values.phone}
+          onPhoneChange={onChange}
+          invalid={!!errors.phone}
+          showLabel={false}
+        />
         {fieldError("phone")}
       </div>
       <div>

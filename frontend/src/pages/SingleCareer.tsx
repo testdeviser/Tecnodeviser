@@ -1,3 +1,5 @@
+import { useState } from "react";
+import type { ChangeEvent, FocusEvent, FormEvent } from "react";
 import { useParams, useLocation, Link } from "react-router-dom";
 import Seo from "../seo/Seo";
 import { getCareerMetadata } from "../seo/metadata";
@@ -20,7 +22,51 @@ const sectionHeadings = [
 
 const contentClassName = "space-y-6 text-[18px] leading-[29px] text-[#111111]/80 [&_h2]:font-semibold [&_h2]:text-[32px] [&_h3]:font-semibold [&_h3]:text-[24px] [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-2 [&_a]:text-[#217EB9] [&_a]:underline max-sm:text-[16px] max-sm:leading-[24px]";
 
+
+const NAME_MAX = 100;
+const normalizeWhitespace = (value: string) => value.replace(/\s+/g, " ").trim();
+
+/**
+ * final = false -> typing ke time (min-length ka error nahi dikhayega)
+ * final = true  -> blur / submit ke time (full validation)
+ */
+const validateCareerName = (raw: string, final = false): string | undefined => {
+  const name = raw.trim();
+
+  if (!name) return final ? "Please enter your name." : undefined;
+
+  if (raw !== raw.trimStart()) return "Name cannot start with a space.";
+
+  if (/\d/.test(name)) return "Name cannot contain numbers.";
+
+  if (/[^\p{L}\p{M} '’.-]/u.test(name)) {
+    return "Only letters, spaces, hyphen (-), apostrophe (') and dot (.) are allowed.";
+  }
+
+
+  if (/[’.-]{2,}/.test(name)) {
+    return "Please don't use consecutive special characters.";
+  }
+
+  if (name.length > NAME_MAX) {
+    return `Name cannot be longer than ${NAME_MAX} characters.`;
+  }
+
+  if (final) {
+    if (/^[ '’.-]|[ '’.-]$/.test(name)) {
+      return "Name must start and end with a letter.";
+    }
+    if (name.replace(/[^\p{L}\p{M}]/gu, "").length < 2) {
+      return "Name must contain at least 2 letters.";
+    }
+  }
+
+  return undefined;
+};
+
+
 const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
+  const [applicationErrors, setApplicationErrors] = useState<Record<string, string>>({});
   const { pathname } = useLocation();
   const { slug } = useParams<{ slug: string }>();
   const activeSlug = slug || defaultSlug;
@@ -28,6 +74,75 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
   const { jobs, loading, error, retry } = useCareerOpenings(activeSlug);
   const job = jobs.find((item) => item.slug === activeSlug);
   const metadata = getCareerMetadata(pathname, job, loading ? "loading" : error ? "error" : job ? "ready" : "missing");
+
+  const handleApplicationSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const form = event.currentTarget;
+    const nameInput = form.elements.namedItem("name") as HTMLInputElement | null;
+    if (nameInput) nameInput.value = normalizeWhitespace(nameInput.value);
+
+    const data = new FormData(form);
+    const errors: Record<string, string> = {};
+    const name = normalizeWhitespace(String(data.get("name") ?? ""));
+    const email = String(data.get("email") ?? "").trim();
+    const portfolio = String(data.get("portfolio") ?? "").trim();
+    const cvFile = data.get("cvFile");
+
+    const nameError = validateCareerName(name.trim(), true);
+    if (nameError) errors.name = nameError;
+    if (!email) errors.email = "Please enter your email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Please enter a valid email address.";
+    if (!portfolio) errors.portfolio = "Please enter your LinkedIn or portfolio link.";
+    if (!(cvFile instanceof File) || !cvFile.size) errors.cvFile = "Please attach your CV.";
+
+    setApplicationErrors(errors);
+    if (Object.keys(errors).length) {
+      event.preventDefault();
+      const firstInvalidField = form.elements.namedItem(Object.keys(errors)[0]);
+      if (firstInvalidField instanceof HTMLElement) firstInvalidField.focus();
+    }
+  };
+
+  const clearApplicationError = (field: string) => {
+    setApplicationErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+  };
+
+    const setNameError = (message?: string) => {
+    setApplicationErrors((current) => {
+      const next = { ...current };
+      if (message) next.name = message;
+      else delete next.name;
+      return next;
+    });
+  };
+
+  const handleNameChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.target;
+    const raw = input.value;
+    let value = raw;
+    let message: string | undefined;
+
+    if (raw !== raw.trimStart()) {
+      // Pehla space type nahi hone dena
+      value = raw.trimStart();
+      message = "Name cannot start with a space.";
+    } else {
+      message = validateCareerName(raw, false);
+    }
+
+    if (value !== raw) input.value = value;
+    setNameError(message);
+  };
+
+  const handleNameBlur = (event: FocusEvent<HTMLInputElement>) => {
+    const cleaned = event.target.value.trim();
+    event.target.value = cleaned;
+    setNameError(validateCareerName(cleaned, true));
+  };
 
   if (!job) {
     return (
@@ -179,6 +294,8 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                   method="post"
                   encType="multipart/form-data"
                   id="cv"
+                  noValidate
+                  onSubmit={handleApplicationSubmit}
                   className="space-y-5"
                 >
                   <input type="hidden" name="position" value={job.title} />
@@ -198,9 +315,15 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                       id="name"
                       name="name"
                       placeholder="John"
-                      required
-                      className="h-[46px] w-full rounded-lg border-[0.5px] border-[#217EB9]/[24%] bg-white/40 px-4 text-base font-normal text-[#111111] outline-none backdrop-blur-2xl transition-colors duration-300 placeholder:text-black/70 focus:border-[#217EB9] max-sm:h-11 max-sm:text-[15px]"
+                      maxLength={NAME_MAX}
+                      autoComplete="name"
+                      aria-invalid={!!applicationErrors.name}
+                      aria-describedby={applicationErrors.name ? "career-name-error" : undefined}
+                      onChange={handleNameChange}
+                      onBlur={handleNameBlur}
+                      className={`h-[46px] w-full rounded-lg border-[0.5px] ${applicationErrors.name ? "border-red-500" : "border-[#217EB9]/[24%]"} bg-white/40 px-4 text-base font-normal text-[#111111] outline-none backdrop-blur-2xl transition-colors duration-300 placeholder:text-black/70 focus:border-[#217EB9] max-sm:h-11 max-sm:text-[15px]`}
                     />
+                    {applicationErrors.name && <p id="career-name-error" className="text-sm text-red-600" role="alert">{applicationErrors.name}</p>}
                   </div>
 
                   {/* Email */}
@@ -217,9 +340,12 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                       id="email"
                       name="email"
                       placeholder="jdoe@sample.com"
-                      required
-                      className="h-[46px] w-full rounded-lg border-[0.5px] border-[#217EB9]/[24%] bg-white/40 px-4 text-base font-normal text-[#111111] outline-none backdrop-blur-2xl transition-colors duration-300 placeholder:text-black/70 focus:border-[#217EB9] max-sm:h-11 max-sm:text-[15px]"
+                      aria-invalid={!!applicationErrors.email}
+                      aria-describedby={applicationErrors.email ? "career-email-error" : undefined}
+                      onChange={() => clearApplicationError("email")}
+                      className={`h-[46px] w-full rounded-lg border-[0.5px] ${applicationErrors.email ? "border-red-500" : "border-[#217EB9]/[24%]"} bg-white/40 px-4 text-base font-normal text-[#111111] outline-none backdrop-blur-2xl transition-colors duration-300 placeholder:text-black/70 focus:border-[#217EB9] max-sm:h-11 max-sm:text-[15px]`}
                     />
+                    {applicationErrors.email && <p id="career-email-error" className="text-sm text-red-600" role="alert">{applicationErrors.email}</p>}
                   </div>
 
                   {/* Portfolio */}
@@ -236,9 +362,12 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                       id="portfolio"
                       name="portfolio"
                       placeholder="https://"
-                      required
-                      className="h-[46px] w-full rounded-lg border-[0.5px] border-[#217EB9]/[24%] bg-white/40 px-4 text-base font-normal text-[#111111] outline-none backdrop-blur-2xl transition-colors duration-300 placeholder:text-black/70 focus:border-[#217EB9] max-sm:h-11 max-sm:text-[15px]"
+                      aria-invalid={!!applicationErrors.portfolio}
+                      aria-describedby={applicationErrors.portfolio ? "career-portfolio-error" : undefined}
+                      onChange={() => clearApplicationError("portfolio")}
+                      className={`h-[46px] w-full rounded-lg border-[0.5px] ${applicationErrors.portfolio ? "border-red-500" : "border-[#217EB9]/[24%]"} bg-white/40 px-4 text-base font-normal text-[#111111] outline-none backdrop-blur-2xl transition-colors duration-300 placeholder:text-black/70 focus:border-[#217EB9] max-sm:h-11 max-sm:text-[15px]`}
                     />
+                    {applicationErrors.portfolio && <p id="career-portfolio-error" className="text-sm text-red-600" role="alert">{applicationErrors.portfolio}</p>}
                   </div>
 
                   {/* CV Upload */}
@@ -255,9 +384,12 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                       type="file"
                       name="cvFile"
                       accept=".doc,.docx,application/pdf"
-                      required
+                      aria-invalid={!!applicationErrors.cvFile}
+                      aria-describedby={applicationErrors.cvFile ? "career-cv-error" : undefined}
+                      onChange={() => clearApplicationError("cvFile")}
                       className="cursor-pointer block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#217EB9]/10 file:px-4 file:py-2.5 file:text-xs file:font-semibold file:text-[#016bd2] hover:file:bg-[#217EB9]/20"
                     />
+                    {applicationErrors.cvFile && <p id="career-cv-error" className="text-sm text-red-600" role="alert">{applicationErrors.cvFile}</p>}
                   </div>
 
                   {/* Submit */}
