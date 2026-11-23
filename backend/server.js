@@ -120,6 +120,9 @@ const escapeHtml = (
     );
 };
 
+const normalizeWhitespace = (value) =>
+  value.replace(/\s+/g, " ").trim();
+
 /* =========================================
    SERVICE LABELS
 ========================================= */
@@ -241,7 +244,7 @@ app.post(
 
       const cleanName =
         typeof name === "string"
-          ? name.trim()
+          ? normalizeWhitespace(name)
           : "";
 
       const cleanEmail =
@@ -256,7 +259,7 @@ app.post(
 
       const cleanMessage =
         typeof message === "string"
-          ? message.trim()
+          ? normalizeWhitespace(message)
           : "";
 
       /* ============================

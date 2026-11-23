@@ -236,6 +236,11 @@ const PPCExecutive = () => {
                   method="post"
                   encType="multipart/form-data"
                   id="cv"
+                  onSubmit={(event) => {
+                    const form = event.currentTarget;
+                    const nameInput = form.elements.namedItem("name") as HTMLInputElement | null;
+                    if (nameInput) nameInput.value = nameInput.value.replace(/\s+/g, " ").trim();
+                  }}
                   className="space-y-5"
                 >
                   <input type="hidden" name="position" value="PPC Executive" />

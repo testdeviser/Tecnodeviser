@@ -57,9 +57,9 @@ export default function CountryPhoneInput({ countryCode, onCountryChange, phoneV
           className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-l-lg border-r border-[#BFD9EB] px-3 py-3 text-sm text-[#217EB9] focus-visible:outline-2 focus-visible:outline-[#217EB9]">
           <span>{country.code}</span><span>{country.dialCode}</span><span aria-hidden="true">▾</span>
         </button>
-        <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel-national" required
+        <input id={`${id}-phone`} name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required
           value={phoneValue} onChange={onPhoneChange} aria-invalid={invalid}
-          pattern="[0-9 ()\-]+" maxLength={24} title="Enter your phone number without the country code."
+          pattern="[0-9]+" title="Enter digits only without the country code."
           placeholder="Phone No." className="min-w-0 w-full rounded-r-lg bg-white px-3 py-3 text-[#111] outline-none" />
       </div>
       {open && (
