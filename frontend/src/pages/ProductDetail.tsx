@@ -769,7 +769,7 @@ const ProductDetail = () => {
     };
 
     const checkoutButtons = queryAll<HTMLAnchorElement>(checkoutSelector);
-    const startCheckout = (event: Event) => {
+    const startCheckout = async (event: Event) => {
       event.preventDefault();
 
       const plan = plans.find((item) => item.key === selectedPlan);
@@ -779,11 +779,32 @@ const ProductDetail = () => {
         return;
       }
 
-      navigate(`/checkout/auth?project=${product.id}&plan=${plan.id}`);
+      if (!getCustomerSession()) {
+        navigate(`/checkout/auth?project=${product.id}&plan=${plan.id}`);
+        return;
+      }
+
+      try {
+        setPaymentStatus("Preparing your secure checkout...");
+        const existingItem = cartItems.find(
+          (item) => item.project.id === product.id && item.selected_options.plan_id === plan.id,
+        );
+        const cartItem = existingItem ?? (await add(product.id, plan.id, 1)).items.find(
+          (item) => item.project.id === product.id && item.selected_options.plan_id === plan.id,
+        );
+
+        if (!cartItem) throw new Error("The checkout item could not be prepared.");
+        navigate(`/checkout/auth?project=${product.id}&plan=${plan.id}&cartItem=${cartItem.id}`);
+      } catch (requestError) {
+        setPaymentStatus(
+          getDisplayErrorMessage(requestError, "Unable to prepare checkout."),
+          "error",
+        );
+      }
     };
 
     checkoutButtons.forEach((button) => {
-      listen(button, "click", startCheckout);
+      listen(button, "click", (event) => void startCheckout(event));
     });
 
     let cartRequestPending = false;

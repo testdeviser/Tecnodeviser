@@ -28,6 +28,7 @@ import StoreHeader from "../components/StoreHeader/StoreHeader";
 import StoreFooter from "../components/StoreFooter/StoreFooter";
 import CountryPhoneInput from "../components/CountryPhoneInput";
 import { countries, internationalPhone } from "../data/phoneCountries";
+import { copyToClipboard } from "../utils/clipboard";
 import "./CustomerDashboard.css";
 
 const DOCUMENTATION_PDF_PATH = "/documentation/techno-deviser-documentation.pdf";
@@ -190,8 +191,8 @@ export default function CustomerDashboard() {
     }
   };
 
-  const handleCopyCode = (id: number | string, code: string) => {
-    navigator.clipboard.writeText(code);
+  const handleCopyCode = async (id: number | string, code: string) => {
+    await copyToClipboard(code);
     setCopiedId(id);
     setNotice("Purchase code copied to clipboard!");
     setTimeout(() => {

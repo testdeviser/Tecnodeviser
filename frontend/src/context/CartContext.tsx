@@ -51,7 +51,7 @@ interface CartContextValue {
     cartItemId: number,
     options: { plan_id?: number; installation_package?: string | null },
   ) => Promise<CartResponse>;
-  applyCoupon: (code: string) => Promise<CartResponse>;
+  applyCoupon: (code: string, cartItemId?: number) => Promise<CartResponse>;
   removeCoupon: () => Promise<CartResponse>;
   remove: (cartItemId: number) => Promise<CartResponse>;
   findItem: (projectId: number, planId: number) => CartItem | undefined;

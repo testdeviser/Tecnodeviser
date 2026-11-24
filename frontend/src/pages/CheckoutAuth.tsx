@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowLeft, Check, CreditCard, LockKeyhole, LogIn, ShoppingBag, UserRound, UserRoundPlus } from "lucide-react";
+import { useEffect, useId, useMemo, useState, type FormEvent } from "react";
+import { ArrowLeft, Check, CreditCard, LoaderCircle, LockKeyhole, LogIn, ShoppingBag, TicketPercent, UserRound, UserRoundPlus, X } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   getCustomerSession,
@@ -28,7 +28,9 @@ import FacebookAuthButton from "../components/FacebookAuthButton.tsx";
 import GoogleAuthButton from "../components/GoogleAuthButton.tsx";
 import { internationalPhone } from "../data/phoneCountries.ts";
 import { useCustomerEmailExists } from "../hooks/useCustomerEmailExists.ts";
+import { copyToClipboard } from "../utils/clipboard.ts";
 import { useCart } from "../context/CartContext.tsx";
+import { getCartSummary, type CartSummary } from "../api/cart.ts";
 import checkoutCartIllustration from "../assets/images/checkout-cart.svg";
 import "./CheckoutAuth.css";
 import "./CheckoutAuthPage.css";
@@ -93,6 +95,93 @@ const formatMoney = (value: string | number) =>
     maximumFractionDigits: 0,
   }).format(Number(value));
 
+type CheckoutCouponProps = {
+  summary: CartSummary | null;
+  canApply: boolean;
+  busy: boolean;
+  onApply: (code: string) => Promise<void>;
+  onRemove: () => Promise<void>;
+};
+
+function CheckoutCoupon({ summary, canApply, busy, onApply, onRemove }: CheckoutCouponProps) {
+  const inputId = useId();
+  const [code, setCode] = useState("");
+  const [message, setMessage] = useState("");
+
+  if (summary?.coupon) {
+    return (
+      <div className="checkout-coupon is-applied">
+        <TicketPercent size={18} aria-hidden="true" />
+        <span>
+          <small>Coupon applied</small>
+          <strong>{summary.coupon.label}</strong>
+          <small>{summary.coupon.code} saved {formatMoney(summary.discount)}</small>
+        </span>
+        <button
+          type="button"
+          disabled={busy}
+          aria-label="Remove coupon"
+          onClick={() => void onRemove().catch((requestError: unknown) => {
+            setMessage(getDisplayErrorMessage(requestError, "Unable to remove coupon."));
+          })}
+        >
+          {busy ? <LoaderCircle className="checkout-coupon-spinner" size={16} /> : <X size={16} />}
+        </button>
+      </div>
+    );
+  }
+
+  if (!canApply) {
+    return (
+      <div className="checkout-coupon-note">
+        <TicketPercent size={17} aria-hidden="true" />
+        <span>Sign in to apply a coupon for this product.</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="checkout-coupon">
+      <div className="checkout-coupon-title">
+        <TicketPercent size={18} aria-hidden="true" />
+        <span><strong>Have a coupon?</strong><small>Eligibility is verified for your account and selected products.</small></span>
+      </div>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          const normalized = code.trim();
+          if (!normalized) {
+            setMessage("Enter a coupon code.");
+            return;
+          }
+
+          setMessage("");
+          void onApply(normalized)
+            .then(() => setCode(""))
+            .catch((requestError: unknown) => {
+              setMessage(getDisplayErrorMessage(requestError, "This coupon cannot be applied."));
+            });
+        }}
+      >
+        <label className="sr-only" htmlFor={inputId}>Coupon code</label>
+        <input
+          id={inputId}
+          value={code}
+          disabled={busy}
+          maxLength={64}
+          autoComplete="off"
+          placeholder="Enter coupon code"
+          onChange={(event) => setCode(event.target.value.toUpperCase())}
+        />
+        <button type="submit" disabled={busy}>
+          {busy ? <LoaderCircle className="checkout-coupon-spinner" size={16} /> : "Apply"}
+        </button>
+      </form>
+      {message && <p role="alert">{message}</p>}
+    </div>
+  );
+}
+
 const emptyRegistration: RegisterCustomerRequest = {
   full_name: "",
   email: "",
@@ -110,9 +199,20 @@ const CheckoutAuth = () => {
   const planId = Number(searchParams.get("plan"));
   const cartItemId = Number(searchParams.get("cartItem"));
   const isCartCheckout = searchParams.get("cart") === "1";
-  const { items: cartItems, summary: cartSummary, isLoading: isCartLoading } = useCart();
-  const selectedCartItem = Number.isInteger(cartItemId) && cartItemId > 0
-    ? cartItems.find((item) => item.id === cartItemId)
+  const {
+    items: cartItems,
+    summary: cartSummary,
+    isLoading: isCartLoading,
+    add: addCartItem,
+    applyCoupon,
+    removeCoupon,
+    refresh: refreshCart,
+  } = useCart();
+  const [checkoutCartItemId, setCheckoutCartItemId] = useState<number | null>(
+    Number.isInteger(cartItemId) && cartItemId > 0 ? cartItemId : null,
+  );
+  const selectedCartItem = checkoutCartItemId
+    ? cartItems.find((item) => item.id === checkoutCartItemId)
     : undefined;
   const hasValidSelection = isCartCheckout || (
     Number.isInteger(projectId) &&
@@ -125,12 +225,6 @@ const CheckoutAuth = () => {
   const directPlanPrice = Number(plan?.plan_price ?? 0);
   const directGstRate = cartSummary.gst_rate || 18;
   const directGst = Math.round(directPlanPrice * directGstRate) / 100;
-  const directTotal = directPlanPrice + directGst;
-  const checkoutTotal = isCartCheckout
-    ? cartSummary.total
-    : selectedCartItem && cartItems.length === 1
-      ? cartSummary.total
-      : directTotal;
   const [session, setSession] = useState<CustomerSession | null>(() => getCustomerSession());
   const [mode, setMode] = useState<"register" | "login" | "forgot">("login");
   const [registration, setRegistration] = useState(emptyRegistration);
@@ -148,8 +242,16 @@ const CheckoutAuth = () => {
   const [issuedLicenseKey, setIssuedLicenseKey] = useState("");
   const [countdown, setCountdown] = useState(3);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [itemSummary, setItemSummary] = useState<CartSummary | null>(null);
+  const [isCheckoutPricingLoading, setIsCheckoutPricingLoading] = useState(false);
+  const [isCouponBusy, setIsCouponBusy] = useState(false);
   const loginEmailStatus = useCustomerEmailExists(login.email);
   const registrationEmailStatus = useCustomerEmailExists(registration.email);
+
+  const checkoutSummary = isCartCheckout ? cartSummary : session ? itemSummary : null;
+  const selectedItemSubtotal = selectedCartItem?.line_total ?? directPlanPrice;
+  const selectedItemGst = Math.round(selectedItemSubtotal * directGstRate) / 100;
+  const checkoutTotal = checkoutSummary?.total ?? selectedItemSubtotal + selectedItemGst;
 
   useEffect(() => {
     document.title = "Secure checkout | Techno Deviser";
@@ -197,6 +299,94 @@ const CheckoutAuth = () => {
     return () => controller.abort();
   }, [hasValidSelection, isCartCheckout, planId, projectId]);
 
+  useEffect(() => {
+    if (isCartCheckout || !checkoutCartItemId || !session) {
+      return;
+    }
+
+    let isCurrent = true;
+    const loadingTimer = window.setTimeout(() => {
+      if (isCurrent) setIsCheckoutPricingLoading(true);
+    }, 0);
+    getCartSummary(checkoutCartItemId)
+      .then(({ summary }) => {
+        if (isCurrent) setItemSummary(summary);
+      })
+      .catch((requestError: unknown) => {
+        if (isCurrent) {
+          setError(getDisplayErrorMessage(requestError, "Unable to refresh checkout pricing."));
+        }
+      })
+      .finally(() => {
+        window.clearTimeout(loadingTimer);
+        if (isCurrent) setIsCheckoutPricingLoading(false);
+      });
+
+    return () => {
+      isCurrent = false;
+      window.clearTimeout(loadingTimer);
+    };
+  }, [
+    cartSummary.coupon?.code,
+    cartSummary.discount,
+    checkoutCartItemId,
+    isCartCheckout,
+    session,
+  ]);
+
+  const ensureCheckoutCartItem = async (): Promise<number> => {
+    if (checkoutCartItemId) return checkoutCartItemId;
+    if (!project || !plan) throw new Error("The selected product is unavailable.");
+
+    const existingItem = cartItems.find(
+      (item) => item.project.id === project.id && item.selected_options.plan_id === plan.id,
+    );
+    if (existingItem) {
+      setCheckoutCartItemId(existingItem.id);
+      return existingItem.id;
+    }
+
+    const updatedCart = await addCartItem(project.id, plan.id, 1);
+    const addedItem = updatedCart.items.find(
+      (item) => item.project.id === project.id && item.selected_options.plan_id === plan.id,
+    );
+    if (!addedItem) throw new Error("The selected product could not be prepared for checkout.");
+
+    setCheckoutCartItemId(addedItem.id);
+    return addedItem.id;
+  };
+
+  const applyCheckoutCoupon = async (code: string): Promise<void> => {
+    setIsCouponBusy(true);
+    setError("");
+
+    try {
+      const scopedCartItemId = isCartCheckout ? null : await ensureCheckoutCartItem();
+      await applyCoupon(code, scopedCartItemId ?? undefined);
+      if (scopedCartItemId) {
+        const { summary } = await getCartSummary(scopedCartItemId);
+        setItemSummary(summary);
+      }
+    } finally {
+      setIsCouponBusy(false);
+    }
+  };
+
+  const removeCheckoutCoupon = async (): Promise<void> => {
+    setIsCouponBusy(true);
+    setError("");
+
+    try {
+      await removeCoupon();
+      if (!isCartCheckout && checkoutCartItemId) {
+        const { summary } = await getCartSummary(checkoutCartItemId);
+        setItemSummary(summary);
+      }
+    } finally {
+      setIsCouponBusy(false);
+    }
+  };
+
   const backUrl = useMemo(
     () => (isCartCheckout ? "/cart" : project ? `${getProjectPath(project)}#pricing` : "/products"),
     [isCartCheckout, project],
@@ -242,7 +432,7 @@ const CheckoutAuth = () => {
   };
 
   const startPayment = async () => {
-    if (!session || isPaying || (!isCartCheckout && (!project || !plan))) return;
+    if (!session || isPaying || isCheckoutPricingLoading || (!isCartCheckout && (!project || !plan))) return;
     if (isCartCheckout && cartItems.length === 0) {
       setError("Your cart is empty. Add a product before checking out.");
       return;
@@ -260,9 +450,18 @@ const CheckoutAuth = () => {
           : {
             project_id: project!.id,
             plan_id: plan!.id,
-            ...(Number.isInteger(cartItemId) && cartItemId > 0 ? { cart_item_id: cartItemId } : {}),
+            ...(checkoutCartItemId ? { cart_item_id: checkoutCartItemId } : {}),
           },
       );
+
+      if (checkoutSummary?.coupon && order.amount !== Math.round(checkoutTotal * 100)) {
+        await refreshCart();
+        if (!isCartCheckout && checkoutCartItemId) {
+          const { summary } = await getCartSummary(checkoutCartItemId);
+          setItemSummary(summary);
+        }
+        throw new Error("The coupon price changed before payment. Review the updated total and try again.");
+      }
       const Razorpay = window.Razorpay;
       if (!Razorpay) throw new Error("Razorpay Checkout is unavailable.");
 
@@ -503,10 +702,12 @@ const CheckoutAuth = () => {
                             <button
                               type="button"
                               className="copy-license-button"
-                              onClick={() => {
-                                navigator.clipboard.writeText(issuedLicenseKey);
-                                setCopiedCode(true);
-                                setTimeout(() => setCopiedCode(false), 2000);
+                              onClick={async () => {
+                                const success = await copyToClipboard(issuedLicenseKey);
+                                if (success) {
+                                  setCopiedCode(true);
+                                  setTimeout(() => setCopiedCode(false), 2000);
+                                }
                               }}
                             >
                               {copiedCode ? "Copied!" : "Copy Code"}
@@ -536,14 +737,14 @@ const CheckoutAuth = () => {
                           className="checkout-primary checkout-payment-button"
                           type="button"
                           onClick={startPayment}
-                          disabled={isPaying || (isCartCheckout ? cartItems.length === 0 : cartItemId > 0 && !selectedCartItem)}
+                          disabled={isPaying || isCheckoutPricingLoading || (isCartCheckout ? cartItems.length === 0 : Boolean(checkoutCartItemId && !selectedCartItem))}
                         >
                           <LockKeyhole size={17} aria-hidden="true" />
                           {isPaying
                             ? "Preparing payment…"
                             : isCartCheckout && cartItems.length === 0
                               ? "Your cart is empty"
-                              : cartItemId > 0 && !selectedCartItem
+                              : isCheckoutPricingLoading || (checkoutCartItemId && !selectedCartItem)
                                 ? "Loading cart selection…"
                                 : `Pay ${isCartCheckout || plan ? formatMoney(checkoutTotal) : "now"}`}
                         </button>
@@ -576,20 +777,38 @@ const CheckoutAuth = () => {
                           <strong>{formatMoney(item.line_total)}</strong>
                         </div>
                       ))}
-                      {cartSummary.discount > 0 && (
-                        <div className="summary-line"><span>Coupon discount</span><strong>-{formatMoney(cartSummary.discount)}</strong></div>
+                      {!paymentSucceeded && (
+                        <CheckoutCoupon
+                          summary={checkoutSummary}
+                          canApply={Boolean(session)}
+                          busy={isCouponBusy}
+                          onApply={applyCheckoutCoupon}
+                          onRemove={removeCheckoutCoupon}
+                        />
                       )}
-                      <div className="summary-line"><span>GST ({cartSummary.gst_rate}%)</span><strong>{formatMoney(cartSummary.gst)}</strong></div>
+                      {(checkoutSummary?.discount ?? 0) > 0 && (
+                        <div className="summary-line summary-discount"><span>Coupon discount</span><strong>-{formatMoney(checkoutSummary?.discount ?? 0)}</strong></div>
+                      )}
+                      <div className="summary-line"><span>GST ({checkoutSummary?.gst_rate ?? directGstRate}%)</span><strong>{formatMoney(checkoutSummary?.gst ?? 0)}</strong></div>
                       <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(checkoutTotal)}</strong></div>
                     </>
                   ) : plan && (
                     <>
-                      <div className="summary-line"><span>{plan.plan_name}{selectedCartItem && selectedCartItem.quantity > 1 ? ` × ${selectedCartItem.quantity}` : ""}</span><strong>{formatMoney(selectedCartItem ? selectedCartItem.unit_price * selectedCartItem.quantity : plan.plan_price)}</strong></div>
-                      {selectedCartItem && cartSummary.discount > 0 && (
-                        <div className="summary-line"><span>Coupon discount</span><strong>-{formatMoney(cartSummary.discount)}</strong></div>
+                      <div className="summary-line"><span>{plan.plan_name}{selectedCartItem && selectedCartItem.quantity > 1 ? ` × ${selectedCartItem.quantity}` : ""}</span><strong>{formatMoney(selectedItemSubtotal)}</strong></div>
+                      {!paymentSucceeded && (
+                        <CheckoutCoupon
+                          summary={checkoutSummary}
+                          canApply={Boolean(session)}
+                          busy={isCouponBusy}
+                          onApply={applyCheckoutCoupon}
+                          onRemove={removeCheckoutCoupon}
+                        />
                       )}
-                      {selectedCartItem ? (
-                        <div className="summary-line"><span>GST ({cartSummary.gst_rate}%)</span><strong>{formatMoney(cartSummary.gst)}</strong></div>
+                      {(checkoutSummary?.discount ?? 0) > 0 && (
+                        <div className="summary-line summary-discount"><span>Coupon discount</span><strong>-{formatMoney(checkoutSummary?.discount ?? 0)}</strong></div>
+                      )}
+                      {checkoutSummary ? (
+                        <div className="summary-line"><span>GST ({checkoutSummary.gst_rate}%)</span><strong>{formatMoney(checkoutSummary.gst)}</strong></div>
                       ) : (
                         <div className="summary-line"><span>GST ({directGstRate}%)</span><strong>{formatMoney(directGst)}</strong></div>
                       )}
@@ -607,14 +826,14 @@ const CheckoutAuth = () => {
                         className="checkout-primary checkout-payment-button"
                         type="button"
                         onClick={startPayment}
-                        disabled={isPaying || (isCartCheckout ? cartItems.length === 0 : cartItemId > 0 && !selectedCartItem)}
+                        disabled={isPaying || isCheckoutPricingLoading || (isCartCheckout ? cartItems.length === 0 : Boolean(checkoutCartItemId && !selectedCartItem))}
                       >
                         <LockKeyhole size={17} aria-hidden="true" />
                         {isPaying
                           ? "Preparing payment…"
                           : isCartCheckout && cartItems.length === 0
                             ? "Your cart is empty"
-                            : cartItemId > 0 && !selectedCartItem
+                            : isCheckoutPricingLoading || (checkoutCartItemId && !selectedCartItem)
                               ? "Loading cart selection…"
                               : `Pay ${isCartCheckout || plan ? formatMoney(checkoutTotal) : "now"}`}
                       </button>

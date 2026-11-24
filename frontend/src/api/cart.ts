@@ -39,7 +39,7 @@ export interface CartSummary {
   gst: number;
   total: number;
   currency: "INR";
-  coupon: { code: string; label: string } | null;
+  coupon: { id?: number; code: string; label: string } | null;
 }
 
 export interface CartResponse {
@@ -103,6 +103,13 @@ const announceCartChange = (cart: CartResponse) => {
 
 export const getCart = () => request<CartResponse>("/api/customer/cart", { method: "GET" });
 
+export const getCartSummary = (cartItemId?: number) => {
+  const query = cartItemId ? `?cart_item_id=${encodeURIComponent(cartItemId)}` : "";
+  return request<{ summary: CartSummary }>(`/api/customer/cart/summary${query}`, {
+    method: "GET",
+  });
+};
+
 export const addCartItem = async (payload: {
   project_id: number;
   plan_id: number;
@@ -144,11 +151,11 @@ export const removeCartItem = async (cartItemId: number) =>
     }),
   );
 
-export const applyCartCoupon = async (code: string) =>
+export const applyCartCoupon = async (code: string, cartItemId?: number) =>
   announceCartChange(
     await request<CartResponse>("/api/customer/cart/coupon", {
       method: "POST",
-      body: JSON.stringify({ code }),
+      body: JSON.stringify({ code, ...(cartItemId ? { cart_item_id: cartItemId } : {}) }),
     }),
   );
 
