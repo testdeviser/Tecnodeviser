@@ -1,5 +1,7 @@
 # Connect React careers to WordPress
 
+For the job application form, upload the additional `careers-applications.php` plugin. It saves applicant details and private CVs in the existing WordPress database and adds **Job Openings -> Applications** for administrators. Follow [APPLICATIONS.md](APPLICATIONS.md) for installation, host requirements, testing, and deployment.
+
 The Note box uses a fixed `<h3>Note:</h3>` heading on every job detail page. Only the paragraph/body comes from the ACF `note` field. Editors should enter the note body without its title. React removes a matching standalone heading at the start of existing Note content to prevent duplicates; this does not delete or change saved WordPress content. Keep any Note heading out of the Preferred Qualifications field too.
 
 ## Job tags (version 1.3.0)
@@ -113,7 +115,7 @@ For local development with this alternative, also add a Vite proxy for `/blog/` 
 
 From `frontend`, run `npm.cmd run dev` after installing the API on live WordPress. The current Vite proxy sends `/blog/wp-json` requests to live WordPress. Visit the local `/careers` page. No database credentials or WordPress login is needed by React.
 
-The cards retain their React styling. Short descriptions use the WordPress excerpt, or the first 35 words of the post content when no excerpt exists. Apply Now opens the React `/careers/{slug}` route. That page requests `/blog/wp-json/careers/v1/jobs?slug={slug}` and renders sanitized WordPress editor content inside the existing React detail layout. Inactive, draft, and password-protected jobs are absent from both list and detail responses. The new ACF sections use the field names specified above, with React providing headings. The detail sections no longer fall back to the main WordPress editor content. Shortcodes are removed rather than executed. The existing application form submission is not wired by this read-only data integration.
+The cards retain their React styling. Short descriptions use the WordPress excerpt, or the first 35 words of the post content when no excerpt exists. Apply Now opens the React `/careers/{slug}` route. That page requests `/blog/wp-json/careers/v1/jobs?slug={slug}` and renders sanitized WordPress editor content inside the existing React detail layout. Inactive, draft, and password-protected jobs are absent from both list and detail responses. The new ACF sections use the field names specified above, with React providing headings. The detail sections no longer fall back to the main WordPress editor content. Shortcodes are removed rather than executed. The separate careers-applications.php plugin handles application submissions and private CV storage; see APPLICATIONS.md.
 
 Upload the UPDATED version 1.2.0 API file together with these frontend changes; the initial version 1.0.0 returned WordPress links and did not include detail content. The server must use the generated `.htaccess` too: its careers fallback lets newly created job slugs work directly without rebuilding. `career-detail.html` is the generated React entry page for new slugs. Job content is fetched in the browser; WordPress-driven server-rendered SEO and sitemap generation are not part of this connection. The existing sitemap still enumerates the original build-time job paths.
 
