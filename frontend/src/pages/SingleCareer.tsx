@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FocusEvent, FormEvent } from "react";
 import { useParams, useLocation, Link } from "react-router-dom";
 import Seo from "../seo/Seo";
@@ -24,6 +24,8 @@ const contentClassName = "space-y-6 text-[18px] leading-[29px] text-[#111111]/80
 
 
 const NAME_MAX = 100;
+const MAX_CV_BYTES = 5 * 1024 * 1024;
+const applicationEndpoint = import.meta.env.VITE_CAREERS_APPLICATIONS_URL || "/blog/wp-json/careers/v1/applications";
 const normalizeWhitespace = (value: string) => value.replace(/\s+/g, " ").trim();
 
 /**
@@ -67,15 +69,36 @@ const validateCareerName = (raw: string, final = false): string | undefined => {
 
 const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
   const [applicationErrors, setApplicationErrors] = useState<Record<string, string>>({});
+  const [applicationSubmitting, setApplicationSubmitting] = useState(false);
+  const [applicationStatus, setApplicationStatus] = useState<{ success: boolean; message: string } | null>(null);
+  const applicationPending = useRef(false);
+  const applicationController = useRef<AbortController | null>(null);
+  const applicationRequest = useRef<{ signature: string; key: string } | null>(null);
+  const applicationForm = useRef<HTMLFormElement>(null);
   const { pathname } = useLocation();
   const { slug } = useParams<{ slug: string }>();
   const activeSlug = slug || defaultSlug;
+
+  useEffect(() => {
+    setApplicationErrors({});
+    setApplicationStatus(null);
+    setApplicationSubmitting(false);
+    applicationPending.current = false;
+    applicationRequest.current = null;
+    applicationForm.current?.reset();
+    return () => {
+      applicationController.current?.abort();
+      applicationController.current = null;
+    };
+  }, [activeSlug]);
 
   const { jobs, loading, error, retry } = useCareerOpenings(activeSlug);
   const job = jobs.find((item) => item.slug === activeSlug);
   const metadata = getCareerMetadata(pathname, job, loading ? "loading" : error ? "error" : job ? "ready" : "missing");
 
-  const handleApplicationSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleApplicationSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (applicationPending.current || !job) return;
     const form = event.currentTarget;
     const nameInput = form.elements.namedItem("name") as HTMLInputElement | null;
     if (nameInput) nameInput.value = normalizeWhitespace(nameInput.value);
@@ -86,19 +109,76 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
     const email = String(data.get("email") ?? "").trim();
     const portfolio = String(data.get("portfolio") ?? "").trim();
     const cvFile = data.get("cvFile");
+    setApplicationStatus(null);
 
     const nameError = validateCareerName(name.trim(), true);
     if (nameError) errors.name = nameError;
     if (!email) errors.email = "Please enter your email address.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Please enter a valid email address.";
     if (!portfolio) errors.portfolio = "Please enter your LinkedIn or portfolio link.";
+    else {
+      try {
+        const url = new URL(portfolio);
+        if (!["http:", "https:"].includes(url.protocol) || !url.hostname || url.username || url.password || portfolio.length > 2048) throw new Error();
+      } catch { errors.portfolio = "Enter a complete URL starting with https:// or http://."; }
+    }
     if (!(cvFile instanceof File) || !cvFile.size) errors.cvFile = "Please attach your CV.";
+    else if (cvFile.size > MAX_CV_BYTES) errors.cvFile = "Your CV must not exceed 5 MB.";
+    else if (!/\.(pdf|doc|docx)$/i.test(cvFile.name)) errors.cvFile = "Please attach a PDF, DOC, or DOCX file.";
 
     setApplicationErrors(errors);
     if (Object.keys(errors).length) {
-      event.preventDefault();
       const firstInvalidField = form.elements.namedItem(Object.keys(errors)[0]);
       if (firstInvalidField instanceof HTMLElement) firstInvalidField.focus();
+      return;
+    }
+
+    applicationPending.current = true;
+    setApplicationSubmitting(true);
+    const controller = new AbortController();
+    applicationController.current = controller;
+    const timeout = window.setTimeout(() => controller.abort(), 60000);
+    try {
+      const file = cvFile as File;
+      const signature = JSON.stringify([job.id, name, email, portfolio, file.name, file.size, file.lastModified]);
+      if (applicationRequest.current?.signature !== signature) {
+        applicationRequest.current = { signature, key: crypto.randomUUID() };
+      }
+      data.set("name", name);
+      data.set("email", email);
+      data.set("portfolio", portfolio);
+      data.set("jobId", String(job.id));
+      data.set("requestKey", applicationRequest.current.key);
+      const response = await fetch(applicationEndpoint, {
+        method: "POST", body: data, credentials: "omit", signal: controller.signal,
+      });
+      // Let the browser set the multipart Content-Type and its file boundary.
+      const result = await response.json().catch(() => null) as {
+        success?: boolean; reference?: string; message?: string; data?: { fields?: Record<string, string> };
+      } | null;
+      if (applicationController.current !== controller) return;
+      if (!response.ok || !result?.success) {
+        if (result?.data?.fields) setApplicationErrors(result.data.fields);
+        throw new Error(response.status === 404
+          ? "Applications are not available yet. Please contact HR or try again later."
+          : result?.message || "We could not save your application. Please try again.");
+      }
+      form.reset();
+      applicationRequest.current = null;
+      setApplicationErrors({});
+      setApplicationStatus({ success: true, message: `${result.message || "Your application has been saved successfully."}${result.reference ? ` Reference: ${result.reference}.` : ""}` });
+    } catch (error) {
+      if (applicationController.current !== controller) return;
+      setApplicationStatus({ success: false, message: controller.signal.aborted
+        ? "The connection timed out. Please try again; retrying the same application will not create a duplicate."
+        : error instanceof Error ? error.message : "Unable to save your application. Please try again." });
+    } finally {
+      window.clearTimeout(timeout);
+      if (applicationController.current === controller) {
+        applicationController.current = null;
+        applicationPending.current = false;
+        setApplicationSubmitting(false);
+      }
     }
   };
 
@@ -290,14 +370,16 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
 
                 {/* Application Form */}
                 <form
-                  action=""
+                  ref={applicationForm}
                   method="post"
                   encType="multipart/form-data"
                   id="cv"
                   noValidate
                   onSubmit={handleApplicationSubmit}
+                  aria-busy={applicationSubmitting}
                   className="space-y-5"
                 >
+                  <fieldset disabled={applicationSubmitting} className="min-w-0 space-y-5 border-0 p-0">
                   <input type="hidden" name="position" value={job.title} />
                   <input type="hidden" name="career" value={job.title} />
 
@@ -340,6 +422,7 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                       id="email"
                       name="email"
                       placeholder="jdoe@sample.com"
+                      maxLength={254}
                       aria-invalid={!!applicationErrors.email}
                       aria-describedby={applicationErrors.email ? "career-email-error" : undefined}
                       onChange={() => clearApplicationError("email")}
@@ -362,6 +445,7 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                       id="portfolio"
                       name="portfolio"
                       placeholder="https://"
+                      maxLength={2048}
                       aria-invalid={!!applicationErrors.portfolio}
                       aria-describedby={applicationErrors.portfolio ? "career-portfolio-error" : undefined}
                       onChange={() => clearApplicationError("portfolio")}
@@ -383,12 +467,13 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                       id="cvFile"
                       type="file"
                       name="cvFile"
-                      accept=".doc,.docx,application/pdf"
+                      accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                       aria-invalid={!!applicationErrors.cvFile}
-                      aria-describedby={applicationErrors.cvFile ? "career-cv-error" : undefined}
+                      aria-describedby={applicationErrors.cvFile ? "career-cv-help career-cv-error" : "career-cv-help"}
                       onChange={() => clearApplicationError("cvFile")}
                       className="cursor-pointer block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#217EB9]/10 file:px-4 file:py-2.5 file:text-xs file:font-semibold file:text-[#016bd2] hover:file:bg-[#217EB9]/20"
                     />
+                    <p id="career-cv-help" className="text-xs text-[#111111]/60">PDF, DOC, or DOCX. Maximum 5 MB.</p>
                     {applicationErrors.cvFile && <p id="career-cv-error" className="text-sm text-red-600" role="alert">{applicationErrors.cvFile}</p>}
                   </div>
 
@@ -396,11 +481,14 @@ const SingleCareer = ({ defaultSlug }: SingleCareerProps) => {
                   <div className="pt-3 max-sm:pt-[0]">
                     <button
                       type="submit"
-                      className="flex w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium leading-normal text-white transition-all duration-300 hover:from-[#217EB9] hover:to-[#00BFD0] max-lg:py-[9px] max-lg:text-[16px] max-lg:leading-[24px]"
+                      disabled={applicationSubmitting}
+                      className="flex w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-8 py-3 text-[18px] font-medium leading-normal text-white transition-all duration-300 hover:from-[#217EB9] hover:to-[#00BFD0] max-lg:py-[9px] max-lg:text-[16px] max-lg:leading-[24px] disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      Submit
+                      {applicationSubmitting ? "Saving application…" : "Submit"}
                     </button>
                   </div>
+                  </fieldset>
+                  {applicationStatus && <p role={applicationStatus.success ? "status" : "alert"} className={`text-sm ${applicationStatus.success ? "text-green-700" : "text-red-600"}`}>{applicationStatus.message}</p>}
                 </form>
               </div>
             </div>
