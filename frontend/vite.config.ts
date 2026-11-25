@@ -30,6 +30,11 @@ export default defineConfig({
             response.end(readFileSync(resolve(output, path === '/' ? 'index.html' : `${path.slice(1)}.html`)))
             return
           }
+          if (/^\/(?:products\/[A-Za-z0-9_-]+(?:\/compare)?|checkout\/auth|cart|account\/(?:dashboard|login)|login|reset-password)$/.test(path)) {
+            response.setHeader('Content-Type', 'text/html; charset=utf-8')
+            response.end(readFileSync(resolve(output, 'app.html')))
+            return
+          }
           // Let Vite serve real assets; avoid its SPA fallback for missing URLs.
           const file = resolve(output, `.${url.pathname}`)
           if (file.startsWith(output + '/')) {
