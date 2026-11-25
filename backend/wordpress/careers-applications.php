@@ -135,7 +135,7 @@ final class Careers_Applications {
     }
 
     private static function success($id, $created = false) {
-        $response = new WP_REST_Response(array('success' => true, 'reference' => 'APP-' . str_pad((string) $id, 6, '0', STR_PAD_LEFT), 'message' => 'Your application has been saved successfully.'), $created ? 201 : 200);
+        $response = new WP_REST_Response(array('success' => true, 'reference' => 'APP-' . str_pad((string) $id, 6, '0', STR_PAD_LEFT), 'message' => 'Thank you! Your application has been submitted successfully.'), $created ? 201 : 200);
         $response->header('Cache-Control', 'no-store');
         return $response;
     }
