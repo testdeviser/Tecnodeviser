@@ -28,10 +28,12 @@ const EmailValidationIcon = ({ mode, status }: EmailValidationIconProps) => {
   const label = isValid
     ? mode === "login"
       ? "Registered email found"
-      : "Email is available"
+      : "Email is available and domain has MX records; inbox not verified"
     : mode === "login"
       ? "Email is not registered"
-      : "Email is already registered";
+      : status === "invalid-domain"
+        ? "No usable MX records found for this email domain"
+        : "Email is already registered";
 
   return (
     <span

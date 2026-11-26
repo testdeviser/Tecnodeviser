@@ -46,7 +46,7 @@ export default function CustomerLogin() {
   const [error, setError] = useState("");
   const [canRetryPendingCart, setCanRetryPendingCart] = useState(false);
   const loginEmailStatus = useCustomerEmailExists(login.email);
-  const registrationEmailStatus = useCustomerEmailExists(registration.email);
+  const registrationEmailStatus = useCustomerEmailExists(registration.email, true, mode === "register");
 
   const continueAfterAuthentication = useCallback(async () => {
     if (getPendingCartAction()) {
@@ -172,7 +172,7 @@ export default function CustomerLogin() {
                         autoComplete="email"
                         placeholder="Your email address"
                         required
-                        aria-invalid={registrationEmailStatus === "exists"}
+                        aria-invalid={registrationEmailStatus === "exists" || registrationEmailStatus === "invalid-domain"}
                         value={registration.email}
                         onChange={(e) =>
                           setRegistration({ ...registration, email: e.target.value })

@@ -131,6 +131,18 @@ export const checkCustomerEmailExists = async (
 
   return response.exists;
 };
+
+export const checkCustomerRegistrationEmail = (
+  email: string,
+  signal?: AbortSignal,
+) => request<{ exists: boolean; mx_valid: boolean | null }>(
+  "/api/customer/email-exists",
+  {
+    method: "POST",
+    body: JSON.stringify({ email, check_mx: true }),
+    signal,
+  },
+);
 export interface CustomerLicense {
   id: number;
   key: string;

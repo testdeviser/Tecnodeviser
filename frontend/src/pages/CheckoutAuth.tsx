@@ -246,7 +246,7 @@ const CheckoutAuth = () => {
   const [isCheckoutPricingLoading, setIsCheckoutPricingLoading] = useState(false);
   const [isCouponBusy, setIsCouponBusy] = useState(false);
   const loginEmailStatus = useCustomerEmailExists(login.email);
-  const registrationEmailStatus = useCustomerEmailExists(registration.email);
+  const registrationEmailStatus = useCustomerEmailExists(registration.email, true, mode === "register");
 
   const checkoutSummary = isCartCheckout ? cartSummary : session ? itemSummary : null;
   const selectedItemSubtotal = selectedCartItem?.line_total ?? directPlanPrice;
@@ -585,7 +585,7 @@ const CheckoutAuth = () => {
                           <label>
                             Email*
                             <span className="email-validation-field">
-                              <input name="email" placeholder="Your email address" type="email" autoComplete="email" required aria-invalid={registrationEmailStatus === "exists"} value={registration.email} onChange={(event) => setRegistration({ ...registration, email: event.target.value })} />
+                              <input name="email" placeholder="Your email address" type="email" autoComplete="email" required aria-invalid={registrationEmailStatus === "exists" || registrationEmailStatus === "invalid-domain"} value={registration.email} onChange={(event) => setRegistration({ ...registration, email: event.target.value })} />
                               <EmailValidationIcon mode="register" status={registrationEmailStatus} />
                             </span>
                           </label>
