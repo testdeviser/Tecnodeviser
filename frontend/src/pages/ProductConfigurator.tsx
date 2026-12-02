@@ -7,6 +7,8 @@ import SolutionsGrid from "../components/Configurator/SolutionsGrid";
 import HowItWorks from "../components/Configurator/HowItWorks";
 import PricingSection from "../components/Configurator/PricingSection";
 import IndustriesSection from "../components/Configurator/IndustriesSection";
+import TestimonialsSection from "../components/Configurator/TestimonialsSection";
+import FaqSection from "../components/Configurator/FaqSection";
 import ConfiguratorFooter from "../components/Configurator/ConfiguratorFooter";
 
 // Landing page: /2d-3d-product-configurator (desktop build in progress).
@@ -24,6 +26,8 @@ export default function ProductConfigurator() {
         <PricingSection />
         <HowItWorks />
         <IndustriesSection />
+        <TestimonialsSection />
+        <FaqSection />
       </main>
       <ConfiguratorFooter />
     </div>
