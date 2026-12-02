@@ -1,10 +1,11 @@
 import ConfiguratorHeader from "../components/Configurator/ConfiguratorHeader";
 import ConfiguratorHero from "../components/Configurator/ConfiguratorHero";
-import TrustedBusinesses from "../components/Configurator/TrustedBusinesses";
-import DimensionsCompare from "../components/Configurator/DimensionsCompare";
+import PlatformsSection from "../components/Configurator/PlatformsSection";
+import FeaturesBento from "../components/Configurator/FeaturesBento";
+import SolutionsGrid from "../components/Configurator/SolutionsGrid";
 
 // Landing page: /2d-3d-product-configurator (desktop build in progress).
-// Remaining blueprint sections (Problem & solution next) are added below the hero in later steps.
+// Remaining blueprint sections are added below in later steps.
 
 export default function ProductConfigurator() {
   return (
@@ -12,8 +13,9 @@ export default function ProductConfigurator() {
       <ConfiguratorHeader />
       <main>
         <ConfiguratorHero />
-        <TrustedBusinesses />
-        <DimensionsCompare />
+        <PlatformsSection />
+        <FeaturesBento />
+        <SolutionsGrid />
       </main>
     </div>
   );

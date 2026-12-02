@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Box } from "lucide-react";
+import { Box, Download } from "lucide-react";
+import { PRICING_HREF } from "./configurator.data";
 
 // Landing-page header for /2d-3d-product-configurator (desktop layout).
 // Links jump to sections of this page; those sections are added in later steps.
@@ -9,7 +10,7 @@ const navLinks = [
   { label: "Features", href: "#features" },
   { label: "Use Cases", href: "#use-cases" },
   { label: "Process", href: "#process" },
-  { label: "Examples", href: "#examples" },
+  { label: "FAQ", href: "#faq" },
   { label: "Pricing", href: "#pricing" },
 ];
 
@@ -56,13 +57,13 @@ export default function ConfiguratorHeader() {
           </ul>
         </nav>
 
-        <Link
-          to="/contact-us"
+        <a
+          href={PRICING_HREF}
           className="group inline-flex items-center gap-2 rounded-[12px] bg-[#D9631E] px-[22px] py-[12px] font-['Golos_Text'] text-[17px] font-semibold text-white no-underline shadow-[0_10px_24px_rgba(217,99,30,0.28)] transition-all duration-300 hover:bg-[#B94E12] hover:shadow-[0_14px_30px_rgba(217,99,30,0.38)]"
         >
-          Get a Quote
-          <ArrowRight className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-        </Link>
+          <Download className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+          Download Plugin
+        </a>
       </div>
     </header>
   );
