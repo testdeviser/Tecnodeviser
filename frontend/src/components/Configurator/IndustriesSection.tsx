@@ -1,0 +1,372 @@
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Box, MousePointer2 } from "lucide-react";
+import { useIsClient, usePrefersReducedMotion } from "./motion";
+import { useInView } from "./useInView";
+
+// Section — Industries we serve (desktop).
+// Expanding panels: one industry is open at a time, the others are slim strips.
+// Furniture and Sports open a live 3D model whose swatches switch real colourways;
+// the other industries show a product render with their typical options.
+// HD renders (assets/images/industries) and 3D models: Khronos glTF Sample Assets (CC BY 4.0 / CC0).
+// TODO: CC BY 4.0 needs attribution somewhere on the site (e.g. footer credits), or replace with own photos.
+
+const IndustryModel = lazy(() => import("./IndustryModel"));
+
+const MODEL_BASE = "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models";
+// HD product renders (1600×1200), made from the same models. Keys: "<image>" or "<image>-<variant>".
+const renders = import.meta.glob<string>("../../assets/images/industries/*.webp", { eager: true, import: "default" });
+const render = (key: string) => renders[`../../assets/images/industries/${key}.webp`];
+const slug = (value: string) => value.toLowerCase().replace(/\s+/g, "-");
+const photo = (industry: Industry, variant?: string) =>
+  render(variant ? `${industry.image}-${slug(variant)}` : industry.image) ?? render(`${industry.image}-${slug(industry.defaultVariant ?? "")}`);
+const glb = (name: string) => `${MODEL_BASE}/${name}/glTF-Binary/${name}.glb`;
+
+type Swatch = { variant: string; label: string; hex: string };
+type Industry = {
+  key: string;
+  name: string;
+  text: string;
+  model: string;
+  /** Base name of its HD render in assets/images/industries. */
+  image: string;
+  options: string[];
+  /** Live 3D colourways (glTF material variants). Industries without them show a render. */
+  swatches?: Swatch[];
+  defaultVariant?: string;
+};
+
+const industries: Industry[] = [
+  {
+    key: "furniture",
+    name: "Furniture & Home Décor",
+    text: "Shoppers choose fabric, colour and finish, then see the exact sofa in 3D before it’s made.",
+    model: "GlamVelvetSofa",
+    image: "sofa",
+    options: ["Fabric", "Size", "Legs", "Cushions"],
+    defaultVariant: "Navy",
+    swatches: [
+      { variant: "Champagne", label: "Champagne", hex: "#D8C3A0" },
+      { variant: "Navy", label: "Navy", hex: "#22305A" },
+      { variant: "Gray", label: "Gray", hex: "#8E9096" },
+      { variant: "Black", label: "Black", hex: "#1D1D20" },
+      { variant: "Pale Pink", label: "Pale Pink", hex: "#E9B9B4" },
+    ],
+  },
+  {
+    key: "fashion",
+    name: "Fashion & Luxury",
+    text: "Colourways, premium materials and monograms, shown exactly as the customer will receive them.",
+    model: "SunglassesKhronos",
+    image: "sunglasses",
+    options: ["Frame colour", "Lens tint", "Engraving", "Gift case"],
+  },
+  {
+    key: "gadgets",
+    name: "Gadgets & Gifts",
+    text: "Engraved names, uploaded photos and gift-ready extras for one-of-a-kind presents.",
+    model: "AntiqueCamera",
+    image: "camera",
+    options: ["Engraving", "Photo upload", "Finish", "Gift wrap"],
+  },
+  {
+    key: "sports",
+    name: "Sports & Fitness",
+    text: "Team colours, names and numbers on shoes, kits and gear, previewed live in 3D.",
+    model: "MaterialsVariantsShoe",
+    image: "shoe",
+    options: ["Colourway", "Size", "Name · Number", "Laces"],
+    defaultVariant: "beach",
+    swatches: [
+      { variant: "midnight", label: "Midnight", hex: "#1E2A4A" },
+      { variant: "beach", label: "Beach", hex: "#38A5E0" },
+      { variant: "street", label: "Street", hex: "#C8352B" },
+    ],
+  },
+  {
+    key: "automotive",
+    name: "Automotive",
+    text: "Paint, wheels and interior packs, so buyers configure their car with confidence.",
+    model: "CarConcept",
+    image: "car",
+    options: ["Paint", "Wheels", "Interior", "Accessories"],
+  },
+];
+
+const ROTATE_MS = 6500;
+const ACCENT_GRADIENT = "linear-gradient(180deg, #E8752F, #D9631E)";
+
+export default function IndustriesSection() {
+  const reduced = usePrefersReducedMotion();
+  const isClient = useIsClient();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { inView, seen } = useInView(sectionRef);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const [variants, setVariants] = useState<Record<string, string>>(() =>
+    Object.fromEntries(industries.filter((i) => i.defaultVariant).map((i) => [i.key, i.defaultVariant as string])),
+  );
+  const [view, setView] = useState<"3d" | "2d">("3d");
+
+  // Slowly cycle through the industries until the visitor interacts.
+  useEffect(() => {
+    if (reduced || paused || touched || !inView) return;
+    const timer = window.setInterval(() => setActive((a) => (a + 1) % industries.length), ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [reduced, paused, touched, inView]);
+
+  const open = (index: number) => {
+    setTouched(true);
+    setActive(index);
+  };
+
+  return (
+    <section
+      id="industries"
+      ref={sectionRef}
+      aria-labelledby="industries-title"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#FBF6F1_60%,#F6EEE6_100%)] font-['Golos_Text'] text-[#0B1220]"
+    >
+      <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[380px] h-[420px] w-[520px] rounded-full bg-[#E8752F]/[0.13] blur-[120px]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] top-[200px] h-[420px] w-[520px] rounded-full bg-[#D9631E]/[0.10] blur-[120px]" />
+
+      <div className="relative mx-auto w-full max-w-[1680px] px-[70px] py-[88px] max-xxl:px-[48px]">
+        {/* Heading */}
+        <div className="mx-auto flex max-w-[1460px] items-end justify-between gap-[40px]">
+          <div>
+            <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
+              <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
+              Industries we serve
+              <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
+            </p>
+            <h2 id="industries-title" className="m-0 mt-[12px] text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em]">
+              Built for Every Product
+              <br />
+              <span className="text-[#D9631E]">That Can Be Personalised</span>
+            </h2>
+          </div>
+          <div className="max-w-[470px] pb-[6px]">
+            <p className="m-0 text-[17px] leading-[1.6] text-[#3A4253]">
+              Hover an industry to explore it. Try the swatches to see how a configurator brings its products to life.
+            </p>
+            <div className="mt-[14px] flex items-center gap-[10px] text-[13px] text-[#3A4253]">
+              <span aria-hidden="true" className="h-[4px] w-[120px] overflow-hidden rounded-full bg-[#EADFD4]">
+                <span
+                  className="block h-full rounded-full transition-[width] duration-700"
+                  style={{ width: `${((active + 1) / industries.length) * 100}%`, background: ACCENT_GRADIENT }}
+                />
+              </span>
+              <span aria-live="polite">
+                {industries[active].name} · {active + 1} of {industries.length}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Panels */}
+        <div
+          className="mx-auto mt-[44px] flex h-[560px] max-w-[1460px] gap-[12px]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {industries.map((industry, index) => {
+            const isOpen = index === active;
+            return (
+              <div
+                key={industry.key}
+                className={`relative overflow-hidden rounded-[26px] border transition-[flex-grow,flex-basis,box-shadow,border-color] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${
+                  isOpen
+                    ? "border-[#D9631E]/30 bg-white shadow-[0_24px_50px_-34px_rgba(217,99,30,0.3)]"
+                    : "border-[#0B1220]/[0.06] bg-[#F3ECE5]"
+                }`}
+                style={{ flex: isOpen ? "1 1 0%" : "0 0 112px" }}
+                onMouseEnter={() => open(index)}
+              >
+                {isOpen ? (
+                  <OpenPanel
+                    industry={industry}
+                    index={index}
+                    variant={variants[industry.key]}
+                    onVariant={(variant) => {
+                      setTouched(true);
+                      setVariants((current) => ({ ...current, [industry.key]: variant }));
+                    }}
+                    view={view}
+                    onView={(next) => {
+                      setTouched(true);
+                      setView(next);
+                    }}
+                    show3D={isClient && seen}
+                    active={inView}
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => open(index)}
+                    onFocus={() => open(index)}
+                    aria-label={`Show ${industry.name}`}
+                    className="group absolute inset-0 cursor-pointer border-0 bg-transparent p-0 opacity-55 transition-opacity duration-500 hover:opacity-100 focus-visible:opacity-100"
+                  >
+                    {/* Inactive strips are faded, desaturated and softly blurred; hover brings them back. */}
+                    <img
+                      src={photo(industry)}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full scale-105 object-cover blur-[2px] grayscale-[70%] transition-[filter,transform] duration-500 group-hover:scale-100 group-hover:blur-0 group-hover:grayscale-0"
+                    />
+                    <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,18,32,0)_40%,rgba(11,18,32,0.72))]" />
+                    <span className="absolute left-1/2 top-[16px] grid h-[34px] w-[34px] -translate-x-1/2 place-items-center rounded-full bg-white/90 text-[12.5px] font-bold text-[#D9631E]">
+                      0{index + 1}
+                    </span>
+                    <span className="absolute bottom-[24px] left-1/2 -translate-x-1/2 rotate-180 whitespace-nowrap text-[17px] font-bold text-white [writing-mode:vertical-rl]">
+                      {industry.name}
+                    </span>
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+type OpenPanelProps = {
+  industry: Industry;
+  index: number;
+  variant?: string;
+  onVariant: (variant: string) => void;
+  view: "3d" | "2d";
+  onView: (view: "3d" | "2d") => void;
+  show3D: boolean;
+  active: boolean;
+};
+
+function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, active }: OpenPanelProps) {
+  const has3D = !!industry.swatches;
+  const use3D = has3D && view === "3d" && show3D;
+  const current = industry.swatches?.find((s) => s.variant === variant);
+  const poster = (
+    <img
+      key={variant}
+      src={photo(industry, variant)}
+      alt={`${industry.name}${current ? `, ${current.label}` : ""}`}
+      className="absolute inset-[4%] h-[92%] w-[92%] animate-[pc-fade_.45s_ease_both] object-contain drop-shadow-[0_14px_18px_rgba(70,50,30,0.12)]"
+    />
+  );
+
+  return (
+    <div className="grid h-full animate-[pc-fade_.6s_cubic-bezier(.2,.7,.2,1)_both] grid-cols-[1.25fr_1fr]">
+      <style>{"@keyframes pc-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}"}</style>
+
+      {/* Product stage */}
+      <div className="relative overflow-hidden bg-[radial-gradient(75%_75%_at_50%_55%,#FFFFFF,#F6F0EA_65%,#EDE2D6)]">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 h-[75%] w-[60%] bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.55)_0_14px,rgba(120,90,60,0.04)_14px_30px)]"
+        />
+        {has3D && (
+          <div className="absolute left-[20px] top-[20px] z-10 flex rounded-full bg-white p-[4px] shadow-[0_4px_12px_rgba(70,50,30,0.1)]" role="group" aria-label="Preview mode">
+            {(["2d", "3d"] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={view === mode}
+                onClick={() => onView(mode)}
+                className={`cursor-pointer rounded-full border-0 px-[18px] py-[7px] text-[13.5px] font-bold uppercase transition-colors duration-300 ${view === mode ? "text-white" : "bg-transparent text-[#0B1220]"}`}
+                style={view === mode ? { background: ACCENT_GRADIENT } : undefined}
+              >
+                {mode}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="absolute inset-0">
+          {use3D ? (
+            <Suspense fallback={poster}>
+              <IndustryModel url={glb(industry.model)} variant={variant ?? ""} active={active} />
+            </Suspense>
+          ) : (
+            poster
+          )}
+        </div>
+
+        <span className="absolute bottom-[20px] left-[20px] z-10 flex items-center gap-[7px] rounded-full bg-white/90 px-[13px] py-[8px] text-[12.5px] font-semibold shadow-[0_4px_10px_rgba(70,50,30,0.08)]">
+          {use3D ? (
+            <>
+              <MousePointer2 className="h-[14px] w-[14px] text-[#D9631E]" aria-hidden="true" /> Live 3D · Drag to rotate
+            </>
+          ) : (
+            <>
+              <Box className="h-[14px] w-[14px] text-[#D9631E]" aria-hidden="true" /> Product preview
+            </>
+          )}
+        </span>
+      </div>
+
+      {/* Details */}
+      <div className="flex flex-col px-[26px] pb-[24px] pt-[28px]">
+        <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#D9631E]">0{index + 1} · Industry</span>
+        <h3 className="m-0 mt-[8px] text-[30px] font-bold leading-[1.1] tracking-[-0.02em]">{industry.name}</h3>
+        <p className="m-0 mt-[10px] text-[15.5px] leading-[1.6] text-[#3A4253]">{industry.text}</p>
+
+        {industry.swatches && (
+          <>
+            <p className="m-0 mt-[20px] text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#3A4253]/70">
+              Colour · {current?.label}
+            </p>
+            <div className="mt-[10px] flex gap-[10px]" role="radiogroup" aria-label={`${industry.name} colour`}>
+              {industry.swatches.map((swatch) => {
+                const on = swatch.variant === variant;
+                return (
+                  <button
+                    key={swatch.variant}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    aria-label={swatch.label}
+                    title={swatch.label}
+                    onClick={() => onVariant(swatch.variant)}
+                    className="h-[34px] w-[34px] cursor-pointer rounded-full border-0 shadow-[inset_0_-4px_7px_-4px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-110"
+                    style={{ background: swatch.hex, outline: on ? "2.5px solid #D9631E" : "none", outlineOffset: 3 }}
+                  />
+                );
+              })}
+            </div>
+          </>
+        )}
+
+        <p className="m-0 mt-[20px] text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#3A4253]/70">Popular options</p>
+        <ul className="m-0 mt-[10px] flex list-none flex-wrap gap-[7px] p-0">
+          {industry.options.map((option) => (
+            <li key={option} className="rounded-full bg-[#F7F1EB] px-[12px] py-[6px] text-[13px] text-[#5B4A3E]">
+              {option}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto grid grid-cols-2 gap-[10px]">
+          <div className="rounded-[14px] bg-[#FBF6F1] px-[14px] py-[12px]">
+            <b className="block text-[20px]">{has3D ? "2D & 3D" : "2D"}</b>
+            <span className="text-[12.5px] text-[#3A4253]/80">Preview modes</span>
+          </div>
+          <div className="rounded-[14px] bg-[#FBF6F1] px-[14px] py-[12px]">
+            <b className="block text-[20px]">Live</b>
+            <span className="text-[12.5px] text-[#3A4253]/80">Price updates</span>
+          </div>
+        </div>
+        <Link
+          to="/contact-us"
+          className="group mt-[14px] inline-flex items-center justify-center gap-[8px] rounded-[14px] py-[14px] text-[15.5px] font-bold text-white no-underline shadow-[0_8px_18px_rgba(217,99,30,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+          style={{ background: ACCENT_GRADIENT }}
+        >
+          Build one for {industry.name.split(" ")[0]}
+          <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
+      </div>
+    </div>
+  );
+}

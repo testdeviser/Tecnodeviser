@@ -1,8 +1,12 @@
+
 import ConfiguratorHeader from "../components/Configurator/ConfiguratorHeader";
 import ConfiguratorHero from "../components/Configurator/ConfiguratorHero";
 import PlatformsSection from "../components/Configurator/PlatformsSection";
 import FeaturesBento from "../components/Configurator/FeaturesBento";
 import SolutionsGrid from "../components/Configurator/SolutionsGrid";
+import HowItWorks from "../components/Configurator/HowItWorks";
+import PricingSection from "../components/Configurator/PricingSection";
+import IndustriesSection from "../components/Configurator/IndustriesSection";
 
 // Landing page: /2d-3d-product-configurator (desktop build in progress).
 // Remaining blueprint sections are added below in later steps.
@@ -16,6 +20,9 @@ export default function ProductConfigurator() {
         <PlatformsSection />
         <FeaturesBento />
         <SolutionsGrid />
+        <PricingSection />
+        <HowItWorks />
+        <IndustriesSection />
       </main>
     </div>
   );
