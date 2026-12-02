@@ -1,9 +1,21 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode, SVGProps } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, Box, Check, Layers, MousePointer2 } from "lucide-react";
+import {
+  ArrowRight,
+  Box,
+  Image as ImageIcon,
+  Layers,
+  MousePointer2,
+  PackagePlus,
+  Palette,
+  SlidersHorizontal,
+  Type,
+  Zap,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import Chair2D from "./Chair2D";
 import { chair2DLayers, colorOptions, defaultChairConfig } from "./configurator.data";
 import type { ChairConfig, MaterialId } from "./configurator.data";
@@ -19,22 +31,48 @@ const ChairScene = lazy(() => import("./ChairScene"));
 
 const ACCENT = "#D9631E";
 
-const features2D = [
-  "Layer-based visualization",
-  "Multiple product views",
-  "Image-based customization",
-  "Color and texture switching",
-  "Text and logo personalization",
-  "Lightweight experience",
+/** "360°" with an orbit arrow, drawn to match the lucide line style. */
+function Icon360(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M3.5 9.5C5 6.3 8.2 4.5 12 4.5s7 1.8 8.5 5" />
+      <path d="M20.5 9.5l.4-3.4M20.5 9.5l-3.3-.8" />
+      <text x="12" y="20" textAnchor="middle" fontSize="10" fontWeight="600" fill="currentColor" stroke="none" fontFamily="inherit">
+        360°
+      </text>
+    </svg>
+  );
+}
+
+/** VR headset, drawn to match the lucide line style. */
+function IconVR(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M5 5.5h14a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-3.4a2 2 0 0 1-1.7-1l-.6-1.1a1.5 1.5 0 0 0-2.6 0l-.6 1.1a2 2 0 0 1-1.7 1H5a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3Z" />
+      <circle cx="7.5" cy="11.5" r="2.1" />
+      <circle cx="16.5" cy="11.5" r="2.1" />
+    </svg>
+  );
+}
+
+type Feature = { label: string; icon: LucideIcon | typeof Icon360 };
+
+const features2D: Feature[] = [
+  { label: "Layer-based visualization", icon: Layers },
+  { label: "Multiple product views", icon: Box },
+  { label: "Image-based customization", icon: ImageIcon },
+  { label: "Color and texture switching", icon: Palette },
+  { label: "Text and logo personalization", icon: Type },
+  { label: "Lightweight experience", icon: Zap },
 ];
 
-const features3D = [
-  "Interactive 3D models",
-  "360° rotation",
-  "Realistic material rendering",
-  "Component customization",
-  "Interactive assembly",
-  "Immersive visualization",
+const features3D: Feature[] = [
+  { label: "Interactive 3D models", icon: Box },
+  { label: "360° rotation", icon: Icon360 },
+  { label: "Realistic material rendering", icon: Layers },
+  { label: "Component customization", icon: SlidersHorizontal },
+  { label: "Interactive assembly", icon: PackagePlus },
+  { label: "Immersive visualization", icon: IconVR },
 ];
 
 /** How far the 3D chair is turned away (radians) before the section scrolls in. */
@@ -50,18 +88,23 @@ const demoLooks = colorOptions.map((color, index) => ({ color: color.hex, materi
 /** The 3D card runs a few looks ahead so the two cards never match. */
 const LOOK_OFFSET_3D = 2;
 
-function FeaturePills({ items }: { items: string[] }) {
+/** Six features in a row: icon above a short label, split by thin dividers. */
+function FeatureIcons({ items }: { items: Feature[] }) {
   return (
-    <ul className="m-0 grid list-none grid-cols-2 gap-[8px] p-0">
-      {items.map((item) => (
+    <ul className="m-0 mt-[24px] grid list-none grid-cols-6 p-0">
+      {items.map(({ label, icon: Icon }, index) => (
         <li
-          key={item}
-          className="flex items-center gap-[8px] rounded-full border border-[#0B1220]/[0.07] bg-[#FBF8F5] py-[7px] pl-[8px] pr-[14px] text-[14px] font-medium leading-none text-[#1A2233] transition-colors duration-300 group-hover/card:border-[#D9631E]/25"
+          key={label}
+          className={`group/feature flex flex-col items-center gap-[10px] px-[6px] text-center ${
+            index > 0 ? "border-l border-[#0B1220]/[0.08]" : ""
+          }`}
         >
-          <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#D9631E]">
-            <Check className="h-[11px] w-[11px] text-white" strokeWidth={3.2} aria-hidden="true" />
-          </span>
-          {item}
+          <Icon
+            className="h-[26px] w-[26px] text-[#1A2233] transition-all duration-300 group-hover/card:text-[#D9631E] group-hover/feature:-translate-y-0.5"
+            strokeWidth={1.6}
+            aria-hidden="true"
+          />
+          <span className="text-[13px] leading-[1.3] text-[#1A2233]">{label}</span>
         </li>
       ))}
     </ul>
@@ -189,9 +232,27 @@ export default function DimensionsCompare() {
           >
             Two Dimensions or Three.
             <br />
-            <span className="text-[#D9631E]">Endless Possibilities.</span>
+            <span className="relative inline-block text-[#D9631E]">
+              Endless Possibilities.
+              {/* Same hand-drawn underline as the banner headline */}
+              <svg
+                viewBox="0 0 360 22"
+                preserveAspectRatio="none"
+                className="absolute -bottom-[16px] left-[6%] h-[14px] w-full"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="swoosh-compare" x1="0" x2="1">
+                    <stop offset="0" stopColor={ACCENT} />
+                    <stop offset="0.7" stopColor={ACCENT} stopOpacity="0.6" />
+                    <stop offset="1" stopColor={ACCENT} stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M4 18 C 90 4, 230 2, 356 8" fill="none" stroke="url(#swoosh-compare)" strokeWidth="5" strokeLinecap="round" />
+              </svg>
+            </span>
           </h2>
-          <p className="mx-auto mb-0 mt-[16px] max-w-[660px] font-['Golos_Text'] text-[17px] leading-[1.6] text-[#3A4253]">
+          <p className="mx-auto mb-0 mt-[34px] max-w-[660px] font-['Golos_Text'] text-[17px] leading-[1.6] text-[#3A4253]">
             Choose a fast, lightweight 2D configurator or a fully immersive 3D experience &mdash; both built around
             your product and the way your customers shop.
           </p>
@@ -251,9 +312,7 @@ export default function DimensionsCompare() {
               {landed && <DemoDots active={index2D} />}
             </div>
 
-            <div className="mt-[20px]">
-              <FeaturePills items={features2D} />
-            </div>
+            <FeatureIcons items={features2D} />
           </article>
 
           {/* VS badge, centred on the visuals */}
@@ -296,9 +355,7 @@ export default function DimensionsCompare() {
               {landed && <DemoDots active={index3D} />}
             </div>
 
-            <div className="mt-[20px]">
-              <FeaturePills items={features3D} />
-            </div>
+            <FeatureIcons items={features3D} />
           </article>
         </div>
 

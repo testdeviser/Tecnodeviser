@@ -1,24 +1,20 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
 import {
+  ArrowDown,
   Box,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Layers,
   MonitorSmartphone,
-  Play,
-  Settings,
+  Sparkles,
   SlidersHorizontal,
 } from "lucide-react";
 import Chair2D from "./Chair2D";
 import { useInView } from "./useInView";
+import { TrustStrip } from "./TrustBadges";
 import { useIsClient, usePrefersReducedMotion } from "./motion";
 import {
-  ASSEMBLY_PART_DURATION,
-  assemblySteps,
-  assemblyTimeline,
   colorOptions,
   defaultChairConfig,
   legsOptions,
@@ -59,7 +55,7 @@ function cycle<T extends { id: string }>(options: T[], current: string, directio
   return options[(index + direction + options.length) % options.length];
 }
 
-/** Small part illustrations used by the Assembly card and component rows. */
+/** Small part illustrations used by the component rows. */
 function PartIcon({ part, config, className = "" }: { part: AssemblyStepId; config: ChairConfig; className?: string }) {
   const shell = shellOptions.find((option) => option.id === config.shell)!;
   const legs = legsOptions.find((option) => option.id === config.legs)!;
@@ -108,37 +104,9 @@ export default function ConfiguratorHero() {
   const [mode, setMode] = useState<"2d" | "3d">("3d");
   const mounted = useIsClient();
   const animate = !usePrefersReducedMotion();
-  const [assemblyRun, setAssemblyRun] = useState(0);
-  const [built, setBuilt] = useState<AssemblyStepId[]>([]);
-  const timers = useRef<number[]>([]);
   const viewportRef = useRef<HTMLDivElement>(null);
   // Pause the 3D render loop while the banner is scrolled out of view.
   const { inView } = useInView(viewportRef, "0px");
-
-  useEffect(() => {
-    const pending = timers.current;
-    return () => pending.forEach((timer) => window.clearTimeout(timer));
-  }, []);
-
-  // Light up each Assembly thumbnail as its part lands in the 3D scene.
-  const handleRunStart = useCallback(() => {
-    // Mutate the same array so the unmount cleanup always sees the live timers.
-    timers.current.splice(0).forEach((timer) => window.clearTimeout(timer));
-    setBuilt([]);
-    timers.current.push(
-      ...assemblySteps.map((step) =>
-        window.setTimeout(
-          () => setBuilt((current) => [...current, step.id]),
-          (assemblyTimeline[step.id] + ASSEMBLY_PART_DURATION * 0.8) * 1000,
-        ),
-      ),
-    );
-  }, []);
-
-  const replayAssembly = () => {
-    setMode("3d");
-    if (animate) setAssemblyRun((run) => run + 1);
-  };
 
   const update = (patch: Partial<ChairConfig>) => setConfig((current) => ({ ...current, ...patch }));
 
@@ -227,24 +195,23 @@ export default function ConfiguratorHero() {
             colors and materials to components and configurations.
           </p>
 
-          <div className="mt-[40px] flex items-center gap-5">
+          <div className="mt-[40px] flex items-center gap-[24px]">
             <a
-              href="#examples"
-              className="inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[34px] py-[17px] text-[19px] font-semibold text-white no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)]"
+              href="#features"
+              className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[34px] py-[17px] text-[19px] font-semibold text-white no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)]"
             >
-              <Play className="h-[18px] w-[18px] fill-white" aria-hidden="true" />
-              Explore Live Demo
+              <Sparkles className="h-[19px] w-[19px]" aria-hidden="true" />
+              Features
+              <ArrowDown className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
-            <Link
-              to="/contact-us"
-              className="inline-flex items-center gap-3 rounded-[12px] border-2 border-[#D9631E] bg-white/60 px-[26px] py-[15px] text-[19px] font-semibold text-[#7A2F0B] no-underline transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
-            >
-              <Settings className="h-[21px] w-[21px] text-[#D9631E]" aria-hidden="true" />
-              Build Your Configurator
-            </Link>
           </div>
 
-          <ul className="m-0 mt-[64px] flex list-none items-stretch p-0">
+          {/* Trust badges, below the button */}
+          <div className="mt-[28px]">
+            <TrustStrip />
+          </div>
+
+          <ul className="m-0 mt-[44px] flex list-none items-stretch p-0">
             {highlights.map(({ icon: Icon, label }, index) => (
               <li
                 key={label.join(" ")}
@@ -265,39 +232,6 @@ export default function ConfiguratorHero() {
 
         {/* ===== Right: configurator stage ===== */}
         <div className="relative flex h-[760px] flex-1 items-center gap-4">
-          {/* Assembly card */}
-          <div className="relative z-10 w-[118px] shrink-0 self-center rounded-[20px] border border-white/80 bg-white/55 p-[12px] shadow-[0_18px_40px_rgba(70,50,30,0.10)] backdrop-blur-md">
-            <button
-              type="button"
-              onClick={replayAssembly}
-              className="flex w-full cursor-pointer items-center gap-[6px] border-0 bg-transparent p-0 text-[14px] font-semibold text-[#0B1220]"
-              aria-label="Replay assembly animation"
-            >
-              <span className="flex h-[20px] w-[20px] items-center justify-center rounded-full bg-[#D9631E]">
-                <Play className="ml-[1px] h-[9px] w-[9px] fill-white text-white" aria-hidden="true" />
-              </span>
-              Assembly
-            </button>
-            <ol className="m-0 mt-[12px] flex list-none flex-col items-center p-0">
-              {assemblySteps.map((step, index) => {
-                const isBuilt = mode === "2d" || !animate || built.includes(step.id);
-                return (
-                  <li key={step.id} className="flex flex-col items-center">
-                    {index > 0 && <ChevronDown className="my-[2px] h-4 w-4 text-[#0B1220]/40" aria-hidden="true" />}
-                    <div
-                      title={step.label}
-                      className={`flex h-[64px] w-[88px] items-center justify-center rounded-[12px] transition-all duration-500 ${
-                        isBuilt ? "scale-100 opacity-100" : "scale-90 opacity-35"
-                      }`}
-                    >
-                      <PartIcon part={step.id} config={config} className="h-[48px] w-[84px]" />
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-
           {/* Product viewport */}
           <div ref={viewportRef} className="relative h-full min-w-0 flex-1">
             <div
@@ -346,7 +280,7 @@ export default function ConfiguratorHero() {
             <div className="absolute inset-x-0 bottom-[60px] top-[110px]">
               {mode === "3d" && mounted ? (
                 <Suspense fallback={<Chair2D config={config} className="h-full w-full animate-pulse opacity-60" />}>
-                  <ChairScene config={config} assemblyRun={assemblyRun} animate={animate} onRunStart={handleRunStart} active={inView} />
+                  <ChairScene config={config} assemblyRun={0} animate={animate} active={inView} />
                 </Suspense>
               ) : (
                 <Chair2D config={config} className="h-full w-full p-[6%]" />

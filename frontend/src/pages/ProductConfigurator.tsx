@@ -1,15 +1,25 @@
+
+import ConfiguratorHeader from "../components/Configurator/ConfiguratorHeader";
+import ConfiguratorHero from "../components/Configurator/ConfiguratorHero";
+import PlatformsSection from "../components/Configurator/PlatformsSection";
+import FeaturesBento from "../components/Configurator/FeaturesBento";
+import SolutionsGrid from "../components/Configurator/SolutionsGrid";
 import HowItWorks from "../components/Configurator/HowItWorks";
 import PricingSection from "../components/Configurator/PricingSection";
 import IndustriesSection from "../components/Configurator/IndustriesSection";
 
 // Landing page: /2d-3d-product-configurator (desktop build in progress).
-// Header, Hero, Trusted Businesses and 2D vs 3D sections are removed from the page for now;
-// their components remain in components/Configurator if they are needed again.
+// Remaining blueprint sections are added below in later steps.
 
 export default function ProductConfigurator() {
   return (
     <div className="min-h-screen bg-[#FBF8F5]">
+      <ConfiguratorHeader />
       <main>
+        <ConfiguratorHero />
+        <PlatformsSection />
+        <FeaturesBento />
+        <SolutionsGrid />
         <PricingSection />
         <HowItWorks />
         <IndustriesSection />

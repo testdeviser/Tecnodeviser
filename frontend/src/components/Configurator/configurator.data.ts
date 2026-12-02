@@ -77,3 +77,9 @@ export const chair2DLayers: { id: Chair2DLayer; label: string }[] = [
   { id: "cushions", label: "Back cushions" },
   { id: "seat", label: "Seat & arms" },
 ];
+
+/**
+ * Where every "Download" button goes: the Pricing section of this page
+ * (the plugin is sold as a Pro version; Pricing leads on to checkout).
+ */
+export const PRICING_HREF = "#pricing";
