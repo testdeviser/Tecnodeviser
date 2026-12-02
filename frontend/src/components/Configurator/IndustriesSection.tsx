@@ -206,16 +206,16 @@ export default function IndustriesSection() {
                     onClick={() => open(index)}
                     onFocus={() => open(index)}
                     aria-label={`Show ${industry.name}`}
-                    className="group absolute inset-0 cursor-pointer border-0 bg-transparent p-0 opacity-55 transition-opacity duration-500 hover:opacity-100 focus-visible:opacity-100"
+                    className="group absolute inset-0 cursor-pointer border-0 bg-transparent p-0"
                   >
-                    {/* Inactive strips are faded, desaturated and softly blurred; hover brings them back. */}
+                    {/* Inactive strips sit under a black overlay; hover lightens it. */}
                     <img
                       src={photo(industry)}
                       alt=""
                       loading="lazy"
-                      className="absolute inset-0 h-full w-full scale-105 object-cover blur-[2px] grayscale-[70%] transition-[filter,transform] duration-500 group-hover:scale-100 group-hover:blur-0 group-hover:grayscale-0"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,18,32,0)_40%,rgba(11,18,32,0.72))]" />
+                    <span aria-hidden="true" className="absolute inset-0 bg-black/60 transition-colors duration-500 group-hover:bg-black/35 group-focus-visible:bg-black/35" />
                     <span className="absolute left-1/2 top-[16px] grid h-[34px] w-[34px] -translate-x-1/2 place-items-center rounded-full bg-white/90 text-[12.5px] font-bold text-[#D9631E]">
                       0{index + 1}
                     </span>

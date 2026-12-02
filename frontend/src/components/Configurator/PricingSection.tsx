@@ -169,52 +169,72 @@ function CustomPanel() {
   );
 }
 
-// 32 overlapping circles around the rim form the seal's scalloped edge.
-const SCALLOPS = Array.from({ length: 32 }, (_, i) => {
-  const a = (i / 32) * Math.PI * 2;
-  return { cx: (100 + 90 * Math.cos(a)).toFixed(2), cy: (100 + 90 * Math.sin(a)).toFixed(2) };
-});
+// 28 points around the rim form the seal's zig-zag (starburst) edge.
+const STARBURST = Array.from({ length: 56 }, (_, i) => {
+  const a = (i / 56) * Math.PI * 2 - Math.PI / 2;
+  const r = i % 2 === 0 ? 98 : 88;
+  return `${(100 + r * Math.cos(a)).toFixed(2)},${(100 + r * Math.sin(a)).toFixed(2)}`;
+}).join(" ");
 
-const SEAL_CSS = `
-.pc-seal-ring{transform-origin:100px 100px;animation:pc-seal-spin 40s linear infinite}
-@keyframes pc-seal-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.pc-seal-ring{animation:none}}
-`;
+/** Five-point star centred on (x, y). */
+const star = (x: number, y: number, r: number) =>
+  Array.from({ length: 10 }, (_, i) => {
+    const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+    const d = i % 2 === 0 ? r : r * 0.45;
+    return `${(x + d * Math.cos(a)).toFixed(2)},${(y + d * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
 
-/** Gold-on-green 30-day seal; deliberately off-theme so the guarantee stands out. */
+/** Gold "30 DAY money back guarantee" seal with a ribbon across the middle (original artwork). */
 function GuaranteeSeal() {
   return (
-    <svg viewBox="0 0 200 200" role="img" aria-label="30-day money-back guarantee" className="pc-seal h-[150px] w-[150px] drop-shadow-[0_16px_22px_rgba(0,0,0,0.4)]">
+    <svg viewBox="-12 0 224 200" role="img" aria-label="30-day money-back guarantee" className="h-[160px] w-[180px] drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]">
       <defs>
         <linearGradient id="pc-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#F7D77E" />
-          <stop offset="0.5" stopColor="#E6B94A" />
-          <stop offset="1" stopColor="#B9852A" />
+          <stop stopColor="#FBE29A" />
+          <stop offset="0.45" stopColor="#E8B64C" />
+          <stop offset="1" stopColor="#C88A26" />
         </linearGradient>
-        <path id="pc-ring" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0" />
+        <linearGradient id="pc-ribbon" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#FCE7A6" />
+          <stop offset="0.5" stopColor="#EDBE55" />
+          <stop offset="1" stopColor="#D39A33" />
+        </linearGradient>
+        <path id="pc-top" d="M 38,100 A 62,62 0 0,1 162,100" />
+        <path id="pc-bottom" d="M 30,100 A 70,70 0 0,0 170,100" />
       </defs>
-      <g fill="url(#pc-gold)">
-        {SCALLOPS.map((s, i) => (
-          <circle key={i} cx={s.cx} cy={s.cy} r="8.5" />
-        ))}
-      </g>
-      <circle cx="100" cy="100" r="86" fill="url(#pc-gold)" />
-      <circle cx="100" cy="100" r="80" fill="#0F3D2E" />
-      <circle cx="100" cy="100" r="76" fill="none" stroke="#E6B94A" strokeWidth="1" strokeDasharray="2 3" opacity="0.7" />
-      <g className="pc-seal-ring">
-        <text fontFamily="Golos Text, sans-serif" fontWeight="700" fontSize="11.5" fill="#E6B94A">
-          <textPath href="#pc-ring" textLength="420" lengthAdjust="spacing">
-            MONEY-BACK GUARANTEE • RISK-FREE •
-          </textPath>
-        </text>
-      </g>
-      <circle cx="100" cy="100" r="52" fill="#FFF8E6" />
-      <path d="M84 70 l16 -8 l16 8" fill="none" stroke="#E6B94A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="100" y="104" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="700" fontSize="44" fill="#0F3D2E">
-        30
+
+      {/* Gold starburst and rims */}
+      <polygon points={STARBURST} fill="url(#pc-gold)" />
+      <circle cx="100" cy="100" r="82" fill="none" stroke="#FFF3C4" strokeWidth="1" strokeDasharray="1 4" opacity="0.9" />
+      <circle cx="100" cy="100" r="77" fill="#16181C" />
+      <circle cx="100" cy="100" r="77" fill="none" stroke="#F3CD6C" strokeWidth="2" />
+      <circle cx="100" cy="100" r="52" fill="none" stroke="#F3CD6C" strokeWidth="1" strokeDasharray="1 3" opacity="0.8" />
+
+      {/* Curved lettering */}
+      <text fontFamily="Golos Text, sans-serif" fontWeight="800" fontSize="17" fill="#FFFFFF" letterSpacing="1.5">
+        <textPath href="#pc-top" startOffset="50%" textAnchor="middle">MONEY BACK</textPath>
       </text>
-      <text x="100" y="124" textAnchor="middle" fontFamily="Golos Text, sans-serif" fontWeight="700" fontSize="11" letterSpacing="3" fill="#1F6B4C">
-        DAYS
+      <text fontFamily="Golos Text, sans-serif" fontWeight="800" fontSize="17" fill="#FFFFFF" letterSpacing="1.5">
+        <textPath href="#pc-bottom" startOffset="50%" textAnchor="middle">GUARANTEE</textPath>
+      </text>
+
+      {/* Stars above and below the ribbon */}
+      <g fill="url(#pc-gold)">
+        <polygon points={star(84, 66, 5)} />
+        <polygon points={star(100, 62, 6)} />
+        <polygon points={star(116, 66, 5)} />
+        <polygon points={star(84, 134, 5)} />
+        <polygon points={star(100, 138, 6)} />
+        <polygon points={star(116, 134, 5)} />
+      </g>
+
+      {/* Ribbon */}
+      <path d="M -6,80 H 206 L 198,100 L 206,120 H -6 L 2,100 Z" fill="#B98128" />
+      <rect x="4" y="76" width="192" height="48" rx="2" fill="url(#pc-ribbon)" />
+      <rect x="4" y="79" width="192" height="1.5" fill="#FFF6D2" opacity="0.8" />
+      <rect x="4" y="119.5" width="192" height="1.5" fill="#9C6A1C" opacity="0.5" />
+      <text x="100" y="114" textAnchor="middle" fontFamily="Golos Text, sans-serif" fontWeight="900" fontSize="36" letterSpacing="1" fill="#16181C">
+        30 DAY
       </text>
     </svg>
   );
@@ -225,10 +245,10 @@ function GuaranteeCard() {
   return (
     <aside
       aria-label="30-day money-back guarantee"
-      className="pc-guarantee relative grid grid-cols-[150px_1fr] items-center gap-[24px] overflow-hidden rounded-[26px] border border-[#2C7A57] px-[28px] py-[26px] text-[#F4EED8] shadow-[0_30px_70px_-36px_rgba(15,61,46,0.7)]"
+      className="pc-guarantee relative grid grid-cols-[180px_1fr] items-center gap-[22px] overflow-hidden rounded-[26px] border border-[#2C7A57] px-[28px] py-[26px] text-[#F4EED8] shadow-[0_30px_70px_-36px_rgba(15,61,46,0.7)]"
       style={{ background: "radial-gradient(70% 90% at 0% 0%, #1F6B4C 0%, transparent 60%), linear-gradient(135deg, #0F3D2E 0%, #0B2E22 100%)" }}
     >
-      <style>{SEAL_CSS}</style>
+      
       <span aria-hidden="true" className="pointer-events-none absolute inset-[8px] rounded-[20px] border border-dashed border-[#E6B94A]/35" />
       <GuaranteeSeal />
       <div className="relative">
@@ -273,7 +293,7 @@ export default function PricingSection() {
       <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[300px] h-[440px] w-[560px] rounded-full bg-[#E8752F]/[0.13] blur-[120px]" />
       <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] bottom-[80px] h-[440px] w-[560px] rounded-full bg-[#D9631E]/[0.12] blur-[120px]" />
 
-      <div className="relative mx-auto w-full max-w-[1680px] px-[70px] py-[88px] max-xxl:px-[48px]">
+      <div className="relative mx-auto w-full max-w-[1680px] px-[70px] pt-[40px] pb-[88px] max-xxl:px-[48px]">
         {/* Heading */}
         <div className="mx-auto max-w-[860px] text-center">
           <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em]" style={{ color: ACCENT }}>
