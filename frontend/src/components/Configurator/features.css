@@ -1,0 +1,95 @@
+/* Section 05 — Features bento: small-card micro animations (CSS only).
+   Normal styles are the finished state, so reduced motion shows a complete picture. */
+
+.ft-section:not([data-playing="true"]) * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-section * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Highlight that visits each item in turn (set animation-delay per item). */
+.ft-cycle {
+  animation: ft-cycle var(--ft-total, 8s) infinite;
+}
+@keyframes ft-cycle {
+  0% { background-color: #fff; border-color: rgba(11, 18, 32, 0.1); color: #1a2233; }
+  3%, 22% { background-color: #d9631e; border-color: #d9631e; color: #fff; }
+  25%, 100% { background-color: #fff; border-color: rgba(11, 18, 32, 0.1); color: #1a2233; }
+}
+.ft-ring {
+  animation: ft-ring var(--ft-total, 7.5s) infinite;
+}
+@keyframes ft-ring {
+  0% { box-shadow: 0 0 0 0 rgba(217, 99, 30, 0); }
+  3%, 17% { box-shadow: 0 0 0 2px #d9631e; }
+  20%, 100% { box-shadow: 0 0 0 0 rgba(217, 99, 30, 0); }
+}
+.ft-device {
+  animation: ft-device 6s infinite;
+}
+@keyframes ft-device {
+  0% { color: rgba(11, 18, 32, 0.3); }
+  4%, 30% { color: #d9631e; }
+  34%, 100% { color: rgba(11, 18, 32, 0.3); }
+}
+
+/* Groups & subgroups: rows unfold one after another. */
+.ft-tree-row {
+  animation: ft-tree-row 6s infinite both;
+}
+@keyframes ft-tree-row {
+  0% { opacity: 0; transform: translateX(-8px); }
+  8%, 82% { opacity: 1; transform: translateX(0); }
+  92%, 100% { opacity: 0; transform: translateX(0); }
+}
+
+/* Typing reveal (enquiry fields, shortcode). Normal state: fully shown. */
+.ft-type {
+  clip-path: inset(0 0 0 0);
+  animation: ft-type var(--ft-total, 6s) steps(var(--ft-steps, 14), end) infinite both;
+}
+@keyframes ft-type {
+  0% { clip-path: inset(0 100% 0 0); }
+  35%, 90% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 100% 0 0); }
+}
+
+/* Two stacked labels: first, then second (e.g. "Send" → "Sent ✓", "Copy" → "Copied"). */
+.ft-swap {
+  animation: ft-swap var(--ft-total, 6s) infinite;
+}
+@keyframes ft-swap {
+  0%, 52% { transform: translateY(0); }
+  58%, 92% { transform: translateY(-50%); }
+  98%, 100% { transform: translateY(0); }
+}
+
+/* Real-time preview: click ripple under the animated cursor. */
+.ft-click {
+  animation: ft-click 0.6s ease-out;
+}
+@keyframes ft-click {
+  from { opacity: 0.55; transform: translate(-50%, -50%) scale(0.3); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+
+/* Dynamic pricing: "+$240" bubble floats up and fades. */
+.ft-pop {
+  animation: ft-pop 1.2s ease-out forwards;
+}
+@keyframes ft-pop {
+  0% { opacity: 0; transform: translateY(6px); }
+  15% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-18px); }
+}
+
+/* Smooth recolour of the 2D chair in the preview card. */
+.ft-fill-transition rect,
+.ft-fill-transition path {
+  transition: fill 0.45s ease;
+}
