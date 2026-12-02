@@ -72,6 +72,7 @@ const fixedPages: Record<string, [string, string]> = {
   '/testimonial': ['Client Testimonials', 'Read client feedback about Techno Deviser website development, design, and digital marketing services.'],
   '/technologies': ['Development Technologies', 'Explore the technologies Techno Deviser uses to build websites, applications, and eCommerce solutions.'],
   '/shopify': ['Shopify Store Design, Migration & Optimization', 'Build, migrate, and optimize your Shopify store with Techno Deviser development and integration services.'],
+  '/2d-3d-product-configurator': ['2D & 3D Product Configurator Development Services', 'Custom 2D and 3D product configurator development for ecommerce brands and manufacturers: real-time customization, 360-degree views and platform integration.'],
   '/blog-new': ['Blog & Insights', 'Explore Techno Deviser insights on website development, AI, digital marketing, and business growth.'],
 }
 
