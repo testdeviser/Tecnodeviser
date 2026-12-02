@@ -100,10 +100,12 @@ body:has(.customer-login-page)::before {
 
 .customer-login-page .checkout-form {
   gap: 14px;
+  align-items: start;
 }
 
 .customer-login-page .checkout-form label {
   min-width: 0;
+  align-content: start;
   gap: 6px;
   font-weight: 600;
 }
@@ -145,8 +147,12 @@ body:has(.customer-login-page)::before {
   font-weight: 500;
   line-height: 1.5;
 }
-p.checkout-message.is-error.form-wide, p.checkout-message.is-error.form-wide {
+p.checkout-message.is-error.form-wide:not(.login-error):not(.registration-submit-error) {
     display: none;
+}
+.customer-login-page .checkout-message.login-error,
+.customer-login-page .checkout-message.registration-submit-error {
+  display: block;
 }
 .google-auth-button-container {
     display: none;

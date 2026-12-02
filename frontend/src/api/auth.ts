@@ -5,6 +5,7 @@ export interface Customer {
   mobile_number: string | null;
   business_name: string | null;
   business_email: string | null;
+  gstin?: string | null;
 }
 
 export interface CustomerSession {
@@ -21,6 +22,7 @@ export interface RegisterCustomerRequest {
   mobile_number: string;
   business_name: string;
   business_email: string;
+  gstin?: string;
 }
 
 export type UpdateCustomerProfileRequest = Omit<RegisterCustomerRequest, "email" | "business_email" | "password" | "password_confirmation"> & {
@@ -160,6 +162,11 @@ export interface CustomerPurchase {
   payment_id?: string | null;
   product_name: string;
   plan_name?: string | null;
+  quantity: number;
+  invoice?: {
+    order_id: number;
+    filename: string;
+  } | null;
   amount: number;
   currency: string;
   status: string;
@@ -279,6 +286,27 @@ export const getCustomerPurchases = async (): Promise<
   });
 
   return response.purchases;
+};
+
+export const downloadPurchaseInvoice = async (orderId: number, filename: string) => {
+  const token = getCustomerAccessToken();
+  if (!token) throw new Error("Please sign in to download your invoice.");
+
+  const response = await fetch(`${apiBaseUrl}/api/customer/purchases/${orderId}/invoice`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/pdf" },
+  });
+  if (!response.ok) {
+    throw new Error(await readApiError(response, "Unable to download invoice PDF."));
+  }
+
+  const url = window.URL.createObjectURL(await response.blob());
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
 };
 
 export const downloadPurchasePdf = async (

@@ -17,8 +17,9 @@ import {
   validateCustomerSession,
   getCustomerPurchases,
   logoutCustomer,
-  downloadPurchasePdf,
+  // downloadPurchasePdf,
   downloadPurchasedProduct,
+  downloadPurchaseInvoice,
   updateCustomerProfile,
   type Customer,
   type CustomerLicense,
@@ -114,8 +115,9 @@ export default function CustomerDashboard() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [copiedId, setCopiedId] = useState<number | string | null>(null);
-  const [downloadingId, setDownloadingId] = useState<number | string | null>(null);
+  // const [downloadingId, setDownloadingId] = useState<number | string | null>(null);
   const [downloadingProductId, setDownloadingProductId] = useState<number | string | null>(null);
+  const [downloadingInvoiceId, setDownloadingInvoiceId] = useState<number | null>(null);
   const [notice, setNotice] = useState<string>("");
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileStatus, setProfileStatus] = useState<{ error: boolean; message: string } | null>(null);
@@ -201,6 +203,7 @@ export default function CustomerDashboard() {
     }, 2500);
   };
 
+  /* PDF certificate download is temporarily disabled. Restore with its button, import, and state.
   const handleDownloadPdf = async (purchase: CustomerPurchase) => {
     setDownloadingId(purchase.id);
     setError("");
@@ -220,6 +223,20 @@ export default function CustomerDashboard() {
       );
     } finally {
       setDownloadingId(null);
+    }
+  };
+  */
+
+  const handleDownloadInvoice = async (purchase: CustomerPurchase) => {
+    if (!purchase.invoice) return;
+    setDownloadingInvoiceId(purchase.invoice.order_id);
+    setError("");
+    try {
+      await downloadPurchaseInvoice(purchase.invoice.order_id, purchase.invoice.filename);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to download invoice PDF.");
+    } finally {
+      setDownloadingInvoiceId(null);
     }
   };
 
@@ -473,8 +490,10 @@ export default function CustomerDashboard() {
                           {activeTab === "purchases" && <th>Purchase Code / License</th>}
                           <th>Order ID</th>
                           <th>Date</th>
+                          <th>Qty</th>
                           <th>Amount</th>
                           <th>Status</th>
+                          {activeTab === "transactions" && <th>Invoice</th>}
                           {activeTab === "purchases" && <th>Actions</th>}
                         </tr>
                       </thead>
@@ -518,6 +537,8 @@ export default function CustomerDashboard() {
 
                             <td>{formatDate(purchase.paid_at || purchase.created_at)}</td>
 
+                            <td>{purchase.quantity ?? 1}</td>
+
                             <td className="amount-cell">
                               {formatPrice(purchase.amount, purchase.currency)}
                             </td>
@@ -527,6 +548,21 @@ export default function CustomerDashboard() {
                                 {purchase.status || "Unknown"}
                               </span>
                             </td>
+
+                            {activeTab === "transactions" && <td>
+                              {isPaid(purchase.status) && purchase.invoice ? (
+                                <button
+                                  type="button"
+                                  className="download-pdf-btn"
+                                  disabled={downloadingInvoiceId !== null}
+                                  onClick={() => void handleDownloadInvoice(purchase)}
+                                  title="Download the complete order invoice"
+                                >
+                                  <FileDown size={14} aria-hidden="true" />
+                                  {downloadingInvoiceId === purchase.invoice.order_id ? "Downloading…" : "Download Invoice PDF"}
+                                </button>
+                              ) : <span className="action-disabled">—</span>}
+                            </td>}
 
                             {activeTab === "purchases" && <td>
                               {purchase.license || purchase.download?.available ? (
@@ -542,6 +578,7 @@ export default function CustomerDashboard() {
                                       {downloadingProductId === purchase.id ? "Downloading…" : "⬇ Download Product"}
                                     </button>
                                   )}
+                                  {/* PDF certificate button temporarily disabled.
                                   {purchase.license && (
                                     <button
                                       type="button"
@@ -557,6 +594,7 @@ export default function CustomerDashboard() {
                                       )}
                                     </button>
                                   )}
+                                  */}
                                 </div>
                               ) : (
                                 <span className="action-disabled">—</span>

@@ -1,11 +1,12 @@
 import {
   useEffect,
   useId,
+  useRef,
   useState,
   type ChangeEvent,
   type KeyboardEvent,
 } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -13,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
   LoaderCircle,
+  LockKeyhole,
   Minus,
   Plus,
   Rocket,
@@ -29,7 +31,9 @@ import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import { useCart } from "../context/CartContext.tsx";
 import { getDisplayErrorMessage, isHiddenNetworkErrorMessage } from "../utils/errors.ts";
-import type { CartSummary } from "../api/cart.ts";
+import { addCartItem, getCart, type CartSummary } from "../api/cart.ts";
+import { useCartPayment } from "../hooks/useCartPayment.ts";
+import { copyToClipboard } from "../utils/clipboard.ts";
 
 const formatMoney = (value: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -142,10 +146,16 @@ function PriceBreakdown({ summary }: { summary: CartSummary }) {
         <dd className="m-0 font-semibold text-[#111]">{formatMoney(summary.subtotal)}</dd>
       </div>
       {summary.discount > 0 && (
+        <>
         <div className="flex justify-between gap-4 text-emerald-700">
           <dt>Coupon discount</dt>
           <dd className="m-0 font-semibold">-{formatMoney(summary.discount)}</dd>
         </div>
+        <div className="flex justify-between gap-4 text-[#111]/65">
+          <dt>Subtotal (after discount)</dt>
+          <dd className="m-0 font-semibold text-[#111]">{formatMoney(summary.taxable_amount)}</dd>
+        </div>
+        </>
       )}
       <div className="flex justify-between gap-4 text-[#111]/65">
         <dt>GST ({summary.gst_rate}%)</dt>
@@ -157,6 +167,13 @@ function PriceBreakdown({ summary }: { summary: CartSummary }) {
 
 export default function Cart() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const entryProject = Number(searchParams.get("project"));
+  const entryPlan = Number(searchParams.get("plan"));
+  const entryKey = entryProject > 0 && entryPlan > 0 ? `${entryProject}:${entryPlan}` : "";
+  const entryRequest = useRef<string | null>(null);
+  const [entryError, setEntryError] = useState("");
+  const isPreparingCart = Boolean(entryKey) && !entryError;
   const {
     items,
     summary,
@@ -167,7 +184,12 @@ export default function Cart() {
     remove,
     applyCoupon,
     removeCoupon,
+    refresh,
   } = useCart();
+  const { startPayment, isPaying, paymentMessage, paymentError, paymentPending, paymentResult } = useCartPayment(refresh);
+  const isCartLocked = isPaying || paymentPending || Boolean(paymentResult);
+  const [countdown, setCountdown] = useState(10);
+  const [copiedCode, setCopiedCode] = useState("");
   const [pendingItemId, setPendingItemId] = useState<number | null>(null);
   const [operationError, setOperationError] = useState("");
   const [drafts, setDrafts] = useState<Record<number, string>>({});
@@ -176,11 +198,38 @@ export default function Cart() {
   const [isCouponBusy, setIsCouponBusy] = useState(false);
 
   useEffect(() => {
-    document.title = "Your Cart | Techno Deviser";
+    document.title = "Checkout | Techno Deviser";
     if (!getCustomerSession()) {
-      navigate("/login?returnTo=%2Fcart", { replace: true });
+      const returnTo = `/checkout${searchParams.size ? `?${searchParams.toString()}` : ""}`;
+      navigate(`/login?returnTo=${encodeURIComponent(returnTo)}`, { replace: true });
     }
-  }, [navigate]);
+  }, [navigate, searchParams]);
+
+  useEffect(() => {
+    if (!entryKey || !getCustomerSession() || entryRequest.current === entryKey) return;
+    entryRequest.current = entryKey;
+    void getCart()
+      .then(async (cart) => {
+        if (!cart.items.some((item) => item.project.id === entryProject && item.selected_options.plan_id === entryPlan)) {
+          await addCartItem({ project_id: entryProject, plan_id: entryPlan, quantity: 1 });
+        }
+        await refresh();
+        navigate("/checkout", { replace: true });
+      })
+      .catch((error: unknown) => {
+        setEntryError(getDisplayErrorMessage(error, "Unable to add the selected plan to your order."));
+      });
+  }, [entryKey, entryProject, entryPlan, refresh, navigate]);
+
+  useEffect(() => {
+    if (!paymentResult) return;
+    const timer = window.setInterval(() => setCountdown((current) => Math.max(0, current - 1)), 1000);
+    return () => window.clearInterval(timer);
+  }, [paymentResult]);
+
+  useEffect(() => {
+    if (paymentResult && countdown === 0) navigate("/account/dashboard", { replace: true });
+  }, [paymentResult, countdown, navigate]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -194,7 +243,7 @@ export default function Cart() {
   }, []);
 
   const runQuantityChange = async (itemId: number, quantity: number) => {
-    if (pendingItemId !== null) return;
+    if (isCartLocked || pendingItemId !== null) return;
     const item = items.find((candidate) => candidate.id === itemId);
     if (!item) return;
 
@@ -214,7 +263,7 @@ export default function Cart() {
   };
 
   const runRemove = async (itemId: number) => {
-    if (pendingItemId !== null) return;
+    if (isCartLocked || pendingItemId !== null) return;
     setPendingItemId(itemId);
     setOperationError("");
 
@@ -250,19 +299,20 @@ export default function Cart() {
     itemId: number,
     options: { plan_id?: number; installation_package?: string | null },
   ) => {
-    if (pendingItemId !== null) return;
+    if (isCartLocked || pendingItemId !== null) return;
     setPendingItemId(itemId);
     setOperationError("");
     try {
       await updateOptions(itemId, options);
     } catch (requestError) {
-      setOperationError(getDisplayErrorMessage(requestError, "Unable to update this cart item."));
+      setOperationError(getDisplayErrorMessage(requestError, "Unable to update this order item."));
     } finally {
       setPendingItemId(null);
     }
   };
 
   const runApplyCoupon = async (code: string) => {
+    if (isCartLocked || isCouponBusy) return;
     setIsCouponBusy(true);
     setOperationError("");
     try {
@@ -273,6 +323,7 @@ export default function Cart() {
   };
 
   const runRemoveCoupon = async () => {
+    if (isCartLocked || isCouponBusy) return;
     setIsCouponBusy(true);
     setOperationError("");
     try {
@@ -284,7 +335,22 @@ export default function Cart() {
     }
   };
 
-  const checkoutUrl = "/checkout/auth?cart=1";
+  const payDisabled = isCartLocked || isLoading || isPreparingCart || Boolean(entryError) || pendingItemId !== null || isCouponBusy || items.length === 0;
+  const pay = () => {
+    if (payDisabled) return;
+    const hasUncommittedQuantity = items.some((item) => drafts[item.id] !== undefined && Number(drafts[item.id]) !== item.quantity);
+    if (hasUncommittedQuantity) {
+      setOperationError("Please finish updating your item quantities before paying.");
+      return;
+    }
+    setOperationError("");
+    void startPayment(summary.total);
+  };
+  const issuedLicenses = paymentResult?.licenses?.length
+    ? paymentResult.licenses
+    : paymentResult?.license_key || paymentResult?.license?.key
+      ? [{ key: paymentResult.license_key || paymentResult.license!.key, product: paymentResult.product }]
+      : [];
 
   return (
     <>
@@ -301,42 +367,69 @@ export default function Cart() {
               </Link>
               <ChevronRight size={14} aria-hidden="true" />
               <span className="font-semibold text-[#111]" aria-current="page">
-                Cart
+                Checkout
               </span>
             </nav>
             <h1 className="m-0 text-[38px] font-bold leading-tight text-[#111] max-sm:text-[30px]">
-              Your Cart
+              {paymentResult ? "Payment Complete!" : paymentPending ? "Payment confirmation pending" : "Checkout"}
             </h1>
             <p className="mb-0 mt-2 max-w-[620px] text-[15px] leading-6 text-[#111]/60">
-              Review your items and proceed to checkout to complete your purchase.
+              {paymentResult ? "Thank you for your purchase." : paymentPending ? "Check your order status before making another payment." : "Review your order and pay securely to complete your purchase."}
             </p>
           </div>
         </section>
 
         <div className="mx-auto max-w-[1200px] px-5 py-10 max-sm:px-[15px] max-sm:py-7">
-          {(operationError || error) && !isHiddenNetworkErrorMessage(operationError || error) && (
+          {(operationError || entryError || error) && !paymentResult && !isHiddenNetworkErrorMessage(operationError || entryError || error) && (
             <p
               className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
               role="alert"
             >
-              {operationError || error}
+              {operationError || entryError || error}
             </p>
           )}
 
-          {isLoading && items.length === 0 ? (
+          {paymentError && <p className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">{paymentError}</p>}
+          {paymentMessage && <p className="mb-6 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-[#217EB9]" role="status">{paymentMessage}</p>}
+
+          {paymentResult || paymentPending ? (
+            <section className="rounded-[20px] border border-[#217EB9]/15 bg-white p-7 shadow-sm" aria-labelledby="payment-confirmation-title">
+              <h2 id="payment-confirmation-title" className="mb-3 text-2xl font-bold">{paymentResult ? "Your payment has been received" : "Your payment is being confirmed"}</h2>
+              <p className="text-sm leading-6 text-[#111]/70">
+                {paymentResult?.ok
+                  ? `Your purchase codes and invoice PDF have been sent to ${getCustomerSession()?.user.email ?? "your email address"}.`
+                  : paymentResult
+                    ? "Your payment is complete. Your licenses are still being prepared. You can check their status in your dashboard."
+                    : "We could not finish verifying the payment yet. Please check Transaction History or contact support before paying again."}
+              </p>
+              {issuedLicenses.map((license) => (
+                <div key={license.key} className="my-4 rounded-xl border border-[#217EB9]/20 bg-[#f3f8ff] p-4">
+                  <p className="mb-2 text-sm font-semibold">{license.product} — Purchase code</p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <code className="break-all text-sm">{license.key}</code>
+                    <button type="button" className="rounded-lg bg-[#217EB9] px-3 py-2 text-xs font-semibold text-white" onClick={() => void copyToClipboard(license.key).then((copied) => { if (copied) setCopiedCode(license.key); })}>
+                      {copiedCode === license.key ? "Copied!" : "Copy Code"}
+                    </button>
+                  </div>
+                </div>
+              ))}
+              {paymentResult && <p className="my-4 text-sm" role="status">Redirecting to your dashboard in {countdown} {countdown === 1 ? "second" : "seconds"}…</p>}
+              <Link to="/account/dashboard" className="inline-flex rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-3 font-semibold text-white">Go to Dashboard</Link>
+            </section>
+          ) : isPreparingCart || (isLoading && items.length === 0) ? (
             <div
               className="flex min-h-64 items-center justify-center gap-3 rounded-[20px] border border-[#217EB9]/10 bg-white text-[#111]/60 shadow-[0_10px_35px_rgba(17,17,17,0.04)]"
               role="status"
             >
               <LoaderCircle className="animate-spin text-[#217EB9]" size={20} aria-hidden="true" />
-              Loading your cart...
+              {isPreparingCart ? "Preparing your checkout…" : "Loading your order…"}
             </div>
           ) : items.length === 0 ? (
             <section className="rounded-[20px] border border-[#217EB9]/10 bg-white px-6 py-16 text-center shadow-[0_10px_35px_rgba(17,17,17,0.04)]">
               <span className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full bg-[#eef6fb] text-[#217EB9]">
                 <ShoppingBag size={38} aria-hidden="true" />
               </span>
-              <h2 className="mb-2 text-2xl font-bold text-[#111]">Your cart is empty</h2>
+              <h2 className="mb-2 text-2xl font-bold text-[#111]">No items to checkout</h2>
               <p className="mb-7 text-[#111]/60">
                 Explore our products and choose the license that works for you.
               </p>
@@ -353,7 +446,7 @@ export default function Cart() {
               <section aria-labelledby="cart-items-title">
                 <div className="mb-4 flex items-center justify-between gap-4">
                   <h2 id="cart-items-title" className="m-0 text-[24px] font-bold text-[#111] max-sm:text-xl">
-                    Your Cart Items
+                    Order Items
                   </h2>
                   <span className="whitespace-nowrap text-sm font-semibold text-[#111]/60">
                     {items.length} {items.length === 1 ? "Item" : "Items"}
@@ -403,7 +496,7 @@ export default function Cart() {
                             <button
                               type="button"
                               className="grid h-9 w-9 place-items-center rounded-full text-[#111]/45 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
-                              disabled={pendingItemId !== null}
+                              disabled={isCartLocked || pendingItemId !== null}
                               aria-label={`Remove ${item.project.name}`}
                               onClick={() => void runRemove(item.id)}
                               hidden
@@ -418,7 +511,7 @@ export default function Cart() {
                               <button
                                 type="button"
                                 className="grid h-10 w-10 place-items-center text-[#111] transition-colors hover:bg-[#eef6fb] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
-                                disabled={pendingItemId !== null}
+                                disabled={isCartLocked || pendingItemId !== null}
                                 aria-label={item.quantity === 1 ? "Remove item" : "Decrease quantity"}
                                 onClick={() =>
                                   item.quantity === 1
@@ -438,7 +531,7 @@ export default function Cart() {
                                 min={1}
                                 max={item.max_quantity}
                                 value={drafts[item.id] ?? String(item.quantity)}
-                                disabled={pendingItemId !== null}
+                                disabled={isCartLocked || pendingItemId !== null}
                                 aria-label="Quantity"
                                 onChange={(event: ChangeEvent<HTMLInputElement>) =>
                                   setDrafts((current) => ({
@@ -454,7 +547,7 @@ export default function Cart() {
                               <button
                                 type="button"
                                 className="grid h-10 w-10 place-items-center text-[#111] transition-colors hover:bg-[#eef6fb] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer "
-                                disabled={pendingItemId !== null || item.quantity >= item.max_quantity}
+                                disabled={isCartLocked || pendingItemId !== null || item.quantity >= item.max_quantity}
                                 aria-label="Increase quantity"
                                 onClick={() => void runQuantityChange(item.id, item.quantity + 1)}
                               >
@@ -481,6 +574,7 @@ export default function Cart() {
                           <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label={`Plans for ${item.project.name}`}>
                             {plans
                               .filter((plan) => plan.project.id === item.project.id)
+                              .sort((first, second) => (Number(first.plan_price) || 0) - (Number(second.plan_price) || 0))
                               .map((plan) => {
                                 const selected = item.selected_options.plan_id === plan.id;
                                 return (
@@ -489,7 +583,7 @@ export default function Cart() {
                                     type="button"
                                     role="radio"
                                     aria-checked={selected}
-                                    disabled={pendingItemId !== null}
+                                    disabled={isCartLocked || pendingItemId !== null}
                                     className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected
                                         ? "border-[#217EB9] bg-[#217EB9] text-white"
                                         : "border-[#217EB9]/20 bg-white text-[#111] hover:border-[#217EB9]"
@@ -533,7 +627,7 @@ export default function Cart() {
                             role="status"
                           >
                             <LoaderCircle className="animate-spin" size={14} aria-hidden="true" />
-                            Updating cart...
+                            Updating order...
                           </span>
                         )}
                       </article>
@@ -574,7 +668,7 @@ export default function Cart() {
                 <div className="border-b border-[#217EB9]/15 py-4">
                   <CouponSection
                     summary={summary}
-                    busy={isCouponBusy}
+                    busy={isCartLocked || isCouponBusy}
                     onApply={runApplyCoupon}
                     onRemove={runRemoveCoupon}
                   />
@@ -591,13 +685,15 @@ export default function Cart() {
                   </span>
                 </div>
 
-                <Link
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-3.5 font-semibold text-white shadow-[0_8px_20px_rgba(4,122,249,0.18)] transition-transform hover:-translate-y-0.5 cursor-pointer"
-                  to={checkoutUrl}
+                <button
+                  type="button"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-3.5 font-semibold text-white shadow-[0_8px_20px_rgba(4,122,249,0.18)] transition-transform hover:-translate-y-0.5 cursor-pointer disabled:cursor-wait disabled:opacity-60"
+                  onClick={pay}
+                  disabled={payDisabled}
                 >
-                  Proceed to Checkout
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
+                  <LockKeyhole size={18} aria-hidden="true" />
+                  {isPaying ? "Processing payment…" : `Pay ${formatMoney(summary.total)}`}
+                </button>
 
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-[#111]/50">
                   <ShieldCheck size={15} className="text-[#217EB9]" aria-hidden="true" />
@@ -611,7 +707,7 @@ export default function Cart() {
           )}
         </div>
 
-        {items.length > 0 && (
+        {items.length > 0 && !paymentResult && !paymentPending && !isPreparingCart && (
           <section
             className="fixed inset-x-0 bottom-0 z-50 border-t border-[#217EB9]/15 bg-white shadow-[0_-12px_35px_rgba(17,17,17,0.12)] lg:hidden"
             aria-label="Mobile checkout"
@@ -622,7 +718,7 @@ export default function Cart() {
                   <PriceBreakdown summary={summary} />
                   <CouponSection
                     summary={summary}
-                    busy={isCouponBusy}
+                    busy={isCartLocked || isCouponBusy}
                     onApply={runApplyCoupon}
                     onRemove={runRemoveCoupon}
                   />
@@ -648,13 +744,15 @@ export default function Cart() {
                 <strong className="block truncate text-lg text-[#111]">{formatMoney(summary.total)}</strong>
               </button>
 
-              <Link
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-5 py-3 text-sm font-semibold text-white"
-                to={checkoutUrl}
+              <button
+                type="button"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-5 py-3 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-60"
+                onClick={pay}
+                disabled={payDisabled}
               >
-                Proceed To Checkout
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+                <LockKeyhole size={16} aria-hidden="true" />
+                {isPaying ? "Processing…" : `Pay ${formatMoney(summary.total)}`}
+              </button>
             </div>
           </section>
         )}

@@ -149,7 +149,7 @@ const StoreHeader = () => {
 
             <Link
               to={storeLinks.cart}
-              aria-label={`Cart with ${summary.item_count} items`}
+              aria-label={`Checkout with ${summary.item_count} items`}
               className="relative grid h-10 w-10 place-items-center rounded-full border border-[#111111]/15 bg-white text-[#111111] transition-colors hover:border-[#217EB9] hover:text-[#217EB9]"
             >
               <ShoppingCart size={19} aria-hidden="true" />
@@ -252,7 +252,7 @@ const StoreHeader = () => {
               className="flex items-center gap-2 text-[17px] font-semibold text-[#111111]/80 transition-colors hover:text-[#217EB9]"
             >
               <ShoppingCart size={19} aria-hidden="true" />
-              Cart ({summary.item_count})
+              Checkout ({summary.item_count})
             </Link>
             {loggedIn ? (
               <AccountDropdown mobile onNavigate={closeMobileMenu} />

@@ -6,7 +6,7 @@ export const storeLinks = {
   contact: "/products/contact",
   login: "/login",
   account: "/account/dashboard",
-  cart: "/cart",
+  cart: "/checkout",
   mainWebsite: "/",
   licenseTerms: "/products/license-terms",
 };
