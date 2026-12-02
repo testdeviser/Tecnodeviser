@@ -7,6 +7,7 @@ export interface Project {
   images: string[];
   description: string | null;
   starting_price: string | null;
+  basic_plan_price?: string | null;
   strikethrough_price?: string | null;
   discount_percentage?: number | string | null;
   offer_tag: string | null;

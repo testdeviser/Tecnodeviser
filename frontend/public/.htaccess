@@ -37,7 +37,7 @@ RewriteRule ^ - [L]
 
 # API-backed store pages and customer routes are rendered by React.
 # Keep this after generated pages and files so missing assets still return 404.
-RewriteRule ^(?:products/[A-Za-z0-9_-]+(?:/compare)?|checkout/auth|cart|account/(?:dashboard|login)|login|reset-password)/?$ app.html [END]
+RewriteRule ^(?:products/[A-Za-z0-9_-]+(?:/compare)?|checkout(?:/auth)?|cart|account/(?:dashboard|login)|login|reset-password)/?$ app.html [END]
 
 # Unknown pages and assets must return HTTP 404 rather than the homepage.
 RewriteRule ^ - [R=404,L]

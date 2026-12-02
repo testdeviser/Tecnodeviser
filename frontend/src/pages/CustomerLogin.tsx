@@ -32,6 +32,7 @@ const emptyRegistration: RegisterCustomerRequest = {
   mobile_number: "",
   business_name: "",
   business_email: "",
+  gstin: "",
 };
 
 export default function CustomerLogin() {
@@ -39,7 +40,9 @@ export default function CustomerLogin() {
   const [searchParams] = useSearchParams();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [login, setLogin] = useState({ email: "", password: "" });
+  const [loginErrors, setLoginErrors] = useState<Partial<Record<"email" | "password", string>>>({});
   const [registration, setRegistration] = useState(emptyRegistration);
+  const [registrationErrors, setRegistrationErrors] = useState<Partial<Record<keyof RegisterCustomerRequest, string>>>({});
   const [registrationCountryCode, setRegistrationCountryCode] = useState("IN");
   const [isLoginPasswordVisible, setIsLoginPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,10 +51,25 @@ export default function CustomerLogin() {
   const loginEmailStatus = useCustomerEmailExists(login.email);
   const registrationEmailStatus = useCustomerEmailExists(registration.email, true, mode === "register");
 
+  const updateLogin = (field: "email" | "password", value: string) => {
+    setLogin((current) => ({ ...current, [field]: value }));
+    setLoginErrors((current) => ({ ...current, [field]: undefined }));
+    setError("");
+  };
+
+  const updateRegistration = (field: keyof RegisterCustomerRequest, value: string) => {
+    setRegistration((current) => ({ ...current, [field]: value }));
+    setRegistrationErrors((current) => ({ ...current, [field]: undefined }));
+  };
+
+  const registrationError = (field: keyof RegisterCustomerRequest) => registrationErrors[field] ? (
+    <span id={`registration-${field}-error`} className="registration-email-error" role="alert">{registrationErrors[field]}</span>
+  ) : null;
+
   const continueAfterAuthentication = useCallback(async () => {
     if (getPendingCartAction()) {
       await resumePendingCartAction();
-      navigate("/cart", { replace: true });
+      navigate("/checkout", { replace: true });
       return;
     }
 
@@ -89,20 +107,65 @@ export default function CustomerLogin() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
+    if (mode === "login") {
+      const errors: Partial<Record<"email" | "password", string>> = {};
+      if (!login.email.trim()) errors.email = "Please enter your email address.";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(login.email.trim())) errors.email = "Please enter a valid email address.";
+      if (!login.password) errors.password = "Please enter your password.";
+      setLoginErrors(errors);
+      if (Object.keys(errors).length) {
+        const input = event.currentTarget.elements.namedItem(Object.keys(errors)[0]);
+        if (input instanceof HTMLElement) input.focus();
+        return;
+      }
+    }
+    if (mode === "register") {
+      const errors: Partial<Record<keyof RegisterCustomerRequest, string>> = {};
+      if (!registration.full_name.trim()) errors.full_name = "Please enter your full name.";
+      else if (Array.from(registration.full_name.trim()).length < 2) errors.full_name = "Full name must be at least 2 characters.";
+      else if (registration.full_name.trim().length > 255) errors.full_name = "Full name must not exceed 255 characters.";
+      if (!registration.email.trim()) errors.email = "Please enter your email address.";
+      else if (registration.email.trim().length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(registration.email.trim())) errors.email = "Please enter a valid email address.";
+      else if (registrationEmailStatus === "exists") errors.email = "This email is already registered. Please sign in or register with a different email address.";
+      else if (registrationEmailStatus === "invalid-domain") errors.email = "This email domain cannot receive emails. Please use a different email address.";
+      if (!registration.mobile_number.trim()) errors.mobile_number = "Please enter your mobile number.";
+      else if (!/^[0-9]+$/.test(registration.mobile_number) || !/^\+?[0-9]{7,23}$/.test(internationalPhone(registrationCountryCode, registration.mobile_number))) errors.mobile_number = "Please enter a valid mobile number using digits only.";
+      if (!registration.business_name.trim()) errors.business_name = "Please enter your business name.";
+      else if (registration.business_name.trim().length > 255) errors.business_name = "Business name must not exceed 255 characters.";
+      if (registration.gstin?.trim() && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(registration.gstin.trim().toUpperCase())) errors.gstin = "Please enter a GSTIN in the correct 15-character format.";
+      if (!registration.password) errors.password = "Please enter a password.";
+      else if (registration.password.length < 8) errors.password = "Password must be at least 8 characters.";
+      if (!registration.password_confirmation) errors.password_confirmation = "Please confirm your password.";
+      else if (registration.password_confirmation !== registration.password) errors.password_confirmation = "Passwords do not match.";
+      setRegistrationErrors(errors);
+      if (Object.keys(errors).length) {
+        const field = Object.keys(errors)[0];
+        const input = event.currentTarget.elements.namedItem(field);
+        if (input instanceof HTMLElement) input.focus();
+        return;
+      }
+    }
     setIsSubmitting(true);
 
     try {
       if (mode === "login") {
-        await loginCustomer(login);
+        await loginCustomer({ ...login, email: login.email.trim() });
       } else {
         await registerCustomer({
           ...registration,
+          full_name: registration.full_name.trim(),
+          email: registration.email.trim(),
+          business_name: registration.business_name.trim(),
+          gstin: registration.gstin?.trim().toUpperCase() || undefined,
           mobile_number: internationalPhone(registrationCountryCode, registration.mobile_number),
         });
       }
       await handleAuthenticationCompleted();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to sign in.");
+      const message = err instanceof Error ? err.message : "Unable to sign in.";
+      setError(mode === "login" && message === "The provided credentials do not match our records."
+        ? "Incorrect email or password. Please try again."
+        : message);
     } finally {
       setIsSubmitting(false);
     }
@@ -147,7 +210,7 @@ export default function CustomerLogin() {
               </button>
             </div>
 
-            <form className="checkout-form" onSubmit={handleSubmit}>
+            <form className="checkout-form" onSubmit={handleSubmit} noValidate>
               {mode === "register" ? (
                 <>
                   <label>
@@ -158,10 +221,13 @@ export default function CustomerLogin() {
                       placeholder="Your full name"
                       required
                       value={registration.full_name}
+                      aria-invalid={Boolean(registrationErrors.full_name)}
+                      aria-describedby={registrationErrors.full_name ? "registration-full_name-error" : undefined}
                       onChange={(e) =>
-                        setRegistration({ ...registration, full_name: e.target.value })
+                        updateRegistration("full_name", e.target.value)
                       }
                     />
+                    {registrationError("full_name")}
                   </label>
                   <label>
                     Email*
@@ -172,10 +238,11 @@ export default function CustomerLogin() {
                         autoComplete="email"
                         placeholder="Your email address"
                         required
-                        aria-invalid={registrationEmailStatus === "exists" || registrationEmailStatus === "invalid-domain"}
+                        aria-invalid={Boolean(registrationErrors.email) || registrationEmailStatus === "exists" || registrationEmailStatus === "invalid-domain"}
+                        aria-describedby={registrationErrors.email ? "registration-email-error" : registrationEmailStatus === "exists" ? "registration-email-exists" : undefined}
                         value={registration.email}
                         onChange={(e) =>
-                          setRegistration({ ...registration, email: e.target.value })
+                          updateRegistration("email", e.target.value)
                         }
                       />
                       <EmailValidationIcon
@@ -183,17 +250,26 @@ export default function CustomerLogin() {
                         status={registrationEmailStatus}
                       />
                     </span>
+                    {registrationError("email")}
+                    {!registrationErrors.email && registrationEmailStatus === "exists" && (
+                      <span id="registration-email-exists" className="registration-email-error" role="alert">
+                        This email is already registered. Please sign in or register with a different email address.
+                      </span>
+                    )}
                   </label>
                   <div className="checkout-phone-field">
                     <CountryPhoneInput
                       countryCode={registrationCountryCode}
                       onCountryChange={setRegistrationCountryCode}
                       phoneValue={registration.mobile_number}
+                      name="mobile_number"
+                      invalid={Boolean(registrationErrors.mobile_number)}
                       onPhoneChange={(e) =>
-                        setRegistration({ ...registration, mobile_number: e.target.value })
+                        updateRegistration("mobile_number", e.target.value)
                       }
                       label="Mobile number*"
                     />
+                    {registrationError("mobile_number")}
                   </div>
                   <label>
                     Business name*
@@ -203,10 +279,28 @@ export default function CustomerLogin() {
                       placeholder="Your business name"
                       required
                       value={registration.business_name}
+                      aria-invalid={Boolean(registrationErrors.business_name)}
+                      aria-describedby={registrationErrors.business_name ? "registration-business_name-error" : undefined}
                       onChange={(e) =>
-                        setRegistration({ ...registration, business_name: e.target.value })
+                        updateRegistration("business_name", e.target.value)
                       }
                     />
+                    {registrationError("business_name")}
+                  </label>
+                  <label className="form-wide">
+                    GSTIN (optional)
+                    <input
+                      name="gstin"
+                      placeholder="Your 15-character GSTIN"
+                      maxLength={15}
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      value={registration.gstin ?? ""}
+                      aria-invalid={Boolean(registrationErrors.gstin)}
+                      aria-describedby={registrationErrors.gstin ? "registration-gstin-error" : undefined}
+                      onChange={(e) => updateRegistration("gstin", e.target.value.toUpperCase())}
+                    />
+                    {registrationError("gstin")}
                   </label>
                   {/* <label className="form-wide">
                     Business email
@@ -229,10 +323,13 @@ export default function CustomerLogin() {
                       minLength={8}
                       required
                       value={registration.password}
+                      aria-invalid={Boolean(registrationErrors.password)}
+                      aria-describedby={registrationErrors.password ? "registration-password-error" : undefined}
                       onChange={(e) =>
-                        setRegistration({ ...registration, password: e.target.value })
+                        updateRegistration("password", e.target.value)
                       }
                     />
+                    {registrationError("password")}
                   </label>
                   <label>
                     Confirm password*
@@ -243,13 +340,13 @@ export default function CustomerLogin() {
                       minLength={8}
                       required
                       value={registration.password_confirmation}
+                      aria-invalid={Boolean(registrationErrors.password_confirmation)}
+                      aria-describedby={registrationErrors.password_confirmation ? "registration-password_confirmation-error" : undefined}
                       onChange={(e) =>
-                        setRegistration({
-                          ...registration,
-                          password_confirmation: e.target.value,
-                        })
+                        updateRegistration("password_confirmation", e.target.value)
                       }
                     />
+                    {registrationError("password_confirmation")}
                   </label>
                 </>
               ) : (
@@ -264,10 +361,15 @@ export default function CustomerLogin() {
                         autoComplete="email"
                         required
                         value={login.email}
-                        onChange={(e) => setLogin({ ...login, email: e.target.value })}
+                        aria-invalid={Boolean(loginErrors.email)}
+                        aria-describedby={loginErrors.email ? "login-email-error" : undefined}
+                        onChange={(e) => updateLogin("email", e.target.value)}
                       />
                       <EmailValidationIcon mode="login" status={loginEmailStatus} />
                     </span>
+                    {loginErrors.email && (
+                      <span id="login-email-error" className="registration-email-error" role="alert">{loginErrors.email}</span>
+                    )}
                   </label>
                   <label className="form-wide">
                     Password
@@ -278,9 +380,11 @@ export default function CustomerLogin() {
                         autoComplete="current-password"
                         required
                         value={login.password}
+                        aria-invalid={Boolean(loginErrors.password)}
+                        aria-describedby={loginErrors.password ? "login-password-error" : undefined}
                         placeholder="Enter your password"
                         onChange={(e) =>
-                          setLogin({ ...login, password: e.target.value })
+                          updateLogin("password", e.target.value)
                         }
                       />
 
@@ -296,12 +400,15 @@ export default function CustomerLogin() {
                         )}
                       </span>
                     </span>
+                    {loginErrors.password && (
+                      <span id="login-password-error" className="registration-email-error" role="alert">{loginErrors.password}</span>
+                    )}
                   </label>
                 </>
               )}
 
               {error && (
-                <p className="checkout-message is-error form-wide" role="alert">
+                <p className={`checkout-message is-error form-wide${mode === "login" ? " login-error" : " registration-submit-error"}`} role="alert">
                   {error}
                 </p>
               )}
@@ -339,12 +446,14 @@ export default function CustomerLogin() {
               onAuthenticated={() => void handleAuthenticationCompleted()}
               onError={setError}
             />
-            <GoogleAuthButton
-              mode={mode}
-              disabled={isSubmitting}
-              onAuthenticated={() => void handleAuthenticationCompleted()}
-              onError={setError}
-            />
+            {import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim() && (
+              <GoogleAuthButton
+                mode={mode}
+                disabled={isSubmitting}
+                onAuthenticated={() => void handleAuthenticationCompleted()}
+                onError={setError}
+              />
+            )}
 
             <div className="customer-login-catalog">
               <Link to="/products" className="customer-login-catalog-link">

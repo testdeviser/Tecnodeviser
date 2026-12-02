@@ -408,7 +408,7 @@ const ProductComparison = () => {
                       </span>
                       <Link
                         className={`fc-btn${isFeatured(index) ? " primary" : ""}`}
-                        to={`/checkout/auth?project=${product?.id ?? ""}&plan=${plan.id}`}
+                        to={`/checkout?project=${product?.id ?? ""}&plan=${plan.id}`}
                         aria-label={`Buy the ${plan.plan_name} plan`}
                       >
                         Buy Now

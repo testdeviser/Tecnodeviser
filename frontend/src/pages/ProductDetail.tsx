@@ -459,9 +459,18 @@ const ProductDetail = () => {
       scrollToId("pricing");
     };
 
+    const buySellAppDemos = {
+      android: "https://play.google.com/store/apps/details?id=com.tdbysell.com",
+      ios: "https://testflight.apple.com/join/hr2EAER4",
+    };
+    const isBuySell = getProjectSlug(product) === "buysell" || product.key_prefix === "TDBUYSELL";
+    const demoQrImages: Record<string, string> = {
+      [buySellAppDemos.android]: "/product-detail/images/qr-tdbuysell-android.svg",
+      [buySellAppDemos.ios]: "/product-detail/images/qr-tdbuysell-ios.svg",
+    };
     const demoUrls = [
-      safeExternalUrl(product.google_play_url),
-      safeExternalUrl(product.apple_app_store_url),
+      safeExternalUrl(product.google_play_url) || (isBuySell ? buySellAppDemos.android : null),
+      safeExternalUrl(product.apple_app_store_url) || (isBuySell ? buySellAppDemos.ios : null),
       "https://buysell.tdcatalog.com/en",
       "https://buyselladmin.tdcatalog.com",
     ];
@@ -472,6 +481,10 @@ const ProductDetail = () => {
         card.href = url;
         card.target = "_blank";
         card.rel = "noopener noreferrer";
+        const qrImage = card.querySelector<HTMLImageElement>(".qr-box img");
+        if (qrImage && demoQrImages[url]) {
+          qrImage.src = demoQrImages[url];
+        }
       },
     );
 
@@ -780,7 +793,8 @@ const ProductDetail = () => {
       }
 
       if (!getCustomerSession()) {
-        navigate(`/checkout/auth?project=${product.id}&plan=${plan.id}`);
+        savePendingCartAction({ project_id: product.id, plan_id: plan.id, quantity: 1, return_to: getProjectPath(product) });
+        navigate("/login?returnTo=%2Fcheckout");
         return;
       }
 
@@ -794,7 +808,7 @@ const ProductDetail = () => {
         );
 
         if (!cartItem) throw new Error("The checkout item could not be prepared.");
-        navigate(`/checkout/auth?project=${product.id}&plan=${plan.id}&cartItem=${cartItem.id}`);
+        navigate("/checkout");
       } catch (requestError) {
         setPaymentStatus(
           getDisplayErrorMessage(requestError, "Unable to prepare checkout."),
@@ -843,7 +857,7 @@ const ProductDetail = () => {
             quantity: 1,
             return_to: getProjectPath(product),
           });
-          navigate("/login?returnTo=%2Fcart");
+          navigate("/login?returnTo=%2Fcheckout");
           return;
         }
 

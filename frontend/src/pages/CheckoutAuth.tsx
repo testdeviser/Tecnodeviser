@@ -240,7 +240,7 @@ const CheckoutAuth = () => {
   const [paymentMessage, setPaymentMessage] = useState("");
   const [paymentSucceeded, setPaymentSucceeded] = useState(false);
   const [issuedLicenseKey, setIssuedLicenseKey] = useState("");
-  const [countdown, setCountdown] = useState(3);
+  const [countdown, setCountdown] = useState(10);
   const [copiedCode, setCopiedCode] = useState(false);
   const [itemSummary, setItemSummary] = useState<CartSummary | null>(null);
   const [isCheckoutPricingLoading, setIsCheckoutPricingLoading] = useState(false);
@@ -388,7 +388,7 @@ const CheckoutAuth = () => {
   };
 
   const backUrl = useMemo(
-    () => (isCartCheckout ? "/cart" : project ? `${getProjectPath(project)}#pricing` : "/products"),
+    () => (isCartCheckout ? "/checkout" : project ? `${getProjectPath(project)}#pricing` : "/products"),
     [isCartCheckout, project],
   );
 
@@ -488,10 +488,10 @@ const CheckoutAuth = () => {
             setIssuedLicenseKey(key);
             setPaymentMessage(
               verification.message ||
-              "Payment received successfully! Your license has been issued and sent to your email with PDF.",
+              "Payment received successfully! Your purchase code and invoice PDF have been sent to your email.",
             );
 
-            let remaining = 3;
+            let remaining = 10;
             setCountdown(remaining);
             const timer = setInterval(() => {
               remaining -= 1;
@@ -585,9 +585,14 @@ const CheckoutAuth = () => {
                           <label>
                             Email*
                             <span className="email-validation-field">
-                              <input name="email" placeholder="Your email address" type="email" autoComplete="email" required aria-invalid={registrationEmailStatus === "exists" || registrationEmailStatus === "invalid-domain"} value={registration.email} onChange={(event) => setRegistration({ ...registration, email: event.target.value })} />
+                              <input name="email" placeholder="Your email address" type="email" autoComplete="email" required aria-invalid={registrationEmailStatus === "exists" || registrationEmailStatus === "invalid-domain"} aria-describedby={registrationEmailStatus === "exists" ? "registration-email-exists" : undefined} value={registration.email} onChange={(event) => setRegistration({ ...registration, email: event.target.value })} />
                               <EmailValidationIcon mode="register" status={registrationEmailStatus} />
                             </span>
+                            {registrationEmailStatus === "exists" && (
+                              <span id="registration-email-exists" className="registration-email-error" role="alert">
+                                This email is already registered. Please sign in or register with a different email address.
+                              </span>
+                            )}
                           </label>
                           <div className="checkout-phone-field">
                             <CountryPhoneInput
@@ -676,8 +681,8 @@ const CheckoutAuth = () => {
                       <div className="checkout-payment-section-heading">
                         <span><CreditCard size={21} aria-hidden="true" /></span>
                         <div>
-                          <h2>Account &amp; payment</h2>
-                          <p>Review your account, then continue securely.</p>
+                          <h2>{paymentSucceeded ? "Purchase confirmation" : "Account & payment"}</h2>
+                          <p>{paymentSucceeded ? "Your purchase details are available in your dashboard." : "Review your account, then continue securely."}</p>
                         </div>
                       </div>
                       <p className="checkout-payment-account">
@@ -685,7 +690,7 @@ const CheckoutAuth = () => {
                         {paymentSucceeded ? (
                           <>
                             Thank you for your purchase, <strong>{session.user.full_name}</strong>!<br />
-                            An email with your official License Certificate (PDF) containing your purchase code has been sent to <strong>{session.user.email}</strong>.
+                            An email with your purchase code and invoice PDF has been sent to <strong>{session.user.email}</strong>.
                           </>
                         ) : (
                           <>
@@ -722,7 +727,7 @@ const CheckoutAuth = () => {
                       {paymentSucceeded ? (
                         <div style={{ marginTop: "20px" }}>
                           <p className="checkout-redirect-notice">
-                            Redirecting to your dashboard in <strong>{countdown}</strong> seconds…
+                            Redirecting to your dashboard in <strong>{countdown}</strong> {countdown === 1 ? "second" : "seconds"}…
                           </p>
                           <button
                             className="checkout-primary"
@@ -766,7 +771,7 @@ const CheckoutAuth = () => {
                     <span className="checkout-order-icon"><ShoppingBag size={22} aria-hidden="true" /></span>
                   </div>
                   <h2>{isCartCheckout ? "Your cart" : project?.name ?? "Product"}</h2>
-                  <p className="checkout-order-caption">Review your selection before continuing.</p>
+                  <p className="checkout-order-caption">{paymentSucceeded ? "Your completed order details." : "Review your selection before continuing."}</p>
                 </div>
                 <div className="checkout-order-details">
                   {isCartCheckout ? (
@@ -786,8 +791,11 @@ const CheckoutAuth = () => {
                           onRemove={removeCheckoutCoupon}
                         />
                       )}
-                      {(checkoutSummary?.discount ?? 0) > 0 && (
-                        <div className="summary-line summary-discount"><span>Coupon discount</span><strong>-{formatMoney(checkoutSummary?.discount ?? 0)}</strong></div>
+                      {checkoutSummary && checkoutSummary.discount > 0 && (
+                        <>
+                          <div className="summary-line summary-discount"><span>Coupon discount</span><strong>-{formatMoney(checkoutSummary.discount)}</strong></div>
+                          <div className="summary-line"><span>Subtotal (after discount)</span><strong>{formatMoney(checkoutSummary.taxable_amount)}</strong></div>
+                        </>
                       )}
                       <div className="summary-line"><span>GST ({checkoutSummary?.gst_rate ?? directGstRate}%)</span><strong>{formatMoney(checkoutSummary?.gst ?? 0)}</strong></div>
                       <div className="summary-line summary-total"><span>Total</span><strong>{formatMoney(checkoutTotal)}</strong></div>
@@ -804,8 +812,11 @@ const CheckoutAuth = () => {
                           onRemove={removeCheckoutCoupon}
                         />
                       )}
-                      {(checkoutSummary?.discount ?? 0) > 0 && (
-                        <div className="summary-line summary-discount"><span>Coupon discount</span><strong>-{formatMoney(checkoutSummary?.discount ?? 0)}</strong></div>
+                      {checkoutSummary && checkoutSummary.discount > 0 && (
+                        <>
+                          <div className="summary-line summary-discount"><span>Coupon discount</span><strong>-{formatMoney(checkoutSummary.discount)}</strong></div>
+                          <div className="summary-line"><span>Subtotal (after discount)</span><strong>{formatMoney(checkoutSummary.taxable_amount)}</strong></div>
+                        </>
                       )}
                       {checkoutSummary ? (
                         <div className="summary-line"><span>GST ({checkoutSummary.gst_rate}%)</span><strong>{formatMoney(checkoutSummary.gst)}</strong></div>

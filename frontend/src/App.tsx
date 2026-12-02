@@ -9,7 +9,8 @@ import SingleService from "./pages/SingleService";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import ProductComparison from "./pages/ProductComparison";
-import CheckoutAuth from "./pages/CheckoutAuth";
+// import CheckoutAuth from "./pages/CheckoutAuth"; // Restore to re-enable the separate checkout page.
+import CheckoutRedirect from "./pages/CheckoutRedirect";
 import BuySell from "./pages/BuySell";
 import Contact from "./pages/Contact";
 import CustomerDashboard from "./pages/CustomerDashboard";
@@ -64,8 +65,12 @@ function App() {
         <Route path="/products/contact" element={<Contact store />} />
         <Route path="/products/:slug/compare" element={<ProductComparison />} />
         <Route path="/products/:slug" element={<ProductDetail />} />
+        {/* Separate checkout temporarily disabled; source files are retained.
         <Route path="/checkout/auth" element={<CheckoutAuth />} />
-        <Route path="/cart" element={<Cart />} />
+        */}
+        <Route path="/checkout/auth" element={<CheckoutRedirect />} />
+        <Route path="/checkout" element={<Cart />} />
+        <Route path="/cart" element={<CheckoutRedirect />} />
         <Route path="/buysell" element={<BuySell />} />
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />

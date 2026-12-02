@@ -260,6 +260,15 @@
   box-shadow: 0 0 0 3px rgba(33, 126, 185, 0.12);
 }
 
+.registration-email-error {
+  display: block;
+  margin-top: 5px;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
 .email-validation-field {
   position: relative;
   display: block;

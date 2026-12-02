@@ -29,11 +29,6 @@ const getPrice = (value?: string | null) => {
   return Number.isFinite(price) ? price : null;
 };
 
-const getDiscountPercentage = (product: Project) => {
-  const percentage = Number(product.discount_percentage);
-  return Number.isFinite(percentage) && percentage > 0 ? percentage : null;
-};
-
 const Products = () => {
   const [products, setProducts] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -91,8 +86,8 @@ const Products = () => {
       })
       .sort((a, b) => {
         if (sort === "low" || sort === "high") {
-          const aPrice = getPrice(a.starting_price);
-          const bPrice = getPrice(b.starting_price);
+          const aPrice = getPrice(a.basic_plan_price);
+          const bPrice = getPrice(b.basic_plan_price);
 
           if (aPrice === null) return 1;
           if (bPrice === null) return -1;
@@ -237,16 +232,7 @@ const Products = () => {
                   </div>
                 ) : filteredProducts.length > 0 ? (
                   filteredProducts.map((product) => {
-                    const price = getPrice(product.starting_price);
-                    const discountPercentage = getDiscountPercentage(product);
-                    const strikethroughPrice = discountPercentage === null
-                      ? null
-                      : getPrice(product.strikethrough_price);
-                    const offerTag = discountPercentage === null
-                      ? null
-                      : product.offer_tag?.trim() && product.offer_tag.trim() !== "0"
-                        ? product.offer_tag.trim()
-                        : `${discountPercentage.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% Off`;
+                    const price = getPrice(product.basic_plan_price);
                     const productPath = getProjectPath(product);
                     const image = product.images?.[0];
                     const rating = Math.min(5, Math.max(0, Number(product.overall_rating) || 0));
@@ -276,12 +262,6 @@ const Products = () => {
                             >
                               {product.name.charAt(0).toUpperCase()}
                             </div>
-                          )}
-
-                          {offerTag && (
-                            <span className="absolute left-0 top-0 z-10 rounded-br-[10px] bg-[#b9213f] px-[10px] py-[5px] text-[14px] font-medium leading-[20px] text-white">
-                              {offerTag}
-                            </span>
                           )}
 
                           {(product.landing_page_url || product.google_play_url || product.apple_app_store_url) && (
@@ -340,11 +320,7 @@ const Products = () => {
                                 <span className="text-[20px] font-semibold leading-[28px] text-[#111111]">
                                   {price === null ? "Contact for price" : currencyFormatter.format(price)}
                                 </span>
-                                {strikethroughPrice !== null && (
-                                  <span className="text-[15px] leading-[22px] text-black/50 line-through">
-                                    {currencyFormatter.format(strikethroughPrice)}
-                                  </span>
-                                )}
+                                {price !== null && <span className="text-[13px] leading-[20px] text-black/60">Basic plan</span>}
                               </div>
                               <span className="text-[14px] leading-[18px] text-black">
                                 {product.sales_count.toLocaleString("en-IN")} sales
