@@ -1,9 +1,12 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Box } from "lucide-react";
+import { ArrowUpRight, LifeBuoy, Lock } from "lucide-react";
+import BrandLogo from "./BrandLogo";
+import { GuaranteeSeal } from "./TrustBadges";
 
 // Footer for the configurator landing page (desktop).
-// Brand block, quick links to this page's sections, social links, legal row,
-// and an oversized cropped wordmark along the bottom edge.
+// Trust strip (refund guarantee, secure payment, developer support), then brand block,
+// quick links, account links, social links and the legal row.
 
 const YEAR = new Date().getFullYear();
 
@@ -15,12 +18,15 @@ const quickLinks = [
   { label: "Industries", href: "#industries" },
 ];
 
+const accountLinks = [
+  { label: "My Account", href: "https://wc-product-configurator.com/my-account/" },
+  { label: "Downloads", href: "https://wc-product-configurator.com/my-account/licences/" },
+];
+
 const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/technodeviser/" },
   { label: "Instagram", href: "https://www.instagram.com/technodeviser/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/technodeviser/" },
-  { label: "Behance", href: "https://www.behance.net/techno-deviser/" },
-  { label: "Dribbble", href: "https://dribbble.com/TechnoDeviser/" },
 ];
 
 const legalLinks = [
@@ -29,34 +35,156 @@ const legalLinks = [
   { label: "Privacy Policy", to: "/privacy-policy" },
 ];
 
+// TODO confirm: the payment methods actually accepted at checkout.
+// Vector marks in each brand's colours (sharp at any size); swap for official logo files if preferred.
+const SANS = "'Golos Text', Arial, sans-serif";
+const paymentMethods: { name: string; logo: ReactNode }[] = [
+  {
+    name: "PayPal",
+    logo: (
+      <svg viewBox="0 0 82 22" className="h-[20px] w-auto" aria-hidden="true">
+        <path d="M4 2h7.5c3.6 0 5.4 1.9 4.8 5-.7 3.6-3.2 5.3-6.6 5.3H7.6L6.5 19H2.2Z" fill="#003087" />
+        <path d="M7.4 5.2h6.3c2.9 0 4.4 1.6 3.9 4.2-.6 3-2.7 4.4-5.5 4.4h-1.7l-.9 5.4H6Z" fill="#009CDE" opacity="0.9" />
+        <text x="22" y="16" fontFamily={SANS} fontWeight="800" fontStyle="italic" fontSize="15">
+          <tspan fill="#003087">Pay</tspan>
+          <tspan fill="#009CDE">Pal</tspan>
+        </text>
+      </svg>
+    ),
+  },
+  {
+    name: "Stripe",
+    logo: (
+      <svg viewBox="0 0 74 22" className="h-[20px] w-auto" aria-hidden="true">
+        <rect x="1" y="2" width="18" height="18" rx="4.5" fill="#635BFF" />
+        <text x="10" y="16.2" textAnchor="middle" fontFamily={SANS} fontWeight="900" fontSize="14" fill="#fff">
+          S
+        </text>
+        <text x="24" y="16" fontFamily={SANS} fontWeight="800" fontSize="15.5" fill="#635BFF">
+          Stripe
+        </text>
+      </svg>
+    ),
+  },
+  {
+    name: "Visa",
+    logo: (
+      <svg viewBox="0 0 50 22" className="h-[20px] w-auto" aria-hidden="true">
+        <text x="25" y="17" textAnchor="middle" fontFamily={SANS} fontWeight="900" fontStyle="italic" fontSize="17" letterSpacing="0.5" fill="#1A1F71">
+          VISA
+        </text>
+      </svg>
+    ),
+  },
+  {
+    name: "Mastercard",
+    logo: (
+      <svg viewBox="0 0 40 24" className="h-[22px] w-auto" aria-hidden="true">
+        <circle cx="14" cy="12" r="10" fill="#EB001B" />
+        <circle cx="26" cy="12" r="10" fill="#F79E1B" />
+        <path d="M20 4a10 10 0 0 1 0 16a10 10 0 0 1 0-16Z" fill="#FF5F00" />
+      </svg>
+    ),
+  },
+];
+
 const linkClass =
   "text-[18px] font-medium text-white no-underline transition-colors duration-300 hover:text-[#F08A4B]";
+const headingClass = "m-0 text-[20px] font-medium text-white/50";
+
+function ExternalLink({ label, href }: { label: string; href: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`group inline-flex items-center gap-[4px] ${linkClass}`}>
+      {label}
+      <ArrowUpRight
+        className="h-[15px] w-[15px] opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:opacity-100"
+        aria-hidden="true"
+      />
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
+  );
+}
+
+function TrustIcon({ children }: { children: ReactNode }) {
+  return (
+    <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[12px] border border-white/10 bg-white/[0.05] text-[#F08A4B]">
+      {children}
+    </span>
+  );
+}
 
 export default function ConfiguratorFooter() {
   return (
     <footer className="relative overflow-hidden bg-[#0E0B09] font-['Golos_Text'] text-white">
-      <div className="mx-auto w-full max-w-[1680px] px-[70px] pt-[96px] max-xxl:px-[48px]">
-        {/* Top: brand | quick links | social */}
-        <div className="grid grid-cols-[1.4fr_1fr_auto] gap-[64px]">
+      {/* Trust strip */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto grid w-full max-w-[1680px] grid-cols-3 gap-[48px] px-[70px] py-[44px] max-xxl:px-[48px]">
+          <div className="flex items-center gap-[18px]">
+            <GuaranteeSeal className="h-[72px] w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]" />
+            <div>
+              <h2 className="m-0 text-[18px] font-bold">30-Day Refund Guarantee</h2>
+              <p className="m-0 mt-[4px] text-[15px] leading-[1.5] text-white/65">
+                Not the right fit? Get your money back within 30 days.{" "}
+                <Link to="/refund-policy" className="font-semibold text-white underline-offset-2 hover:text-[#F08A4B] hover:underline">
+                  Refund policy
+                </Link>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-[16px]">
+            <TrustIcon>
+              <Lock className="h-[20px] w-[20px]" aria-hidden="true" />
+            </TrustIcon>
+            <div>
+              <h2 className="m-0 text-[18px] font-bold">Secure Payment</h2>
+              <p className="m-0 mt-[4px] text-[15px] leading-[1.5] text-white/65">
+                Encrypted checkout. Your card details are never stored on this site.
+              </p>
+              <ul className="m-0 mt-[12px] flex list-none flex-wrap gap-[8px] p-0" aria-label="Accepted payment methods">
+                {paymentMethods.map((method) => (
+                  <li
+                    key={method.name}
+                    title={method.name}
+                    className="flex h-[36px] items-center rounded-[9px] bg-white px-[12px] shadow-[0_2px_6px_rgba(0,0,0,0.25)]"
+                  >
+                    {method.logo}
+                    <span className="sr-only">{method.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-[16px]">
+            <TrustIcon>
+              <LifeBuoy className="h-[20px] w-[20px]" aria-hidden="true" />
+            </TrustIcon>
+            <div>
+              <h2 className="m-0 text-[18px] font-bold">Developer Support</h2>
+              <p className="m-0 mt-[4px] text-[15px] leading-[1.5] text-white/65">
+                Questions are answered by the developers who build the plugin, not a call centre.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto w-full max-w-[1680px] px-[70px] pb-[48px] pt-[72px] max-xxl:px-[48px]">
+        {/* Brand | quick links | account | social */}
+        <div className="grid grid-cols-[1.6fr_1fr_1fr_auto] gap-[64px]">
           <div>
-            <Link to="/2d-3d-product-configurator" className="inline-flex items-center gap-[12px] text-white no-underline">
-              <Box className="h-[40px] w-[40px] text-[#D9631E]" strokeWidth={1.6} aria-hidden="true" />
-              <span className="text-[28px] font-bold tracking-[-0.02em]">Product Configurator</span>
+            <Link to="/2d-3d-product-configurator" className="inline-flex no-underline" aria-label="Product Configurator home">
+              <BrandLogo tone="light" className="[&>svg]:h-[44px]" />
             </Link>
-            <p className="mb-0 mt-[18px] max-w-[380px] font-['Golos_Text'] text-[17px] leading-[1.55] text-white/80">
+            <p className="mb-0 mt-[18px] max-w-[380px] text-[17px] leading-[1.55] text-white/80">
               Interactive 2D &amp; 3D product configurators that let your customers personalise, preview and price
               products in real time.
             </p>
-            <a
-              href="mailto:info@technodeviser.com"
-              className="mt-[22px] inline-block text-[20px] font-medium text-white no-underline transition-colors duration-300 hover:text-[#F08A4B]"
-            >
-              info@technodeviser.com
-            </a>
           </div>
 
           <nav aria-label="Quick links">
-            <h2 className="m-0 text-[20px] font-medium text-white/50">Quick Links</h2>
+            <h2 className={headingClass}>Quick Links</h2>
             <ul className="m-0 mt-[22px] flex list-none flex-col gap-[16px] p-0">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -68,19 +196,23 @@ export default function ConfiguratorFooter() {
             </ul>
           </nav>
 
+          <nav aria-label="Account">
+            <h2 className={headingClass}>Account</h2>
+            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[16px] p-0">
+              {accountLinks.map((link) => (
+                <li key={link.label}>
+                  <ExternalLink {...link} />
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <nav aria-label="Social media">
-            <h2 className="m-0 text-[20px] font-medium text-white/50">Social</h2>
+            <h2 className={headingClass}>Social</h2>
             <ul className="m-0 mt-[22px] flex list-none flex-col gap-[16px] p-0">
               {socialLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={`group inline-flex items-center gap-[4px] ${linkClass}`}>
-                    {link.label}
-                    <ArrowUpRight
-                      className="h-[15px] w-[15px] opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
+                  <ExternalLink {...link} />
                 </li>
               ))}
             </ul>
@@ -88,10 +220,8 @@ export default function ConfiguratorFooter() {
         </div>
 
         {/* Legal row */}
-        <div className="mt-[64px] flex items-center justify-between gap-[24px]">
-          <p className="m-0 font-['Golos_Text'] text-[17px] text-white/90">
-            Copyright &copy; {YEAR} Techno Deviser. All Rights Reserved.
-          </p>
+        <div className="mt-[64px] flex items-center justify-between gap-[24px] border-t border-white/10 pt-[28px]">
+          <p className="m-0 text-[17px] text-white/90">Copyright &copy; {YEAR} Deviser Smart Product Configurator. All Rights Reserved.</p>
           <ul className="m-0 flex list-none items-center gap-[28px] p-0">
             {legalLinks.map((link) => (
               <li key={link.to}>
@@ -102,31 +232,6 @@ export default function ConfiguratorFooter() {
             ))}
           </ul>
         </div>
-
-        {/* Oversized wordmark, cropped by the bottom edge */}
-        <svg viewBox="0 30 1000 112" className="mt-[40px] block h-auto w-full" aria-hidden="true" preserveAspectRatio="xMidYMin slice">
-          <defs>
-            <linearGradient id="footer-wordmark" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#FFFFFF" />
-              <stop offset="0.7" stopColor="#FFFFFF" />
-              <stop offset="1" stopColor="#F5B88F" />
-            </linearGradient>
-          </defs>
-          <text
-            x="0"
-            y="160"
-            textLength="1000"
-            lengthAdjust="spacing"
-            fontSize="148"
-            fontWeight="800"
-            letterSpacing="-1"
-            fill="url(#footer-wordmark)"
-            fontFamily="'Golos Text', sans-serif"
-            style={{ opacity: 0.1, textTransform: "capitalize" }}
-          >
-            configurator
-          </text>
-        </svg>
       </div>
     </footer>
   );

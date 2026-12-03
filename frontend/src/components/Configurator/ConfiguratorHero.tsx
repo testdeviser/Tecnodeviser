@@ -15,6 +15,8 @@ import { useInView } from "./useInView";
 import { TrustStrip } from "./TrustBadges";
 import { useIsClient, usePrefersReducedMotion } from "./motion";
 import {
+  BASE_CHAIR_PRICE,
+  chairPrice,
   colorOptions,
   defaultChairConfig,
   legsOptions,
@@ -109,6 +111,7 @@ export default function ConfiguratorHero() {
   const { inView } = useInView(viewportRef, "0px");
 
   const update = (patch: Partial<ChairConfig>) => setConfig((current) => ({ ...current, ...patch }));
+  const price = chairPrice(config);
 
   const componentRows = [
     {
@@ -361,8 +364,8 @@ export default function ConfiguratorHero() {
                     key={row.label}
                     className="flex items-center gap-[8px] rounded-[12px] border border-[#0B1220]/[0.07] bg-white px-[8px] py-[8px] shadow-[0_2px_8px_rgba(15,23,42,0.04)]"
                   >
-                    <PartIcon part={row.part} config={config} className="h-[24px] w-[38px] shrink-0" />
-                    <span className="flex-1 text-[14px] font-semibold text-[#0B1220]">{row.label}</span>
+                    <PartIcon part={row.part} config={config} className="h-[22px] w-[32px] shrink-0" />
+                    <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-[#0B1220]">{row.label}</span>
                     <div className="flex items-center">
                       <button
                         type="button"
@@ -372,7 +375,7 @@ export default function ConfiguratorHero() {
                       >
                         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       </button>
-                      <span className="w-[78px] text-center text-[13px] text-[#1A2233]" aria-live="polite">
+                      <span className="w-[72px] truncate text-center text-[12.5px] text-[#1A2233]" aria-live="polite">
                         {row.value}
                       </span>
                       <button
@@ -387,6 +390,20 @@ export default function ConfiguratorHero() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            {/* Live price: updates with every option change */}
+            <div className="mt-[18px] flex items-center justify-between rounded-[14px] bg-[#0B1220] px-[16px] py-[12px] text-white">
+              <span className="flex flex-col">
+                <span className="text-[12.5px] text-white/65">Total price</span>
+                <span className="text-[12px] text-[#FFB27F]">
+                  {price > BASE_CHAIR_PRICE ? `+$${(price - BASE_CHAIR_PRICE).toLocaleString("en-US")} options` : "Base configuration"}
+                </span>
+              </span>
+              <span key={price} aria-live="polite" className="animate-[hero-price_.4s_ease_both] text-[24px] font-bold tracking-[-0.02em]">
+                ${price.toLocaleString("en-US")}
+              </span>
+              <style>{"@keyframes hero-price{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"}</style>
             </div>
           </aside>
         </div>

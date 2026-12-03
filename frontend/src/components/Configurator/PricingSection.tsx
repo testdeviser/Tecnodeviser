@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 
 // Section — Pricing (desktop).
-// Four yearly plans, then a Custom plan panel beside a 30-day money-back guarantee card.
+// Five plans in one row (four yearly plans + Custom), then a full-width 30-day money-back guarantee.
 // TODO confirm: currency (USD), checkout links and the Custom plan's feature list.
 
 const ACCENT = "#D9631E";
@@ -16,27 +16,49 @@ type Plan = {
   was?: number;
   note: string;
   popular?: boolean;
+  /** Plan-specific list: each tier builds on the one before it. */
+  features: string[];
 };
 
+// TODO confirm: which Pro features each paid tier unlocks (the Compare table says "All Pro features").
 const plans: Plan[] = [
-  { name: "Free", audience: "Free forever", price: 0, note: "Core 2D features to get started" },
-  { name: "Single Site", audience: "For 1 website", price: 85, was: 100, note: "Perfect for a single store" },
-  { name: "Business", audience: "For 3 websites", price: 180, was: 300, note: "Just $60 per website, per year", popular: true },
-  { name: "Agency", audience: "For 10 websites", price: 340, was: 1000, note: "Just $34 per website, per year" },
-];
-
-const freeFeatures = ["Single-angle 2D configurator", "Real-time price calculation", "Colour swatches & image cards", "Built-in inquiry form"];
-const paidFeatures = [
-  "Everything in Free",
-  "3D interactive configurator",
-  "WooCommerce cart & checkout",
-  "Text, image & logo personalisation",
-  "1 year of updates & support",
+  {
+    name: "Free",
+    audience: "For 1 website",
+    price: 0,
+    note: "Core 2D features to get started",
+    features: ["Single-angle 2D configurator", "Up to 20 image mappings", "4 layouts & 5 option styles", "Real-time price calculation", "Built-in inquiry form"],
+  },
+  {
+    name: "Single Site",
+    audience: "For 1 website",
+    price: 85,
+    was: 100,
+    note: "Perfect for a single store",
+    features: ["Everything in Free", "3D configurator (GLB / glTF)", "Multi-angle 2D, unlimited mappings", "WooCommerce cart & checkout", "Text & image personalisation", "1 year of updates & support"],
+  },
+  {
+    name: "Business",
+    audience: "For 3 websites",
+    price: 180,
+    was: 300,
+    note: "Just $60 per website, per year",
+    popular: true,
+    features: ["Everything in Single Site", "Multi-step & accordion layouts", "Checkbox & range slider options", "Customer notes input", "Option stock management", "Wishlist & save for later"],
+  },
+  {
+    name: "Agency",
+    audience: "For 10 websites",
+    price: 340,
+    was: 1000,
+    note: "Just $34 per website, per year",
+    features: ["Everything in Business", "Analytics & reporting", "Share links & PDF spec sheets", "Page builder integrations", "CF7, WPForms & AJAX forms", "Templates, duplication & ZIP"],
+  },
 ];
 
 const customFeatures = [
   "More than 10 websites",
-  "Custom features & integrations",
+  "Custom integrations",
   "Custom 3D models",
   "Setup, onboarding & training",
   "Priority support",
@@ -48,12 +70,12 @@ function PlanCard({ plan }: { plan: Plan }) {
   const dark = !!plan.popular;
   const free = plan.price === 0;
   const off = discount(plan);
-  const features = free ? freeFeatures : paidFeatures;
+  const { features } = plan;
 
   return (
     <article
       aria-label={`${plan.name} plan`}
-      className={`relative flex flex-col rounded-[26px] border px-[28px] py-[30px] transition-all duration-500 ${
+      className={`relative flex flex-col rounded-[24px] border px-[22px] py-[22px] transition-all duration-500 ${
         dark
           ? "-translate-y-[10px] border-transparent bg-[#0B1220] text-white shadow-[0_40px_80px_-30px_rgba(217,99,30,0.55)] hover:-translate-y-[14px]"
           : "border-[#0B1220]/[0.08] bg-white text-[#0B1220] shadow-[0_18px_48px_rgba(70,50,30,0.07)] hover:-translate-y-1 hover:border-[#D9631E]/25 hover:shadow-[0_28px_60px_rgba(217,99,30,0.12)]"
@@ -76,32 +98,32 @@ function PlanCard({ plan }: { plan: Plan }) {
       )}
 
       <div className="relative flex items-center justify-between gap-3">
-        <h3 className="m-0 text-[22px] font-bold">{plan.name}</h3>
+        <h3 className="m-0 text-[20px] font-bold">{plan.name}</h3>
         {off > 0 && (
-          <span className={`rounded-full px-[11px] py-[4px] text-[12.5px] font-normal ${dark ? "bg-white/10 text-[#FFB27F]" : "bg-[#FCE6D6] text-[#B94E12]"}`}>
+          <span className={`rounded-full px-[10px] py-[3px] text-[12px] font-normal ${dark ? "bg-white/10 text-[#FFB27F]" : "bg-[#FCE6D6] text-[#B94E12]"}`}>
             Save {off}%
           </span>
         )}
       </div>
-      <p className={`relative m-0 mt-[3px] text-[15px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>{plan.audience}</p>
+      <p className={`relative m-0 mt-[3px] text-[14px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>{plan.audience}</p>
 
-      <div className="relative mt-[24px] flex items-end gap-[8px]">
-        <span className="text-[54px] font-bold leading-[0.9] tracking-[-0.04em]">${plan.price}</span>
-        <span className={`pb-[4px] text-[15px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>/ year</span>
+      <div className="relative mt-[16px] flex items-end gap-[6px]">
+        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em]">${plan.price}</span>
+        <span className={`pb-[3px] text-[14px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>/ year</span>
         {plan.was && (
           <s
             aria-label={`Regular price $${plan.was}`}
-            className={`ml-auto pb-[4px] text-[18px] ${dark ? "text-white/60 decoration-white/60" : "text-[#6B7280] decoration-[#6B7280]"}`}
+            className={`ml-auto pb-[3px] text-[16px] ${dark ? "text-white/60 decoration-white/60" : "text-[#6B7280] decoration-[#6B7280]"}`}
           >
             ${plan.was}
           </s>
         )}
       </div>
-      <p className={`relative m-0 mt-[12px] text-[14px] font-medium ${dark ? "text-[#FFB27F]" : "text-[#C4561A]"}`}>{plan.note}</p>
+      <p className={`relative m-0 mt-[8px] text-[13.5px] font-medium ${dark ? "text-[#FFB27F]" : "text-[#C4561A]"}`}>{plan.note}</p>
 
       <Link
         to="/contact-us"
-        className={`group relative mt-[22px] inline-flex items-center justify-center gap-[8px] rounded-[14px] py-[15px] text-[16px] font-semibold no-underline transition-all duration-300 hover:-translate-y-0.5 ${
+        className={`group relative mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold no-underline transition-all duration-300 hover:-translate-y-0.5 ${
           dark
             ? "text-white shadow-[0_14px_30px_rgba(217,99,30,0.45)] hover:brightness-110"
             : free
@@ -114,9 +136,9 @@ function PlanCard({ plan }: { plan: Plan }) {
         <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </Link>
 
-      <ul className={`relative m-0 mt-[24px] flex list-none flex-col gap-[13px] border-t border-dashed p-0 pt-[22px] ${dark ? "border-white/15" : "border-[#0B1220]/[0.12]"}`}>
+      <ul className={`relative m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed p-0 pt-[16px] ${dark ? "border-white/15" : "border-[#0B1220]/[0.12]"}`}>
         {features.map((feature) => (
-          <li key={feature} className={`flex items-start gap-[10px] text-[15px] leading-[1.35] ${dark ? "text-white/85" : "text-[#1A2233]"}`}>
+          <li key={feature} className={`flex items-start gap-[9px] text-[14px] leading-[1.35] ${dark ? "text-white/85" : "text-[#1A2233]"}`}>
             <span className={`mt-[1px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${dark ? "bg-[#FFB27F]/15" : "bg-[#FCE6D6]"}`}>
               <Check className={`h-[10px] w-[10px] ${dark ? "text-[#FFB27F]" : "text-[#D9631E]"}`} strokeWidth={3.6} aria-hidden="true" />
             </span>
@@ -128,43 +150,43 @@ function PlanCard({ plan }: { plan: Plan }) {
   );
 }
 
-/** Custom plan: a wide panel under the four plans, priced on request. */
-function CustomPanel() {
+/** Fifth plan in the row: priced on request, for needs beyond the Agency plan. */
+function CustomCard() {
   return (
     <article
       aria-label="Custom plan"
-      className="relative grid grid-cols-[1fr_auto] items-center gap-[26px] overflow-hidden rounded-[26px] px-[32px] py-[30px] text-white shadow-[0_30px_70px_-36px_rgba(217,99,30,0.6)] transition-all duration-500 hover:-translate-y-1"
+      className="relative flex flex-col overflow-hidden rounded-[24px] px-[22px] py-[22px] text-white shadow-[0_40px_80px_-34px_rgba(217,99,30,0.65)] transition-all duration-500 hover:-translate-y-1"
       style={{
         background:
-          "radial-gradient(45% 140% at 100% 0%, #E8752F 0%, rgba(217,99,30,0.45) 35%, transparent 65%), linear-gradient(120deg, #2A1408, #0B1220 55%)",
+          "radial-gradient(90% 60% at 100% 0%, #E8752F 0%, rgba(217,99,30,0.55) 30%, transparent 62%), radial-gradient(70% 50% at 0% 100%, rgba(122,47,11,0.9), transparent 70%), linear-gradient(160deg, #2A1408, #0B1220 60%)",
       }}
     >
-      <div>
-        <span className="inline-flex items-center gap-[7px] text-[12px] font-semibold uppercase tracking-[0.1em] text-[#FFB27F]">
-          <Sparkles className="h-[13px] w-[13px]" aria-hidden="true" />
-          Custom plan
-        </span>
-        <h3 className="m-0 mt-[8px] text-[28px] font-bold leading-[1.15] tracking-[-0.02em]">Need something different?</h3>
-        <p className="m-0 mt-[4px] text-[15.5px] text-white/75">Tailored to your requirements</p>
-        <ul className="m-0 mt-[16px] flex list-none flex-wrap gap-[8px] p-0">
-          {customFeatures.map((feature) => (
-            <li key={feature} className="rounded-full border border-white/15 bg-white/[0.08] px-[12px] py-[6px] text-[13.5px]">
-              {feature}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="text-center">
-        <p className="m-0 text-[34px] font-bold leading-none tracking-[-0.03em]">Custom</p>
-        <p className="m-0 mt-[6px] text-[13.5px] font-semibold text-[#FFB27F]">Tailored quote</p>
-        <Link
-          to="/contact-us"
-          className="group mt-[16px] inline-flex items-center gap-[8px] whitespace-nowrap rounded-[14px] bg-white px-[26px] py-[14px] text-[15.5px] font-bold text-[#0B1220] no-underline shadow-[0_14px_30px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFF4EC]"
-        >
-          Talk to our team
-          <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-        </Link>
-      </div>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-[40px] -top-[40px] h-[200px] w-[200px] rounded-full border border-white/20 shadow-[0_0_0_30px_rgba(255,255,255,0.04),0_0_0_60px_rgba(255,255,255,0.03)]"
+      />
+      <h3 className="relative m-0 text-[20px] font-bold">Custom</h3>
+      <p className="relative m-0 mt-[3px] text-[14px] text-white/80">For unique requirements</p>
+      <p className="relative m-0 mt-[16px] text-[40px] font-bold leading-[0.95] tracking-[-0.03em]">Custom</p>
+      <p className="relative m-0 mt-[8px] text-[13.5px] font-semibold text-[#FFB27F]">Tailored quote</p>
+      <Link
+        to="/contact-us"
+        className="group relative mt-[20px] inline-flex items-center justify-center gap-[8px] rounded-[13px] bg-white py-[13px] text-[15px] font-bold text-[#0B1220] no-underline shadow-[0_14px_30px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFF4EC]"
+      >
+        Talk to our team
+        <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+      </Link>
+      <ul className="relative m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-white/15 p-0 pt-[16px]">
+        <li className="text-[13.5px] font-bold text-white">Everything in Agency, and:</li>
+        {customFeatures.map((feature) => (
+          <li key={feature} className="flex items-start gap-[9px] text-[14px] leading-[1.35] text-white/90">
+            <span className="mt-[1px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-white/15">
+              <Check className="h-[10px] w-[10px] text-white" strokeWidth={3.6} aria-hidden="true" />
+            </span>
+            {feature}
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }
@@ -245,7 +267,7 @@ function GuaranteeCard() {
   return (
     <aside
       aria-label="30-day money-back guarantee"
-      className="pc-guarantee relative grid grid-cols-[180px_1fr] items-center gap-[22px] overflow-hidden rounded-[26px] border border-[#2C7A57] px-[28px] py-[26px] text-[#F4EED8] shadow-[0_30px_70px_-36px_rgba(15,61,46,0.7)]"
+      className="pc-guarantee relative grid grid-cols-[180px_1fr_auto] items-center gap-[32px] overflow-hidden rounded-[26px] border border-[#2C7A57] px-[28px] py-[26px] text-[#F4EED8] shadow-[0_30px_70px_-36px_rgba(15,61,46,0.7)]"
       style={{ background: "radial-gradient(70% 90% at 0% 0%, #1F6B4C 0%, transparent 60%), linear-gradient(135deg, #0F3D2E 0%, #0B2E22 100%)" }}
     >
       
@@ -266,15 +288,14 @@ function GuaranteeCard() {
           </Link>
           .
         </p>
-        <ul className="m-0 mt-[12px] flex list-none flex-wrap gap-x-[16px] gap-y-[6px] p-0 text-[13px] text-[#F4EED8]/90">
-          {["Full refund", "No hassle", "All paid plans"].map((item) => (
-            <li key={item} className="inline-flex items-center gap-[6px]">
-              <Check className="h-[13px] w-[13px] text-[#7BE0A6]" strokeWidth={3.2} aria-hidden="true" />
-              {item}
-            </li>
-          ))}
-        </ul>
       </div>
+      <Link
+        to="/refund-policy"
+        className="group relative mr-[8px] inline-flex items-center gap-[8px] whitespace-nowrap rounded-[14px] border-[1.5px] border-[#E6B94A]/60 px-[22px] py-[13px] text-[15px] font-semibold text-[#FFF8E6] no-underline transition-all duration-300 hover:border-[#E6B94A] hover:bg-[#E6B94A]/10"
+      >
+        Read refund policy
+        <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+      </Link>
     </aside>
   );
 }
@@ -293,7 +314,7 @@ export default function PricingSection() {
       <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[300px] h-[440px] w-[560px] rounded-full bg-[#E8752F]/[0.13] blur-[120px]" />
       <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] bottom-[80px] h-[440px] w-[560px] rounded-full bg-[#D9631E]/[0.12] blur-[120px]" />
 
-      <div className="relative mx-auto w-full max-w-[1680px] px-[70px] pt-[40px] pb-[88px] max-xxl:px-[48px]">
+      <div className="relative mx-auto w-full max-w-[1680px] px-[70px] pt-[40px] pb-[44px] max-xxl:px-[48px]">
         {/* Heading */}
         <div className="mx-auto max-w-[860px] text-center">
           <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em]" style={{ color: ACCENT }}>
@@ -311,20 +332,20 @@ export default function PricingSection() {
           </p>
         </div>
 
-        {/* Four priced plans */}
-        <div className="mx-auto mt-[48px] grid max-w-[1460px] grid-cols-4 items-stretch gap-[24px]">
+        {/* Four priced plans + Custom */}
+        <div className="mx-auto mt-[40px] grid max-w-[1460px] grid-cols-5 items-stretch gap-[18px]">
           {plans.map((plan) => (
             <PlanCard key={plan.name} plan={plan} />
           ))}
+          <CustomCard />
         </div>
 
-        {/* Custom plan + money-back guarantee */}
-        <div className="mx-auto mt-[28px] grid max-w-[1460px] grid-cols-[1.45fr_1fr] items-stretch gap-[24px]">
-          <CustomPanel />
+        {/* Money-back guarantee, full width */}
+        <div className="mx-auto mt-[22px] max-w-[1460px]">
           <GuaranteeCard />
         </div>
 
-        <p className="m-0 mt-[28px] flex items-center justify-center gap-[30px] text-[14.5px] text-[#3A4253]">
+        <p className="m-0 mt-[20px] flex items-center justify-center gap-[30px] text-[14.5px] text-[#3A4253]">
           {["Secure checkout", "Updates included for 1 year", "Custom plans for larger teams"].map((item) => (
             <span key={item} className="inline-flex items-center gap-[8px]">
               <Check className="h-[15px] w-[15px] text-[#D9631E]" strokeWidth={3} aria-hidden="true" />
