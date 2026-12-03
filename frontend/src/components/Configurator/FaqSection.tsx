@@ -33,7 +33,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How many websites can I use it on?",
-    a: "Single Site covers 1 website, Business covers 3 and Agency covers 10. Need more? Our Custom plan is tailored to your requirements.",
+    a: "Free works on 1 website. Pro comes in three plans: 1 website, up to 3 websites or up to 10 websites. Need more? Our Custom plan is tailored to your requirements.",
   },
   {
     q: "Is there a money-back guarantee?",

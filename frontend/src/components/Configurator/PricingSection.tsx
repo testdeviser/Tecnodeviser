@@ -2,58 +2,59 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { FREE_PLAN_HREF } from "./configurator.data";
 
-// Section — Pricing (desktop).
-// Five plans in one row (four yearly plans + Custom), then a full-width 30-day money-back guarantee.
+// Section — Pricing.
+// Free | three Pro plans (1, up to 3, up to 10 websites) grouped under one "Pro" label | Custom.
+// Then a full-width 30-day money-back guarantee.
 // TODO confirm: currency (USD), checkout links and the Custom plan's feature list.
 
 const ACCENT = "#D9631E";
 const ACCENT_GRADIENT = "linear-gradient(180deg, #E8752F, #D9631E)";
 
-type Plan = {
+const freeFeatures = [
+  "Single-angle 2D configurator",
+  "Up to 20 image mappings",
+  "4 layouts & 5 option styles",
+  "Real-time price calculation",
+  "Built-in inquiry form",
+];
+
+type ProTier = {
   name: string;
   audience: string;
   price: number;
   /** Regular price before the launch discount. */
-  was?: number;
+  was: number;
   note: string;
   popular?: boolean;
-  /** Plan-specific list: each tier builds on the one before it. */
   features: string[];
 };
 
-// TODO confirm: which Pro features each paid tier unlocks (the Compare table says "All Pro features").
-const plans: Plan[] = [
+// TODO confirm: which Pro features each tier includes (the Compare table says "All Pro features").
+const proTiers: ProTier[] = [
   {
-    name: "Free",
-    audience: "For 1 website",
-    price: 0,
-    note: "Core 2D features to get started",
-    features: ["Single-angle 2D configurator", "Up to 20 image mappings", "4 layouts & 5 option styles", "Real-time price calculation", "Built-in inquiry form"],
-  },
-  {
-    name: "Single Site",
-    audience: "For 1 website",
+    name: "1 Website",
+    audience: "Pro licence for 1 website",
     price: 85,
     was: 100,
     note: "Perfect for a single store",
     features: ["Everything in Free", "3D configurator (GLB / glTF)", "Multi-angle 2D, unlimited mappings", "WooCommerce cart & checkout", "Text & image personalisation", "1 year of updates & support"],
   },
   {
-    name: "Business",
-    audience: "For 3 websites",
+    name: "3 Websites",
+    audience: "Pro licence for up to 3 websites",
     price: 180,
     was: 300,
     note: "Just $60 per website, per year",
     popular: true,
-    features: ["Everything in Single Site", "Multi-step & accordion layouts", "Checkbox & range slider options", "Customer notes input", "Option stock management", "Wishlist & save for later"],
+    features: ["Everything in 1 Website", "Multi-step & accordion layouts", "Checkbox & range slider options", "Customer notes input", "Option stock management", "Wishlist & save for later"],
   },
   {
-    name: "Agency",
-    audience: "For 10 websites",
+    name: "10 Websites",
+    audience: "Pro licence for up to 10 websites",
     price: 340,
     was: 1000,
     note: "Just $34 per website, per year",
-    features: ["Everything in Business", "Analytics & reporting", "Share links & PDF spec sheets", "Page builder integrations", "CF7, WPForms & AJAX forms", "Templates, duplication & ZIP"],
+    features: ["Everything in 3 Websites", "Analytics & reporting", "Share links & PDF spec sheets", "Page builder integrations", "CF7, WPForms & AJAX forms", "Templates, duplication & ZIP"],
   },
 ];
 
@@ -65,27 +66,59 @@ const customFeatures = [
   "Priority support",
 ];
 
-const discount = (plan: Plan) => (plan.was ? Math.round((1 - plan.price / plan.was) * 100) : 0);
+function FeatureItem({ children, dark }: { children: string; dark?: boolean }) {
+  return (
+    <li className={`flex items-start gap-[9px] text-[14px] leading-[1.35] ${dark ? "text-white/85" : "text-[#1A2233]"}`}>
+      <span className={`mt-[1px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${dark ? "bg-[#FFB27F]/15" : "bg-[#FCE6D6]"}`}>
+        <Check className={`h-[10px] w-[10px] ${dark ? "text-[#FFB27F]" : "text-[#D9631E]"}`} strokeWidth={3.6} aria-hidden="true" />
+      </span>
+      {children}
+    </li>
+  );
+}
 
-function PlanCard({ plan }: { plan: Plan }) {
-  const dark = !!plan.popular;
-  const free = plan.price === 0;
-  const off = discount(plan);
-  const { features } = plan;
-  const ctaClass = `group relative mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold no-underline transition-all duration-300 hover:-translate-y-0.5 ${
-    dark
-      ? "text-white shadow-[0_14px_30px_rgba(217,99,30,0.45)] hover:brightness-110"
-      : free
-        ? "border-[1.5px] border-[#D9631E]/45 bg-white text-[#C4561A] hover:bg-[#FFF4EC]"
-        : "bg-[#0B1220] text-white hover:bg-[#1A2233]"
-  }`;
-
+function FreeCard() {
   return (
     <article
-      aria-label={`${plan.name} plan`}
-      className={`relative flex flex-col rounded-[24px] border px-[22px] py-[22px] transition-all duration-500 ${
+      aria-label="Free plan"
+      className="relative flex flex-col rounded-[24px] border border-[#0B1220]/[0.08] bg-white px-[22px] py-[22px] text-[#0B1220] shadow-[0_18px_48px_rgba(70,50,30,0.07)] transition-all duration-500 hover:-translate-y-1 hover:border-[#D9631E]/25 hover:shadow-[0_28px_60px_rgba(217,99,30,0.12)] sm:px-[26px] sm:py-[26px]"
+    >
+      <h3 className="m-0 text-[22px] font-bold">Free</h3>
+      <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">For 1 website</p>
+      <div className="mt-[16px] flex items-end gap-[6px]">
+        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em]">$0</span>
+        <span className="pb-[3px] text-[14px] text-[#4B5466]">/ year</span>
+      </div>
+      <p className="m-0 mt-[8px] text-[13.5px] font-medium text-[#C4561A]">Core 2D features to get started</p>
+      <a
+        href={FREE_PLAN_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] border-[1.5px] border-[#D9631E]/45 bg-white py-[12px] text-[15px] font-semibold text-[#C4561A] no-underline transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFF4EC]"
+      >
+        Get started free
+        <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+        <span className="sr-only">(opens WordPress.org in a new tab)</span>
+      </a>
+      <ul className="m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-[#0B1220]/[0.12] p-0 pt-[16px]">
+        {freeFeatures.map((feature) => (
+          <FeatureItem key={feature}>{feature}</FeatureItem>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+/** One Pro plan card. The popular one is dark with a "Most popular" badge. */
+function ProTierCard({ tier }: { tier: ProTier }) {
+  const dark = !!tier.popular;
+  const off = Math.round((1 - tier.price / tier.was) * 100);
+  return (
+    <article
+      aria-label={`Pro plan, ${tier.name}`}
+      className={`relative flex flex-col rounded-[22px] border px-[22px] py-[22px] transition-all duration-500 ${
         dark
-          ? "-translate-y-[10px] border-transparent bg-[#0B1220] text-white shadow-[0_40px_80px_-30px_rgba(217,99,30,0.55)] hover:-translate-y-[14px] max-[767px]:mt-[20px]"
+          ? "border-transparent bg-[#0B1220] text-white shadow-[0_40px_80px_-30px_rgba(217,99,30,0.55)] max-md:mt-[12px] md:-translate-y-[10px] md:hover:-translate-y-[14px]"
           : "border-[#0B1220]/[0.08] bg-white text-[#0B1220] shadow-[0_18px_48px_rgba(70,50,30,0.07)] hover:-translate-y-1 hover:border-[#D9631E]/25 hover:shadow-[0_28px_60px_rgba(217,99,30,0.12)]"
       }`}
     >
@@ -93,7 +126,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         <>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[26px] bg-[radial-gradient(60%_45%_at_100%_0%,rgba(232,117,47,0.35),transparent_70%),radial-gradient(50%_40%_at_0%_100%,rgba(217,99,30,0.22),transparent_70%)]"
+            className="pointer-events-none absolute inset-0 rounded-[22px] bg-[radial-gradient(60%_45%_at_100%_0%,rgba(232,117,47,0.35),transparent_70%),radial-gradient(50%_40%_at_0%_100%,rgba(217,99,30,0.22),transparent_70%)]"
           />
           <span
             className="absolute -top-[14px] left-1/2 inline-flex -translate-x-1/2 items-center gap-[6px] whitespace-nowrap rounded-full px-[14px] py-[5px] text-[12.5px] font-semibold text-white shadow-[0_10px_24px_rgba(217,99,30,0.45)]"
@@ -105,63 +138,82 @@ function PlanCard({ plan }: { plan: Plan }) {
         </>
       )}
 
-      <div className="relative flex items-center justify-between gap-3">
-        <h3 className="m-0 text-[20px] font-bold">{plan.name}</h3>
-        {off > 0 && (
-          <span className={`rounded-full px-[10px] py-[3px] text-[12px] font-normal ${dark ? "bg-white/10 text-[#FFB27F]" : "bg-[#FCE6D6] text-[#B94E12]"}`}>
-            Save {off}%
-          </span>
-        )}
+      <div className="relative flex items-start justify-between gap-3">
+        <div>
+          <span className={`text-[11.5px] font-bold uppercase tracking-[0.16em] ${dark ? "text-[#FFB27F]" : "text-[#D9631E]"}`}>Pro</span>
+          <h3 className="m-0 mt-[2px] whitespace-nowrap text-[20px] font-bold leading-[1.15]">{tier.name}</h3>
+        </div>
+        <span className={`mt-[2px] shrink-0 rounded-full px-[10px] py-[3px] text-[12px] ${dark ? "bg-white/10 text-[#FFB27F]" : "bg-[#FCE6D6] text-[#B94E12]"}`}>
+          Save {off}%
+        </span>
       </div>
-      <p className={`relative m-0 mt-[3px] text-[14px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>{plan.audience}</p>
+      <p className={`relative m-0 mt-[3px] text-[14px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>{tier.audience}</p>
 
       <div className="relative mt-[16px] flex items-end gap-[6px]">
-        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em]">${plan.price}</span>
-        <span className={`pb-[3px] text-[14px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>/ year</span>
-        {plan.was && (
-          <s
-            aria-label={`Regular price $${plan.was}`}
-            className={`ml-auto pb-[3px] text-[16px] ${dark ? "text-white/60 decoration-white/60" : "text-[#6B7280] decoration-[#6B7280]"}`}
-          >
-            ${plan.was}
-          </s>
-        )}
+        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em] lg:text-[40px] xl:text-[46px]">${tier.price}</span>
+        <span className={`whitespace-nowrap pb-[3px] text-[14px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>/ year</span>
+        <s
+          aria-label={`Regular price $${tier.was}`}
+          className={`ml-auto pb-[3px] text-[16px] ${dark ? "text-white/60 decoration-white/60" : "text-[#6B7280] decoration-[#6B7280]"}`}
+        >
+          ${tier.was}
+        </s>
       </div>
-      <p className={`relative m-0 mt-[8px] text-[13.5px] font-medium ${dark ? "text-[#FFB27F]" : "text-[#C4561A]"}`}>{plan.note}</p>
+      <p className={`relative m-0 mt-[8px] text-[13.5px] font-medium ${dark ? "text-[#FFB27F]" : "text-[#C4561A]"}`}>{tier.note}</p>
 
-      {free ? (
-        <a href={FREE_PLAN_HREF} target="_blank" rel="noopener noreferrer" className={ctaClass}>
-          Get started free
-          <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-          <span className="sr-only">(opens WordPress.org in a new tab)</span>
-        </a>
-      ) : (
-        <Link to="/contact-us" className={ctaClass} style={dark ? { background: ACCENT_GRADIENT } : undefined}>
-          Buy now
-          <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-        </Link>
-      )}
+      <Link
+        to="/contact-us"
+        aria-label={`Buy Pro for ${tier.name}`}
+        className={`group relative mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold text-white no-underline transition-all duration-300 hover:-translate-y-0.5 ${
+          dark ? "shadow-[0_14px_30px_rgba(217,99,30,0.45)] hover:brightness-110" : "bg-[#0B1220] hover:bg-[#1A2233]"
+        }`}
+        style={dark ? { background: ACCENT_GRADIENT } : undefined}
+      >
+        Buy now
+        <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+      </Link>
 
       <ul className={`relative m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed p-0 pt-[16px] ${dark ? "border-white/15" : "border-[#0B1220]/[0.12]"}`}>
-        {features.map((feature) => (
-          <li key={feature} className={`flex items-start gap-[9px] text-[14px] leading-[1.35] ${dark ? "text-white/85" : "text-[#1A2233]"}`}>
-            <span className={`mt-[1px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${dark ? "bg-[#FFB27F]/15" : "bg-[#FCE6D6]"}`}>
-              <Check className={`h-[10px] w-[10px] ${dark ? "text-[#FFB27F]" : "text-[#D9631E]"}`} strokeWidth={3.6} aria-hidden="true" />
-            </span>
+        {tier.features.map((feature) => (
+          <FeatureItem key={feature} dark={dark}>
             {feature}
-          </li>
+          </FeatureItem>
         ))}
       </ul>
     </article>
   );
 }
 
-/** Fifth plan in the row: priced on request, for needs beyond the Agency plan. */
+/** The three Pro plans inside one tinted frame with a "Pro" label on top. */
+function ProGroup() {
+  return (
+    <section
+      aria-labelledby="pro-plans-title"
+      className="relative rounded-[30px] border-[1.5px] border-dashed border-[#D9631E]/40 bg-[#FCE6D6]/40 px-[12px] pb-[14px] pt-[34px] sm:px-[14px] md:pt-[46px]"
+    >
+      <h3
+        id="pro-plans-title"
+        className="absolute -top-[17px] left-1/2 m-0 inline-flex -translate-x-1/2 items-center gap-[8px] whitespace-nowrap rounded-full bg-[#0B1220] px-[18px] py-[7px] text-[14px] font-bold uppercase tracking-[0.18em] text-white shadow-[0_10px_24px_rgba(11,18,32,0.25)]"
+      >
+        <Sparkles className="h-[14px] w-[14px] text-[#FFB27F]" aria-hidden="true" />
+        Pro
+        <span className="text-[12px] font-medium normal-case tracking-normal text-white/70">· choose your websites</span>
+      </h3>
+      <div className="grid grid-cols-1 items-start gap-[22px] md:grid-cols-3 md:gap-[14px]">
+        {proTiers.map((tier) => (
+          <ProTierCard key={tier.name} tier={tier} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Priced on request, for needs beyond 10 websites. */
 function CustomCard() {
   return (
     <article
       aria-label="Custom plan"
-      className="relative flex flex-col overflow-hidden rounded-[24px] px-[22px] py-[22px] text-white shadow-[0_40px_80px_-34px_rgba(217,99,30,0.65)] transition-all duration-500 hover:-translate-y-1"
+      className="relative flex flex-col overflow-hidden rounded-[24px] px-[22px] py-[22px] text-white shadow-[0_40px_80px_-34px_rgba(217,99,30,0.65)] transition-all duration-500 hover:-translate-y-1 sm:px-[26px] sm:py-[26px]"
       style={{
         background:
           "radial-gradient(90% 60% at 100% 0%, #E8752F 0%, rgba(217,99,30,0.55) 30%, transparent 62%), radial-gradient(70% 50% at 0% 100%, rgba(122,47,11,0.9), transparent 70%), linear-gradient(160deg, #2A1408, #0B1220 60%)",
@@ -171,7 +223,7 @@ function CustomCard() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-[40px] -top-[40px] h-[200px] w-[200px] rounded-full border border-white/20 shadow-[0_0_0_30px_rgba(255,255,255,0.04),0_0_0_60px_rgba(255,255,255,0.03)]"
       />
-      <h3 className="relative m-0 text-[20px] font-bold">Custom</h3>
+      <h3 className="relative m-0 text-[22px] font-bold">Custom</h3>
       <p className="relative m-0 mt-[3px] text-[14px] text-white/80">For unique requirements</p>
       <p className="relative m-0 mt-[16px] text-[40px] font-bold leading-[0.95] tracking-[-0.03em]">Custom</p>
       <p className="relative m-0 mt-[8px] text-[13.5px] font-semibold text-[#FFB27F]">Tailored quote</p>
@@ -183,7 +235,7 @@ function CustomCard() {
         <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </Link>
       <ul className="relative m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-white/15 p-0 pt-[16px]">
-        <li className="text-[13.5px] font-bold text-white">Everything in Agency, and:</li>
+        <li className="text-[13.5px] font-bold text-white">Everything in Pro, and:</li>
         {customFeatures.map((feature) => (
           <li key={feature} className="flex items-start gap-[9px] text-[14px] leading-[1.35] text-white/90">
             <span className="mt-[1px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-white/15">
@@ -338,12 +390,18 @@ export default function PricingSection() {
           </p>
         </div>
 
-        {/* Four priced plans + Custom */}
-        <div className="mx-auto mt-[40px] flex max-w-[460px] flex-wrap items-stretch justify-center gap-x-[18px] gap-y-[26px] *:w-full sm:max-w-[1460px] sm:*:w-[calc(50%-9px)] md:*:w-[calc(33.333%-12px)] lg:gap-y-[18px] lg:*:w-[calc(20%-14.4px)]">
-          {plans.map((plan) => (
-            <PlanCard key={plan.name} plan={plan} />
-          ))}
-          <CustomCard />
+        {/* Free | Pro (1 / 3 / 10 websites) | Custom.
+            Below lg: Free and Custom share a row, the Pro group sits full width under them. */}
+        <div className="mx-auto mt-[48px] grid max-w-[520px] grid-cols-1 items-start gap-[30px] sm:max-w-[1460px] sm:grid-cols-2 sm:gap-x-[18px] lg:grid-cols-[1fr_3.5fr_1fr] lg:gap-[16px]">
+          <div className="sm:order-1 lg:pt-[46px]">
+            <FreeCard />
+          </div>
+          <div className="sm:order-3 sm:col-span-2 lg:order-2 lg:col-span-1">
+            <ProGroup />
+          </div>
+          <div className="sm:order-2 lg:order-3 lg:pt-[46px]">
+            <CustomCard />
+          </div>
         </div>
 
         {/* Money-back guarantee, full width */}
