@@ -25,7 +25,7 @@ export const colorOptions: ColorOption[] = [
 export const materialOptions: { id: MaterialId; label: string }[] = [
   { id: "leather", label: "Leather" },
   { id: "fabric", label: "Fabric" },
-  { id: "boucle", label: "Bouclé" },
+  { id: "boucle", label: "Boucle" },
 ];
 
 export const shellOptions: { id: ShellId; label: string; hex: string; grain: string }[] = [
