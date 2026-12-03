@@ -1046,21 +1046,14 @@ main { min-width: 0; }
 
 /* ---------- License sidebar ---------- */
 .license-col { position: sticky; top: 68px; align-self: start; }
-/* Desktop: sidebar stays pinned with its title visible and scrolls on its own (no visible scrollbar) */
+/* Desktop: the whole sidebar sticks below the fixed tab bar and scrolls with
+   the page (no inner scroll). When it is taller than the viewport, JS moves
+   --license-top with the scroll direction so both its top and bottom can be
+   reached: down = pins with bottom in view, up = pins with top in view. */
 @media (min-width: 1281px) {
-  /* Extra padding (offset by negative margins) leaves room for the card's
-     drop shadow, so the scroll area doesn't clip it into a grey box */
   .license-col {
-    top: 32px;
-    margin: -36px -28px 0;
-    box-sizing: border-box;
-    padding: 36px 40px 84px;
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
+    top: var(--license-top, 72px);
   }
-  .license-col::-webkit-scrollbar { display: none; }
 }
 .license {
   position: relative;

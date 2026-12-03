@@ -453,11 +453,7 @@ const ProductDetail = () => {
         behavior: "smooth",
       });
     };
-    const scrollToPricing = () => {
-      const licenseColumn = query<HTMLElement>("#licenseCol");
-      if (licenseColumn) licenseColumn.scrollTop = 0;
-      scrollToId("pricing");
-    };
+    const scrollToPricing = () => scrollToId("pricing");
 
     const buySellAppDemos = {
       android: "https://play.google.com/store/apps/details?id=com.tdbysell.com",
@@ -527,18 +523,6 @@ const ProductDetail = () => {
           scrollToPricing();
           return;
         }
-        // Desktop: the pre-sale contacts live inside the scrolling sidebar
-        const licenseColumn = query<HTMLElement>("#licenseCol");
-        const target = query<HTMLElement>(`#${sectionId}`);
-        if (
-          desktopQuery.matches &&
-          licenseColumn &&
-          target &&
-          licenseColumn.contains(target)
-        ) {
-          licenseColumn.scrollTo({ top: target.offsetTop, behavior: "smooth" });
-          return;
-        }
         scrollToId(sectionId);
       });
     });
@@ -606,24 +590,50 @@ const ProductDetail = () => {
 
       const toTop = query<HTMLButtonElement>("#toTop");
       toTop?.classList.toggle("is-visible", window.scrollY > 600);
-
-      // Rewind the sidebar's own scroll as the page scrolls back up, so it is
-      // at its top again by the time it stops sticking (no cut-off card).
-      const licenseCol = query<HTMLElement>("#licenseCol");
-      const layout = licenseCol?.parentElement;
-      if (licenseCol && layout && licenseCol.scrollTop > 0) {
-        const colStyle = getComputedStyle(licenseCol);
-        const stickTop = Number.parseFloat(colStyle.top) || 0;
-        const naturalTop =
-          layout.getBoundingClientRect().top +
-          (Number.parseFloat(getComputedStyle(layout).paddingTop) || 0) +
-          (Number.parseFloat(colStyle.marginTop) || 0);
-        const maxScroll = Math.max(0, stickTop - naturalTop);
-        if (licenseCol.scrollTop > maxScroll) licenseCol.scrollTop = maxScroll;
-      }
     };
     listen(window, "scroll", handleScroll, { passive: true });
     handleScroll();
+
+    // Desktop sidebar: sticky below the fixed tab bar like the reference, with
+    // no inner scrollbar. When it is taller than the viewport it follows the
+    // scroll direction: scrolling down it moves with the page until its bottom
+    // is in view, scrolling up it moves back until its top is in view.
+    const licenseColEl = query<HTMLElement>("#licenseCol");
+    if (licenseColEl) {
+      const STICK_TOP = 72;
+      const BOTTOM_GAP = 16;
+      let lastScrollY = window.scrollY;
+      let currentTop = STICK_TOP;
+      const minTop = () =>
+        Math.min(
+          STICK_TOP,
+          window.innerHeight - licenseColEl.offsetHeight - BOTTOM_GAP,
+        );
+      const applyTop = (top: number) => {
+        currentTop = Math.min(STICK_TOP, Math.max(minTop(), top));
+        licenseColEl.style.setProperty("--license-top", `${currentTop}px`);
+      };
+      // Where the column sat on screen after the previous scroll event.
+      let lastVisualTop = licenseColEl.getBoundingClientRect().top;
+      const onLicenseScroll = () => {
+        const delta = window.scrollY - lastScrollY;
+        lastScrollY = window.scrollY;
+        // Move it by the scroll distance, clamped between "bottom in view"
+        // and "top just below the tab bar".
+        applyTop(lastVisualTop - delta);
+        lastVisualTop = licenseColEl.getBoundingClientRect().top;
+      };
+      const onLicenseResize = () => {
+        applyTop(currentTop);
+        lastVisualTop = licenseColEl.getBoundingClientRect().top;
+      };
+      applyTop(STICK_TOP);
+      listen(window, "scroll", onLicenseScroll, { passive: true });
+      listen(window, "resize", onLicenseResize);
+      const licenseObserver = new ResizeObserver(onLicenseResize);
+      licenseObserver.observe(licenseColEl);
+      cleanups.push(() => licenseObserver.disconnect());
+    }
 
     const existingProductItem = cartItems.find(
       (item) =>
