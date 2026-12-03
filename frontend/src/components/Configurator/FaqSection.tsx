@@ -54,7 +54,7 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#F6EEE6_0%,#FBF6F1_40%,#FFFFFF_100%)] font-['Golos_Text'] text-[#0B1220]"
+      className="relative overflow-clip bg-[linear-gradient(180deg,#F6EEE6_0%,#FBF6F1_40%,#FFFFFF_100%)] font-['Golos_Text'] text-[#0B1220]"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] top-[120px] h-[420px] w-[520px] rounded-full bg-[#E8752F]/[0.10] blur-[120px]" />

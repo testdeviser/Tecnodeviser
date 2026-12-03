@@ -33,5 +33,5 @@ export default function ProductConfigurator() {
       </main>
       <ConfiguratorFooter />
     </div>
-  );
+ );
 }

@@ -14,11 +14,11 @@ import { usePrefersReducedMotion } from "./motion";
 type Step = { title: string; text: string; short: string; color: string; icon: LucideIcon };
 
 const steps: Step[] = [
-  { title: "Create Your Product", text: "Add a product within the configurator dashboard.", short: "Create product", color: "#D9631E", icon: Box },
+  { title: "Create Your Product", text: "Add a product within the dashboard.", short: "Create product", color: "#D9631E", icon: Box },
   { title: "Organize Your Options", text: "Set up categories, groups and customizable selections.", short: "Organize options", color: "#0F9488", icon: SlidersHorizontal },
   { title: "Add Product Visuals", text: "Assign images and define option prices.", short: "Product visuals", color: "#5B5BD6", icon: ImageIcon },
   { title: "Customize Your Layout", text: "Select the preferred interface and form.", short: "Layout & form", color: "#E0457B", icon: Monitor },
-  { title: "Publish Your Configurator", text: "Embed the product using its shortcode.", short: "Publish", color: "#0EA5E9", icon: Rocket },
+  { title: "Publish Your Product", text: "Embed the product using its shortcode.", short: "Publish", color: "#0EA5E9", icon: Rocket },
 ];
 
 const ROW = "flex items-center justify-between rounded-[9px] border border-[#0B1220]/[0.08] px-[9px] py-[6px]";
@@ -167,7 +167,7 @@ export default function HowItWorks() {
             <span className="text-[#D9631E]">Interactive Experiences</span>
           </h2>
           <p className="mx-auto mb-0 mt-[16px] max-w-[600px] text-[17px] leading-[1.6] text-[#3A4253]">
-            Create and publish a product configurator directly within WordPress.
+            Create and publish interactive products directly within WordPress.
           </p>
         </div>
 
