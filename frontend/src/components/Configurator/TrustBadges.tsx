@@ -1,9 +1,7 @@
-import { ArrowUpRight, BadgeCheck, Star } from "lucide-react";
+import { BadgeCheck, Star } from "lucide-react";
 
 // Banner trust strip: WordPress.org rating | 30-day money-back seal.
 // Same rating source as the "Built for the platforms you trust" section.
-
-const REVIEWS_URL = "https://wordpress.org/plugins/deviser-smart-product-configurator/#reviews";
 
 /** Points for a serrated (sawtooth) circle. */
 function serrated(cx: number, cy: number, outer: number, inner: number, teeth = 30) {
@@ -113,17 +111,10 @@ export function TrustStrip() {
           <span className="text-[22px] font-bold leading-none tracking-[-0.02em] text-[#0B1220] underline decoration-[#0B1220]/25 decoration-2 underline-offset-[6px]">
             5.0/5
           </span>
-          <a
-            href={REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-[6px] whitespace-nowrap text-[14px] text-[#3A4253] underline decoration-[#3A4253]/30 underline-offset-[5px] transition-colors duration-300 hover:text-[#D9631E] hover:decoration-[#D9631E]/50"
-          >
+          <span className="flex items-center gap-[6px] whitespace-nowrap text-[14px] text-[#3A4253]">
             <BadgeCheck className="h-[18px] w-[18px] shrink-0 fill-[#D9631E] text-white" aria-hidden="true" />
             Verified on WordPress.org
-            <ArrowUpRight className="h-[13px] w-[13px] opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+          </span>
         </span>
       </div>
 
