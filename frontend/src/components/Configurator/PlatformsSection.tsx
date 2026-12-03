@@ -108,10 +108,10 @@ function PlatformGroup({ hidden = false }: { hidden?: boolean }) {
       {platforms.map((platform) => (
         <li
           key={platform.label}
-          className="group flex h-[64px] shrink-0 items-center border-r border-[#0B1220]/[0.08] px-[56px]"
+          className="group flex h-[52px] shrink-0 items-center border-r border-[#0B1220]/[0.08] px-[28px] sm:h-[64px] sm:px-[56px]"
         >
           <span
-            className="flex items-center gap-[12px] whitespace-nowrap text-[29px] font-extrabold leading-none tracking-[-0.03em] transition-transform duration-300 group-hover:-translate-y-0.5"
+            className="flex items-center gap-[12px] whitespace-nowrap text-[22px] font-extrabold sm:text-[29px] leading-none tracking-[-0.03em] transition-transform duration-300 group-hover:-translate-y-0.5"
             aria-label={hidden ? undefined : platform.label}
           >
             {platform.icon}
@@ -126,9 +126,9 @@ function PlatformGroup({ hidden = false }: { hidden?: boolean }) {
 export default function PlatformsSection() {
   return (
     <section aria-labelledby="platforms-title" className="relative border-y border-[#0B1220]/[0.06] bg-white font-['Golos_Text']">
-      <div className="mx-auto w-full max-w-[1680px] px-[70px] pb-[28px] pt-[64px] max-xxl:px-[48px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[28px] pt-[64px]">
         {/* Heading row */}
-        <div className="flex items-start justify-between gap-[48px]">
+        <div className="flex flex-col items-start justify-between gap-[20px] md:flex-row md:gap-[48px]">
           <div className="max-w-[900px]">
             <p className="m-0 flex items-center gap-[10px] text-[13px] font-bold uppercase tracking-[0.18em] text-[#D9631E]">
               <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]"></span>
@@ -137,11 +137,11 @@ export default function PlatformsSection() {
             </p>
             <h2
               id="platforms-title"
-              className="m-0 mt-[14px] text-[clamp(40px,3vw,52px)] font-bold leading-[1.08] tracking-[-0.035em] text-[#0B1220]"
+              className="m-0 mt-[14px] text-[clamp(30px,7.4vw,44px)] lg:text-[clamp(40px,3vw,52px)] font-bold leading-[1.08] tracking-[-0.035em] text-[#0B1220]"
             >
               Built for the platforms <span className="text-[#D9631E]">you trust.</span>
             </h2>
-            <p className="mb-0 mt-[14px] max-w-[820px] font-['Golos_Text'] text-[18px] leading-[1.6] text-[#3A4253]">
+            <p className="mb-0 mt-[14px] max-w-[820px] font-['Golos_Text'] text-[16px] sm:text-[18px] leading-[1.6] text-[#3A4253]">
               Start with WordPress. Connect your visual selling experience to your preferred commerce and design tools as
               Pro rolls out.
             </p>
@@ -149,7 +149,7 @@ export default function PlatformsSection() {
 
           {/* Rating card */}
           <div
-            className="mt-[18px] flex shrink-0 flex-col gap-[8px] rounded-[18px] border border-[#D9631E]/20 bg-[#FBF8F5] px-[24px] py-[18px] shadow-[0_10px_28px_rgba(70,50,30,0.06)]"
+            className="mt-0 flex shrink-0 flex-col md:mt-[18px] gap-[8px] rounded-[18px] border border-[#D9631E]/20 bg-[#FBF8F5] px-[24px] py-[18px] shadow-[0_10px_28px_rgba(70,50,30,0.06)]"
             role="img"
             aria-label="Rated 5.0 out of 5, verified on WordPress.org"
           >
@@ -184,7 +184,7 @@ export default function PlatformsSection() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[1680px] px-[70px] pb-[56px] max-xxl:px-[48px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[56px]">
         <p className="mb-0 mt-0 text-center font-['Golos_Text'] text-[14px] text-[#3A4253]/80">
           Platform brands identify the current WordPress environment and planned native integrations, not customer
           endorsements or official partnerships.

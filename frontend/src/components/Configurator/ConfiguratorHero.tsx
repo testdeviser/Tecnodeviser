@@ -157,24 +157,24 @@ export default function ConfiguratorHero() {
         <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_45%,rgba(255,255,255,0.45)_55%,transparent_66%)]" />
       </div>
 
-      <div className="mx-auto flex min-h-[max(820px,calc(100vh-80px))] w-full max-w-[1680px] items-center gap-6 px-[70px] py-[60px] max-xxl:px-[48px]">
+      <div className="mx-auto flex w-full max-w-[1680px] flex-col items-stretch gap-6 px-[16px] py-[36px] xs:px-[20px] sm:px-[32px] sm:py-[48px] lg:min-h-[max(820px,calc(100vh-80px))] lg:flex-row lg:items-center lg:px-[48px] lg:py-[60px] xxl:px-[70px]">
         {/* ===== Left: copy ===== */}
-        <div className="relative z-10 w-[42%] shrink-0">
-          <p className="m-0 inline-flex items-center gap-2 rounded-full bg-[#FCE6D6] px-[20px] py-[10px] text-[17px] font-semibold text-[#7A2F0B]">
+        <div className="relative z-10 w-full shrink-0 lg:w-[42%]">
+          <p className="m-0 inline-flex items-center gap-2 rounded-full bg-[#FCE6D6] px-[16px] py-[8px] text-[14px] font-semibold text-[#7A2F0B] sm:px-[20px] sm:py-[10px] sm:text-[17px]">
             <Box className="h-5 w-5 text-[#D9631E]" strokeWidth={1.8} aria-hidden="true" />
             2D &amp; 3D Product Configurator
           </p>
 
-          <h1 id="configurator-hero-title" className="m-0 mt-[34px]">
-            <span className="block text-[clamp(44px,3.45vw,62px)] font-bold leading-[1.08] tracking-[-0.035em] text-[#0B1220]">
+          <h1 id="configurator-hero-title" className="m-0 mt-[24px] sm:mt-[34px]">
+            <span className="block text-[clamp(32px,8.6vw,52px)] font-bold lg:text-[clamp(44px,3.45vw,62px)] leading-[1.08] tracking-[-0.035em] text-[#0B1220]">
               Don&rsquo;t Just Display Products. Let Customers
-              <br />
+              <br className="hidden xs:inline" />{" "}
               <span className="relative inline-block text-[#D9631E]">
                 Create Them.
                 <svg
                   viewBox="0 0 360 22"
                   preserveAspectRatio="none"
-                  className="absolute -bottom-[18px] left-[6%] h-[16px] w-[100%]"
+                  className="absolute -bottom-[14px] left-[6%] h-[12px] w-[100%] sm:-bottom-[18px] sm:h-[16px]"
                   aria-hidden="true"
                 >
                   <defs>
@@ -188,20 +188,20 @@ export default function ConfiguratorHero() {
                 </svg>
               </span>
             </span>
-            <span className="mt-[44px] block text-[clamp(20px,1.45vw,25px)] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]">
+            <span className="mt-[32px] block text-[18px] sm:mt-[44px] sm:text-[clamp(20px,1.45vw,25px)] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]">
               Custom 2D &amp; 3D Product Configurator Development
             </span>
           </h1>
 
-          <p className="mb-0 mt-[16px] max-w-[620px] font-['Golos_Text'] text-[clamp(17px,1.15vw,20px)] leading-[1.6] text-[#3A4253]">
+          <p className="mb-0 mt-[14px] max-w-[620px] font-['Golos_Text'] text-[16px] sm:mt-[16px] sm:text-[clamp(17px,1.15vw,20px)] leading-[1.6] text-[#3A4253]">
             Give your customers an interactive, real-time way to personalize products in 2D &amp; 3D &mdash; from
             colors and materials to components and configurations.
           </p>
 
-          <div className="mt-[40px] flex items-center gap-[24px]">
+          <div className="mt-[28px] flex items-center gap-[24px] sm:mt-[40px]">
             <a
               href="#features"
-              className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[34px] py-[17px] text-[19px] font-semibold text-white no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)]"
+              className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[28px] py-[14px] text-[17px] font-semibold text-white sm:px-[34px] sm:py-[17px] sm:text-[19px] no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)]"
             >
               <Sparkles className="h-[19px] w-[19px]" aria-hidden="true" />
               Features
@@ -210,20 +210,20 @@ export default function ConfiguratorHero() {
           </div>
 
           {/* Trust badges, below the button */}
-          <div className="mt-[28px]">
+          <div className="mt-[24px] sm:mt-[28px]">
             <TrustStrip />
           </div>
 
-          <ul className="m-0 mt-[44px] flex list-none items-stretch p-0">
+          <ul className="m-0 mt-[32px] grid list-none grid-cols-2 items-stretch gap-y-[22px] p-0 sm:mt-[44px] sm:flex sm:max-w-[680px]">
             {highlights.map(({ icon: Icon, label }, index) => (
               <li
                 key={label.join(" ")}
-                className={`flex flex-1 flex-col items-center gap-3 px-3 text-center ${
-                  index > 0 ? "border-l border-[#0B1220]/15" : ""
-                }`}
+                className={`flex flex-1 flex-col items-center gap-3 border-[#0B1220]/15 px-3 text-center ${
+                  index % 2 === 1 ? "border-l" : ""
+                } ${index === 2 ? "sm:border-l" : ""}`}
               >
-                <Icon className="h-[34px] w-[34px] text-[#1A2233]" strokeWidth={1.4} aria-hidden="true" />
-                <span className="text-[16px] leading-[1.3] text-[#1A2233]">
+                <Icon className="h-[28px] w-[28px] text-[#1A2233] sm:h-[34px] sm:w-[34px]" strokeWidth={1.4} aria-hidden="true" />
+                <span className="text-[14px] leading-[1.3] text-[#1A2233] sm:text-[16px]">
                   {label[0]}
                   <br />
                   {label[1]}
@@ -234,13 +234,13 @@ export default function ConfiguratorHero() {
         </div>
 
         {/* ===== Right: configurator stage ===== */}
-        <div className="relative flex h-[760px] flex-1 items-center gap-4">
+        <div className="relative mt-[12px] flex w-full flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-4 lg:mt-0 lg:h-[760px] lg:w-auto lg:flex-1">
           {/* Product viewport */}
-          <div ref={viewportRef} className="relative h-full min-w-0 flex-1">
+          <div ref={viewportRef} className="relative h-[400px] w-full min-w-0 xs:h-[460px] sm:h-[540px] sm:w-auto sm:flex-1 lg:h-full">
             <div
               role="group"
               aria-label="Preview mode"
-              className="absolute left-1/2 top-[48px] z-20 flex -translate-x-1/2 gap-1 rounded-full border border-white bg-white/80 p-[5px] shadow-[0_10px_30px_rgba(70,50,30,0.12)] backdrop-blur-md"
+              className="absolute left-1/2 top-[8px] z-20 flex -translate-x-1/2 lg:top-[48px] gap-1 rounded-full border border-white bg-white/80 p-[5px] shadow-[0_10px_30px_rgba(70,50,30,0.12)] backdrop-blur-md"
             >
               {(["2d", "3d"] as const).map((option) => (
                 <button
@@ -248,7 +248,7 @@ export default function ConfiguratorHero() {
                   type="button"
                   onClick={() => setMode(option)}
                   aria-pressed={mode === option}
-                  className={`cursor-pointer rounded-full border-0 px-[26px] py-[8px] text-[19px] font-semibold transition-colors duration-300 ${
+                  className={`cursor-pointer rounded-full border-0 px-[22px] py-[6px] text-[16px] font-semibold transition-colors lg:px-[26px] lg:py-[8px] lg:text-[19px] duration-300 ${
                     mode === option ? "bg-[#C4561A] text-white shadow-[0_6px_14px_rgba(196,86,26,0.35)]" : "bg-transparent text-[#0B1220] hover:bg-[#0B1220]/5"
                   }`}
                 >
@@ -259,7 +259,7 @@ export default function ConfiguratorHero() {
 
             {/* 360° floor ring (3D only: the 2D view does not rotate) */}
             {mode === "3d" && (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-[2%] bottom-[38px] h-[120px]">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-[2%] bottom-[34px] h-[84px] sm:h-[100px] lg:bottom-[38px] lg:h-[120px]">
               <svg viewBox="0 0 520 120" className="h-full w-full" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="ring" x1="0" x2="1">
@@ -274,13 +274,13 @@ export default function ConfiguratorHero() {
                 <path d="M205 98 l-12 -7 M205 98 l-12 6" stroke={ACCENT} strokeWidth="3.5" strokeLinecap="round" />
                 <path d="M315 98 l12 -7 M315 98 l12 6" stroke={ACCENT} strokeWidth="3.5" strokeLinecap="round" />
               </svg>
-              <span className="absolute bottom-[2px] left-1/2 -translate-x-1/2 rounded-full bg-white/70 px-3 text-[32px] font-bold tracking-[-0.02em] text-[#C4561A] backdrop-blur-sm">
+              <span className="absolute bottom-[2px] left-1/2 -translate-x-1/2 rounded-full bg-white/70 px-3 text-[24px] font-bold tracking-[-0.02em] text-[#C4561A] lg:text-[32px] backdrop-blur-sm">
                 360&deg;
               </span>
             </div>
             )}
 
-            <div className="absolute inset-x-0 bottom-[60px] top-[110px]">
+            <div className="absolute inset-x-0 bottom-[56px] top-[64px] lg:bottom-[60px] lg:top-[110px]">
               {mode === "3d" && mounted ? (
                 <Suspense fallback={<Chair2D config={config} className="h-full w-full animate-pulse opacity-60" />}>
                   <ChairScene config={config} assemblyRun={0} animate={animate} active={inView} />
@@ -298,7 +298,7 @@ export default function ConfiguratorHero() {
           {/* Customize panel */}
           <aside
             aria-label="Customize your product"
-            className="relative z-10 w-[clamp(280px,19vw,322px)] shrink-0 self-center rounded-[22px] border border-white bg-white/90 p-[24px] shadow-[0_24px_60px_rgba(70,50,30,0.14)] backdrop-blur-md"
+            className="relative z-10 w-full max-w-[420px] shrink-0 self-center rounded-[22px] border border-white bg-white/90 p-[20px] sm:w-[300px] sm:p-[24px] lg:w-[clamp(280px,19vw,322px)] shadow-[0_24px_60px_rgba(70,50,30,0.14)] backdrop-blur-md"
           >
             <h2 className="m-0 border-b border-[#0B1220]/10 pb-[16px] text-[21px] font-semibold tracking-[-0.01em] text-[#0B1220]">
               Customize Your Product

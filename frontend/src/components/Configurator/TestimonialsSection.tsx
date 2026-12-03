@@ -35,7 +35,7 @@ function ReviewCard({ name, role, text, hidden }: { name: string; role: string; 
   return (
     <figure
       aria-hidden={hidden || undefined}
-      className="m-0 flex w-[340px] shrink-0 flex-col rounded-[20px] border border-[#0B1220]/[0.07] bg-white/80 px-[22px] py-[20px] shadow-[0_10px_30px_-22px_rgba(70,50,30,0.4)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D9631E]/40 hover:bg-white hover:shadow-[0_22px_44px_-24px_rgba(217,99,30,0.45)]"
+      className="m-0 flex w-[280px] shrink-0 flex-col rounded-[20px] border border-[#0B1220]/[0.07] bg-white/80 px-[18px] py-[18px] sm:w-[340px] sm:px-[22px] sm:py-[20px] shadow-[0_10px_30px_-22px_rgba(70,50,30,0.4)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D9631E]/40 hover:bg-white hover:shadow-[0_22px_44px_-24px_rgba(217,99,30,0.45)]"
     >
       <Stars className="text-[#F5A623]" />
       <figcaption className="mt-[10px] text-[16px] font-bold text-[#0B1220]">{name}</figcaption>
@@ -68,15 +68,15 @@ export default function TestimonialsSection() {
       <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[60px] h-[420px] w-[520px] rounded-full bg-[#E8752F]/[0.12] blur-[120px]" />
       <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] bottom-[40px] h-[420px] w-[520px] rounded-full bg-[#D9631E]/[0.10] blur-[120px]" />
 
-      <div className="relative mx-auto w-full max-w-[1680px] px-[70px] pb-[44px] pt-[88px] max-xxl:px-[48px]">
-        <div className="mx-auto flex max-w-[1460px] items-center gap-[64px]">
+      <div className="relative mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[44px] pt-[56px] sm:pt-[72px] lg:pt-[88px]">
+        <div className="mx-auto flex max-w-[1460px] flex-col-reverse items-start gap-[28px] md:flex-row md:items-center md:gap-[64px]">
           {/* Rating */}
           <div className="shrink-0">
-            <p className="m-0 text-[120px] font-light leading-[0.9] tracking-[-0.05em] text-[#0B1220]">
+            <p className="m-0 text-[84px] font-light sm:text-[120px] leading-[0.9] tracking-[-0.05em] text-[#0B1220]">
               5<span className="text-[#D9631E]">.</span>0
             </p>
             <Stars size={20} className="mt-[14px] text-[#F5A623]" />
-            <div className="mt-[14px] flex items-center gap-[10px] text-[13.5px] text-[#3A4253]">
+            <div className="mt-[14px] flex flex-wrap items-center gap-[10px] text-[13.5px] text-[#3A4253]">
               <span>
                 <b className="text-[#0B1220]">{shown.length} +</b> client reviews
               </span>
@@ -88,13 +88,13 @@ export default function TestimonialsSection() {
           </div>
 
           {/* Heading */}
-          <div className="border-l border-[#0B1220]/10 pl-[64px]">
+          <div className="md:border-l md:border-[#0B1220]/10 md:pl-[64px]">
             <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
               <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
               Testimonials
               <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
             </p>
-            <h2 id="testimonials-title" className="m-0 mt-[12px] text-[clamp(40px,3.2vw,58px)] leading-[1.05] tracking-[-0.035em]">
+            <h2 id="testimonials-title" className="m-0 mt-[12px] text-[clamp(30px,7.4vw,44px)] lg:text-[clamp(40px,3.2vw,58px)] leading-[1.05] tracking-[-0.035em]">
               <span className="font-bold">Loved by teams</span> <span className="font-light text-[#3A4253]">that</span>
               <br />
               <span className="font-light text-[#3A4253]">sell </span>
@@ -106,7 +106,7 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Review rows */}
-      <div className="relative flex flex-col gap-[16px] pb-[60px]">
+      <div className="relative flex flex-col gap-[16px] pb-[44px] sm:pb-[60px]">
         <Row items={ROWS[0]} duration={60} />
         <Row items={ROWS[1]} reverse duration={70} />
       </div>

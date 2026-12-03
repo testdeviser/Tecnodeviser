@@ -79,7 +79,7 @@ export default function TrustedBusinesses() {
       className="relative border-y border-[#0B1220]/[0.06] bg-white font-['Golos_Text']"
     >
       {/* Centered heading */}
-      <div className="mx-auto w-full max-w-[1680px] px-[70px] pt-[48px] text-center max-xxl:px-[48px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pt-[48px] text-center">
         <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
           <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
           Our Clients

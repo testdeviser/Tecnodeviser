@@ -83,7 +83,7 @@ export function GuaranteeSeal({ className = "" }: { className?: string }) {
 
 export function TrustStrip() {
   return (
-    <div className="flex items-center">
+    <div className="flex flex-wrap items-center gap-y-[16px]">
       {/* Rating */}
       <div className="flex flex-col gap-[10px] pr-[22px]">
         <span className="flex gap-[3px]" role="img" aria-label="Rated 5 out of 5 stars">
@@ -102,11 +102,11 @@ export function TrustStrip() {
         </span>
       </div>
 
-      <span aria-hidden="true" className="h-[64px] w-px bg-[#0B1220]/15" />
+      <span aria-hidden="true" className="hidden h-[64px] w-px bg-[#0B1220]/15 xs:block lg:hidden xxl:block" />
 
       {/* Guarantee */}
-      <div className="flex items-center gap-[12px] pl-[20px]" role="img" aria-label="30-day money-back guarantee">
-        <GuaranteeSeal className="h-[80px] w-auto shrink-0 drop-shadow-[0_4px_6px_rgba(120,80,10,0.25)] transition-transform duration-500" />
+      <div className="flex items-center gap-[12px] xs:pl-[20px] lg:pl-0 xxl:pl-[20px]" role="img" aria-label="30-day money-back guarantee">
+        <GuaranteeSeal className="h-[64px] w-auto sm:h-[80px] shrink-0 drop-shadow-[0_4px_6px_rgba(120,80,10,0.25)] transition-transform duration-500" />
         <span className="flex flex-col" aria-hidden="true">
           <span className="whitespace-nowrap text-[14px] text-[#3A4253]">30-day</span>
           <span className="whitespace-nowrap text-[16px] font-bold text-[#0B1220]">Money-back guarantee</span>

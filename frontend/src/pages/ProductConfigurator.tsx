@@ -12,7 +12,7 @@ import TestimonialsSection from "../components/Configurator/TestimonialsSection"
 import FaqSection from "../components/Configurator/FaqSection";
 import ConfiguratorFooter from "../components/Configurator/ConfiguratorFooter";
 
-// Landing page: /2d-3d-product-configurator (desktop build in progress).
+// Landing page: /smart-product-configurator (desktop build in progress).
 // Remaining blueprint sections are added below in later steps.
 
 export default function ProductConfigurator() {

@@ -4,6 +4,7 @@ import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import {
   getProjectPath,
+  getProjectSlug,
   getProjects,
   type Project,
 } from "../api/projects.ts";
@@ -11,6 +12,12 @@ import globeIcon from "../assets/images/globe2.png";
 import googlePlayIcon from "../assets/images/googleplay_logo_icon_147281.webp";
 import appleIcon from "../assets/images/apple-logo.png";
 import { getDisplayErrorMessage } from "../utils/errors.ts";
+
+// Landing pages on this site for products whose API record has no landing_page_url yet.
+// The API value wins whenever it is set.
+const siteLandingPages: Record<string, string> = {
+  "deviser-product-configurator": "/smart-product-configurator",
+};
 
 const currencyFormatter = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -234,6 +241,7 @@ const Products = () => {
                   filteredProducts.map((product) => {
                     const price = getPrice(product.basic_plan_price);
                     const productPath = getProjectPath(product);
+                    const landingUrl = product.landing_page_url || siteLandingPages[getProjectSlug(product)] || null;
                     const image = product.images?.[0];
                     const rating = Math.min(5, Math.max(0, Number(product.overall_rating) || 0));
                     const filledStars = Math.round(rating);
@@ -264,18 +272,26 @@ const Products = () => {
                             </div>
                           )}
 
-                          {(product.landing_page_url || product.google_play_url || product.apple_app_store_url) && (
+                          {(landingUrl || product.google_play_url || product.apple_app_store_url) && (
                             <div className="invisible absolute inset-0 z-[5] flex items-center justify-center gap-[20px] bg-black/45 opacity-0 transition-all duration-300 ease-in-out group-hover:visible group-hover:opacity-100">
-                              {product.landing_page_url && (
-                                <a
-                                  href={product.landing_page_url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110"
-                                >
-                                  <img src={globeIcon} alt={`Visit ${product.name}`} className="h-full w-full object-contain !transform-none" />
-                                </a>
-                              )}
+                              {landingUrl &&
+                                (landingUrl.startsWith("/") ? (
+                                  <Link
+                                    to={landingUrl}
+                                    className="flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110"
+                                  >
+                                    <img src={globeIcon} alt={`Visit ${product.name}`} className="h-full w-full object-contain !transform-none" />
+                                  </Link>
+                                ) : (
+                                  <a
+                                    href={landingUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110"
+                                  >
+                                    <img src={globeIcon} alt={`Visit ${product.name}`} className="h-full w-full object-contain !transform-none" />
+                                  </a>
+                                ))}
                               {product.google_play_url && (
                                 <a
                                   href={product.google_play_url}
