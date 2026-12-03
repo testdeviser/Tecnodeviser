@@ -14,7 +14,7 @@ try {
   const { render, publicPaths, routeAliases, siteUrl, getMetadata, renderMetadata, escapeHtml } = await import(pathToFileURL(resolve(serverOutput, 'entry-server.js')).href)
   const template = await readFile(resolve(output, 'index.html'), 'utf8')
   // API-backed routes need an empty root, not another route's prerendered HTML.
-  await writeFile(resolve(output, 'app.html'), template.replace('</head>', '    <meta name="robots" content="noindex,follow" data-seo />\n  </head>'))
+  await writeFile(resolve(output, 'app.html'), template.replace('</head>', '    <meta name="robots" content="noindex,nofollow" data-seo />\n  </head>'))
   const paths = [...new Set(publicPaths)]
   for (const path of [...paths, '/404']) {
     const metadata = getMetadata(path)
