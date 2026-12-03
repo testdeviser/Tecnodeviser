@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, LifeBuoy, Lock } from "lucide-react";
+import { ArrowUpRight, ChevronDown, LifeBuoy, Lock } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { GuaranteeSeal } from "./TrustBadges";
 
@@ -105,6 +105,38 @@ function ExternalLink({ label, href }: { label: string; href: string }) {
   );
 }
 
+// One link column. Below 768px it is an accordion (heading = toggle button);
+// from 768px up it is always open and the heading acts as plain text.
+function FooterColumn({ title, label, children }: { title: string; label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  return (
+    <nav aria-label={label} className="border-b border-white/10 sm:border-0">
+      <h2 className={headingClass}>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={panelId}
+          className="flex w-full cursor-pointer items-center justify-between border-0 bg-transparent px-0 py-[18px] text-left font-[inherit] text-[18px] font-medium text-white/80 sm:pointer-events-none sm:cursor-default sm:py-0 sm:text-[20px] sm:text-white/50"
+        >
+          {title}
+          <ChevronDown
+            className={`h-[20px] w-[20px] transition-transform duration-300 sm:hidden ${open ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          />
+        </button>
+      </h2>
+      <ul
+        id={panelId}
+        className={`m-0 list-none flex-col gap-[14px] p-0 pb-[20px] sm:mt-[22px] sm:flex sm:gap-[16px] sm:pb-0 ${open ? "flex" : "hidden"}`}
+      >
+        {children}
+      </ul>
+    </nav>
+  );
+}
+
 function TrustIcon({ children }: { children: ReactNode }) {
   return (
     <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[12px] border border-white/10 bg-white/[0.05] text-[#F08A4B]">
@@ -119,7 +151,7 @@ export default function ConfiguratorFooter() {
       {/* Trust strip */}
       <div className="border-b border-white/10">
         <div className="mx-auto grid w-full max-w-[1680px] grid-cols-1 gap-[28px] px-[16px] py-[36px] xs:px-[20px] sm:grid-cols-2 sm:px-[32px] sm:py-[44px] md:grid-cols-3 md:gap-[32px] lg:gap-[48px] lg:px-[48px] xxl:px-[70px]">
-          <div className="flex items-center gap-[18px]">
+          <div className="flex flex-col items-start gap-[14px] sm:flex-row sm:items-center sm:gap-[18px]">
             <GuaranteeSeal className="h-[72px] w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]" />
             <div>
               <h2 className="m-0 text-[18px] font-bold">30-Day Refund Guarantee</h2>
@@ -132,7 +164,7 @@ export default function ConfiguratorFooter() {
             </div>
           </div>
 
-          <div className="flex items-start gap-[16px]">
+          <div className="flex flex-col items-start gap-[14px] border-t border-white/10 pt-[28px] sm:flex-row sm:gap-[16px] sm:border-0 sm:pt-0">
             <TrustIcon>
               <Lock className="h-[20px] w-[20px]" aria-hidden="true" />
             </TrustIcon>
@@ -156,7 +188,7 @@ export default function ConfiguratorFooter() {
             </div>
           </div>
 
-          <div className="flex items-start gap-[16px]">
+          <div className="flex flex-col items-start gap-[14px] border-t border-white/10 pt-[28px] sm:flex-row sm:gap-[16px] sm:border-0 sm:pt-0">
             <TrustIcon>
               <LifeBuoy className="h-[20px] w-[20px]" aria-hidden="true" />
             </TrustIcon>
@@ -172,8 +204,8 @@ export default function ConfiguratorFooter() {
 
       <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[48px] pt-[48px] sm:pt-[72px]">
         {/* Brand | quick links | account | social */}
-        <div className="grid grid-cols-2 gap-x-[24px] gap-y-[36px] sm:grid-cols-3 md:grid-cols-[1.6fr_1fr_1fr_auto] md:gap-[48px] lg:gap-[64px]">
-          <div className="col-span-2 sm:col-span-3 md:col-span-1">
+        <div className="grid grid-cols-1 sm:grid-cols-3 sm:gap-x-[24px] sm:gap-y-[36px] md:grid-cols-[1.6fr_1fr_1fr_auto] md:gap-[48px] lg:gap-[64px]">
+          <div className="mb-[20px] sm:col-span-3 sm:mb-0 md:col-span-1">
             <Link to="/products/smart-product-configurator" className="inline-flex no-underline" aria-label="Product Configurator home">
               <BrandLogo tone="light" className="[&>svg]:h-[44px]" />
             </Link>
@@ -183,9 +215,7 @@ export default function ConfiguratorFooter() {
             </p>
           </div>
 
-          <nav aria-label="Quick links">
-            <h2 className={headingClass}>Quick Links</h2>
-            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[10px] p-0 sm:gap-[16px]">
+          <FooterColumn title="Quick Links" label="Quick links">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className={linkClass}>
@@ -193,30 +223,23 @@ export default function ConfiguratorFooter() {
                   </a>
                 </li>
               ))}
-            </ul>
-          </nav>
+          </FooterColumn>
 
-          <nav aria-label="Account">
-            <h2 className={headingClass}>Account</h2>
-            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[10px] p-0 sm:gap-[16px]">
+          <FooterColumn title="Account" label="Account">
               {accountLinks.map((link) => (
                 <li key={link.label}>
                   <ExternalLink {...link} />
                 </li>
               ))}
-            </ul>
-          </nav>
+          </FooterColumn>
 
-          <nav aria-label="Social media">
-            <h2 className={headingClass}>Social</h2>
-            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[10px] p-0 sm:gap-[16px]">
+          <FooterColumn title="Social" label="Social media">
               {socialLinks.map((link) => (
                 <li key={link.label}>
                   <ExternalLink {...link} />
                 </li>
               ))}
-            </ul>
-          </nav>
+          </FooterColumn>
         </div>
 
         {/* Legal row */}

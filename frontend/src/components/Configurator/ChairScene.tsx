@@ -1,5 +1,6 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer, OrbitControls, RoundedBox } from "@react-three/drei";
+import AllowPageScroll from "./AllowPageScroll";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 import { Color, MeshPhysicalMaterial, MeshStandardMaterial } from "three";
@@ -303,6 +304,7 @@ function Scene({ config, assemblyRun, animate, onRunStart, autoRotate: idleRotat
           resumeTimer.current = window.setTimeout(() => setAutoRotate(true), 4000);
         }}
       />
+      <AllowPageScroll />
     </>
   );
 }
