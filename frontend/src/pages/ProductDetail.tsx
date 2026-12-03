@@ -468,7 +468,7 @@ const ProductDetail = () => {
       safeExternalUrl(product.google_play_url) || (isBuySell ? buySellAppDemos.android : null),
       safeExternalUrl(product.apple_app_store_url) || (isBuySell ? buySellAppDemos.ios : null),
       "https://buysell.tdcatalog.com/en",
-      "https://buyselladmin.tdcatalog.com",
+      "https://buysell.tdcatalog.com/admin",
     ];
     queryAll<HTMLAnchorElement>(".demo-grid .demo-card").forEach(
       (card, index) => {
