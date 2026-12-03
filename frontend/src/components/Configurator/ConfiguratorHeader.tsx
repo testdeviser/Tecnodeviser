@@ -4,7 +4,7 @@ import { Download, Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { PRICING_HREF } from "./configurator.data";
 
-// Landing-page header for /smart-product-configurator.
+// Landing-page header for /products/smart-product-configurator.
 // Desktop (lg+): inline nav. Below lg: a menu button opens a drop-down panel.
 
 const navLinks = [
@@ -54,7 +54,7 @@ export default function ConfiguratorHeader() {
     >
       <div className="mx-auto flex h-[68px] w-full max-w-[1680px] items-center justify-between gap-4 px-[16px] xs:px-[20px] sm:h-[80px] sm:px-[32px] lg:px-[48px] xxl:px-[70px]">
         <Link
-          to="/smart-product-configurator"
+          to="/products/smart-product-configurator"
           className="flex items-center no-underline"
           aria-label="Product Configurator home"
         >

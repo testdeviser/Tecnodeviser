@@ -72,7 +72,7 @@ const fixedPages: Record<string, [string, string]> = {
   '/testimonial': ['Client Testimonials', 'Read client feedback about Techno Deviser website development, design, and digital marketing services.'],
   '/technologies': ['Development Technologies', 'Explore the technologies Techno Deviser uses to build websites, applications, and eCommerce solutions.'],
   '/shopify': ['Shopify Store Design, Migration & Optimization', 'Build, migrate, and optimize your Shopify store with Techno Deviser development and integration services.'],
-  '/smart-product-configurator': ['Smart Product Configurator: 2D & 3D Customization', 'Smart Product Configurator lets customers personalise products in 2D & 3D with real-time previews, live pricing and WooCommerce checkout. Start free on WordPress.'],
+  '/products/smart-product-configurator': ['Smart Product Configurator: 2D & 3D Customization', 'Smart Product Configurator lets customers personalise products in 2D & 3D with real-time previews, live pricing and WooCommerce checkout. Start free on WordPress.'],
   '/blog-new': ['Blog & Insights', 'Explore Techno Deviser insights on website development, AI, digital marketing, and business growth.'],
 }
 
@@ -88,6 +88,9 @@ export const publicPaths = [
 
 // These routes remain available but consolidate indexing on the preferred URL.
 export const routeAliases: Record<string, string> = {
+  '/smart-product-configurator': '/products/smart-product-configurator',
+  '/2d-3d-product-configurator': '/products/smart-product-configurator',
+  '/products/deviser-product-configurator': '/products/smart-product-configurator',
   '/ppc-executive': '/careers/ppc-executive',
   '/complete-seo': '/techno-school/complete-seo',
   ...Object.fromEntries(technologies.map(({ slug }) => [`/technology/${slug}`, `/${slug}`])),
