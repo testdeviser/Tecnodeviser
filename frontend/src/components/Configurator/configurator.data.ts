@@ -100,3 +100,6 @@ export const chair2DLayers: { id: Chair2DLayer; label: string }[] = [
  * (the plugin is sold as a Pro version; Pricing leads on to checkout).
  */
 export const PRICING_HREF = "#pricing";
+
+/** Free plan: the plugin's WordPress.org page. */
+export const FREE_PLAN_HREF = "https://wordpress.org/plugins/deviser-smart-product-configurator/";

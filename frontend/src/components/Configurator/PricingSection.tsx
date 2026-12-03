@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { FREE_PLAN_HREF } from "./configurator.data";
 
 // Section — Pricing (desktop).
 // Five plans in one row (four yearly plans + Custom), then a full-width 30-day money-back guarantee.
@@ -71,6 +72,13 @@ function PlanCard({ plan }: { plan: Plan }) {
   const free = plan.price === 0;
   const off = discount(plan);
   const { features } = plan;
+  const ctaClass = `group relative mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold no-underline transition-all duration-300 hover:-translate-y-0.5 ${
+    dark
+      ? "text-white shadow-[0_14px_30px_rgba(217,99,30,0.45)] hover:brightness-110"
+      : free
+        ? "border-[1.5px] border-[#D9631E]/45 bg-white text-[#C4561A] hover:bg-[#FFF4EC]"
+        : "bg-[#0B1220] text-white hover:bg-[#1A2233]"
+  }`;
 
   return (
     <article
@@ -121,20 +129,18 @@ function PlanCard({ plan }: { plan: Plan }) {
       </div>
       <p className={`relative m-0 mt-[8px] text-[13.5px] font-medium ${dark ? "text-[#FFB27F]" : "text-[#C4561A]"}`}>{plan.note}</p>
 
-      <Link
-        to="/contact-us"
-        className={`group relative mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold no-underline transition-all duration-300 hover:-translate-y-0.5 ${
-          dark
-            ? "text-white shadow-[0_14px_30px_rgba(217,99,30,0.45)] hover:brightness-110"
-            : free
-              ? "border-[1.5px] border-[#D9631E]/45 bg-white text-[#C4561A] hover:bg-[#FFF4EC]"
-              : "bg-[#0B1220] text-white hover:bg-[#1A2233]"
-        }`}
-        style={dark ? { background: ACCENT_GRADIENT } : undefined}
-      >
-        {free ? "Get started free" : "Buy now"}
-        <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-      </Link>
+      {free ? (
+        <a href={FREE_PLAN_HREF} target="_blank" rel="noopener noreferrer" className={ctaClass}>
+          Get started free
+          <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          <span className="sr-only">(opens WordPress.org in a new tab)</span>
+        </a>
+      ) : (
+        <Link to="/contact-us" className={ctaClass} style={dark ? { background: ACCENT_GRADIENT } : undefined}>
+          Buy now
+          <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
+      )}
 
       <ul className={`relative m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed p-0 pt-[16px] ${dark ? "border-white/15" : "border-[#0B1220]/[0.12]"}`}>
         {features.map((feature) => (
@@ -344,15 +350,6 @@ export default function PricingSection() {
         <div className="mx-auto mt-[22px] max-w-[1460px]">
           <GuaranteeCard />
         </div>
-
-        <p className="m-0 mt-[20px] flex flex-wrap items-center justify-center gap-x-[30px] gap-y-[10px] text-[14px] text-[#3A4253] sm:text-[14.5px]">
-          {["Secure checkout", "Updates included for 1 year", "Custom plans for larger teams"].map((item) => (
-            <span key={item} className="inline-flex items-center gap-[8px]">
-              <Check className="h-[15px] w-[15px] text-[#D9631E]" strokeWidth={3} aria-hidden="true" />
-              {item}
-            </span>
-          ))}
-        </p>
       </div>
     </section>
   );
