@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight, BadgeCheck, Star } from "lucide-react";
+import { BadgeCheck, Star } from "lucide-react";
 
 // Section 02 — Built for the platforms you trust (desktop).
 // Lists the current WordPress environment and planned native integrations.
 // Marks are simple icon + wordmark renderings (not official logo files), and the
 // footnote makes clear these are not endorsements or partnerships.
-
-const REVIEWS_URL = "https://wordpress.org/plugins/deviser-smart-product-configurator/#reviews";
 
 type Platform = { name: ReactNode; label: string; icon: ReactNode };
 
@@ -149,12 +147,10 @@ export default function PlatformsSection() {
           </div>
 
           {/* Rating card */}
-          <a
-            href={REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-[18px] flex shrink-0 flex-col gap-[8px] rounded-[18px] border border-[#D9631E]/20 bg-[#FBF8F5] px-[24px] py-[18px] no-underline shadow-[0_10px_28px_rgba(70,50,30,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9631E]/40"
-            aria-label="Rated 5.0 out of 5, verified on WordPress.org (opens in a new tab)"
+          <div
+            className="mt-[18px] flex shrink-0 flex-col gap-[8px] rounded-[18px] border border-[#D9631E]/20 bg-[#FBF8F5] px-[24px] py-[18px] shadow-[0_10px_28px_rgba(70,50,30,0.06)]"
+            role="img"
+            aria-label="Rated 5.0 out of 5, verified on WordPress.org"
           >
             <span className="flex items-center gap-[18px]">
               <span className="flex gap-[3px]" aria-hidden="true">
@@ -167,12 +163,8 @@ export default function PlatformsSection() {
             <span className="flex items-center gap-[7px] text-[14px] text-[#3A4253]">
               <BadgeCheck className="h-[18px] w-[18px] fill-[#D9631E] text-white" aria-hidden="true" />
               Verified on WordPress.org
-              <ArrowUpRight
-                className="h-[14px] w-[14px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
             </span>
-          </a>
+          </div>
         </div>
 
       </div>
