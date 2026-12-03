@@ -1,20 +1,24 @@
-import { Check, Minus, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, Minus, Sparkles } from "lucide-react";
+import { FREE_PLAN_HREF } from "./configurator.data";
 
-// Section — Compare features. Below md the table scrolls sideways with the
-// feature column pinned on the left.
+// Section — Compare features. The plan header row (with a button per plan) stays
+// pinned while scrolling: below the page header on md+, and at the top of the
+// table's own scroll box below md (where the table also scrolls sideways with
+// the feature column pinned on the left).
 // Plan-by-plan feature table that follows the Pricing section.
 // Plans and features mirror PricingSection.tsx — keep both in sync.
 // TODO confirm: support channel for the Free plan.
 
 type Cell = boolean | string;
 
-type Plan = { name: string; price: string; popular?: boolean };
+type Plan = { name: string; price: string; popular?: boolean; cta: string };
 
 const plans: Plan[] = [
-  { name: "Free", price: "$0" },
-  { name: "Single Site", price: "$85" },
-  { name: "Business", price: "$180", popular: true },
-  { name: "Agency", price: "$340" },
+  { name: "Free", price: "$0", cta: "Get started free" },
+  { name: "Single Site", price: "$85", cta: "Buy now" },
+  { name: "Business", price: "$180", popular: true, cta: "Buy now" },
+  { name: "Agency", price: "$340", cta: "Buy now" },
 ];
 
 type Row = { feature: string; values: Cell[]; premium?: boolean };
@@ -57,6 +61,39 @@ function CellValue({ value }: { value: Cell }) {
   return <span className="text-[14.5px] leading-[1.4] text-[#3A4253]">{value}</span>;
 }
 
+/** Plan button in the table header: Free opens WordPress.org, paid plans go to contact. */
+function PlanButton({ plan }: { plan: Plan }) {
+  const free = plan.price === "$0";
+  const className = `group mx-auto mt-[12px] inline-flex w-full max-w-[160px] items-center justify-center gap-[6px] whitespace-nowrap rounded-[11px] px-[10px] py-[9px] text-[13.5px] font-semibold normal-case tracking-normal no-underline transition-all duration-300 hover:-translate-y-0.5 ${
+    plan.popular
+      ? "bg-[linear-gradient(180deg,#E8752F,#D9631E)] text-white shadow-[0_10px_22px_rgba(217,99,30,0.35)] hover:brightness-110"
+      : free
+        ? "border-[1.5px] border-[#D9631E]/45 bg-white text-[#C4561A] hover:bg-[#FFF4EC]"
+        : "bg-[#0B1220] text-white hover:bg-[#1A2233]"
+  }`;
+  const content = (
+    <>
+      {plan.cta}
+      <ArrowRight className="h-[14px] w-[14px] transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+    </>
+  );
+  return free ? (
+    <a
+      href={FREE_PLAN_HREF}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${plan.cta}: ${plan.name} plan on WordPress.org (opens in a new tab)`}
+      className={className}
+    >
+      {content}
+    </a>
+  ) : (
+    <Link to="/contact-us" aria-label={`${plan.cta}: ${plan.name} plan`} className={className}>
+      {content}
+    </Link>
+  );
+}
+
 /** Tints the popular plan's column so it reads as one highlighted strip. */
 const colClass = (index: number) => (index === popularIndex ? "bg-[#FFF4EC]" : "");
 
@@ -89,7 +126,11 @@ export default function CompareFeatures() {
           <p className="m-0 mt-[28px] text-center text-[13px] text-[#4B5466] md:hidden" aria-hidden="true">
             Swipe sideways to see every plan &rarr;
           </p>
-          <div className="mt-[12px] overflow-x-auto rounded-[20px] border border-[#0B1220]/[0.08] bg-white shadow-[0_18px_48px_rgba(70,50,30,0.07)] [-webkit-overflow-scrolling:touch] sm:rounded-[24px] md:mt-[48px] md:overflow-hidden">
+          {/* Below md the box scrolls both ways (so the header can stick inside it);
+              md+ it does not scroll, so the header sticks to the page instead.
+              clip-path rounds the corners without creating a scroll container. */}
+          <div className="mt-[12px] rounded-[20px] shadow-[0_18px_48px_rgba(70,50,30,0.07)] sm:rounded-[24px] md:mt-[48px]">
+          <div className="max-h-[78vh] overflow-auto overscroll-x-contain rounded-[20px] border border-[#0B1220]/[0.08] bg-white [-webkit-overflow-scrolling:touch] sm:rounded-[24px] md:max-h-none md:overflow-visible md:[clip-path:inset(0_round_24px)]">
             <table className="w-full min-w-[620px] table-fixed border-collapse text-left md:min-w-0">
               <caption className="sr-only">Features included in each plan</caption>
               <colgroup>
@@ -100,15 +141,15 @@ export default function CompareFeatures() {
               </colgroup>
 
               <thead>
-                <tr className="border-b border-[#0B1220]/[0.08] bg-[#FBF8F5]">
-                  <th scope="col" className="sticky left-0 z-10 bg-[#FBF8F5] px-[16px] py-[20px] align-middle text-[12.5px] md:static md:px-[28px] font-semibold uppercase tracking-[0.12em] text-[#4B5466]">
+                <tr>
+                  <th scope="col" className="sticky left-0 top-0 z-30 bg-[#FBF8F5] px-[16px] py-[18px] align-middle text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#4B5466] shadow-[inset_0_-1px_0_rgba(11,18,32,0.08)] md:left-auto md:top-[80px] md:px-[28px]">
                     Feature
                   </th>
                   {plans.map((plan, i) => (
                     <th
                       key={plan.name}
                       scope="col"
-                      className={`px-[16px] py-[20px] text-center align-middle ${i === popularIndex ? "bg-[#FCE6D6]/70" : ""}`}
+                      className={`sticky top-0 z-20 px-[12px] py-[18px] text-center align-middle shadow-[inset_0_-1px_0_rgba(11,18,32,0.08)] md:top-[80px] md:px-[16px] ${i === popularIndex ? "bg-[#FCEBDF]" : "bg-[#FBF8F5]"}`}
                     >
                       <span
                         className={`inline-flex items-center gap-[6px] text-[12.5px] font-semibold uppercase tracking-[0.12em] ${
@@ -122,6 +163,7 @@ export default function CompareFeatures() {
                         {plan.price}
                         <span className="text-[13px] font-normal text-[#4B5466]"> / year</span>
                       </span>
+                      <PlanButton plan={plan} />
                     </th>
                   ))}
                 </tr>
@@ -161,6 +203,7 @@ export default function CompareFeatures() {
                 ))}
               </tbody>
             </table>
+          </div>
           </div>
         </div>
       </div>

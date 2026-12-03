@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight, Box, MousePointer2 } from "lucide-react";
 import { useIsClient, usePrefersReducedMotion } from "./motion";
 import { useInView } from "./useInView";
