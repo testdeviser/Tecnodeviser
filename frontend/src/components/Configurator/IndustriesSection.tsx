@@ -103,7 +103,7 @@ const industries: Industry[] = [
     defaultVariant: "beach",
     swatches: [
       { variant: "midnight", label: "Midnight", hex: "#1E2A4A", price: 0 },
-      { variant: "beach", label: "Beach", hex: "#38A5E0", price: 0 },
+      { variant: "beach", label: "Beach", hex: "#c4a7a5", price: 0 },
       { variant: "street", label: "Street", hex: "#C8352B", price: 10 },
     ],
   },
