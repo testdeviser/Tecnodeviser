@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import type { ComponentType, ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import {
   CategoriesDemo,
@@ -155,7 +154,7 @@ export default function FeaturesBento() {
         </div>
 
         {/* CTA */}
-        <div className="mt-[48px] flex items-center justify-center gap-[28px]">
+        <div className="mt-[48px] flex items-center justify-center">
           <a
             href={PRICING_HREF}
             className="group inline-flex items-center gap-[10px] rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#D9631E)] px-[26px] py-[14px] text-[17px] font-semibold text-white no-underline shadow-[0_12px_28px_rgba(217,99,30,0.35)] transition-all duration-300 hover:-translate-y-0.5"
@@ -163,13 +162,6 @@ export default function FeaturesBento() {
             <Download className="h-[19px] w-[19px] transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
             Download Plugin
           </a>
-          <Link
-            to="/contact-us?type=custom"
-            className="group inline-flex items-center gap-[8px] text-[17px] font-semibold text-[#0B1220] no-underline transition-colors duration-300 hover:text-[#D9631E]"
-          >
-            Need something custom? Talk to us
-            <ArrowRight className="h-[18px] w-[18px] text-[#D9631E] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
         </div>
       </div>
     </section>
