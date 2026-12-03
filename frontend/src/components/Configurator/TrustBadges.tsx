@@ -106,7 +106,7 @@ export function TrustStrip() {
 
       {/* Guarantee */}
       <div className="flex items-center gap-[12px] pl-[20px]" role="img" aria-label="30-day money-back guarantee">
-        <GuaranteeSeal className="h-[80px] w-auto shrink-0 drop-shadow-[0_4px_6px_rgba(120,80,10,0.25)] transition-transform duration-500 hover:rotate-[6deg]" />
+        <GuaranteeSeal className="h-[80px] w-auto shrink-0 drop-shadow-[0_4px_6px_rgba(120,80,10,0.25)] transition-transform duration-500" />
         <span className="flex flex-col" aria-hidden="true">
           <span className="whitespace-nowrap text-[14px] text-[#3A4253]">30-day</span>
           <span className="whitespace-nowrap text-[16px] font-bold text-[#0B1220]">Money-back guarantee</span>
