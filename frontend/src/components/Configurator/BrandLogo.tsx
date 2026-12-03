@@ -26,10 +26,10 @@ export default function BrandLogo({ tone = "dark", className = "" }: Props) {
       </svg>
       <span
         className={`mt-[5px] font-['Golos_Text'] text-[11px] font-medium uppercase leading-none tracking-[0.14em] ${
-          tone === "light" ? "text-white/60" : "text-[#3A4253]/70"
+          tone === "light" ? "text-white/60" : "text-[#3A4253]/70 "
         }`}
       >
-        Powered by <span className={tone === "light" ? "font-bold text-white" : "font-bold text-[#0B1220]"}>Technodeviser</span>
+        Powered by <span className={tone === "light" ? "font-bold text-[#217EB9]" : "font-bold text-[#217EB9]"}>Technodeviser</span>
       </span>
     </span>
   );

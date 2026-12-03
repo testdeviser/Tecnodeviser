@@ -60,10 +60,11 @@ export default function FaqSection() {
 
       <div className="relative mx-auto grid w-full max-w-[1680px] grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start gap-[64px] px-[70px] pt-[40px] pb-[88px] max-xxl:px-[48px]">
         {/* Heading + contact */}
-        <div className="sticky top-[110px]">
+        <div className="sticky top-[120px]">
           <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
             <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
             FAQ
+            <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
           </p>
           <h2 id="faq-title" className="m-0 mt-[12px] text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em]">
             Frequently Asked

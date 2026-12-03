@@ -67,7 +67,7 @@ export default function SolutionsGrid() {
       data-playing={inView || undefined}
       className="sol-section relative bg-[#FBF8F5] font-['Golos_Text'] text-[#0B1220]"
     >
-      <div className="mx-auto w-full max-w-[1680px] px-[70px] pt-[88px] pb-[40px] max-xxl:px-[48px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[70px] pt-[88px] pb-[60px] max-xxl:px-[48px]">
         <SectionHeading
           id="solutions-title"
           eyebrow="Our Solutions"

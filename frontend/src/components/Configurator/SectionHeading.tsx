@@ -32,21 +32,7 @@ export default function SectionHeading({ id, eyebrow, title, highlight, descript
         <br />
         <span className="relative inline-block text-[#D9631E]">
           {highlight}
-          <svg
-            viewBox="0 0 360 22"
-            preserveAspectRatio="none"
-            className="absolute -bottom-[16px] left-[6%] h-[14px] w-full"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id={gradientId} x1="0" x2="1">
-                <stop offset="0" stopColor={ACCENT} />
-                <stop offset="0.7" stopColor={ACCENT} stopOpacity="0.6" />
-                <stop offset="1" stopColor={ACCENT} stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path d="M4 18 C 90 4, 230 2, 356 8" fill="none" stroke={`url(#${gradientId})`} strokeWidth="5" strokeLinecap="round" />
-          </svg>
+         
         </span>
       </h2>
       {description && (

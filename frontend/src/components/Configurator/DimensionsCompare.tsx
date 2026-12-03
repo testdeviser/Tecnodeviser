@@ -235,7 +235,7 @@ export default function DimensionsCompare() {
             <span className="relative inline-block text-[#D9631E]">
               Endless Possibilities.
               {/* Same hand-drawn underline as the banner headline */}
-              <svg
+              {/* <svg
                 viewBox="0 0 360 22"
                 preserveAspectRatio="none"
                 className="absolute -bottom-[16px] left-[6%] h-[14px] w-full"
@@ -249,7 +249,7 @@ export default function DimensionsCompare() {
                   </linearGradient>
                 </defs>
                 <path d="M4 18 C 90 4, 230 2, 356 8" fill="none" stroke="url(#swoosh-compare)" strokeWidth="5" strokeLinecap="round" />
-              </svg>
+              </svg> */}
             </span>
           </h2>
           <p className="mx-auto mb-0 mt-[34px] max-w-[660px] font-['Golos_Text'] text-[17px] leading-[1.6] text-[#3A4253]">

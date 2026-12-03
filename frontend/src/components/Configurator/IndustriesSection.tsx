@@ -207,7 +207,7 @@ export default function IndustriesSection() {
             return (
               <div
                 key={industry.key}
-                className={`relative overflow-hidden rounded-[26px] border transition-[flex-grow,flex-basis,box-shadow,border-color] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${
+                className={`cursor-pointer relative overflow-hidden rounded-[26px] border transition-[flex-grow,flex-basis,box-shadow,border-color] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${
                   isOpen
                     ? "border-[#D9631E]/30 bg-white shadow-[0_24px_50px_-34px_rgba(217,99,30,0.3)]"
                     : "border-[#0B1220]/[0.06] bg-[#F3ECE5]"
