@@ -80,17 +80,17 @@ export function PreviewDemo({ playing, reduced }: DemoProps) {
   };
 
   return (
-    <div ref={frameRef} className="relative flex h-full gap-[14px] rounded-[16px] bg-[radial-gradient(circle_at_35%_55%,#FFFFFF_0%,#F6F0EA_75%)] p-[14px]">
+    <div ref={frameRef} className="relative flex h-full flex-col gap-[14px] rounded-[16px] bg-[radial-gradient(circle_at_35%_55%,#FFFFFF_0%,#F6F0EA_75%)] p-[14px] sm:flex-row">
       <span className="absolute left-[14px] top-[14px] z-10 flex items-center gap-[6px] rounded-full bg-white px-[10px] py-[5px] text-[12px] font-semibold text-[#0B1220] shadow-[0_4px_12px_rgba(70,50,30,0.10)]">
         <span className="h-[7px] w-[7px] rounded-full bg-[#2BB673] shadow-[0_0_0_3px_rgba(43,182,115,0.2)]" />
         Live preview
       </span>
 
-      <div className="ft-fill-transition flex min-w-0 flex-1 items-center justify-center">
-        <Chair2D config={config} className="h-[88%] w-full" />
+      <div className="ft-fill-transition flex h-[210px] min-w-0 items-center justify-center pt-[24px] sm:h-auto sm:flex-1 sm:pt-0">
+        <Chair2D config={config} className="h-full w-full sm:h-[88%]" />
       </div>
 
-      <div className="flex w-[196px] shrink-0 flex-col justify-center gap-[16px] self-center rounded-[14px] bg-white p-[14px] shadow-[0_10px_26px_rgba(70,50,30,0.10)]">
+      <div className="flex w-full shrink-0 flex-col justify-center gap-[16px] self-stretch sm:w-[196px] sm:self-center rounded-[14px] bg-white p-[14px] shadow-[0_10px_26px_rgba(70,50,30,0.10)]">
         <div>
           <span className="text-[12px] font-semibold text-[#0B1220]">Color</span>
           <div className="mt-[8px] flex gap-[7px]">

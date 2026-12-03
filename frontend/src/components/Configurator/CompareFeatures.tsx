@@ -12,10 +12,10 @@ import { FREE_PLAN_HREF } from "./configurator.data";
 
 type Cell = boolean | string;
 
-type Plan = { name: string; price: string; popular?: boolean; cta: string };
+type Plan = { name: string; price: string; popular?: boolean; cta: string; shortCta?: string };
 
 const plans: Plan[] = [
-  { name: "Free", price: "$0", cta: "Get started free" },
+  { name: "Free", price: "$0", cta: "Get started free", shortCta: "Start free" },
   { name: "Single Site", price: "$85", cta: "Buy now" },
   { name: "Business", price: "$180", popular: true, cta: "Buy now" },
   { name: "Agency", price: "$340", cta: "Buy now" },
@@ -73,8 +73,15 @@ function PlanButton({ plan }: { plan: Plan }) {
   }`;
   const content = (
     <>
-      {plan.cta}
-      <ArrowRight className="h-[14px] w-[14px] transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+      {plan.shortCta ? (
+        <>
+          <span className="lg:hidden">{plan.shortCta}</span>
+          <span className="hidden lg:inline">{plan.cta}</span>
+        </>
+      ) : (
+        plan.cta
+      )}
+      <ArrowRight className="h-[14px] w-[14px] shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
     </>
   );
   return free ? (

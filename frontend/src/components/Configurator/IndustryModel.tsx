@@ -1,5 +1,6 @@
 import { Suspense, useEffect } from "react";
 import { Canvas } from "@react-three/fiber";
+import AllowPageScroll from "./AllowPageScroll";
 import { Bounds, Center, ContactShadows, Environment, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
 import type { Material, Mesh, Object3D } from "three";
 
@@ -65,6 +66,7 @@ export default function IndustryModel({ url, variant, active }: { url: string; v
         <ContactShadows position={[0, 0.001, 0]} scale={6} blur={2.4} opacity={0.35} far={2} />
       </Suspense>
       <OrbitControls makeDefault enablePan={false} enableZoom={false} autoRotate={active} autoRotateSpeed={0.8} />
+      <AllowPageScroll />
     </Canvas>
   );
 }

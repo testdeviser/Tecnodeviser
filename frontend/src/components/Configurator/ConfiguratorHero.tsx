@@ -214,7 +214,7 @@ export default function ConfiguratorHero() {
             <TrustStrip />
           </div>
 
-          <ul className="m-0 mt-[32px] grid list-none grid-cols-2 items-stretch gap-y-[22px] p-0 sm:mt-[44px] sm:flex sm:max-w-[680px]">
+          <ul className="m-0 mt-[32px] hidden list-none items-stretch p-0 sm:mt-[44px] sm:flex sm:max-w-[680px]">
             {highlights.map(({ icon: Icon, label }, index) => (
               <li
                 key={label.join(" ")}
