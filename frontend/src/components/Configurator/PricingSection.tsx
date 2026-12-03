@@ -309,15 +309,6 @@ export default function PricingSection() {
           <p className="mx-auto mb-0 mt-[16px] max-w-[620px] text-[17px] leading-[1.6] text-[#3A4253]">
             Start free, upgrade when you’re ready, or tailor a plan to your exact requirements.
           </p>
-          <div className="mt-[22px] inline-flex items-center gap-[6px] rounded-full border border-[#0B1220]/[0.08] bg-white p-[5px] text-[14px] shadow-[0_10px_26px_rgba(70,50,30,0.08)]">
-            <span className="rounded-full px-[18px] py-[8px] font-semibold text-white shadow-[0_8px_18px_rgba(217,99,30,0.35)]" style={{ background: ACCENT_GRADIENT }}>
-              Billed yearly
-            </span>
-            <span className="px-[14px] py-[8px] font-medium text-[#3A4253]">
-              <span className="mr-[6px] rounded-full bg-[#FCE6D6] px-[9px] py-[3px] text-[12px] font-semibold text-[#7A2F0B]">Save up to 66%</span>
-              Launch offer
-            </span>
-          </div>
         </div>
 
         {/* Four priced plans */}

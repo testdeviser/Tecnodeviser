@@ -8,7 +8,6 @@ import { PRICING_HREF } from "./configurator.data";
 
 const navLinks = [
   { label: "Features", href: "#features" },
-  { label: "Use Cases", href: "#use-cases" },
   { label: "Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
   { label: "Pricing", href: "#pricing" },
