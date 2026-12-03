@@ -163,7 +163,7 @@ export default function ConfiguratorFooter() {
             <div>
               <h2 className="m-0 text-[18px] font-bold">Developer Support</h2>
               <p className="m-0 mt-[4px] text-[15px] leading-[1.5] text-white/65">
-                Questions are answered by the developers who build the plugin, not a call centre.
+                Add-on questions are answered by the person who built them.
               </p>
             </div>
           </div>
