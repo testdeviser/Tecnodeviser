@@ -30,7 +30,7 @@ function CardText({ title, text, size = "sm" }: { title: string; text: string; s
     <>
       <h3
         className={`m-0 font-bold tracking-[-0.02em] text-[#0B1220] ${
-          size === "lg" ? "text-[24px] leading-[1.2]" : "text-[18px] leading-[1.25]"
+          size === "lg" ? "text-[21px] leading-[1.2] sm:text-[24px]" : "text-[18px] leading-[1.25]"
         }`}
       >
         {title}
@@ -57,9 +57,9 @@ function SmallCard({ title, text, Demo, className }: { title: string; text: stri
 
 function LargeCard({ title, text, className, children }: { title: string; text: string; className: string; children: ReactNode }) {
   return (
-    <article className={`${cardBase} p-[24px] ${className}`}>
+    <article className={`${cardBase} p-[20px] sm:p-[24px] ${className}`}>
       <CardText title={title} text={text} size="lg" />
-      <div className="mt-[20px] min-h-0 flex-1">{children}</div>
+      <div className="mt-[20px] min-h-[300px] flex-1 md:min-h-0">{children}</div>
     </article>
   );
 }
@@ -78,7 +78,7 @@ export default function FeaturesBento() {
       data-playing={inView || undefined}
       className="ft-section relative bg-white font-['Golos_Text'] text-[#0B1220]"
     >
-      <div className="mx-auto w-full max-w-[1680px] px-[70px] py-[88px] max-xxl:px-[48px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] py-[56px] sm:py-[72px] lg:py-[88px]">
         <SectionHeading
           id="features-title"
           eyebrow="Powerful Features"
@@ -87,18 +87,18 @@ export default function FeaturesBento() {
           description="Flexible configuration tools designed for customizable products and interactive customer experiences."
         />
 
-        <div className="mt-[56px] grid grid-cols-4 grid-rows-[repeat(4,minmax(236px,auto))] gap-[20px]">
+        <div className="mt-[36px] grid grid-cols-1 gap-[16px] xs:grid-cols-2 sm:mt-[56px] sm:gap-[20px] md:grid-cols-4 md:grid-rows-[repeat(4,minmax(236px,auto))]">
           {/* Row 1–2: Preview (2×2) | Pricing (2×1) / Categories + Groups */}
           <LargeCard
             title="Real-Time Product Preview"
             text="Display product visuals based on customer selections."
-            className="col-span-2 row-span-2"
+            className="xs:col-span-2 md:row-span-2"
           >
             <PreviewDemo {...demo} />
           </LargeCard>
 
-          <article className={`${cardBase} col-span-2 flex-row items-center gap-[28px] p-[24px]`}>
-            <div className="w-[38%] shrink-0">
+          <article className={`${cardBase} flex-col items-stretch gap-[20px] p-[20px] xs:col-span-2 sm:flex-row sm:items-center sm:gap-[28px] sm:p-[24px]`}>
+            <div className="w-full shrink-0 sm:w-[38%]">
               <CardText title="Dynamic Pricing" text="Recalculate the total as customers select additional options." size="lg" />
             </div>
             <div className="flex min-w-0 flex-1 items-center self-stretch rounded-[16px] bg-[#FBF8F5] p-[14px]">
@@ -124,18 +124,18 @@ export default function FeaturesBento() {
             title="Multiple Option Styles"
             text="Create selections using buttons, swatches, images and dropdowns."
             Demo={OptionStylesDemo}
-            className="col-start-1 row-start-3"
+            className="md:col-start-1 md:row-start-3"
           />
           <SmallCard
             title="Custom Enquiry Forms"
             text="Collect customer information alongside product selections."
             Demo={EnquiryDemo}
-            className="col-start-2 row-start-3"
+            className="md:col-start-2 md:row-start-3"
           />
           <LargeCard
             title="Flexible Layouts"
             text="Choose a configuration interface that suits your website."
-            className="col-span-2 col-start-3 row-span-2 row-start-3"
+            className="xs:col-span-2 md:col-start-3 md:row-span-2 md:row-start-3"
           >
             <LayoutsDemo {...demo} />
           </LargeCard>
@@ -143,18 +143,18 @@ export default function FeaturesBento() {
             title="Responsive Design"
             text="Deliver an accessible configuration experience across screen sizes."
             Demo={ResponsiveDemo}
-            className="col-start-1 row-start-4"
+            className="md:col-start-1 md:row-start-4"
           />
           <SmallCard
             title="Shortcode Integration"
             text="Place individual configurators on WordPress pages."
             Demo={ShortcodeDemo}
-            className="col-start-2 row-start-4"
+            className="md:col-start-2 md:row-start-4"
           />
         </div>
 
         {/* CTA */}
-        <div className="mt-[48px] flex items-center justify-center">
+        <div className="mt-[36px] flex items-center justify-center sm:mt-[48px]">
           <a
             href={PRICING_HREF}
             className="group inline-flex items-center gap-[10px] rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#D9631E)] px-[26px] py-[14px] text-[17px] font-semibold text-white no-underline shadow-[0_12px_28px_rgba(217,99,30,0.35)] transition-all duration-300 hover:-translate-y-0.5"

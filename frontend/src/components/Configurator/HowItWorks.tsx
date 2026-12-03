@@ -6,7 +6,9 @@ import Chair2D from "./Chair2D";
 import { colorOptions, defaultChairConfig } from "./configurator.data";
 import { usePrefersReducedMotion } from "./motion";
 
-// Section — How it works (desktop).
+// Section — How it works.
+// Below md: the five steps form a compact tappable icon row, and only the
+// active step's text and result card are shown underneath.
 // Five steps across the top, each with its own colour. As the section scrolls
 // past, the steps light up in turn, the curved line fills and the
 // matching result card below lifts and glows. Steps and cards can also be clicked.
@@ -153,7 +155,7 @@ export default function HowItWorks() {
       <span aria-hidden="true" className="pointer-events-none absolute -right-[140px] top-[520px] h-[420px] w-[520px] rounded-full bg-[#E0457B]/[0.12] blur-[120px]" />
       <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[700px] h-[420px] w-[640px] -translate-x-1/2 rounded-full bg-[#5B5BD6]/[0.12] blur-[120px]" />
 
-      <div className="relative mx-auto w-full max-w-[1680px] px-[70px] py-[88px] max-xxl:px-[48px]">
+      <div className="relative mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] py-[56px] sm:py-[72px] lg:py-[88px]">
         {/* Heading (brand orange, like the other sections) */}
         <div className="mx-auto max-w-[860px] text-center">
           <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
@@ -161,18 +163,18 @@ export default function HowItWorks() {
             How it works
             <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
           </p>
-          <h2 id="process-title" className="m-0 mt-[12px] text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1220]">
+          <h2 id="process-title" className="m-0 mt-[12px] text-[clamp(30px,7.4vw,44px)] lg:text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1220]">
             From Product Setup to
             <br />
             <span className="text-[#D9631E]">Interactive Experiences</span>
           </h2>
-          <p className="mx-auto mb-0 mt-[16px] max-w-[600px] text-[17px] leading-[1.6] text-[#3A4253]">
+          <p className="mx-auto mb-0 mt-[16px] max-w-[600px] text-[16px] sm:text-[17px] leading-[1.6] text-[#3A4253]">
             Create and publish interactive products directly within WordPress.
           </p>
         </div>
 
         {/* Steps */}
-        <div className="relative mx-auto mt-[56px] max-w-[1440px]">
+        <div className="relative mx-auto mt-[40px] max-w-[1440px] sm:mt-[56px]">
           <svg aria-hidden="true" viewBox="0 0 1000 40" preserveAspectRatio="none" className="absolute left-[10%] right-[10%] top-[20px] h-[40px] w-[80%]">
             <defs>
               <linearGradient id="process-wave" x1="0" x2="1">
@@ -194,7 +196,7 @@ export default function HowItWorks() {
             />
           </svg>
 
-          <ol className="relative m-0 grid list-none grid-cols-5 gap-[20px] p-0">
+          <ol className="relative m-0 grid list-none grid-cols-5 gap-[6px] p-0 sm:gap-[12px] md:gap-[20px]">
             {steps.map((s, i) => {
               const Icon = s.icon;
               const on = i === active;
@@ -204,23 +206,24 @@ export default function HowItWorks() {
                     type="button"
                     onClick={() => setActive(i)}
                     aria-current={on ? "step" : undefined}
-                    className="group flex w-full cursor-pointer flex-col items-center border-0 bg-transparent p-0 px-[6px] text-inherit"
+                    aria-label={`Step ${i + 1}: ${s.title}`}
+                    className="group flex w-full cursor-pointer flex-col items-center border-0 bg-transparent p-0 text-inherit md:px-[6px]"
                     style={{ "--c": s.color } as CSSProperties}
                   >
                     <span className="relative z-[2] grid h-[38px] w-[38px] place-items-center rounded-full bg-[var(--c)] text-[14px] font-bold text-white shadow-[0_0_0_6px_#fff,0_10px_22px_color-mix(in_srgb,var(--c)_40%,transparent)]">
                       0{i + 1}
                     </span>
                     <span
-                      className={`-mt-[8px] grid h-[72px] w-[72px] place-items-center rounded-[20px] border transition-all duration-500 ${
+                      className={`-mt-[8px] grid h-[52px] w-[52px] place-items-center rounded-[16px] sm:h-[64px] sm:w-[64px] md:h-[72px] md:w-[72px] md:rounded-[20px] border transition-all duration-500 ${
                         on
                           ? "scale-105 border-transparent bg-[var(--c)] text-white shadow-[0_22px_44px_color-mix(in_srgb,var(--c)_45%,transparent)]"
                           : "border-[color-mix(in_srgb,var(--c)_22%,transparent)] bg-[color-mix(in_srgb,var(--c)_9%,#fff)] text-[var(--c)] shadow-[0_18px_40px_color-mix(in_srgb,var(--c)_14%,transparent)] group-hover:-translate-y-1"
                       }`}
                     >
-                      <Icon className="h-[32px] w-[32px]" strokeWidth={1.8} aria-hidden="true" />
+                      <Icon className="h-[24px] w-[24px] md:h-[32px] md:w-[32px]" strokeWidth={1.8} aria-hidden="true" />
                     </span>
-                    <span className="mt-[18px] text-[20px] font-bold tracking-[-0.01em]">{s.title}</span>
-                    <span className="mx-auto mt-[8px] max-w-[230px] text-[15px] leading-[1.55] text-[#3A4253]">{s.text}</span>
+                    <span className="mt-[18px] hidden text-[20px] font-bold tracking-[-0.01em] md:block">{s.title}</span>
+                    <span className="mx-auto mt-[8px] hidden max-w-[230px] text-[15px] leading-[1.55] text-[#3A4253] md:block">{s.text}</span>
                     <span
                       aria-hidden="true"
                       className={`mx-auto mt-[16px] h-[3px] rounded-full transition-all duration-500 ${on ? "w-[56px] bg-[var(--c)]" : "w-[34px] bg-[color-mix(in_srgb,var(--c)_25%,#fff)]"}`}
@@ -230,14 +233,23 @@ export default function HowItWorks() {
               );
             })}
           </ol>
+
+          {/* Below md: the active step's title and text */}
+          <div className="mx-auto mt-[22px] max-w-[420px] text-center md:hidden" aria-live="polite">
+            <p className="m-0 text-[12px] font-bold uppercase tracking-[0.12em]" style={{ color: steps[active].color }}>
+              Step 0{active + 1}
+            </p>
+            <h3 className="m-0 mt-[6px] text-[20px] font-bold tracking-[-0.01em]">{steps[active].title}</h3>
+            <p className="m-0 mt-[6px] text-[15px] leading-[1.55] text-[#3A4253]">{steps[active].text}</p>
+          </div>
         </div>
 
         {/* What each step produces: one card under each step, lit in that step's colour */}
-        <ol className="relative mx-auto mt-[48px] grid max-w-[1440px] list-none grid-cols-5 gap-[20px] p-0">
+        <ol className="relative mx-auto mt-[24px] grid max-w-[420px] list-none grid-cols-1 gap-[20px] p-0 md:mt-[48px] md:max-w-[1440px] md:grid-cols-5 md:gap-[16px] lg:gap-[20px]">
           {steps.map((s, i) => {
             const on = i === active;
             return (
-              <li key={s.title}>
+              <li key={s.title} className={on ? "block" : "hidden md:block"}>
                 <button
                   type="button"
                   onClick={() => setActive(i)}
@@ -253,7 +265,7 @@ export default function HowItWorks() {
                     0{i + 1} · {s.short}
                   </span>
 
-                  <span className="relative mt-[10px] block h-[150px] overflow-hidden rounded-[14px] bg-[radial-gradient(70%_70%_at_50%_58%,#FFFFFF,color-mix(in_srgb,var(--c)_10%,#fff))]">
+                  <span className="relative mt-[10px] block h-[200px] overflow-hidden md:h-[150px] rounded-[14px] bg-[radial-gradient(70%_70%_at_50%_58%,#FFFFFF,color-mix(in_srgb,var(--c)_10%,#fff))]">
                     {i === 4 && (
                       <span className="absolute left-[10px] top-[10px] z-10 rounded-full bg-white px-[8px] py-[3px] text-[11px] font-bold text-[#16A34A]">● Live</span>
                     )}

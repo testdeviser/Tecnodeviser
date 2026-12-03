@@ -23,17 +23,17 @@ export default function SectionHeading({ id, eyebrow, title, highlight, descript
       </p>
       <h2
         id={id}
-        className="m-0 mt-[12px] text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1220]"
+        className="m-0 mt-[12px] text-balance text-[clamp(30px,7.4vw,44px)] font-bold lg:text-[clamp(38px,2.8vw,50px)] leading-[1.1] tracking-[-0.03em] text-[#0B1220]"
       >
         {title}
-        <br />
+        <br className="hidden sm:inline" />{" "}
         <span className="relative inline-block text-[#D9631E]">
           {highlight}
          
         </span>
       </h2>
       {description && (
-        <p className="mx-auto mb-0 mt-[34px] max-w-[680px] font-['Golos_Text'] text-[17px] leading-[1.6] text-[#3A4253]">
+        <p className="mx-auto mb-0 mt-[20px] max-w-[680px] font-['Golos_Text'] text-[16px] sm:mt-[34px] sm:text-[17px] leading-[1.6] text-[#3A4253]">
           {description}
         </p>
       )}

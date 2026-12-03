@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Box, MousePointer2 } from "lucide-react";
 import { useIsClient, usePrefersReducedMotion } from "./motion";
@@ -144,6 +145,8 @@ export default function IndustriesSection() {
   // Slowly cycle through the industries until the visitor interacts.
   useEffect(() => {
     if (reduced || paused || touched || !inView) return;
+    // Below lg the panels stack vertically; auto-cycling would make the page jump.
+    if (!window.matchMedia("(min-width: 1201px)").matches) return;
     const timer = window.setInterval(() => setActive((a) => (a + 1) % industries.length), ROTATE_MS);
     return () => window.clearInterval(timer);
   }, [reduced, paused, touched, inView]);
@@ -163,23 +166,23 @@ export default function IndustriesSection() {
       <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[380px] h-[420px] w-[520px] rounded-full bg-[#E8752F]/[0.13] blur-[120px]" />
       <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] top-[200px] h-[420px] w-[520px] rounded-full bg-[#D9631E]/[0.10] blur-[120px]" />
 
-      <div className="relative mx-auto w-full max-w-[1680px] px-[70px] py-[88px] max-xxl:px-[48px]">
+      <div className="relative mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] py-[56px] sm:py-[72px] lg:py-[88px]">
         {/* Heading */}
-        <div className="mx-auto flex max-w-[1460px] items-end justify-between gap-[40px]">
+        <div className="mx-auto flex max-w-[1460px] flex-col items-start justify-between gap-[18px] lg:flex-row lg:items-end lg:gap-[40px]">
           <div>
             <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
               <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
               Industries we serve
               <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
             </p>
-            <h2 id="industries-title" className="m-0 mt-[12px] text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em]">
+            <h2 id="industries-title" className="m-0 mt-[12px] text-[clamp(30px,7.4vw,44px)] lg:text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em]">
               Built for Every Product
               <br />
               <span className="text-[#D9631E]">That Can Be Personalised</span>
             </h2>
           </div>
           <div className="max-w-[470px] pb-[6px]">
-            <p className="m-0 text-[17px] leading-[1.6] text-[#3A4253]">
+            <p className="m-0 text-[16px] leading-[1.6] text-[#3A4253] sm:text-[17px]">
               Hover an industry to explore it. Pick a colour to update the product and its price live.
             </p>
             <div className="mt-[14px] flex items-center gap-[10px] text-[13px] text-[#3A4253]">
@@ -198,7 +201,7 @@ export default function IndustriesSection() {
 
         {/* Panels */}
         <div
-          className="mx-auto mt-[44px] flex h-[560px] max-w-[1460px] gap-[12px]"
+          className="mx-auto mt-[32px] flex max-w-[1460px] flex-col gap-[10px] sm:mt-[44px] lg:h-[560px] lg:flex-row lg:gap-[12px]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -207,12 +210,12 @@ export default function IndustriesSection() {
             return (
               <div
                 key={industry.key}
-                className={`cursor-pointer relative overflow-hidden rounded-[26px] border transition-[flex-grow,flex-basis,box-shadow,border-color] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${
+                className={`relative flex-[0_0_auto] cursor-pointer overflow-hidden rounded-[20px] border transition-[flex-grow,flex-basis,box-shadow,border-color] lg:rounded-[26px] lg:[flex:var(--f)] ${isOpen ? "" : "h-[68px] lg:h-auto"} duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${
                   isOpen
                     ? "border-[#D9631E]/30 bg-white shadow-[0_24px_50px_-34px_rgba(217,99,30,0.3)]"
                     : "border-[#0B1220]/[0.06] bg-[#F3ECE5]"
                 }`}
-                style={{ flex: isOpen ? "1 1 0%" : "0 0 112px" }}
+                style={{ "--f": isOpen ? "1 1 0%" : "0 0 112px" } as CSSProperties}
                 onMouseEnter={() => open(index)}
               >
                 {isOpen ? (
@@ -248,10 +251,10 @@ export default function IndustriesSection() {
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span aria-hidden="true" className="absolute inset-0 bg-black/60 transition-colors duration-500 group-hover:bg-black/35 group-focus-visible:bg-black/35" />
-                    <span className="absolute left-1/2 top-[16px] grid h-[34px] w-[34px] -translate-x-1/2 place-items-center rounded-full bg-white/90 text-[12.5px] font-bold text-[#D9631E]">
+                    <span className="absolute left-[16px] top-1/2 grid h-[34px] w-[34px] -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[12.5px] font-bold text-[#D9631E] lg:left-1/2 lg:top-[16px] lg:-translate-x-1/2 lg:translate-y-0">
                       0{index + 1}
                     </span>
-                    <span className="absolute bottom-[24px] left-1/2 -translate-x-1/2 rotate-180 whitespace-nowrap text-[17px] font-bold text-white [writing-mode:vertical-rl]">
+                    <span className="absolute left-[62px] top-1/2 -translate-y-1/2 whitespace-nowrap text-[17px] font-bold text-white lg:bottom-[24px] lg:left-1/2 lg:top-auto lg:-translate-x-1/2 lg:translate-y-0 lg:rotate-180 lg:[writing-mode:vertical-rl]">
                       {industry.name}
                     </span>
                   </button>
@@ -291,11 +294,11 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
   );
 
   return (
-    <div className="grid h-full animate-[pc-fade_.6s_cubic-bezier(.2,.7,.2,1)_both] grid-cols-[1.25fr_1fr]">
+    <div className="grid h-full animate-[pc-fade_.6s_cubic-bezier(.2,.7,.2,1)_both] grid-cols-1 sm:grid-cols-[1.25fr_1fr]">
       <style>{"@keyframes pc-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}"}</style>
 
       {/* Product stage */}
-      <div className="relative overflow-hidden bg-[radial-gradient(75%_75%_at_50%_55%,#FFFFFF,#F6F0EA_65%,#EDE2D6)]">
+      <div className="relative min-h-[280px] overflow-hidden bg-[radial-gradient(75%_75%_at_50%_55%,#FFFFFF,#F6F0EA_65%,#EDE2D6)] xs:min-h-[340px] lg:min-h-0">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-0 h-[75%] w-[60%] bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.55)_0_14px,rgba(120,90,60,0.04)_14px_30px)]"
@@ -341,9 +344,9 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
       </div>
 
       {/* Details */}
-      <div className="flex flex-col px-[26px] pb-[24px] pt-[28px]">
+      <div className="flex flex-col px-[18px] pb-[20px] pt-[22px] sm:px-[26px] sm:pb-[24px] sm:pt-[28px]">
         <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#D9631E]">0{index + 1} · Industry</span>
-        <h3 className="m-0 mt-[8px] text-[30px] font-bold leading-[1.1] tracking-[-0.02em]">{industry.name}</h3>
+        <h3 className="m-0 mt-[8px] text-[24px] font-bold sm:text-[30px] leading-[1.1] tracking-[-0.02em]">{industry.name}</h3>
         <p className="m-0 mt-[10px] text-[15.5px] leading-[1.6] text-[#3A4253]">{industry.text}</p>
 
         <p className="m-0 mt-[20px] flex items-center justify-between text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#3A4253]/70">
@@ -372,7 +375,7 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
         </div>
 
 
-        <div className="mt-auto grid grid-cols-2 gap-[10px]">
+        <div className="mt-[20px] grid grid-cols-2 gap-[10px] sm:mt-auto sm:pt-[20px]">
           <div className="rounded-[14px] bg-[#FBF6F1] px-[14px] py-[12px]">
             <b className="block text-[20px]">{has3D ? "2D & 3D" : "2D"}</b>
             <span className="text-[12.5px] text-[#3A4253]/80">Preview modes</span>

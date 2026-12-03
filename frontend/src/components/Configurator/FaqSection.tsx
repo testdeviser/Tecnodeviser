@@ -58,20 +58,20 @@ export default function FaqSection() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] top-[120px] h-[420px] w-[520px] rounded-full bg-[#E8752F]/[0.10] blur-[120px]" />
 
-      <div className="relative mx-auto grid w-full max-w-[1680px] grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start gap-[64px] px-[70px] pt-[40px] pb-[88px] max-xxl:px-[48px]">
+      <div className="relative mx-auto grid w-full max-w-[1680px] grid-cols-1 items-start gap-[28px] md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-[48px] lg:gap-[64px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pt-[40px] pb-[56px] sm:pb-[72px] lg:pb-[88px]">
         {/* Heading + contact */}
-        <div className="sticky top-[120px]">
+        <div className="md:sticky md:top-[120px]">
           <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
             <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
             FAQ
             <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
           </p>
-          <h2 id="faq-title" className="m-0 mt-[12px] text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em]">
+          <h2 id="faq-title" className="m-0 mt-[12px] text-[clamp(30px,7.4vw,44px)] lg:text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em]">
             Frequently Asked
             <br />
             <span className="text-[#D9631E]">Questions</span>
           </h2>
-          <p className="m-0 mt-[16px] max-w-[440px] text-[17px] leading-[1.6] text-[#3A4253]">
+          <p className="m-0 mt-[16px] max-w-[440px] text-[16px] sm:text-[17px] leading-[1.6] text-[#3A4253]">
             Everything you need to know about setting up and selling with the product configurator.
           </p>
         </div>
@@ -94,7 +94,7 @@ export default function FaqSection() {
                     aria-expanded={on}
                     aria-controls={`faq-a-${i}`}
                     onClick={() => setOpen(on ? -1 : i)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-[20px] border-0 bg-transparent px-[24px] py-[20px] text-left text-[18px] font-semibold text-[#0B1220]"
+                    className="flex w-full cursor-pointer items-center justify-between gap-[14px] border-0 bg-transparent px-[18px] py-[16px] text-left text-[16px] font-semibold sm:gap-[20px] sm:px-[24px] sm:py-[20px] sm:text-[18px] text-[#0B1220]"
                   >
                     {f.q}
                     <span
@@ -116,7 +116,7 @@ export default function FaqSection() {
                   style={{ gridTemplateRows: on ? "1fr" : "0fr" }}
                 >
                   <div className="overflow-hidden">
-                    <p className="m-0 px-[24px] pb-[22px] text-[15.5px] leading-[1.65] text-[#3A4253]">{f.a}</p>
+                    <p className="m-0 px-[18px] pb-[18px] text-[15px] sm:px-[24px] sm:pb-[22px] sm:text-[15.5px] leading-[1.65] text-[#3A4253]">{f.a}</p>
                   </div>
                 </div>
               </div>

@@ -118,7 +118,7 @@ export default function ConfiguratorFooter() {
     <footer className="relative overflow-hidden bg-[#0E0B09] font-['Golos_Text'] text-white">
       {/* Trust strip */}
       <div className="border-b border-white/10">
-        <div className="mx-auto grid w-full max-w-[1680px] grid-cols-3 gap-[48px] px-[70px] py-[44px] max-xxl:px-[48px]">
+        <div className="mx-auto grid w-full max-w-[1680px] grid-cols-1 gap-[28px] px-[16px] py-[36px] xs:px-[20px] sm:grid-cols-2 sm:px-[32px] sm:py-[44px] md:grid-cols-3 md:gap-[32px] lg:gap-[48px] lg:px-[48px] xxl:px-[70px]">
           <div className="flex items-center gap-[18px]">
             <GuaranteeSeal className="h-[72px] w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]" />
             <div>
@@ -170,14 +170,14 @@ export default function ConfiguratorFooter() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[1680px] px-[70px] pb-[48px] pt-[72px] max-xxl:px-[48px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[48px] pt-[48px] sm:pt-[72px]">
         {/* Brand | quick links | account | social */}
-        <div className="grid grid-cols-[1.6fr_1fr_1fr_auto] gap-[64px]">
-          <div>
-            <Link to="/2d-3d-product-configurator" className="inline-flex no-underline" aria-label="Product Configurator home">
+        <div className="grid grid-cols-2 gap-x-[24px] gap-y-[36px] sm:grid-cols-3 md:grid-cols-[1.6fr_1fr_1fr_auto] md:gap-[48px] lg:gap-[64px]">
+          <div className="col-span-2 sm:col-span-3 md:col-span-1">
+            <Link to="/smart-product-configurator" className="inline-flex no-underline" aria-label="Product Configurator home">
               <BrandLogo tone="light" className="[&>svg]:h-[44px]" />
             </Link>
-            <p className="mb-0 mt-[18px] max-w-[380px] text-[17px] leading-[1.55] text-white/80">
+            <p className="mb-0 mt-[18px] max-w-[380px] text-[16px] sm:text-[17px] leading-[1.55] text-white/80">
               Interactive 2D &amp; 3D product configurators that let your customers personalise, preview and price
               products in real time.
             </p>
@@ -220,12 +220,12 @@ export default function ConfiguratorFooter() {
         </div>
 
         {/* Legal row */}
-        <div className="mt-[64px] flex items-center justify-between gap-[24px] border-t border-white/10 pt-[28px]">
-          <p className="m-0 text-[17px] text-white/90">Copyright &copy; {YEAR} Deviser Smart Product Configurator. All Rights Reserved.</p>
-          <ul className="m-0 flex list-none items-center gap-[28px] p-0">
+        <div className="mt-[44px] flex flex-col items-start justify-between gap-[16px] border-t border-white/10 pt-[24px] sm:mt-[64px] sm:pt-[28px] md:flex-row md:items-center md:gap-[24px]">
+          <p className="m-0 text-[15px] text-white/90 sm:text-[17px]">Copyright &copy; {YEAR} Deviser Smart Product Configurator. All Rights Reserved.</p>
+          <ul className="m-0 flex list-none flex-wrap items-center gap-x-[24px] gap-y-[8px] p-0 md:gap-[28px]">
             {legalLinks.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="text-[17px] text-white/90 no-underline transition-colors duration-300 hover:text-[#F08A4B]">
+                <Link to={link.to} className="text-[15px] text-white/90 no-underline transition-colors sm:text-[17px] duration-300 hover:text-[#F08A4B]">
                   {link.label}
                 </Link>
               </li>

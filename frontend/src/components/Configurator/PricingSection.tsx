@@ -209,7 +209,7 @@ const star = (x: number, y: number, r: number) =>
 /** Gold "30 DAY money back guarantee" seal with a ribbon across the middle (original artwork). */
 function GuaranteeSeal() {
   return (
-    <svg viewBox="-12 0 224 200" role="img" aria-label="30-day money-back guarantee" className="h-[160px] w-[180px] drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]">
+    <svg viewBox="-12 0 224 200" role="img" aria-label="30-day money-back guarantee" className="h-[130px] w-[150px] drop-shadow sm:h-[160px] sm:w-[180px]-[0_10px_14px_rgba(0,0,0,0.35)]">
       <defs>
         <linearGradient id="pc-gold" x1="0" y1="0" x2="1" y2="1">
           <stop stopColor="#FBE29A" />
@@ -267,7 +267,7 @@ function GuaranteeCard() {
   return (
     <aside
       aria-label="30-day money-back guarantee"
-      className="pc-guarantee relative grid grid-cols-[180px_1fr_auto] items-center gap-[32px] overflow-hidden rounded-[26px] border border-[#2C7A57] px-[28px] py-[26px] text-[#F4EED8] shadow-[0_30px_70px_-36px_rgba(15,61,46,0.7)]"
+      className="pc-guarantee relative grid grid-cols-1 items-center justify-items-center gap-[18px] overflow-hidden rounded-[26px] border border-[#2C7A57] px-[22px] py-[28px] text-center md:grid-cols-[180px_1fr_auto] md:justify-items-stretch md:gap-[32px] md:px-[28px] md:py-[26px] md:text-left text-[#F4EED8] shadow-[0_30px_70px_-36px_rgba(15,61,46,0.7)]"
       style={{ background: "radial-gradient(70% 90% at 0% 0%, #1F6B4C 0%, transparent 60%), linear-gradient(135deg, #0F3D2E 0%, #0B2E22 100%)" }}
     >
       
@@ -278,7 +278,7 @@ function GuaranteeCard() {
           <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-[#7BE0A6] shadow-[0_0_0_4px_rgba(123,224,166,0.18)]" />
           Buy with confidence
         </span>
-        <h3 className="m-0 mt-[8px] font-['Georgia',serif] text-[27px] font-bold leading-[1.15] text-[#FFF8E6]">
+        <h3 className="m-0 mt-[8px] font-['Georgia',serif] text-[23px] sm:text-[27px] font-bold leading-[1.15] text-[#FFF8E6]">
           30-day <em className="text-[#E6B94A]">money-back</em> guarantee
         </h3>
         <p className="m-0 mt-[8px] text-[14px] leading-[1.55] text-[#F4EED8]/80">
@@ -291,7 +291,7 @@ function GuaranteeCard() {
       </div>
       <Link
         to="/refund-policy"
-        className="group relative mr-[8px] inline-flex items-center gap-[8px] whitespace-nowrap rounded-[14px] border-[1.5px] border-[#E6B94A]/60 px-[22px] py-[13px] text-[15px] font-semibold text-[#FFF8E6] no-underline transition-all duration-300 hover:border-[#E6B94A] hover:bg-[#E6B94A]/10"
+        className="group relative inline-flex md:mr-[8px] items-center gap-[8px] whitespace-nowrap rounded-[14px] border-[1.5px] border-[#E6B94A]/60 px-[22px] py-[13px] text-[15px] font-semibold text-[#FFF8E6] no-underline transition-all duration-300 hover:border-[#E6B94A] hover:bg-[#E6B94A]/10"
       >
         Read refund policy
         <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
@@ -314,7 +314,7 @@ export default function PricingSection() {
       <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[300px] h-[440px] w-[560px] rounded-full bg-[#E8752F]/[0.13] blur-[120px]" />
       <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] bottom-[80px] h-[440px] w-[560px] rounded-full bg-[#D9631E]/[0.12] blur-[120px]" />
 
-      <div className="relative mx-auto w-full max-w-[1680px] px-[70px] pt-[40px] pb-[44px] max-xxl:px-[48px]">
+      <div className="relative mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pt-[40px] pb-[44px]">
         {/* Heading */}
         <div className="mx-auto max-w-[860px] text-center">
           <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em]" style={{ color: ACCENT }}>
@@ -322,18 +322,18 @@ export default function PricingSection() {
             Pricing
             <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
           </p>
-          <h2 id="pricing-title" className="m-0 mt-[12px] text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1220]">
+          <h2 id="pricing-title" className="m-0 mt-[12px] text-[clamp(30px,7.4vw,44px)] lg:text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1220]">
             Simple Pricing.
             <br />
             <span className="text-[#D9631E]">Built Around Your Needs.</span>
           </h2>
-          <p className="mx-auto mb-0 mt-[16px] max-w-[620px] text-[17px] leading-[1.6] text-[#3A4253]">
+          <p className="mx-auto mb-0 mt-[16px] max-w-[620px] text-[16px] sm:text-[17px] leading-[1.6] text-[#3A4253]">
             Start free, upgrade when you’re ready, or tailor a plan to your exact requirements.
           </p>
         </div>
 
         {/* Four priced plans + Custom */}
-        <div className="mx-auto mt-[40px] grid max-w-[1460px] grid-cols-5 items-stretch gap-[18px]">
+        <div className="mx-auto mt-[40px] flex max-w-[460px] flex-wrap items-stretch justify-center gap-x-[18px] gap-y-[26px] *:w-full sm:max-w-[1460px] sm:*:w-[calc(50%-9px)] md:*:w-[calc(33.333%-12px)] lg:gap-y-[18px] lg:*:w-[calc(20%-14.4px)]">
           {plans.map((plan) => (
             <PlanCard key={plan.name} plan={plan} />
           ))}
@@ -345,7 +345,7 @@ export default function PricingSection() {
           <GuaranteeCard />
         </div>
 
-        <p className="m-0 mt-[20px] flex items-center justify-center gap-[30px] text-[14.5px] text-[#3A4253]">
+        <p className="m-0 mt-[20px] flex flex-wrap items-center justify-center gap-x-[30px] gap-y-[10px] text-[14px] text-[#3A4253] sm:text-[14.5px]">
           {["Secure checkout", "Updates included for 1 year", "Custom plans for larger teams"].map((item) => (
             <span key={item} className="inline-flex items-center gap-[8px]">
               <Check className="h-[15px] w-[15px] text-[#D9631E]" strokeWidth={3} aria-hidden="true" />

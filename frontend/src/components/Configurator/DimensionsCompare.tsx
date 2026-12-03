@@ -218,7 +218,7 @@ export default function DimensionsCompare() {
 
   return (
     <section id="compare" aria-labelledby="compare-title" className="relative bg-white font-['Golos_Text'] text-[#0B1220]">
-      <div className="mx-auto w-full max-w-[1680px] px-[70px] py-[88px] max-xxl:px-[48px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] py-[56px] sm:py-[72px] lg:py-[88px]">
         {/* Heading */}
         <div className="mx-auto max-w-[860px] text-center">
           <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
@@ -228,7 +228,7 @@ export default function DimensionsCompare() {
           </p>
           <h2
             id="compare-title"
-            className="m-0 mt-[12px] text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1220]"
+            className="m-0 mt-[12px] text-[clamp(30px,7.4vw,44px)] lg:text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1220]"
           >
             Two Dimensions or Three.
             <br />

@@ -1,6 +1,7 @@
 import { Check, Minus, Sparkles } from "lucide-react";
 
-// Section — Compare features (desktop only; hidden below the md breakpoint).
+// Section — Compare features. Below md the table scrolls sideways with the
+// feature column pinned on the left.
 // Plan-by-plan feature table that follows the Pricing section.
 // Plans and features mirror PricingSection.tsx — keep both in sync.
 // TODO confirm: support channel for the Free plan.
@@ -64,9 +65,9 @@ export default function CompareFeatures() {
     <section
       id="compare"
       aria-labelledby="compare-title"
-      className="relative bg-[#F6EEE6] font-['Golos_Text'] text-[#0B1220] max-md:hidden"
+      className="relative bg-[#F6EEE6] font-['Golos_Text'] text-[#0B1220]"
     >
-      <div className="mx-auto w-full max-w-[1680px] px-[70px] pb-[88px] pt-[24px] max-xxl:px-[48px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[56px] sm:pb-[72px] lg:pb-[88px] pt-[24px]">
         <div className="mx-auto max-w-[1460px]">
           {/* Heading — same style as the How it works section */}
           <div className="mx-auto max-w-[860px] text-center">
@@ -75,21 +76,24 @@ export default function CompareFeatures() {
               Compare plans
               <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
             </p>
-            <h2 id="compare-title" className="m-0 mt-[12px] text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1220]">
+            <h2 id="compare-title" className="m-0 mt-[12px] text-[clamp(30px,7.4vw,44px)] lg:text-[clamp(38px,2.8vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B1220]">
               Compare Every Feature
               <br />
               <span className="text-[#D9631E]">Across Every Plan</span>
             </h2>
-            <p className="mx-auto mb-0 mt-[16px] max-w-[600px] text-[17px] leading-[1.6] text-[#3A4253]">
+            <p className="mx-auto mb-0 mt-[16px] max-w-[600px] text-[16px] sm:text-[17px] leading-[1.6] text-[#3A4253]">
               See exactly what’s included in Free, Single Site, Business and Agency before you choose.
             </p>
           </div>
 
-          <div className="mt-[48px] overflow-hidden rounded-[24px] border border-[#0B1220]/[0.08] bg-white shadow-[0_18px_48px_rgba(70,50,30,0.07)]">
-            <table className="w-full table-fixed border-collapse text-left">
+          <p className="m-0 mt-[28px] text-center text-[13px] text-[#4B5466] md:hidden" aria-hidden="true">
+            Swipe sideways to see every plan &rarr;
+          </p>
+          <div className="mt-[12px] overflow-x-auto rounded-[20px] border border-[#0B1220]/[0.08] bg-white shadow-[0_18px_48px_rgba(70,50,30,0.07)] [-webkit-overflow-scrolling:touch] sm:rounded-[24px] md:mt-[48px] md:overflow-hidden">
+            <table className="w-full min-w-[620px] table-fixed border-collapse text-left md:min-w-0">
               <caption className="sr-only">Features included in each plan</caption>
               <colgroup>
-                <col className="w-[36%]" />
+                <col className="w-[140px] xs:w-[180px] md:w-[36%]" />
                 {plans.map((plan) => (
                   <col key={plan.name} />
                 ))}
@@ -97,7 +101,7 @@ export default function CompareFeatures() {
 
               <thead>
                 <tr className="border-b border-[#0B1220]/[0.08] bg-[#FBF8F5]">
-                  <th scope="col" className="px-[28px] py-[20px] align-middle text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#4B5466]">
+                  <th scope="col" className="sticky left-0 z-10 bg-[#FBF8F5] px-[16px] py-[20px] align-middle text-[12.5px] md:static md:px-[28px] font-semibold uppercase tracking-[0.12em] text-[#4B5466]">
                     Feature
                   </th>
                   {plans.map((plan, i) => (
@@ -128,7 +132,7 @@ export default function CompareFeatures() {
                   <tr key={row.feature} className="border-b border-[#0B1220]/[0.06] transition-colors duration-200 hover:bg-[#FBF8F5]">
                     <th
                       scope="row"
-                      className={`px-[28px] py-[17px] align-middle text-[15.5px] font-semibold ${row.premium ? "text-[#C4561A]" : "text-[#0B1220]"}`}
+                      className={`sticky left-0 z-10 bg-white px-[14px] py-[17px] align-middle text-[13.5px] font-semibold shadow-[6px_0_10px_-8px_rgba(15,23,42,0.18)] md:static md:bg-transparent md:px-[28px] md:text-[15.5px] md:shadow-none ${row.premium ? "text-[#C4561A]" : "text-[#0B1220]"}`}
                     >
                       {row.feature}
                     </th>
@@ -145,7 +149,7 @@ export default function CompareFeatures() {
                     key={row.feature}
                     className={`${r === 0 ? "border-t-2 border-[#0B1220]/[0.1]" : ""} border-b border-[#0B1220]/[0.06] last:border-b-0`}
                   >
-                    <th scope="row" className="px-[28px] py-[18px] align-middle text-[15.5px] font-semibold text-[#0B1220]">
+                    <th scope="row" className="sticky left-0 z-10 bg-white px-[16px] py-[18px] align-middle text-[14px] font-semibold text-[#0B1220] shadow-[6px_0_10px_-8px_rgba(15,23,42,0.18)] md:static md:bg-transparent md:px-[28px] md:text-[15.5px] md:shadow-none">
                       {row.feature}
                     </th>
                     {row.values.map((value, i) => (
