@@ -13,10 +13,9 @@ import googlePlayIcon from "../assets/images/googleplay_logo_icon_147281.webp";
 import appleIcon from "../assets/images/apple-logo.png";
 import { getDisplayErrorMessage } from "../utils/errors.ts";
 
-// Landing pages on this site for products whose API record has no landing_page_url yet.
-// The API value wins whenever it is set.
+// Dedicated product pages hosted on this site take precedence over API links.
 const siteLandingPages: Record<string, string> = {
-  "deviser-product-configurator": "/smart-product-configurator",
+  "deviser-product-configurator": "/products/smart-product-configurator",
 };
 
 const currencyFormatter = new Intl.NumberFormat("en-IN", {
@@ -240,8 +239,10 @@ const Products = () => {
                 ) : filteredProducts.length > 0 ? (
                   filteredProducts.map((product) => {
                     const price = getPrice(product.basic_plan_price);
-                    const productPath = getProjectPath(product);
-                    const landingUrl = product.landing_page_url || siteLandingPages[getProjectSlug(product)] || null;
+                    const siteLandingPage = siteLandingPages[getProjectSlug(product)] ||
+                      (product.key_prefix === "DPCON" ? "/products/smart-product-configurator" : null);
+                    const productPath = siteLandingPage || getProjectPath(product);
+                    const landingUrl = siteLandingPage || product.landing_page_url || null;
                     const image = product.images?.[0];
                     const rating = Math.min(5, Math.max(0, Number(product.overall_rating) || 0));
                     const filledStars = Math.round(rating);

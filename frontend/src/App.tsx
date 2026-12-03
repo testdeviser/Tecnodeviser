@@ -92,8 +92,10 @@ function App() {
         <Route path="/testimonial" element={<Testimonial />} />
         <Route path="/technologies" element={<Technologies />} />
         <Route path="/shopify" element={<Shopify />} />
-        <Route path="/smart-product-configurator" element={<ProductConfigurator />} />
-        <Route path="/2d-3d-product-configurator" element={<Navigate to="/smart-product-configurator" replace />} />
+        <Route path="/products/smart-product-configurator" element={<ProductConfigurator />} />
+        <Route path="/smart-product-configurator" element={<Navigate to="/products/smart-product-configurator" replace />} />
+        <Route path="/products/deviser-product-configurator" element={<Navigate to="/products/smart-product-configurator" replace />} />
+        <Route path="/2d-3d-product-configurator" element={<Navigate to="/products/smart-product-configurator" replace />} />
         {/* <Route path="/blog-new" element={<Blog />} /> */}
         <Route path="/blog" element={<Navigate to="/blog/" replace />} />
         <Route path="*" element={<NotFound />} />
