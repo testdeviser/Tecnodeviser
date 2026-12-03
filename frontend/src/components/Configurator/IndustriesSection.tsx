@@ -31,7 +31,6 @@ type Industry = {
   model: string;
   /** Base name of its HD renders in assets/images/industries: "<image>-<variant>.webp". */
   image: string;
-  options: string[];
   /** What the swatches change, e.g. "Lens tint". */
   variantLabel: string;
   /** Example starting price for the demo. */
@@ -49,7 +48,6 @@ const industries: Industry[] = [
     text: "Shoppers choose fabric, colour and finish, then see the exact sofa in 3D before it’s made.",
     model: "GlamVelvetSofa",
     image: "sofa",
-    options: ["Fabric", "Size", "Legs", "Cushions"],
     variantLabel: "Velvet colour",
     basePrice: 1299,
     has3D: true,
@@ -68,7 +66,6 @@ const industries: Industry[] = [
     text: "Colourways, premium materials and monograms, shown exactly as the customer will receive them.",
     model: "SunglassesKhronos",
     image: "sunglasses",
-    options: ["Frame colour", "Lens tint", "Engraving", "Gift case"],
     variantLabel: "Lens tint",
     basePrice: 149,
     defaultVariant: "Blue Mirror",
@@ -85,7 +82,6 @@ const industries: Industry[] = [
     text: "Engraved names, uploaded photos and gift-ready extras for one-of-a-kind presents.",
     model: "AntiqueCamera",
     image: "camera",
-    options: ["Engraving", "Photo upload", "Finish", "Gift wrap"],
     variantLabel: "Tripod finish",
     basePrice: 249,
     defaultVariant: "Classic Walnut",
@@ -100,7 +96,6 @@ const industries: Industry[] = [
     text: "Team colours, names and numbers on shoes, kits and gear, previewed live in 3D.",
     model: "MaterialsVariantsShoe",
     image: "shoe",
-    options: ["Colourway", "Size", "Name · Number", "Laces"],
     variantLabel: "Colourway",
     basePrice: 129,
     has3D: true,
@@ -117,7 +112,6 @@ const industries: Industry[] = [
     text: "Paint, wheels and interior packs, so buyers configure their car with confidence.",
     model: "CarConcept",
     image: "car",
-    options: ["Paint", "Wheels", "Interior", "Accessories"],
     variantLabel: "Paint",
     basePrice: 64900,
     defaultVariant: "Carmine Red",
@@ -377,14 +371,6 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
           })}
         </div>
 
-        <p className="m-0 mt-[20px] text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#3A4253]/70">Popular options</p>
-        <ul className="m-0 mt-[10px] flex list-none flex-wrap gap-[7px] p-0">
-          {industry.options.map((option) => (
-            <li key={option} className="rounded-full bg-[#F7F1EB] px-[12px] py-[6px] text-[13px] text-[#5B4A3E]">
-              {option}
-            </li>
-          ))}
-        </ul>
 
         <div className="mt-auto grid grid-cols-2 gap-[10px]">
           <div className="rounded-[14px] bg-[#FBF6F1] px-[14px] py-[12px]">

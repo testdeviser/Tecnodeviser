@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Box, Download } from "lucide-react";
+import { Download } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 import { PRICING_HREF } from "./configurator.data";
 
 // Landing-page header for /2d-3d-product-configurator (desktop layout).
@@ -11,6 +12,7 @@ const navLinks = [
   { label: "Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
   { label: "Pricing", href: "#pricing" },
+  { label: "Industries", href: "#industries" },
 ];
 
 export default function ConfiguratorHeader() {
@@ -34,11 +36,10 @@ export default function ConfiguratorHeader() {
       <div className="mx-auto flex h-[80px] w-full max-w-[1680px] items-center justify-between px-[70px]">
         <Link
           to="/2d-3d-product-configurator"
-          className="flex items-center gap-3 text-[#0B1220] no-underline"
+          className="flex items-center no-underline"
           aria-label="Product Configurator home"
         >
-          <Box className="h-[38px] w-[38px] text-[#D9631E]" strokeWidth={1.6} aria-hidden="true" />
-          <span className="font-['Golos_Text'] text-[24px] font-bold tracking-[-0.02em]">Product Configurator</span>
+          <BrandLogo />
         </Link>
 
         <nav aria-label="Configurator page sections">

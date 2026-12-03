@@ -47,6 +47,23 @@ export const defaultChairConfig: ChairConfig = {
   legs: "metal-black",
 };
 
+/** Demo pricing for the banner configurator: base price plus a surcharge per option (USD). */
+export const BASE_CHAIR_PRICE = 1290;
+export const optionPrices = {
+  color: { "#B8622A": 0, "#2C4466": 0, "#3F6B35": 30, "#EDE6D6": 30, "#1C1C1E": 0 } as Record<string, number>,
+  material: { leather: 0, fabric: 0, boucle: 120 } as Record<MaterialId, number>,
+  shell: { walnut: 0, oak: 0, ebony: 80 } as Record<ShellId, number>,
+  legs: { "metal-black": 0, chrome: 60, aluminium: 40 } as Record<LegsId, number>,
+};
+
+/** Total price of a configuration. */
+export const chairPrice = (config: ChairConfig) =>
+  BASE_CHAIR_PRICE +
+  (optionPrices.color[config.color] ?? 0) +
+  optionPrices.material[config.material] +
+  optionPrices.shell[config.shell] +
+  optionPrices.legs[config.legs];
+
 /** Assembly steps, listed top to bottom as shown in the Assembly card. */
 export const assemblySteps = [
   { id: "cushions", label: "Back cushions" },

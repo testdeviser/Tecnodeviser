@@ -9,7 +9,9 @@ import { reviews } from "../ReviewSlider/reviews.data";
 // lights up the card under the cursor. Reviews are the client reviews already
 // published on the site (ReviewSlider).
 
-const ROWS = [reviews.slice(0, Math.ceil(reviews.length / 2)), reviews.slice(Math.ceil(reviews.length / 2))];
+// Brand-neutral section: leave out reviews whose quote names the agency.
+const shown = reviews.filter((review) => !/techno ?deviser/i.test(review.text));
+const ROWS = [shown.slice(0, Math.ceil(shown.length / 2)), shown.slice(Math.ceil(shown.length / 2))];
 
 const MARQUEE_CSS = `
 .tm-track{display:flex;width:max-content;gap:16px;animation:tm-left var(--d) linear infinite}
@@ -77,11 +79,11 @@ export default function TestimonialsSection() {
             <Stars size={20} className="mt-[14px] text-[#F5A623]" />
             <div className="mt-[14px] flex items-center gap-[10px] text-[13.5px] text-[#3A4253]">
               <span>
-                <b className="text-[#0B1220]">{reviews.length}</b> client reviews
+                <b className="text-[#0B1220]">{shown.length}</b> client reviews
               </span>
               <span className="inline-flex items-center gap-[6px] rounded-full border border-[#D9631E]/25 bg-[#FCE6D6] px-[11px] py-[4px] text-[12.5px] font-semibold text-[#7A2F0B]">
                 <Star className="h-[12px] w-[12px] text-[#D9631E]" fill="currentColor" strokeWidth={0} aria-hidden="true" />
-                Techno Deviser clients
+                Verified clients
               </span>
             </div>
           </div>
@@ -93,18 +95,12 @@ export default function TestimonialsSection() {
               Testimonials
             </p>
             <h2 id="testimonials-title" className="m-0 mt-[12px] text-[clamp(40px,3.2vw,58px)] leading-[1.05] tracking-[-0.035em]">
-              <span className="font-bold">Clients keep</span> <span className="font-light text-[#3A4253]">coming</span>
+              <span className="font-bold">Loved by teams</span> <span className="font-light text-[#3A4253]">that</span>
               <br />
-              <span className="font-light text-[#3A4253]">back to </span>
-              <span className="font-bold text-[#D9631E]">Techno Deviser.</span>
+              <span className="font-light text-[#3A4253]">sell </span>
+              <span className="font-bold text-[#D9631E]">custom products.</span>
             </h2>
-            <Link
-              to="/testimonial"
-              className="group mt-[16px] inline-flex items-center gap-[6px] text-[14.5px] font-semibold text-[#3A4253] no-underline transition-colors hover:text-[#D9631E]"
-            >
-              Read all reviews
-              <ArrowUpRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
+            
           </div>
         </div>
       </div>

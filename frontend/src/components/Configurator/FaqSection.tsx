@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, Headset, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 
 // Section — FAQ (desktop).
 // Sticky heading and contact card on the left, accordion on the right.
@@ -74,23 +73,6 @@ export default function FaqSection() {
           <p className="m-0 mt-[16px] max-w-[440px] text-[17px] leading-[1.6] text-[#3A4253]">
             Everything you need to know about setting up and selling with the product configurator.
           </p>
-
-          <div className="mt-[32px] flex max-w-[460px] items-center gap-[16px] rounded-[22px] border border-[#0B1220]/[0.07] bg-white px-[20px] py-[18px] shadow-[0_14px_34px_-26px_rgba(70,50,30,0.4)]">
-            <span className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-[14px] text-white" style={{ background: "linear-gradient(180deg, #E8752F, #D9631E)" }}>
-              <Headset className="h-[22px] w-[22px]" aria-hidden="true" />
-            </span>
-            <div className="flex-1">
-              <p className="m-0 text-[17px] font-bold">Still have questions?</p>
-              <p className="m-0 text-[14px] text-[#3A4253]">Our team is happy to help.</p>
-            </div>
-            <Link
-              to="/contact-us"
-              className="group inline-flex items-center gap-[6px] whitespace-nowrap text-[14.5px] font-semibold text-[#D9631E] no-underline"
-            >
-              Contact us
-              <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-            </Link>
-          </div>
         </div>
 
         {/* Accordion */}
