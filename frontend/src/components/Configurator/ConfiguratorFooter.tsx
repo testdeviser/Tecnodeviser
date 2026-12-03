@@ -89,7 +89,7 @@ const paymentMethods: { name: string; logo: ReactNode }[] = [
 ];
 
 const linkClass =
-  "text-[18px] font-medium text-white no-underline transition-colors duration-300 hover:text-[#F08A4B]";
+  "text-[18px] font-regular text-white no-underline transition-colors duration-300 hover:text-[#F08A4B]";
 const headingClass = "m-0 text-[20px] font-medium text-white/50";
 
 function ExternalLink({ label, href }: { label: string; href: string }) {
@@ -154,7 +154,7 @@ export default function ConfiguratorFooter() {
           <div className="flex flex-col items-start gap-[14px] sm:flex-row sm:items-center sm:gap-[18px]">
             <GuaranteeSeal className="h-[72px] w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]" />
             <div>
-              <h2 className="m-0 text-[18px] font-bold">30-Day Refund Guarantee</h2>
+              <h2 className="m-0 text-[18px] font-semibold">30-Day Money-back guarantee</h2>
               <p className="m-0 mt-[4px] text-[15px] leading-[1.5] text-white/65">
                 Not the right fit? Get your money back within 30 days.{" "}
                 <Link to="/refund-policy" className="font-semibold text-white underline-offset-2 hover:text-[#F08A4B] hover:underline">
@@ -169,7 +169,7 @@ export default function ConfiguratorFooter() {
               <Lock className="h-[20px] w-[20px]" aria-hidden="true" />
             </TrustIcon>
             <div>
-              <h2 className="m-0 text-[18px] font-bold">Secure Payment</h2>
+              <h2 className="m-0 text-[18px] font-semibold">Secure Payment</h2>
               <p className="m-0 mt-[4px] text-[15px] leading-[1.5] text-white/65">
                 Encrypted checkout. Your card details are never stored on this site.
               </p>
@@ -193,7 +193,7 @@ export default function ConfiguratorFooter() {
               <LifeBuoy className="h-[20px] w-[20px]" aria-hidden="true" />
             </TrustIcon>
             <div>
-              <h2 className="m-0 text-[18px] font-bold">Developer Support</h2>
+              <h2 className="m-0 text-[18px] font-semibold">Developer Support</h2>
               <p className="m-0 mt-[4px] text-[15px] leading-[1.5] text-white/65">
                 Add-on questions are answered by the person who built them.
               </p>
