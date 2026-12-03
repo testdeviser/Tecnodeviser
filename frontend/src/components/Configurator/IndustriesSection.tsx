@@ -6,8 +6,8 @@ import { useInView } from "./useInView";
 
 // Section — Industries we serve (desktop).
 // Expanding panels: one industry is open at a time, the others are slim strips.
-// Furniture and Sports open a live 3D model whose swatches switch real colourways;
-// the other industries show a product render with their typical options.
+// Every industry has 2D colour variants (HD renders) with a live price; Furniture and Sports
+// can also switch to the live 3D model.
 // HD renders (assets/images/industries) and 3D models: Khronos glTF Sample Assets (CC BY 4.0 / CC0).
 // TODO: CC BY 4.0 needs attribution somewhere on the site (e.g. footer credits), or replace with own photos.
 
@@ -18,22 +18,28 @@ const MODEL_BASE = "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@
 const renders = import.meta.glob<string>("../../assets/images/industries/*.webp", { eager: true, import: "default" });
 const render = (key: string) => renders[`../../assets/images/industries/${key}.webp`];
 const slug = (value: string) => value.toLowerCase().replace(/\s+/g, "-");
-const photo = (industry: Industry, variant?: string) =>
-  render(variant ? `${industry.image}-${slug(variant)}` : industry.image) ?? render(`${industry.image}-${slug(industry.defaultVariant ?? "")}`);
+const photo = (industry: Industry, variant = industry.defaultVariant) => render(`${industry.image}-${slug(variant)}`);
 const glb = (name: string) => `${MODEL_BASE}/${name}/glTF-Binary/${name}.glb`;
+const money = (value: number) => `$${value.toLocaleString("en-US")}`;
 
-type Swatch = { variant: string; label: string; hex: string };
+/** One 2D variant: `variant` names its render (and the glTF variant when the model has 3D). */
+type Swatch = { variant: string; label: string; hex: string; price: number };
 type Industry = {
   key: string;
   name: string;
   text: string;
   model: string;
-  /** Base name of its HD render in assets/images/industries. */
+  /** Base name of its HD renders in assets/images/industries: "<image>-<variant>.webp". */
   image: string;
   options: string[];
-  /** Live 3D colourways (glTF material variants). Industries without them show a render. */
-  swatches?: Swatch[];
-  defaultVariant?: string;
+  /** What the swatches change, e.g. "Lens tint". */
+  variantLabel: string;
+  /** Example starting price for the demo. */
+  basePrice: number;
+  swatches: Swatch[];
+  defaultVariant: string;
+  /** The model has real glTF colour variants, so a live 3D view is offered too. */
+  has3D?: boolean;
 };
 
 const industries: Industry[] = [
@@ -44,13 +50,16 @@ const industries: Industry[] = [
     model: "GlamVelvetSofa",
     image: "sofa",
     options: ["Fabric", "Size", "Legs", "Cushions"],
+    variantLabel: "Velvet colour",
+    basePrice: 1299,
+    has3D: true,
     defaultVariant: "Navy",
     swatches: [
-      { variant: "Champagne", label: "Champagne", hex: "#D8C3A0" },
-      { variant: "Navy", label: "Navy", hex: "#22305A" },
-      { variant: "Gray", label: "Gray", hex: "#8E9096" },
-      { variant: "Black", label: "Black", hex: "#1D1D20" },
-      { variant: "Pale Pink", label: "Pale Pink", hex: "#E9B9B4" },
+      { variant: "Champagne", label: "Champagne", hex: "#D8C3A0", price: 0 },
+      { variant: "Navy", label: "Navy", hex: "#22305A", price: 0 },
+      { variant: "Gray", label: "Gray", hex: "#8E9096", price: 0 },
+      { variant: "Black", label: "Black", hex: "#1D1D20", price: 40 },
+      { variant: "Pale Pink", label: "Pale Pink", hex: "#E9B9B4", price: 60 },
     ],
   },
   {
@@ -60,6 +69,15 @@ const industries: Industry[] = [
     model: "SunglassesKhronos",
     image: "sunglasses",
     options: ["Frame colour", "Lens tint", "Engraving", "Gift case"],
+    variantLabel: "Lens tint",
+    basePrice: 149,
+    defaultVariant: "Blue Mirror",
+    swatches: [
+      { variant: "Blue Mirror", label: "Blue Mirror", hex: "#1E5FAF", price: 0 },
+      { variant: "Amber", label: "Amber", hex: "#C7761F", price: 15 },
+      { variant: "Emerald", label: "Emerald", hex: "#1F7A4C", price: 15 },
+      { variant: "Rose", label: "Rose", hex: "#D9789A", price: 20 },
+    ],
   },
   {
     key: "gadgets",
@@ -68,6 +86,13 @@ const industries: Industry[] = [
     model: "AntiqueCamera",
     image: "camera",
     options: ["Engraving", "Photo upload", "Finish", "Gift wrap"],
+    variantLabel: "Tripod finish",
+    basePrice: 249,
+    defaultVariant: "Classic Walnut",
+    swatches: [
+      { variant: "Classic Walnut", label: "Classic Walnut", hex: "#6B4226", price: 0 },
+      { variant: "Ebony", label: "Ebony", hex: "#232323", price: 35 },
+    ],
   },
   {
     key: "sports",
@@ -76,11 +101,14 @@ const industries: Industry[] = [
     model: "MaterialsVariantsShoe",
     image: "shoe",
     options: ["Colourway", "Size", "Name · Number", "Laces"],
+    variantLabel: "Colourway",
+    basePrice: 129,
+    has3D: true,
     defaultVariant: "beach",
     swatches: [
-      { variant: "midnight", label: "Midnight", hex: "#1E2A4A" },
-      { variant: "beach", label: "Beach", hex: "#38A5E0" },
-      { variant: "street", label: "Street", hex: "#C8352B" },
+      { variant: "midnight", label: "Midnight", hex: "#1E2A4A", price: 0 },
+      { variant: "beach", label: "Beach", hex: "#38A5E0", price: 0 },
+      { variant: "street", label: "Street", hex: "#C8352B", price: 10 },
     ],
   },
   {
@@ -90,6 +118,16 @@ const industries: Industry[] = [
     model: "CarConcept",
     image: "car",
     options: ["Paint", "Wheels", "Interior", "Accessories"],
+    variantLabel: "Paint",
+    basePrice: 64900,
+    defaultVariant: "Carmine Red",
+    swatches: [
+      { variant: "Carmine Red", label: "Carmine Red", hex: "#B3161E", price: 0 },
+      { variant: "Midnight Black", label: "Midnight Black", hex: "#141518", price: 0 },
+      { variant: "Pearl White", label: "Pearl White", hex: "#E9E9EC", price: 1200 },
+      { variant: "Racing Blue", label: "Racing Blue", hex: "#1D4ED8", price: 1500 },
+      { variant: "Sunset Orange", label: "Sunset Orange", hex: "#E8752F", price: 2200 },
+    ],
   },
 ];
 
@@ -105,9 +143,9 @@ export default function IndustriesSection() {
   const [paused, setPaused] = useState(false);
   const [touched, setTouched] = useState(false);
   const [variants, setVariants] = useState<Record<string, string>>(() =>
-    Object.fromEntries(industries.filter((i) => i.defaultVariant).map((i) => [i.key, i.defaultVariant as string])),
+    Object.fromEntries(industries.map((i) => [i.key, i.defaultVariant])),
   );
-  const [view, setView] = useState<"3d" | "2d">("3d");
+  const [view, setView] = useState<"3d" | "2d">("2d");
 
   // Slowly cycle through the industries until the visitor interacts.
   useEffect(() => {
@@ -148,7 +186,7 @@ export default function IndustriesSection() {
           </div>
           <div className="max-w-[470px] pb-[6px]">
             <p className="m-0 text-[17px] leading-[1.6] text-[#3A4253]">
-              Hover an industry to explore it. Try the swatches to see how a configurator brings its products to life.
+              Hover an industry to explore it. Pick a colour to update the product and its price live.
             </p>
             <div className="mt-[14px] flex items-center gap-[10px] text-[13px] text-[#3A4253]">
               <span aria-hidden="true" className="h-[4px] w-[120px] overflow-hidden rounded-full bg-[#EADFD4]">
@@ -245,9 +283,10 @@ type OpenPanelProps = {
 };
 
 function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, active }: OpenPanelProps) {
-  const has3D = !!industry.swatches;
+  const has3D = !!industry.has3D;
   const use3D = has3D && view === "3d" && show3D;
-  const current = industry.swatches?.find((s) => s.variant === variant);
+  const current = industry.swatches.find((s) => s.variant === variant) ?? industry.swatches[0];
+  const total = industry.basePrice + current.price;
   const poster = (
     <img
       key={variant}
@@ -313,31 +352,30 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
         <h3 className="m-0 mt-[8px] text-[30px] font-bold leading-[1.1] tracking-[-0.02em]">{industry.name}</h3>
         <p className="m-0 mt-[10px] text-[15.5px] leading-[1.6] text-[#3A4253]">{industry.text}</p>
 
-        {industry.swatches && (
-          <>
-            <p className="m-0 mt-[20px] text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#3A4253]/70">
-              Colour · {current?.label}
-            </p>
-            <div className="mt-[10px] flex gap-[10px]" role="radiogroup" aria-label={`${industry.name} colour`}>
-              {industry.swatches.map((swatch) => {
-                const on = swatch.variant === variant;
-                return (
-                  <button
-                    key={swatch.variant}
-                    type="button"
-                    role="radio"
-                    aria-checked={on}
-                    aria-label={swatch.label}
-                    title={swatch.label}
-                    onClick={() => onVariant(swatch.variant)}
-                    className="h-[34px] w-[34px] cursor-pointer rounded-full border-0 shadow-[inset_0_-4px_7px_-4px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-110"
-                    style={{ background: swatch.hex, outline: on ? "2.5px solid #D9631E" : "none", outlineOffset: 3 }}
-                  />
-                );
-              })}
-            </div>
-          </>
-        )}
+        <p className="m-0 mt-[20px] flex items-center justify-between text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#3A4253]/70">
+          <span>
+            {industry.variantLabel} · <span className="text-[#0B1220]">{current.label}</span>
+          </span>
+          <span className="normal-case tracking-normal text-[#D9631E]">{current.price ? `+${money(current.price)}` : "Included"}</span>
+        </p>
+        <div className="mt-[10px] flex gap-[10px]" role="radiogroup" aria-label={`${industry.name} ${industry.variantLabel.toLowerCase()}`}>
+          {industry.swatches.map((swatch) => {
+            const on = swatch.variant === current.variant;
+            return (
+              <button
+                key={swatch.variant}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                aria-label={`${swatch.label}${swatch.price ? `, plus ${money(swatch.price)}` : ""}`}
+                title={`${swatch.label}${swatch.price ? ` (+${money(swatch.price)})` : ""}`}
+                onClick={() => onVariant(swatch.variant)}
+                className="h-[34px] w-[34px] cursor-pointer rounded-full border-0 shadow-[inset_0_-4px_7px_-4px_rgba(0,0,0,0.45),inset_0_0_0_1px_rgba(0,0,0,0.08)] transition-transform duration-300 hover:scale-110"
+                style={{ background: swatch.hex, outline: on ? "2.5px solid #D9631E" : "none", outlineOffset: 3 }}
+              />
+            );
+          })}
+        </div>
 
         <p className="m-0 mt-[20px] text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#3A4253]/70">Popular options</p>
         <ul className="m-0 mt-[10px] flex list-none flex-wrap gap-[7px] p-0">
@@ -353,9 +391,11 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
             <b className="block text-[20px]">{has3D ? "2D & 3D" : "2D"}</b>
             <span className="text-[12.5px] text-[#3A4253]/80">Preview modes</span>
           </div>
-          <div className="rounded-[14px] bg-[#FBF6F1] px-[14px] py-[12px]">
-            <b className="block text-[20px]">Live</b>
-            <span className="text-[12.5px] text-[#3A4253]/80">Price updates</span>
+          <div className="rounded-[14px] bg-[#0B1220] px-[14px] py-[12px] text-white" aria-live="polite">
+            <b key={total} className="block animate-[pc-fade_.4s_ease_both] text-[20px]">
+              {money(total)}
+            </b>
+            <span className="text-[12.5px] text-white/70">Live price</span>
           </div>
         </div>
         <Link
