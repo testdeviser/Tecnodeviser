@@ -166,7 +166,7 @@ export default function ConfiguratorHero() {
           </p>
 
           <h1 id="configurator-hero-title" className="m-0 mt-[24px] sm:mt-[34px]">
-            <span className="block text-[clamp(32px,8.6vw,52px)] font-bold lg:text-[clamp(44px,3.45vw,62px)] leading-[1.08] tracking-[-0.035em] text-[#0B1220]">
+            <span className="block text-[clamp(32px,8.6vw,52px)] font-bold lg:text-[clamp(40px,3.45vw,56px)] leading-[1.08] tracking-[-0.035em] text-[#0B1220]">
               Don&rsquo;t Just Display Products. Let Customers
               <br className="hidden xs:inline" />{" "}
               <span className="relative inline-block text-[#D9631E]">
