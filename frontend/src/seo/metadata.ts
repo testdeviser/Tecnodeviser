@@ -141,7 +141,8 @@ export function getMetadata(pathname: string): PageMetadata {
     ogImage: new URL(override.ogImage || image, siteUrl).href,
     canonical: new URL(canonicalPath, siteUrl).href,
     type,
-    robots: page ? (override.robots ?? 'index,follow') : 'noindex,follow',
+    // robots: page ? (override.robots ?? 'index,follow') : 'noindex,follow',
+    robots: 'noindex,nofollow',
   }
 }
 

@@ -38,7 +38,7 @@ for (const path of manifest.paths) {
   }
 }
 assert.equal((sitemap.match(/<loc>/g) || []).length, manifest.canonicalPaths.length)
-assert.match(await read('404.html'), /name="robots" content="noindex,follow"/)
+assert.match(await read('404.html'), /name="robots" content="noindex,nofollow"/)
 assert.match(await read('robots.txt'), /Sitemap: https:\/\//)
 for (const endpoint of ['contact', 'course', 'newsletter']) await access(resolve(output, `api/${endpoint}.php`))
 const service = await read('services/website-design-development.html')
