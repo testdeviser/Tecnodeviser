@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
-import { ArrowUpRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { reviews } from "../ReviewSlider/reviews.data";
 
 // Section — Testimonials (desktop).

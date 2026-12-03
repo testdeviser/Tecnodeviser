@@ -13,10 +13,7 @@ type Props = {
   description?: ReactNode;
 };
 
-const ACCENT = "#D9631E";
-
 export default function SectionHeading({ id, eyebrow, title, highlight, description }: Props) {
-  const gradientId = `swoosh-${id}`;
   return (
     <div className="mx-auto max-w-[900px] text-center">
       <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
