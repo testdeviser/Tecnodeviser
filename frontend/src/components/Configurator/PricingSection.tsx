@@ -85,7 +85,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       aria-label={`${plan.name} plan`}
       className={`relative flex flex-col rounded-[24px] border px-[22px] py-[22px] transition-all duration-500 ${
         dark
-          ? "-translate-y-[10px] border-transparent bg-[#0B1220] text-white shadow-[0_40px_80px_-30px_rgba(217,99,30,0.55)] hover:-translate-y-[14px]"
+          ? "-translate-y-[10px] border-transparent bg-[#0B1220] text-white shadow-[0_40px_80px_-30px_rgba(217,99,30,0.55)] hover:-translate-y-[14px] max-[767px]:mt-[20px]"
           : "border-[#0B1220]/[0.08] bg-white text-[#0B1220] shadow-[0_18px_48px_rgba(70,50,30,0.07)] hover:-translate-y-1 hover:border-[#D9631E]/25 hover:shadow-[0_28px_60px_rgba(217,99,30,0.12)]"
       }`}
     >

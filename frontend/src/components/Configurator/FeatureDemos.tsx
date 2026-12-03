@@ -325,7 +325,7 @@ export function LayoutsDemo({ playing, reduced }: DemoProps) {
       </div>
 
       {/* Layout picker */}
-      <div className="mt-[14px] flex shrink-0 items-center justify-center gap-[6px]" role="group" aria-label="Configurator layout">
+      <div className="mt-[14px] flex shrink-0 items-center justify-center gap-[6px] max-[480px]:flex-wrap" role="group" aria-label="Configurator layout">
         {layouts.map((item, i) => (
           <button
             key={item.name}
