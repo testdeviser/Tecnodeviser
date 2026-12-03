@@ -19,8 +19,8 @@ const quickLinks = [
 ];
 
 const accountLinks = [
-  { label: "My Account", href: "https://wc-product-configurator.com/my-account/" },
-  { label: "Downloads", href: "https://wc-product-configurator.com/my-account/licences/" },
+  { label: "My Account", href: "#" },
+  { label: "Downloads", href: "#" },
 ];
 
 const socialLinks = [
