@@ -185,7 +185,7 @@ export default function ConfiguratorFooter() {
 
           <nav aria-label="Quick links">
             <h2 className={headingClass}>Quick Links</h2>
-            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[16px] p-0">
+            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[10px] p-0 sm:gap-[16px]">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className={linkClass}>
@@ -198,7 +198,7 @@ export default function ConfiguratorFooter() {
 
           <nav aria-label="Account">
             <h2 className={headingClass}>Account</h2>
-            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[16px] p-0">
+            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[10px] p-0 sm:gap-[16px]">
               {accountLinks.map((link) => (
                 <li key={link.label}>
                   <ExternalLink {...link} />
@@ -209,7 +209,7 @@ export default function ConfiguratorFooter() {
 
           <nav aria-label="Social media">
             <h2 className={headingClass}>Social</h2>
-            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[16px] p-0">
+            <ul className="m-0 mt-[22px] flex list-none flex-col gap-[10px] p-0 sm:gap-[16px]">
               {socialLinks.map((link) => (
                 <li key={link.label}>
                   <ExternalLink {...link} />

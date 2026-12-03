@@ -200,11 +200,11 @@ export default function ConfiguratorHero() {
 
           <div className="mt-[28px] flex items-center gap-[24px] sm:mt-[40px]">
             <a
-              href="#features"
+              href="#pricing"
               className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[28px] py-[14px] text-[17px] font-semibold text-white sm:px-[34px] sm:py-[17px] sm:text-[19px] no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)]"
             >
               <Sparkles className="h-[19px] w-[19px]" aria-hidden="true" />
-              Features
+              See Our Plans
               <ArrowDown className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
           </div>

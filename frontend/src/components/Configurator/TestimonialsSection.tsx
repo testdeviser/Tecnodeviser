@@ -72,7 +72,7 @@ export default function TestimonialsSection() {
         <div className="mx-auto flex max-w-[1460px] flex-col-reverse items-start gap-[28px] md:flex-row md:items-center md:gap-[64px]">
           {/* Rating */}
           <div className="shrink-0">
-            <p className="m-0 text-[84px] font-light sm:text-[120px] leading-[0.9] tracking-[-0.05em] text-[#0B1220]">
+            <p className="m-0 text-[64px] font-light sm:text-[100px] leading-[0.9] tracking-[-0.05em] text-[#0B1220]">
               5<span className="text-[#D9631E]">.</span>0
             </p>
             <Stars size={20} className="mt-[14px] text-[#F5A623]" />
