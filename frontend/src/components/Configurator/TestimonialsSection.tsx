@@ -78,7 +78,7 @@ export default function TestimonialsSection() {
             <Stars size={20} className="mt-[14px] text-[#F5A623]" />
             <div className="mt-[14px] flex items-center gap-[10px] text-[13.5px] text-[#3A4253]">
               <span>
-                <b className="text-[#0B1220]">{shown.length}</b> client reviews
+                <b className="text-[#0B1220]">{shown.length} +</b> client reviews
               </span>
               <span className="inline-flex items-center gap-[6px] rounded-full border border-[#D9631E]/25 bg-[#FCE6D6] px-[11px] py-[4px] text-[12.5px] font-semibold text-[#7A2F0B]">
                 <Star className="h-[12px] w-[12px] text-[#D9631E]" fill="currentColor" strokeWidth={0} aria-hidden="true" />
