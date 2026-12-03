@@ -142,8 +142,7 @@ export default function PlatformsSection() {
               Built for the platforms <span className="text-[#D9631E]">you trust.</span>
             </h2>
             <p className="mb-0 mt-[14px] max-w-[820px] font-['Golos_Text'] text-[16px] sm:text-[18px] leading-[1.6] text-[#3A4253]">
-              Start with WordPress. Connect your visual selling experience to your preferred commerce and design tools as
-              Pro rolls out.
+              Start with WordPress and expand your store with more tools and features over time.
             </p>
           </div>
 
@@ -172,7 +171,7 @@ export default function PlatformsSection() {
 
       {/* Full-width platform slider: two identical groups loop left; pauses on hover. */}
       <div
-        className="group/marquee relative mb-[20px] mt-[12px] w-full overflow-hidden py-[14px]"
+        className="group/marquee relative  mt-[12px] w-full overflow-hidden py-[14px] xxl:mb-[70px] mb-[40px]"
         style={{
           maskImage: "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
           WebkitMaskImage: "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
@@ -184,12 +183,7 @@ export default function PlatformsSection() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[56px]">
-        <p className="mb-0 mt-0 text-center font-['Golos_Text'] text-[14px] text-[#3A4253]/80">
-          Platform brands identify the current WordPress environment and planned native integrations, not customer
-          endorsements or official partnerships.
-        </p>
-      </div>
+     
     </section>
   );
 }

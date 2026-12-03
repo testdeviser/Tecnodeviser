@@ -74,7 +74,7 @@ export function GuaranteeSeal({ className = "" }: { className?: string }) {
       <polygon points="168,58 150,58 150,84 168,84 160,71" fill="#8E3A0C" />
       <rect x="14" y="54" width="142" height="32" rx="2" fill="url(#mb-ribbon)" />
       <rect x="14" y="54" width="142" height="2" fill="#FFFFFF" opacity="0.35" />
-      <text x="85" y="78.5" textAnchor="middle" fontSize="24" fontWeight="900" fill="#FFFFFF" letterSpacing="0.6" fontFamily={font}>
+      <text x="85" y="78.5" textAnchor="middle" fontSize="24" fontWeight="500" fill="#FFFFFF" letterSpacing="0.6" fontFamily={font}>
         30 DAY
       </text>
     </svg>
