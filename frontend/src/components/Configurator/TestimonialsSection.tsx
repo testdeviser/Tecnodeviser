@@ -93,6 +93,7 @@ export default function TestimonialsSection() {
             <p className="m-0 inline-flex items-center gap-[10px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9631E]">
               <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
               Testimonials
+              <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]" />
             </p>
             <h2 id="testimonials-title" className="m-0 mt-[12px] text-[clamp(40px,3.2vw,58px)] leading-[1.05] tracking-[-0.035em]">
               <span className="font-bold">Loved by teams</span> <span className="font-light text-[#3A4253]">that</span>
@@ -106,7 +107,7 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Review rows */}
-      <div className="relative flex flex-col gap-[16px] pb-[44px]">
+      <div className="relative flex flex-col gap-[16px] pb-[60px]">
         <Row items={ROWS[0]} duration={60} />
         <Row items={ROWS[1]} reverse duration={70} />
       </div>

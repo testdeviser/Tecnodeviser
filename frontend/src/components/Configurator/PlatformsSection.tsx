@@ -131,8 +131,9 @@ export default function PlatformsSection() {
         <div className="flex items-start justify-between gap-[48px]">
           <div className="max-w-[900px]">
             <p className="m-0 flex items-center gap-[10px] text-[13px] font-bold uppercase tracking-[0.18em] text-[#D9631E]">
-              <span aria-hidden="true" className="h-[9px] w-[9px] rounded-full bg-[#D9631E] shadow-[0_0_0_4px_rgba(217,99,30,0.15)]" />
+              <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]"></span>
               A Familiar Foundation
+              <span aria-hidden="true" className="h-[2px] w-[22px] rounded-full bg-[#D9631E]"></span>
             </p>
             <h2
               id="platforms-title"
