@@ -182,7 +182,7 @@ function ProGroup() {
   return (
     <section
       aria-labelledby="pro-plans-title"
-      className="relative rounded-[30px] border-[1.5px] border-dashed border-[#D9631E]/45 bg-[linear-gradient(180deg,rgba(252,230,214,0.75)_0%,rgba(252,230,214,0.3)_100%)] px-[12px] pb-[14px] pt-[50px] sm:px-[14px] md:pt-[58px]"
+      className="relative rounded-[30px] border-[1.5px] border-dashed border-[#D9631E]/45 bg-[linear-gradient(180deg,rgba(252,230,214,0.75)_0%,rgba(252,230,214,0.3)_100%)] px-[12px] pb-[14px] pt-[50px] sm:px-[14px] md:pt-[58px] max-[1201px]:mt-[30px]"
     >
       <style>{"@keyframes pro-shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}"}</style>
       <h3
