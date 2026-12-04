@@ -55,15 +55,27 @@ const paid: Cell[] = [false, true, true, true];
 const featureRows: Row[] = [
   { feature: "Websites", values: ["1 (Limited features)", "1 (All Pro features)", "3 (All Pro features)", "10 (All Pro features)"] },
   { feature: "2D product configurator", values: ["Single angle", "Multi-angle", "Multi-angle", "Multi-angle"] },
-  { feature: "Image combination mappings", values: ["Up to 20", "Unlimited", "Unlimited", "Unlimited"] },
-  { feature: "Real-time price calculation", values: all },
-  { feature: "Colour swatches & image cards", values: all },
-  { feature: "Built-in inquiry form", values: all },
+  { feature: "Image combination mappings", values: ["Up to 20 per product", "Unlimited", "Unlimited", "Unlimited"] },
+  { feature: "Layouts: Default, Reverse, Equal Split, Popup / Slide", values: all },
+  { feature: "Button, radio, dropdown, colour swatch & image card options", values: all },
   { feature: "Product types, categories, groups & options", values: all },
+  { feature: "Real-time & option-based pricing", values: all },
+  { feature: "Default selections, summary & reset", values: all },
   { feature: "Shortcode embedding for page builders", values: all },
-  { feature: "3D interactive configurator", values: paid, premium: true },
-  { feature: "WooCommerce cart & checkout", values: paid, premium: true },
-  { feature: "Text, image & logo personalisation", values: paid, premium: true },
+  { feature: "Built-in inquiry form (global or per product)", values: all },
+  { feature: "Global typography, styling & currency settings", values: all },
+  { feature: "3D interactive configurator (GLB / glTF)", values: paid, premium: true },
+  { feature: "Accordion & multi-step layouts", values: paid, premium: true },
+  { feature: "Checkbox, range slider & text / notes inputs", values: paid, premium: true },
+  { feature: "Custom text & image upload personalisation", values: paid, premium: true },
+  { feature: "Option stock management", values: paid, premium: true },
+  { feature: "WooCommerce cart, pricing & order details", values: paid, premium: true },
+  { feature: "Elementor, WPBakery, Avada, Divi & Gutenberg", values: paid, premium: true },
+  { feature: "Wishlist, PDF specs & shareable links", values: paid, premium: true },
+  { feature: "Save & continue later", values: paid, premium: true },
+  { feature: "CF7, WPForms & AJAX lead forms", values: paid, premium: true },
+  { feature: "Duplication, templates & ZIP export / import", values: paid, premium: true },
+  { feature: "Analytics dashboard & advanced reporting", values: paid, premium: true },
 ];
 
 const detailRows: Row[] = [
@@ -132,7 +144,7 @@ export default function CompareFeatures() {
     <section
       id="compare"
       aria-labelledby="compare-title"
-      className="relative bg-[#F6EEE6] font-['Golos_Text'] text-[#0B1220]"
+      className="relative hidden bg-[#F6EEE6] font-['Golos_Text'] text-[#0B1220] sm:block"
     >
       <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[56px] sm:pb-[72px] lg:pb-[88px] pt-[50px]">
         <div className="mx-auto max-w-[1460px]">

@@ -95,7 +95,7 @@ function SceneDetails({ index }: { index: number }) {
       return (
         <>
           <span className="flex items-center justify-between rounded-[9px] bg-[#0B1220] px-[10px] py-[8px] font-mono text-[12px] text-[#7DD3FC]">
-            [configurator id="12"]
+            [dpcon_product id="123"]
             <span className="rounded-[5px] bg-white/15 px-[6px] py-[2px] font-['Golos_Text'] text-[10.5px] text-white">Copy</span>
           </span>
           <span className={ROW}>

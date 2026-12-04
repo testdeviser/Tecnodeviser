@@ -12,11 +12,13 @@ const ACCENT_GRADIENT = "linear-gradient(180deg, #E8752F, #D9631E)";
 
 const freeFeatures = [
   "Single-angle 2D configurator",
-  "3D configurator (glTF/GLB)",
-  "Up to 20 image mappings",
-  "4 layouts & 5 option styles",
-  "Real-time price calculation",
+  "Up to 20 image mappings per product",
+  "4 layouts & 5 option display types",
+  "Real-time & option-based pricing",
+  "Default selections, summary & reset",
   "Built-in inquiry form",
+  "Shortcode embedding",
+  "Typography, styling & currency settings",
 ];
 
 type ProTier = {
@@ -34,9 +36,14 @@ type ProTier = {
 const proFeatures = [
   "3D configurator (GLB / glTF)",
   "Multi-angle 2D, unlimited mappings",
-  "WooCommerce cart & checkout",
-  "Text, image & logo personalisation",
-  "Multi-step & accordion layouts",
+  "Accordion & multi-step layouts",
+  "Checkbox, slider, text & image upload",
+  "Option stock management",
+  "WooCommerce cart & order details",
+  "Elementor, Divi, Avada & more",
+  "Wishlist, PDF specs & share links",
+  "Templates, duplication & ZIP import",
+  "Analytics & advanced reporting",
   "1 year of updates & support",
 ];
 
