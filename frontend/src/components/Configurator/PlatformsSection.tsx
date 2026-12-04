@@ -142,7 +142,7 @@ export default function PlatformsSection() {
               Built for the platforms <span className="text-[#D9631E]">you trust.</span>
             </h2>
             <p className="mb-0 mt-[14px] max-w-[820px] font-['Golos_Text'] text-[16px] sm:text-[18px] leading-[1.6] text-[#3A4253]">
-              Start with WordPress and expand your store with more tools and features over time.
+              Create your product experience with WordPress and connect your preferred tools.
             </p>
           </div>
 

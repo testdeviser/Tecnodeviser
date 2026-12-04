@@ -134,7 +134,7 @@ export default function CompareFeatures() {
       aria-labelledby="compare-title"
       className="relative bg-[#F6EEE6] font-['Golos_Text'] text-[#0B1220]"
     >
-      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[56px] sm:pb-[72px] lg:pb-[88px] pt-[24px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[56px] sm:pb-[72px] lg:pb-[88px] pt-[50px]">
         <div className="mx-auto max-w-[1460px]">
           {/* Heading — same style as the How it works section */}
           <div className="mx-auto max-w-[860px] text-center">
@@ -148,7 +148,7 @@ export default function CompareFeatures() {
               <br />
               <span className="text-[#D9631E]">Across Every Plan</span>
             </h2>
-            <p className="mx-auto mb-0 mt-[16px] max-w-[600px] text-[16px] sm:text-[17px] leading-[1.6] text-[#3A4253]">
+            <p className="mx-auto mb-0 mt-[16px] max-w-[670px] text-[16px] sm:text-[17px] leading-[1.6] text-[#3A4253]">
               See exactly what’s included in Free and Pro (1, 3 or 10 websites) before you choose.
             </p>
           </div>

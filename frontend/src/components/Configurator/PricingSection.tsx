@@ -12,6 +12,7 @@ const ACCENT_GRADIENT = "linear-gradient(180deg, #E8752F, #D9631E)";
 
 const freeFeatures = [
   "Single-angle 2D configurator",
+  "3D configurator (glTF/GLB)",
   "Up to 20 image mappings",
   "4 layouts & 5 option styles",
   "Real-time price calculation",
@@ -195,7 +196,7 @@ function ProGroup() {
         >
           <Crown className="h-[19px] w-[19px] text-white" strokeWidth={2.2} />
         </span>
-        <span className="bg-[linear-gradient(180deg,#FFE3C8_0%,#FFB27F_55%,#E8752F_100%)] bg-clip-text text-[21px] font-extrabold uppercase leading-none tracking-[0.24em] text-transparent">
+        <span className="bg-[linear-gradient(180deg,#FFE3C8_0%,#FFB27F_55%,#E8752F_100%)] bg-clip-text text-[21px] font-bold uppercase leading-none tracking-[0.24em] text-transparent">
           Pro
         </span>
         <span aria-hidden="true" className="hidden h-[20px] w-px bg-white/20 xs:block" />
@@ -393,7 +394,7 @@ export default function PricingSection() {
             <span className="text-[#D9631E]">Built Around Your Needs.</span>
           </h2>
           <p className="mx-auto mb-0 mt-[16px] max-w-[620px] text-[16px] sm:text-[17px] leading-[1.6] text-[#3A4253]">
-            Start free, upgrade when you’re ready, or tailor a plan to your exact requirements.
+           Find the right plan for your business, with flexible upgrade options.
           </p>
         </div>
 
