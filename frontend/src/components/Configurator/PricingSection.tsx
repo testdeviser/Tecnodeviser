@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Crown, Sparkles } from "lucide-react";
 import { FREE_PLAN_HREF } from "./configurator.data";
 
 // Section — Pricing.
@@ -26,10 +26,19 @@ type ProTier = {
   was: number;
   note: string;
   popular?: boolean;
-  features: string[];
 };
 
-// TODO confirm: which Pro features each tier includes (the Compare table says "All Pro features").
+// Every Pro plan has all Pro features (only the number of websites differs),
+// so all three cards list the same key points.
+const proFeatures = [
+  "3D configurator (GLB / glTF)",
+  "Multi-angle 2D, unlimited mappings",
+  "WooCommerce cart & checkout",
+  "Text, image & logo personalisation",
+  "Multi-step & accordion layouts",
+  "1 year of updates & support",
+];
+
 const proTiers: ProTier[] = [
   {
     name: "1 Website",
@@ -37,7 +46,6 @@ const proTiers: ProTier[] = [
     price: 85,
     was: 100,
     note: "Perfect for a single store",
-    features: ["Everything in Free", "3D configurator (GLB / glTF)", "Multi-angle 2D, unlimited mappings", "WooCommerce cart & checkout", "Text & image personalisation", "1 year of updates & support"],
   },
   {
     name: "3 Websites",
@@ -46,7 +54,6 @@ const proTiers: ProTier[] = [
     was: 300,
     note: "Just $60 per website, per year",
     popular: true,
-    features: ["Everything in 1 Website", "Multi-step & accordion layouts", "Checkbox & range slider options", "Customer notes input", "Option stock management", "Wishlist & save for later"],
   },
   {
     name: "10 Websites",
@@ -54,7 +61,6 @@ const proTiers: ProTier[] = [
     price: 340,
     was: 1000,
     note: "Just $34 per website, per year",
-    features: ["Everything in 3 Websites", "Analytics & reporting", "Share links & PDF spec sheets", "Page builder integrations", "CF7, WPForms & AJAX forms", "Templates, duplication & ZIP"],
   },
 ];
 
@@ -109,97 +115,98 @@ function FreeCard() {
   );
 }
 
-/** One Pro plan card. The popular one is dark with a "Most popular" badge. */
+/** One Pro plan card. All three share one style so the Pro badge above them is the focus;
+ *  the popular plan only gets an orange outline, a small tag and an orange button. */
 function ProTierCard({ tier }: { tier: ProTier }) {
-  const dark = !!tier.popular;
+  const popular = !!tier.popular;
   const off = Math.round((1 - tier.price / tier.was) * 100);
   return (
     <article
       aria-label={`Pro plan, ${tier.name}`}
-      className={`relative flex flex-col rounded-[22px] border px-[22px] py-[22px] transition-all duration-500 ${
-        dark
-          ? "border-transparent bg-[#0B1220] text-white shadow-[0_40px_80px_-30px_rgba(217,99,30,0.55)] max-md:mt-[12px] md:-translate-y-[10px] md:hover:-translate-y-[14px]"
-          : "border-[#0B1220]/[0.08] bg-white text-[#0B1220] shadow-[0_18px_48px_rgba(70,50,30,0.07)] hover:-translate-y-1 hover:border-[#D9631E]/25 hover:shadow-[0_28px_60px_rgba(217,99,30,0.12)]"
+      className={`relative flex h-full flex-col rounded-[22px] border bg-white px-[22px] py-[22px] text-[#0B1220] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_60px_rgba(217,99,30,0.14)] ${
+        popular
+          ? "border-[#E8752F]/60 shadow-[0_18px_44px_-18px_rgba(217,99,30,0.35)]"
+          : "border-[#0B1220]/[0.08] shadow-[0_18px_48px_rgba(70,50,30,0.07)] hover:border-[#D9631E]/25"
       }`}
     >
-      {dark && (
-        <>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[22px] bg-[radial-gradient(60%_45%_at_100%_0%,rgba(232,117,47,0.35),transparent_70%),radial-gradient(50%_40%_at_0%_100%,rgba(217,99,30,0.22),transparent_70%)]"
-          />
-          <span
-            className="absolute -top-[14px] left-1/2 inline-flex -translate-x-1/2 items-center gap-[6px] whitespace-nowrap rounded-full px-[14px] py-[5px] text-[12.5px] font-semibold text-white shadow-[0_10px_24px_rgba(217,99,30,0.45)]"
-            style={{ background: ACCENT_GRADIENT }}
-          >
-            <Sparkles className="h-[12px] w-[12px]" aria-hidden="true" />
-            Most popular
-          </span>
-        </>
+      {popular && (
+        <span className="absolute -top-[11px] left-1/2 inline-flex -translate-x-1/2 items-center gap-[5px] whitespace-nowrap rounded-full border border-[#E8752F]/50 bg-white px-[11px] py-[2px] text-[11.5px] font-semibold text-[#C4561A]">
+          <Sparkles className="h-[11px] w-[11px]" aria-hidden="true" />
+          Most popular
+        </span>
       )}
 
-      <div className="relative flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-3">
         <div>
-          <span className={`text-[11.5px] font-bold uppercase tracking-[0.16em] ${dark ? "text-[#FFB27F]" : "text-[#D9631E]"}`}>Pro</span>
+          <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#D9631E]">Pro</span>
           <h3 className="m-0 mt-[2px] whitespace-nowrap text-[20px] font-bold leading-[1.15]">{tier.name}</h3>
         </div>
-        <span className={`mt-[2px] shrink-0 rounded-full px-[10px] py-[3px] text-[12px] ${dark ? "bg-white/10 text-[#FFB27F]" : "bg-[#FCE6D6] text-[#B94E12]"}`}>
-          Save {off}%
-        </span>
+        <span className="mt-[2px] shrink-0 rounded-full bg-[#FCE6D6] px-[10px] py-[3px] text-[12px] text-[#B94E12]">Save {off}%</span>
       </div>
-      <p className={`relative m-0 mt-[3px] text-[14px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>{tier.audience}</p>
+      <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">{tier.audience}</p>
 
-      <div className="relative mt-[16px] flex items-end gap-[6px]">
+      <div className="mt-[16px] flex items-end gap-[6px]">
         <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em] lg:text-[40px] xl:text-[46px]">${tier.price}</span>
-        <span className={`whitespace-nowrap pb-[3px] text-[14px] ${dark ? "text-white/75" : "text-[#4B5466]"}`}>/ year</span>
-        <s
-          aria-label={`Regular price $${tier.was}`}
-          className={`ml-auto pb-[3px] text-[16px] ${dark ? "text-white/60 decoration-white/60" : "text-[#6B7280] decoration-[#6B7280]"}`}
-        >
+        <span className="whitespace-nowrap pb-[3px] text-[14px] text-[#4B5466]">/ year</span>
+        <s aria-label={`Regular price $${tier.was}`} className="ml-auto pb-[3px] text-[16px] text-[#6B7280] decoration-[#6B7280]">
           ${tier.was}
         </s>
       </div>
-      <p className={`relative m-0 mt-[8px] text-[13.5px] font-medium ${dark ? "text-[#FFB27F]" : "text-[#C4561A]"}`}>{tier.note}</p>
+      <p className="m-0 mt-[8px] text-[13.5px] font-medium text-[#C4561A]">{tier.note}</p>
 
       <Link
         to="/contact-us"
         aria-label={`Buy Pro for ${tier.name}`}
-        className={`group relative mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold text-white no-underline transition-all duration-300 hover:-translate-y-0.5 ${
-          dark ? "shadow-[0_14px_30px_rgba(217,99,30,0.45)] hover:brightness-110" : "bg-[#0B1220] hover:bg-[#1A2233]"
+        className={`group mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold text-white no-underline transition-all duration-300 hover:-translate-y-0.5 ${
+          popular ? "shadow-[0_12px_26px_rgba(217,99,30,0.35)] hover:brightness-110" : "bg-[#0B1220] hover:bg-[#1A2233]"
         }`}
-        style={dark ? { background: ACCENT_GRADIENT } : undefined}
+        style={popular ? { background: ACCENT_GRADIENT } : undefined}
       >
         Buy now
         <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </Link>
 
-      <ul className={`relative m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed p-0 pt-[16px] ${dark ? "border-white/15" : "border-[#0B1220]/[0.12]"}`}>
-        {tier.features.map((feature) => (
-          <FeatureItem key={feature} dark={dark}>
-            {feature}
-          </FeatureItem>
+      <ul className="m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-[#0B1220]/[0.12] p-0 pt-[16px]">
+        <li className="mb-[2px] text-[14px] font-bold text-[#0B1220]">Everything in Free, plus:</li>
+        {proFeatures.map((feature) => (
+          <FeatureItem key={feature}>{feature}</FeatureItem>
         ))}
       </ul>
     </article>
   );
 }
 
-/** The three Pro plans inside one tinted frame with a "Pro" label on top. */
+/** The three Pro plans inside one tinted frame, crowned by a premium "Pro" badge. */
 function ProGroup() {
   return (
     <section
       aria-labelledby="pro-plans-title"
-      className="relative rounded-[30px] border-[1.5px] border-dashed border-[#D9631E]/40 bg-[#FCE6D6]/40 px-[12px] pb-[14px] pt-[34px] sm:px-[14px] md:pt-[46px]"
+      className="relative rounded-[30px] border-[1.5px] border-dashed border-[#D9631E]/45 bg-[linear-gradient(180deg,rgba(252,230,214,0.75)_0%,rgba(252,230,214,0.3)_100%)] px-[12px] pb-[14px] pt-[50px] sm:px-[14px] md:pt-[58px]"
     >
+      <style>{"@keyframes pro-shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}"}</style>
       <h3
         id="pro-plans-title"
-        className="absolute -top-[17px] left-1/2 m-0 inline-flex -translate-x-1/2 items-center gap-[8px] whitespace-nowrap rounded-full bg-[#0B1220] px-[18px] py-[7px] text-[14px] font-bold uppercase tracking-[0.18em] text-white shadow-[0_10px_24px_rgba(11,18,32,0.25)]"
+        className="absolute -top-[25px] left-1/2 m-0 inline-flex -translate-x-1/2 items-center gap-[12px] overflow-hidden whitespace-nowrap rounded-full bg-[linear-gradient(135deg,#1D2536_0%,#0B1220_60%)] py-[6px] pl-[6px] pr-[20px] text-white shadow-[0_8px_18px_-10px_rgba(11,18,32,0.35),0_0_0_1px_rgba(232,117,47,0.45)]"
       >
-        <Sparkles className="h-[14px] w-[14px] text-[#FFB27F]" aria-hidden="true" />
-        Pro
-        <span className="text-[12px] font-medium normal-case tracking-normal text-white/70">· choose your websites</span>
+        <span
+          aria-hidden="true"
+          className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
+          style={{ background: "linear-gradient(160deg, #FFB27F 0%, #E8752F 45%, #C2510F 100%)" }}
+        >
+          <Crown className="h-[19px] w-[19px] text-white" strokeWidth={2.2} />
+        </span>
+        <span className="bg-[linear-gradient(180deg,#FFE3C8_0%,#FFB27F_55%,#E8752F_100%)] bg-clip-text text-[21px] font-extrabold uppercase leading-none tracking-[0.24em] text-transparent">
+          Pro
+        </span>
+        <span aria-hidden="true" className="hidden h-[20px] w-px bg-white/20 xs:block" />
+        <span className="hidden text-[13px] font-medium text-white/80 xs:inline">All features · choose your websites</span>
+        {/* Light sweep across the badge */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,transparent_35%,rgba(255,255,255,0.16)_50%,transparent_65%)] motion-safe:animate-[pro-shine_4s_ease-in-out_infinite] motion-reduce:hidden"
+        />
       </h3>
-      <div className="grid grid-cols-1 items-start gap-[22px] md:grid-cols-3 md:gap-[14px]">
+      <div className="grid grid-cols-1 items-stretch gap-[22px] md:grid-cols-3 md:gap-[14px]">
         {proTiers.map((tier) => (
           <ProTierCard key={tier.name} tier={tier} />
         ))}
@@ -393,13 +400,13 @@ export default function PricingSection() {
         {/* Free | Pro (1 / 3 / 10 websites) | Custom.
             Below lg: Free and Custom share a row, the Pro group sits full width under them. */}
         <div className="mx-auto mt-[48px] grid max-w-[520px] grid-cols-1 items-start gap-[30px] sm:max-w-[1460px] sm:grid-cols-2 sm:gap-x-[18px] lg:grid-cols-[1fr_3.5fr_1fr] lg:gap-[16px]">
-          <div className="sm:order-1 lg:pt-[46px]">
+          <div className="sm:order-1 lg:pt-[58px]">
             <FreeCard />
           </div>
           <div className="sm:order-3 sm:col-span-2 lg:order-2 lg:col-span-1">
             <ProGroup />
           </div>
-          <div className="sm:order-2 lg:order-3 lg:pt-[46px]">
+          <div className="sm:order-2 lg:order-3 lg:pt-[58px]">
             <CustomCard />
           </div>
         </div>
