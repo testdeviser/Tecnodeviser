@@ -12,14 +12,39 @@ import { FREE_PLAN_HREF } from "./configurator.data";
 
 type Cell = boolean | string;
 
-type Plan = { name: string; price: string; popular?: boolean; cta: string; shortCta?: string };
+type Plan = { name: string; price: string; was?: string; popular?: boolean; pro?: boolean; cta: string; shortCta?: string };
 
+// Prices (and the struck-through "was" prices) mirror PricingSection.tsx.
 const plans: Plan[] = [
   { name: "Free", price: "$0", cta: "Get started free", shortCta: "Start free" },
-  { name: "Single Site", price: "$85", cta: "Buy now" },
-  { name: "Business", price: "$180", popular: true, cta: "Buy now" },
-  { name: "Agency", price: "$340", cta: "Buy now" },
+  { name: "1 Website", price: "$85", was: "$100", pro: true, cta: "Buy now" },
+  { name: "3 Websites", price: "$180", was: "$300", popular: true, pro: true, cta: "Buy now" },
+  { name: "10 Websites", price: "$340", was: "$1000", pro: true, cta: "Buy now" },
 ];
+
+// The Pro plans sit inside one rounded, dashed box with a "Pro" pill on its top edge
+// (same look as the Pricing section). Each Pro cell draws its own slice of that box.
+const firstPro = plans.findIndex((plan) => plan.pro);
+const lastPro = plans.length - 1 - [...plans].reverse().findIndex((plan) => plan.pro);
+const proCount = lastPro - firstPro + 1;
+const BOX_LINE = "border-dashed border-[#E8752F]/60";
+
+/** This cell's slice of the Pro box: `top` on the header row, `bottom` on the last row. */
+function ProEdge({ i, top = false, bottom = false }: { i: number; top?: boolean; bottom?: boolean }) {
+  if (!plans[i].pro) return null;
+  const first = i === firstPro;
+  const last = i === lastPro;
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute ${BOX_LINE} ${i === popularIndex ? (top ? "bg-[#FCEBDF]/70" : "bg-[#FFF4EC]") : ""} ${first ? "left-[8px] border-l-[1.5px]" : "left-0"} ${
+        last ? "right-[8px] border-r-[1.5px]" : "right-0"
+      } ${top ? "top-[22px] border-t-[1.5px]" : "top-0"} ${bottom ? "bottom-[10px] border-b-[1.5px]" : "bottom-0"} ${
+        top && first ? "rounded-tl-[22px]" : ""
+      } ${top && last ? "rounded-tr-[22px]" : ""} ${bottom && first ? "rounded-bl-[22px]" : ""} ${bottom && last ? "rounded-br-[22px]" : ""}`}
+    />
+  );
+}
 
 type Row = { feature: string; values: Cell[]; premium?: boolean };
 
@@ -95,14 +120,12 @@ function PlanButton({ plan }: { plan: Plan }) {
       {content}
     </a>
   ) : (
-    <Link to="/contact-us" aria-label={`${plan.cta}: ${plan.name} plan`} className={className}>
+    <Link to="/contact-us" aria-label={`${plan.cta}: Pro ${plan.name} plan`} className={className}>
       {content}
     </Link>
   );
 }
 
-/** Tints the popular plan's column so it reads as one highlighted strip. */
-const colClass = (index: number) => (index === popularIndex ? "bg-[#FFF4EC]" : "");
 
 export default function CompareFeatures() {
   return (
@@ -126,7 +149,7 @@ export default function CompareFeatures() {
               <span className="text-[#D9631E]">Across Every Plan</span>
             </h2>
             <p className="mx-auto mb-0 mt-[16px] max-w-[600px] text-[16px] sm:text-[17px] leading-[1.6] text-[#3A4253]">
-              See exactly what’s included in Free, Single Site, Business and Agency before you choose.
+              See exactly what’s included in Free and Pro (1, 3 or 10 websites) before you choose.
             </p>
           </div>
 
@@ -156,21 +179,43 @@ export default function CompareFeatures() {
                     <th
                       key={plan.name}
                       scope="col"
-                      className={`sticky top-0 z-20 px-[12px] py-[18px] text-center align-middle shadow-[inset_0_-1px_0_rgba(11,18,32,0.08)] md:top-[80px] md:px-[16px] ${i === popularIndex ? "bg-[#FCEBDF]" : "bg-[#FBF8F5]"}`}
+                      className={`sticky top-0 ${i === firstPro ? "z-[25]" : "z-20"} bg-[#FBF8F5] px-[12px] pb-[20px] pt-[52px] text-center align-bottom shadow-[inset_0_-1px_0_rgba(11,18,32,0.08)] md:top-[80px] md:px-[18px]`}
                     >
-                      <span
-                        className={`inline-flex items-center gap-[6px] text-[12.5px] font-semibold uppercase tracking-[0.12em] ${
-                          plan.popular ? "text-[#D9631E]" : "text-[#4B5466]"
-                        }`}
-                      >
-                        {plan.popular && <Sparkles className="h-[12px] w-[12px]" aria-hidden="true" />}
-                        {plan.name}
-                      </span>
-                      <span className="mt-[4px] block text-[20px] font-bold tracking-[-0.02em] text-[#0B1220]">
-                        {plan.price}
-                        <span className="text-[13px] font-normal text-[#4B5466]"> / year</span>
-                      </span>
-                      <PlanButton plan={plan} />
+                      <ProEdge i={i} top />
+                      {/* "Pro" pill, centred on the top edge of the Pro box */}
+                      {i === firstPro && (
+                        <span
+                          className="pointer-events-none absolute left-0 top-[8px] z-10 flex justify-center"
+                          style={{ width: `${proCount * 100}%` }}
+                        >
+                          <span className="inline-flex items-center gap-[8px] whitespace-nowrap rounded-full bg-[#0B1220] px-[16px] py-[6px] text-white shadow-[0_8px_18px_rgba(11,18,32,0.22)]">
+                            <Sparkles className="h-[13px] w-[13px] text-[#E8752F]" aria-hidden="true" />
+                            <span className="text-[12.5px] font-bold uppercase tracking-[0.2em]">Pro</span>
+                            <span className="hidden text-[11.5px] font-medium normal-case tracking-normal text-white/70 sm:inline">
+                              · choose your websites
+                            </span>
+                          </span>
+                        </span>
+                      )}
+                      <div className="relative">
+                        {plan.pro && (
+                          <span className="block text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#D9631E]">Pro</span>
+                        )}
+                        <span
+                          className={`mt-[2px] inline-flex items-center gap-[6px] whitespace-nowrap text-[14px] font-bold tracking-[-0.01em] ${
+                            plan.popular ? "text-[#D9631E]" : "text-[#0B1220]"
+                          }`}
+                        >
+                          {plan.popular && <Sparkles className="h-[13px] w-[13px]" aria-hidden="true" />}
+                          {plan.name}
+                        </span>
+                        <span className="mt-[6px] flex items-baseline justify-center gap-[6px] whitespace-nowrap">
+                          <span className="text-[22px] font-bold tracking-[-0.02em] text-[#0B1220]">{plan.price}</span>
+                          <span className="text-[13px] text-[#4B5466]">/ year</span>
+                          {plan.was && <s className="text-[13px] text-[#4B5466]/60">{plan.was}</s>}
+                        </span>
+                        <PlanButton plan={plan} />
+                      </div>
                     </th>
                   ))}
                 </tr>
@@ -186,8 +231,11 @@ export default function CompareFeatures() {
                       {row.feature}
                     </th>
                     {row.values.map((value, i) => (
-                      <td key={plans[i].name} className={`px-[16px] py-[17px] text-center align-middle ${colClass(i)}`}>
-                        <CellValue value={value} />
+                      <td key={plans[i].name} className="relative px-[16px] py-[17px] text-center align-middle">
+                        <ProEdge i={i} />
+                        <div className="relative">
+                          <CellValue value={value} />
+                        </div>
                       </td>
                     ))}
                   </tr>
@@ -202,8 +250,14 @@ export default function CompareFeatures() {
                       {row.feature}
                     </th>
                     {row.values.map((value, i) => (
-                      <td key={plans[i].name} className={`px-[16px] py-[18px] text-center align-middle ${colClass(i)}`}>
-                        <CellValue value={value} />
+                      <td
+                        key={plans[i].name}
+                        className={`relative px-[16px] pt-[18px] text-center align-middle ${r === detailRows.length - 1 ? "pb-[30px]" : "pb-[18px]"}`}
+                      >
+                        <ProEdge i={i} bottom={r === detailRows.length - 1} />
+                        <div className="relative">
+                          <CellValue value={value} />
+                        </div>
                       </td>
                     ))}
                   </tr>

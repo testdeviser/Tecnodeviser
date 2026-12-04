@@ -160,9 +160,11 @@ export default function ConfiguratorHero() {
       <div className="mx-auto flex w-full max-w-[1680px] flex-col items-stretch gap-6 px-[16px] py-[36px] xs:px-[20px] sm:px-[32px] sm:py-[48px] lg:min-h-[max(820px,calc(100vh-80px))] lg:flex-row lg:items-center lg:px-[48px] lg:py-[60px] xxl:px-[70px]">
         {/* ===== Left: copy ===== */}
         <div className="relative z-10 w-full shrink-0 lg:w-[42%]">
-          <p className="m-0 inline-flex items-center gap-2 rounded-full bg-[#FCE6D6] px-[16px] py-[8px] text-[14px] font-semibold text-[#7A2F0B] sm:px-[20px] sm:py-[10px] sm:text-[17px]">
-            <Box className="h-5 w-5 text-[#D9631E]" strokeWidth={1.8} aria-hidden="true" />
-            2D &amp; 3D Product Configurator
+          <p className="m-0 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-[#FCE6D6] px-[16px] py-[8px] text-[14px] font-semibold text-[#7A2F0B] sm:px-[20px] sm:py-[10px] sm:text-[17px]">
+            <Box className="h-5 w-5 shrink-0 text-[#D9631E]" strokeWidth={1.8} aria-hidden="true" />
+            <span className="font-bold text-[#0B1220]">Deviser Smart Product Configurator</span>
+            <span aria-hidden="true" className="text-[#D9631E]">·</span>
+            <span>2D &amp; 3D</span>
           </p>
 
           <h1 id="configurator-hero-title" className="m-0 mt-[24px] sm:mt-[34px]">
