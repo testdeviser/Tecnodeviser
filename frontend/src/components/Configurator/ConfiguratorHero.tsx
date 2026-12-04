@@ -169,7 +169,7 @@ export default function ConfiguratorHero() {
           </p>
 
           <h1 id="configurator-hero-title" className="m-0 mt-[24px] sm:mt-[34px]">
-            <span className="block text-[clamp(32px,8.6vw,52px)] font-bold lg:text-[clamp(40px,3.45vw,56px)] leading-[1.08] tracking-[-0.035em] text-[#0B1220]">
+            <span className="block text-[clamp(30px,7.6vw,52px)] font-bold lg:text-[clamp(40px,3.45vw,56px)] leading-[1.08] max-[1199px]:leading-[1.26] tracking-[-0.035em] text-[#0B1220]">
               Don&rsquo;t Just Display Products. Let Customers
               <br className="hidden xs:inline" />{" "}
               <span className="relative inline-block text-[#D9631E]">
@@ -204,7 +204,7 @@ export default function ConfiguratorHero() {
           <div className="mt-[28px] flex items-center gap-[24px] sm:mt-[40px]">
             <a
               href="#pricing"
-              className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[28px] py-[14px] text-[17px] font-semibold text-white sm:px-[34px] sm:py-[17px] sm:text-[19px] no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)]"
+              className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[28px] py-[14px] text-[17px] font-semibold text-white sm:px-[34px] sm:py-[17px] sm:text-[19px] no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)] max-[767px]:py-[12px] max-[767px]:text-[16px]"
             >
               <Sparkles className="h-[19px] w-[19px]" aria-hidden="true" />
               See Our Plans
