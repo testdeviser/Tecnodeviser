@@ -46,12 +46,12 @@ export function GuaranteeSeal({ className = "" }: { className?: string }) {
       <circle cx="85" cy="70" r="57" fill="none" stroke="#F3CF6E" strokeWidth="2.2" />
       <circle cx="85" cy="70" r="38" fill="url(#mb-gold)" />
 
-      <text fontSize="13.5" fontWeight="900" fill="#FFFFFF" letterSpacing="0.5" fontFamily={font}>
+      <text fontSize="13.5" fontWeight="600" fill="#FFFFFF" letterSpacing="0.5" fontFamily={font}>
         <textPath href="#mb-top" startOffset="50%" textAnchor="middle">
           MONEY BACK
         </textPath>
       </text>
-      <text fontSize="15" fontWeight="900" fill="#FFFFFF" letterSpacing="1.2" fontFamily={font}>
+      <text fontSize="15" fontWeight="600" fill="#FFFFFF" letterSpacing="1.2" fontFamily={font}>
         <textPath href="#mb-bottom" startOffset="50%" textAnchor="middle">
           GUARANTEE
         </textPath>
