@@ -299,10 +299,10 @@ function GuaranteeSeal() {
       <circle cx="100" cy="100" r="52" fill="none" stroke="#F3CD6C" strokeWidth="1" strokeDasharray="1 3" opacity="0.8" />
 
       {/* Curved lettering */}
-      <text fontFamily="Golos Text, sans-serif" fontWeight="800" fontSize="17" fill="#FFFFFF" letterSpacing="1.5">
+      <text fontFamily="Golos Text, sans-serif" fontWeight="600" fontSize="17" fill="#FFFFFF" letterSpacing="1.5">
         <textPath href="#pc-top" startOffset="50%" textAnchor="middle">MONEY BACK</textPath>
       </text>
-      <text fontFamily="Golos Text, sans-serif" fontWeight="800" fontSize="17" fill="#FFFFFF" letterSpacing="1.5">
+      <text fontFamily="Golos Text, sans-serif" fontWeight="600" fontSize="17" fill="#FFFFFF" letterSpacing="1.5">
         <textPath href="#pc-bottom" startOffset="50%" textAnchor="middle">GUARANTEE</textPath>
       </text>
 
@@ -321,7 +321,7 @@ function GuaranteeSeal() {
       <rect x="4" y="76" width="192" height="48" rx="2" fill="url(#pc-ribbon)" />
       <rect x="4" y="79" width="192" height="1.5" fill="#FFF6D2" opacity="0.8" />
       <rect x="4" y="119.5" width="192" height="1.5" fill="#9C6A1C" opacity="0.5" />
-      <text x="100" y="114" textAnchor="middle" fontFamily="Golos Text, sans-serif" fontWeight="900" fontSize="36" letterSpacing="1" fill="#16181C">
+      <text x="100" y="114" textAnchor="middle" fontFamily="Golos Text, sans-serif" fontWeight="700" fontSize="36" letterSpacing="1" fill="#16181C">
         30 DAY
       </text>
     </svg>
