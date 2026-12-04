@@ -50,10 +50,11 @@ export const defaultChairConfig: ChairConfig = {
 /** Demo pricing for the banner configurator: base price plus a surcharge per option (USD). */
 export const BASE_CHAIR_PRICE = 1290;
 export const optionPrices = {
-  color: { "#B8622A": 0, "#2C4466": 0, "#3F6B35": 30, "#EDE6D6": 30, "#1C1C1E": 0 } as Record<string, number>,
-  material: { leather: 0, fabric: 0, boucle: 120 } as Record<MaterialId, number>,
-  shell: { walnut: 0, oak: 0, ebony: 80 } as Record<ShellId, number>,
-  legs: { "metal-black": 0, chrome: 60, aluminium: 40 } as Record<LegsId, number>,
+  // Every option in a group has its own surcharge, so each selection changes the total.
+  color: { "#B8622A": 0, "#2C4466": 25, "#3F6B35": 45, "#EDE6D6": 35, "#1C1C1E": 15 } as Record<string, number>,
+  material: { leather: 0, fabric: 90, boucle: 160 } as Record<MaterialId, number>,
+  shell: { walnut: 0, oak: 55, ebony: 95 } as Record<ShellId, number>,
+  legs: { "metal-black": 0, chrome: 75, aluminium: 50 } as Record<LegsId, number>,
 };
 
 /** Total price of a configuration. */

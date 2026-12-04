@@ -54,8 +54,8 @@ const industries: Industry[] = [
     defaultVariant: "Navy",
     swatches: [
       { variant: "Champagne", label: "Champagne", hex: "#D8C3A0", price: 0 },
-      { variant: "Navy", label: "Navy", hex: "#22305A", price: 0 },
-      { variant: "Gray", label: "Gray", hex: "#8E9096", price: 0 },
+      { variant: "Navy", label: "Navy", hex: "#22305A", price: 25 },
+      { variant: "Gray", label: "Gray", hex: "#8E9096", price: 15 },
       { variant: "Black", label: "Black", hex: "#1D1D20", price: 40 },
       { variant: "Pale Pink", label: "Pale Pink", hex: "#E9B9B4", price: 60 },
     ],
@@ -72,7 +72,7 @@ const industries: Industry[] = [
     swatches: [
       { variant: "Blue Mirror", label: "Blue Mirror", hex: "#1E5FAF", price: 0 },
       { variant: "Amber", label: "Amber", hex: "#C7761F", price: 15 },
-      { variant: "Emerald", label: "Emerald", hex: "#1F7A4C", price: 15 },
+      { variant: "Emerald", label: "Emerald", hex: "#1F7A4C", price: 10 },
       { variant: "Rose", label: "Rose", hex: "#D9789A", price: 20 },
     ],
   },
@@ -102,7 +102,7 @@ const industries: Industry[] = [
     defaultVariant: "beach",
     swatches: [
       { variant: "midnight", label: "Midnight", hex: "#1E2A4A", price: 0 },
-      { variant: "beach", label: "Beach", hex: "#c4a7a5", price: 0 },
+      { variant: "beach", label: "Beach", hex: "#c4a7a5", price: 5 },
       { variant: "street", label: "Street", hex: "#C8352B", price: 10 },
     ],
   },
@@ -117,7 +117,7 @@ const industries: Industry[] = [
     defaultVariant: "Carmine Red",
     swatches: [
       { variant: "Carmine Red", label: "Carmine Red", hex: "#B3161E", price: 0 },
-      { variant: "Midnight Black", label: "Midnight Black", hex: "#141518", price: 0 },
+      { variant: "Midnight Black", label: "Midnight Black", hex: "#141518", price: 800 },
       { variant: "Pearl White", label: "Pearl White", hex: "#E9E9EC", price: 1200 },
       { variant: "Racing Blue", label: "Racing Blue", hex: "#1D4ED8", price: 1500 },
       { variant: "Sunset Orange", label: "Sunset Orange", hex: "#E8752F", price: 2200 },
@@ -283,13 +283,23 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
   const use3D = has3D && view === "3d" && show3D;
   const current = industry.swatches.find((s) => s.variant === variant) ?? industry.swatches[0];
   const total = industry.basePrice + current.price;
+  // Every colour render is stacked in the same spot and preloaded; picking a colour only
+  // cross-fades opacity, so the product never moves or reloads.
   const poster = (
-    <img
-      key={variant}
-      src={photo(industry, variant)}
-      alt={`${industry.name}${current ? `, ${current.label}` : ""}`}
-      className="absolute inset-[4%] h-[92%] w-[92%] animate-[pc-fade_.45s_ease_both] object-contain drop-shadow-[0_14px_18px_rgba(70,50,30,0.12)]"
-    />
+    <>
+      {industry.swatches.map((swatch) => {
+        const on = swatch.variant === current.variant;
+        return (
+          <img
+            key={swatch.variant}
+            src={photo(industry, swatch.variant)}
+            alt={on ? `${industry.name}, ${swatch.label}` : ""}
+            aria-hidden={!on}
+            className={`absolute inset-[4%] h-[92%] w-[92%] object-contain drop-shadow-[0_14px_18px_rgba(70,50,30,0.12)] transition-opacity duration-300 ease-out ${on ? "opacity-100" : "opacity-0"}`}
+          />
+        );
+      })}
+    </>
   );
 
   return (
