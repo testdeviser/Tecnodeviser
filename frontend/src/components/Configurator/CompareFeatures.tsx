@@ -83,7 +83,7 @@ function CellValue({ value }: { value: Cell }) {
   if (value === false) {
     return <Minus className="mx-auto h-[16px] w-[16px] text-[#0B1220]/25" aria-label="Not included" />;
   }
-  return <span className="text-[14.5px] leading-[1.4] text-[#3A4253]">{value}</span>;
+  return <span className="text-[13.5px] leading-[1.4] text-[#3A4253] sm:text-[14.5px]">{value}</span>;
 }
 
 /** Plan button in the table header: Free opens WordPress.org, paid plans go to contact. */
@@ -153,18 +153,18 @@ export default function CompareFeatures() {
             </p>
           </div>
 
-          <p className="m-0 mt-[28px] text-center text-[13px] text-[#4B5466] md:hidden" aria-hidden="true">
+          <p className="m-0 mt-[28px] text-center text-[13px] text-[#4B5466] lg:hidden" aria-hidden="true">
             Swipe sideways to see every plan &rarr;
           </p>
-          {/* Below md the box scrolls both ways (so the header can stick inside it);
-              md+ it does not scroll, so the header sticks to the page instead.
+          {/* Below lg the box scrolls both ways (so the header can stick inside it);
+              lg+ it does not scroll, so the header sticks to the page instead.
               clip-path rounds the corners without creating a scroll container. */}
-          <div className="mt-[12px] rounded-[20px] shadow-[0_18px_48px_rgba(70,50,30,0.07)] sm:rounded-[24px] md:mt-[48px]">
-          <div className="max-h-[78vh] overflow-auto overscroll-x-contain rounded-[20px] border border-[#0B1220]/[0.08] bg-white [-webkit-overflow-scrolling:touch] sm:rounded-[24px] md:max-h-none md:overflow-visible md:[clip-path:inset(0_round_24px)]">
-            <table className="w-full min-w-[620px] table-fixed border-collapse text-left md:min-w-0">
+          <div className="mt-[12px] rounded-[20px] shadow-[0_18px_48px_rgba(70,50,30,0.07)] sm:rounded-[24px] lg:mt-[48px]">
+          <div className="max-h-[78vh] overflow-auto overscroll-x-contain rounded-[20px] border border-[#0B1220]/[0.08] bg-white [-webkit-overflow-scrolling:touch] sm:rounded-[24px] lg:max-h-none lg:overflow-visible lg:[clip-path:inset(0_round_24px)]">
+            <table className="w-full min-w-[720px] table-fixed border-collapse text-left sm:min-w-[820px] lg:min-w-0">
               <caption className="sr-only">Features included in each plan</caption>
               <colgroup>
-                <col className="w-[140px] xs:w-[180px] md:w-[36%]" />
+                <col className="w-[150px] xs:w-[170px] sm:w-[210px] lg:w-[32%] xl:w-[36%]" />
                 {plans.map((plan) => (
                   <col key={plan.name} />
                 ))}
@@ -172,14 +172,14 @@ export default function CompareFeatures() {
 
               <thead>
                 <tr>
-                  <th scope="col" className="sticky left-0 top-0 z-30 bg-[#FBF8F5] px-[16px] py-[18px] align-middle text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#4B5466] shadow-[inset_0_-1px_0_rgba(11,18,32,0.08)] md:left-auto md:top-[80px] md:px-[28px]">
+                  <th scope="col" className="sticky left-0 top-0 z-30 bg-[#FBF8F5] px-[16px] py-[18px] align-middle text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#4B5466] shadow-[inset_0_-1px_0_rgba(11,18,32,0.08)] lg:left-auto lg:top-[80px] md:px-[28px]">
                     Feature
                   </th>
                   {plans.map((plan, i) => (
                     <th
                       key={plan.name}
                       scope="col"
-                      className={`sticky top-0 ${i === firstPro ? "z-[25]" : "z-20"} bg-[#FBF8F5] px-[12px] pb-[20px] pt-[52px] text-center align-bottom shadow-[inset_0_-1px_0_rgba(11,18,32,0.08)] md:top-[80px] md:px-[18px]`}
+                      className={`sticky top-0 ${i === firstPro ? "z-[25]" : "z-20"} bg-[#FBF8F5] px-[12px] pb-[20px] pt-[52px] text-center align-bottom shadow-[inset_0_-1px_0_rgba(11,18,32,0.08)] lg:top-[80px] md:px-[18px]`}
                     >
                       <ProEdge i={i} top />
                       {/* "Pro" pill, centred on the top edge of the Pro box */}
@@ -209,9 +209,9 @@ export default function CompareFeatures() {
                           {plan.popular && <Sparkles className="h-[13px] w-[13px]" aria-hidden="true" />}
                           {plan.name}
                         </span>
-                        <span className="mt-[6px] flex items-baseline justify-center gap-[6px] whitespace-nowrap">
-                          <span className="text-[22px] font-bold tracking-[-0.02em] text-[#0B1220]">{plan.price}</span>
-                          <span className="text-[13px] text-[#4B5466]">/ year</span>
+                        <span className="mt-[6px] flex flex-wrap items-baseline justify-center gap-x-[6px] gap-y-[2px]">
+                          <span className="whitespace-nowrap text-[20px] font-bold tracking-[-0.02em] text-[#0B1220] sm:text-[22px]">{plan.price}</span>
+                          <span className="whitespace-nowrap text-[13px] text-[#4B5466]">/ year</span>
                           {plan.was && <s className="text-[13px] text-[#4B5466]/60">{plan.was}</s>}
                         </span>
                         <PlanButton plan={plan} />
@@ -226,7 +226,7 @@ export default function CompareFeatures() {
                   <tr key={row.feature} className="border-b border-[#0B1220]/[0.06] transition-colors duration-200 hover:bg-[#FBF8F5]">
                     <th
                       scope="row"
-                      className={`sticky left-0 z-10 bg-white px-[14px] py-[17px] align-middle text-[13.5px] font-semibold shadow-[6px_0_10px_-8px_rgba(15,23,42,0.18)] md:static md:bg-transparent md:px-[28px] md:text-[15.5px] md:shadow-none ${row.premium ? "text-[#C4561A]" : "text-[#0B1220]"}`}
+                      className={`sticky left-0 z-10 bg-white px-[14px] py-[17px] align-middle text-[13.5px] font-semibold shadow-[6px_0_10px_-8px_rgba(15,23,42,0.18)] lg:static lg:bg-transparent md:px-[28px] md:text-[15.5px] lg:shadow-none ${row.premium ? "text-[#C4561A]" : "text-[#0B1220]"}`}
                     >
                       {row.feature}
                     </th>
@@ -246,7 +246,7 @@ export default function CompareFeatures() {
                     key={row.feature}
                     className={`${r === 0 ? "border-t-2 border-[#0B1220]/[0.1]" : ""} border-b border-[#0B1220]/[0.06] last:border-b-0`}
                   >
-                    <th scope="row" className="sticky left-0 z-10 bg-white px-[16px] py-[18px] align-middle text-[14px] font-semibold text-[#0B1220] shadow-[6px_0_10px_-8px_rgba(15,23,42,0.18)] md:static md:bg-transparent md:px-[28px] md:text-[15.5px] md:shadow-none">
+                    <th scope="row" className="sticky left-0 z-10 bg-white px-[16px] py-[18px] align-middle text-[14px] font-semibold text-[#0B1220] shadow-[6px_0_10px_-8px_rgba(15,23,42,0.18)] lg:static lg:bg-transparent md:px-[28px] md:text-[15.5px] lg:shadow-none">
                       {row.feature}
                     </th>
                     {row.values.map((value, i) => (
