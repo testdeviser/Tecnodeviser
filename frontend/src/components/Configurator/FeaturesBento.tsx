@@ -157,7 +157,7 @@ export default function FeaturesBento() {
         <div className="mt-[36px] flex items-center justify-center sm:mt-[48px]">
           <a
             href={PRICING_HREF}
-            className="group inline-flex items-center gap-[10px] rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#D9631E)] px-[26px] py-[14px] text-[17px] font-semibold text-white no-underline shadow-[0_12px_28px_rgba(217,99,30,0.35)] transition-all duration-300 hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-[10px] rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#D9631E)] px-[26px] py-[14px] text-[17px] font-semibold text-white no-underline shadow-[0_12px_28px_rgba(217,99,30,0.35)] transition-all duration-300 hover:-translate-y-0.5 max-[767px]:py-[12px] max-[767px]:text-[16px]"
           >
             <Download className="h-[19px] w-[19px] transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
             Download Plugin

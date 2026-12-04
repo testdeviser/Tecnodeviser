@@ -202,7 +202,7 @@ export default function ConfiguratorFooter() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[48px] pt-[48px] sm:pt-[72px]">
+      <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[48px] pt-[48px] sm:pt-[72px]  max-[767px]:pb-[30px]">
         {/* Brand | quick links | account | social */}
         <div className="grid grid-cols-1 sm:grid-cols-3 sm:gap-x-[24px] sm:gap-y-[36px] md:grid-cols-[1.6fr_1fr_1fr_auto] md:gap-[48px] lg:gap-[64px]">
           <div className="mb-[20px] sm:col-span-3 sm:mb-0 md:col-span-1">

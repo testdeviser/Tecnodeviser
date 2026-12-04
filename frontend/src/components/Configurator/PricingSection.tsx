@@ -191,12 +191,12 @@ function ProGroup() {
       >
         <span
           aria-hidden="true"
-          className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
+          className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] max-[767px]:h-[30px] max-[767px]:w-[30px]"
           style={{ background: "linear-gradient(160deg, #FFB27F 0%, #E8752F 45%, #C2510F 100%)" }}
         >
           <Crown className="h-[19px] w-[19px] text-white" strokeWidth={2.2} />
         </span>
-        <span className="bg-[linear-gradient(180deg,#FFE3C8_0%,#FFB27F_55%,#E8752F_100%)] bg-clip-text text-[21px] font-bold uppercase leading-none tracking-[0.24em] text-transparent">
+        <span className="bg-[linear-gradient(180deg,#FFE3C8_0%,#FFB27F_55%,#E8752F_100%)] bg-clip-text text-[21px] font-bold uppercase leading-none tracking-[0.24em] text-transparent max-[767px]:text-[19px]">
           Pro
         </span>
         <span aria-hidden="true" className="hidden h-[20px] w-px bg-white/20 xs:block" />
