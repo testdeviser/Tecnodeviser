@@ -12,14 +12,14 @@ import { FREE_PLAN_HREF } from "./configurator.data";
 
 type Cell = boolean | string;
 
-type Plan = { name: string; price: string; was?: string; popular?: boolean; pro?: boolean; cta: string; shortCta?: string };
+type Plan = { name: string; price: string; was?: string; popular?: boolean; pro?: boolean; badge?: string; cta: string; shortCta?: string };
 
 // Prices (and the struck-through "was" prices) mirror PricingSection.tsx.
 const plans: Plan[] = [
   { name: "Free", price: "$0", cta: "Get started free", shortCta: "Start free" },
-  { name: "1 Website", price: "$85", was: "$100", pro: true, cta: "Buy now" },
-  { name: "3 Websites", price: "$180", was: "$300", popular: true, pro: true, cta: "Buy now" },
-  { name: "10 Websites", price: "$340", was: "$1000", pro: true, cta: "Buy now" },
+  { name: "1 Website", price: "$85", was: "$100", pro: true, badge: "Pro", cta: "Buy now" },
+  { name: "3 Websites", price: "$180", was: "$300", popular: true, pro: true, badge: "Pro Plus", cta: "Buy now" },
+  { name: "10 Websites", price: "$340", was: "$1000", pro: true, badge: "Pro Max", cta: "Buy now" },
 ];
 
 // The Pro plans sit inside one rounded, dashed box with a "Pro" pill on its top edge
@@ -132,7 +132,7 @@ function PlanButton({ plan }: { plan: Plan }) {
       {content}
     </a>
   ) : (
-    <Link to="/contact-us" aria-label={`${plan.cta}: Pro ${plan.name} plan`} className={className}>
+    <Link to="/contact-us" aria-label={`${plan.cta}: ${plan.badge} ${plan.name} plan`} className={className}>
       {content}
     </Link>
   );
@@ -212,11 +212,11 @@ export default function CompareFeatures() {
                       <div className="relative">
                         {plan.pro && (
                           <span
-                            className="inline-flex items-center gap-[4px] rounded-full py-[3px] pl-[6px] pr-[8px] text-[10.5px] font-bold uppercase leading-none tracking-[0.16em] text-white shadow-[0_4px_10px_-4px_rgba(217,99,30,0.6),inset_0_1px_0_rgba(255,255,255,0.35)]"
+                            className="inline-flex items-center gap-[4px] whitespace-nowrap rounded-full py-[3px] pl-[6px] pr-[8px] text-[10.5px] font-bold uppercase leading-none tracking-[0.16em] text-white shadow-[0_4px_10px_-4px_rgba(217,99,30,0.6),inset_0_1px_0_rgba(255,255,255,0.35)]"
                             style={{ background: "linear-gradient(160deg, #FFB27F 0%, #E8752F 45%, #C2510F 100%)" }}
                           >
                             <Crown className="h-[11px] w-[11px]" strokeWidth={2.4} aria-hidden="true" />
-                            Pro
+                            {plan.badge}
                           </span>
                         )}
                         <span

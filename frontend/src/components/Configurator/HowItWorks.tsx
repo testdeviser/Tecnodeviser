@@ -23,8 +23,13 @@ const steps: Step[] = [
   { title: "Publish Your Product", text: "Embed the product using its shortcode.", short: "Publish", color: "#0EA5E9", icon: Rocket },
 ];
 
-const ROW = "flex items-center justify-between rounded-[9px] border border-[#0B1220]/[0.08] px-[9px] py-[6px]";
-const CHIP = "inline-flex items-center rounded-full px-[9px] py-[4px] text-[12px] bg-[color-mix(in_srgb,var(--c)_10%,#fff)] text-[color-mix(in_srgb,var(--c)_80%,#000)]";
+// Detail rows and chips light up in the step's colour while that step is selected.
+const ROW_BASE = "flex min-w-0 items-center justify-between gap-[8px] rounded-[9px] border px-[9px] py-[6px] transition-colors duration-500";
+const ROW_OFF = "border-[#0B1220]/[0.08] bg-white";
+const ROW_ON = "border-[color-mix(in_srgb,var(--c)_45%,transparent)] bg-[color-mix(in_srgb,var(--c)_8%,#fff)] shadow-[0_6px_14px_-8px_color-mix(in_srgb,var(--c)_50%,transparent)]";
+const CHIP_BASE = "inline-flex items-center whitespace-nowrap rounded-full px-[9px] py-[4px] text-[12px] transition-colors duration-500";
+const CHIP_OFF = "bg-[color-mix(in_srgb,var(--c)_10%,#fff)] text-[color-mix(in_srgb,var(--c)_80%,#000)]";
+const CHIP_ON = "bg-[var(--c)] text-white";
 
 /** Mini layout icons: proportions of preview vs options; `true` puts options first. */
 const layouts: [number, number, boolean][] = [
@@ -34,7 +39,9 @@ const layouts: [number, number, boolean][] = [
 ];
 
 /** The small result shown under each step's scene. */
-function SceneDetails({ index }: { index: number }) {
+function SceneDetails({ index, on }: { index: number; on: boolean }) {
+  const ROW = `${ROW_BASE} ${on ? ROW_ON : ROW_OFF}`;
+  const CHIP = `${CHIP_BASE} ${on ? CHIP_ON : CHIP_OFF}`;
   switch (index) {
     case 0:
       return (
@@ -79,7 +86,9 @@ function SceneDetails({ index }: { index: number }) {
             {layouts.map(([a, b, optionsFirst], i) => (
               <span
                 key={i}
-                className={`flex h-[40px] flex-1 gap-[3px] rounded-[8px] border-[1.5px] p-[4px] ${i === 0 ? "border-[var(--c)]" : "border-[#0B1220]/10"}`}
+                className={`flex h-[40px] flex-1 gap-[3px] rounded-[8px] border-[1.5px] p-[4px] transition-shadow duration-500 ${
+                  i === 0 ? `border-[var(--c)] ${on ? "shadow-[0_0_0_3px_color-mix(in_srgb,var(--c)_20%,transparent)]" : ""}` : "border-[#0B1220]/10"
+                }`}
               >
                 <span className={`rounded-[3px] ${optionsFirst ? "bg-[var(--c)]" : "bg-[color-mix(in_srgb,var(--c)_22%,#fff)]"}`} style={{ flex: a }} />
                 <span className={`rounded-[3px] ${optionsFirst ? "bg-[color-mix(in_srgb,var(--c)_22%,#fff)]" : "bg-[var(--c)]"}`} style={{ flex: b }} />
@@ -94,9 +103,13 @@ function SceneDetails({ index }: { index: number }) {
     default:
       return (
         <>
-          <span className="flex items-center justify-between rounded-[9px] bg-[#0B1220] px-[10px] py-[8px] font-mono text-[12px] text-[#7DD3FC]">
-            [dpcon_product id="123"]
-            <span className="rounded-[5px] bg-white/15 px-[6px] py-[2px] font-['Golos_Text'] text-[10.5px] text-white">Copy</span>
+          <span
+            className={`flex min-w-0 items-center justify-between gap-[8px] rounded-[9px] bg-[#0B1220] px-[10px] py-[8px] font-mono text-[12px] text-[#7DD3FC] transition-shadow duration-500 ${
+              on ? "shadow-[0_0_0_3px_color-mix(in_srgb,var(--c)_35%,transparent),0_10px_20px_-10px_var(--c)]" : ""
+            }`}
+          >
+            <span className="min-w-0 [overflow-wrap:anywhere]">[dpcon_product id="123"]</span>
+            <span className="shrink-0 rounded-[5px] bg-white/15 px-[6px] py-[2px] font-['Golos_Text'] text-[10.5px] text-white">Copy</span>
           </span>
           <span className={ROW}>
             Status <b className="text-[#16A34A]">● Live</b>
@@ -276,7 +289,7 @@ export default function HowItWorks() {
                   </span>
 
                   <span className="mt-[12px] flex flex-col gap-[7px] text-[12.5px]">
-                    <SceneDetails index={i} />
+                    <SceneDetails index={i} on={on} />
                   </span>
                 </button>
               </li>

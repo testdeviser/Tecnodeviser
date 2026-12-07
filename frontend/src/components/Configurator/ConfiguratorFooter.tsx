@@ -183,7 +183,7 @@ export default function ConfiguratorFooter() {
       {/* Trust strip */}
       <div className="border-b border-white/10">
         <div className="mx-auto grid w-full max-w-[1680px] grid-cols-1 gap-[28px] px-[16px] py-[36px] xs:px-[20px] sm:grid-cols-2 sm:px-[32px] sm:py-[44px] md:grid-cols-3 md:gap-[32px] lg:gap-[48px] lg:px-[48px] xxl:px-[70px]">
-          <div className="flex flex-col items-start gap-[14px] sm:flex-row sm:items-center sm:gap-[18px]">
+          <div className="flex flex-col items-start gap-[14px] sm:flex-row sm:gap-[18px]">
             <GuaranteeSeal className="h-[72px] w-auto shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]" />
             <div>
               <h2 className="m-0 text-[18px] font-semibold">30-Day Money-back guarantee</h2>
