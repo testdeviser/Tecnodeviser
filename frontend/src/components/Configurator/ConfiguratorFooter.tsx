@@ -107,11 +107,13 @@ const paymentMethods: { name: string; logo: ReactNode }[] = [
   {
     name: "American Express",
     logo: (
-      <svg viewBox="0 0 50 22" className="h-[22px] w-auto" aria-hidden="true">
-        <rect x="1" y="1" width="48" height="20" rx="3.5" fill="#006FCF" />
-        <text x="25" y="15.3" textAnchor="middle" fontFamily={SANS} fontWeight="900" fontSize="11.5" letterSpacing="0.6" fill="#fff">
-          AMEX
-        </text>
+      <svg viewBox="0 0 38 24" className="h-[24px] w-auto" aria-hidden="true">
+        {/* Amex "blue box": AM over EX, right-aligned on the brand blue */}
+        <rect x="0.5" y="0.5" width="37" height="23" rx="3" fill="#016FD0" />
+        <g fontFamily="'Arial Black', Arial, sans-serif" fontWeight="900" fontSize="11.5" letterSpacing="-0.6" textAnchor="end" fill="#fff" stroke="#016FD0" strokeWidth="0.45" paintOrder="stroke">
+          <text x="35" y="11.2">AM</text>
+          <text x="35" y="21.4">EX</text>
+        </g>
       </svg>
     ),
   },
