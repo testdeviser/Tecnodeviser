@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronDown, LifeBuoy, Lock } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { GuaranteeSeal } from "./TrustBadges";
+import { useSectionHref } from "./useSectionHref";
 
 // Footer for the configurator landing page (desktop).
 // Trust strip (refund guarantee, secure payment, developer support), then brand block,
@@ -53,15 +54,32 @@ const paymentMethods: { name: string; logo: ReactNode }[] = [
     ),
   },
   {
-    name: "Stripe",
+    name: "Apple Pay",
     logo: (
-      <svg viewBox="0 0 74 22" className="h-[20px] w-auto" aria-hidden="true">
-        <rect x="1" y="2" width="18" height="18" rx="4.5" fill="#635BFF" />
-        <text x="10" y="16.2" textAnchor="middle" fontFamily={SANS} fontWeight="900" fontSize="14" fill="#fff">
-          S
+      <svg viewBox="0 0 50 22" className="h-[20px] w-auto" aria-hidden="true">
+        <path
+          d="M10.1 7.2c-1 0-1.9.6-2.6.6-.7 0-1.6-.6-2.6-.6C3.3 7.2 2 8.6 2 11c0 2.9 2 6.6 3.6 6.6.8 0 1.2-.5 2.1-.5s1.2.5 2.1.5c1.6 0 3.3-3.5 3.3-3.5s-1.9-.8-1.9-3c0-1.9 1.5-2.7 1.5-2.7s-.9-1.2-2.6-1.2Z"
+          fill="#000"
+        />
+        <path d="M7.9 6.5c0-1.6 1.2-2.9 2.6-3 .1 1.6-1.2 3-2.6 3Z" fill="#000" />
+        <text x="16" y="16.5" fontFamily={SANS} fontWeight="600" fontSize="15" fill="#000">
+          Pay
         </text>
-        <text x="24" y="16" fontFamily={SANS} fontWeight="800" fontSize="15.5" fill="#635BFF">
-          Stripe
+      </svg>
+    ),
+  },
+  {
+    name: "Google Pay",
+    logo: (
+      <svg viewBox="0 0 52 22" className="h-[20px] w-auto" aria-hidden="true">
+        <g fill="none" strokeWidth="3">
+          <path d="M13.6 6.4A6.5 6.5 0 0 0 2.89 8.78" stroke="#EA4335" />
+          <path d="M2.89 8.78A6.5 6.5 0 0 0 2.89 13.22" stroke="#FBBC05" />
+          <path d="M2.89 13.22A6.5 6.5 0 0 0 13.6 15.6" stroke="#34A853" />
+          <path d="M13.6 15.6A6.5 6.5 0 0 0 15.5 11H9.5" stroke="#4285F4" />
+        </g>
+        <text x="20" y="16.5" fontFamily={SANS} fontWeight="600" fontSize="15" fill="#5F6368">
+          Pay
         </text>
       </svg>
     ),
@@ -83,6 +101,17 @@ const paymentMethods: { name: string; logo: ReactNode }[] = [
         <circle cx="14" cy="12" r="10" fill="#EB001B" />
         <circle cx="26" cy="12" r="10" fill="#F79E1B" />
         <path d="M20 4a10 10 0 0 1 0 16a10 10 0 0 1 0-16Z" fill="#FF5F00" />
+      </svg>
+    ),
+  },
+  {
+    name: "American Express",
+    logo: (
+      <svg viewBox="0 0 50 22" className="h-[22px] w-auto" aria-hidden="true">
+        <rect x="1" y="1" width="48" height="20" rx="3.5" fill="#006FCF" />
+        <text x="25" y="15.3" textAnchor="middle" fontFamily={SANS} fontWeight="900" fontSize="11.5" letterSpacing="0.6" fill="#fff">
+          AMEX
+        </text>
       </svg>
     ),
   },
@@ -146,6 +175,7 @@ function TrustIcon({ children }: { children: ReactNode }) {
 }
 
 export default function ConfiguratorFooter() {
+  const sectionHref = useSectionHref();
   return (
     <footer className="relative overflow-hidden bg-[#0E0B09] font-['Golos_Text'] text-white">
       {/* Trust strip */}
@@ -218,7 +248,7 @@ export default function ConfiguratorFooter() {
           <FooterColumn title="Quick Links" label="Quick links">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className={linkClass}>
+                  <a href={sectionHref(link.href)} className={linkClass}>
                     {link.label}
                   </a>
                 </li>

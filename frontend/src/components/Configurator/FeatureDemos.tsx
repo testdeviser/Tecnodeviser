@@ -169,11 +169,11 @@ export function PreviewDemo({ playing, reduced }: DemoProps) {
 /* =====================================================================
    Dynamic Pricing — add-ons tick on, total counts up
    ===================================================================== */
-const BASE_PRICE = 1249;
+const BASE_PRICE = 499;
 const addOns = [
-  { label: "Leather upholstery", price: 240 },
-  { label: "Walnut shell", price: 120 },
-  { label: "Adjustable headrest", price: 80 },
+  { label: "Leather upholstery", price: 90 },
+  { label: "Walnut shell", price: 45 },
+  { label: "Adjustable headrest", price: 25 },
 ];
 const money = (value: number) => `$${Math.round(value).toLocaleString("en-US")}`;
 

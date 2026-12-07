@@ -73,6 +73,7 @@ const fixedPages: Record<string, [string, string]> = {
   '/technologies': ['Development Technologies', 'Explore the technologies Techno Deviser uses to build websites, applications, and eCommerce solutions.'],
   '/shopify': ['Shopify Store Design, Migration & Optimization', 'Build, migrate, and optimize your Shopify store with Techno Deviser development and integration services.'],
   '/products/smart-product-configurator': ['Smart Product Configurator: 2D & 3D Customization', 'Smart Product Configurator lets customers personalise products in 2D & 3D with real-time previews, live pricing and WooCommerce checkout. Start free on WordPress.'],
+  '/products/smart-product-configurator/demo': ['Smart Product Configurator Live Demo', 'Try the Smart Product Configurator live: customise a 3D lounge chair by colour, material, shell and legs with real-time pricing on WooCommerce.'],
   '/blog-new': ['Blog & Insights', 'Explore Techno Deviser insights on website development, AI, digital marketing, and business growth.'],
 }
 

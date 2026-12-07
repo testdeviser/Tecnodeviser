@@ -1,20 +1,24 @@
 import { Suspense, lazy, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowDown,
   Box,
   ChevronLeft,
   ChevronRight,
   Layers,
+  MousePointerClick,
   MonitorSmartphone,
   Sparkles,
   SlidersHorizontal,
+  Zap,
 } from "lucide-react";
 import Chair2D from "./Chair2D";
 import { useInView } from "./useInView";
 import { TrustStrip } from "./TrustBadges";
 import { useIsClient, usePrefersReducedMotion } from "./motion";
 import {
+  DEMO_PATH,
   BASE_CHAIR_PRICE,
   chairPrice,
   colorOptions,
@@ -160,6 +164,8 @@ export default function ConfiguratorHero() {
       <div className="mx-auto flex w-full max-w-[1680px] flex-col items-stretch gap-6 px-[16px] py-[36px] xs:px-[20px] sm:px-[32px] sm:py-[48px] lg:min-h-[max(820px,calc(100vh-80px))] lg:flex-row lg:items-center lg:px-[48px] lg:py-[60px] xxl:px-[70px]">
         {/* ===== Left: copy ===== */}
         <div className="relative z-10 w-full shrink-0 lg:w-[42%]">
+          {/* Product name pill + highlighted "Lightweight Plugin" badge (wraps under it on narrow screens). */}
+          <div className="flex flex-wrap items-center gap-[10px]">
           {/* Product name pill. Phones: name only, sized to stay on one line; "2D & 3D" joins from sm up. */}
           <p className="m-0 inline-flex max-w-full items-center gap-[8px] rounded-full bg-[#FCE6D6] px-[12px] py-[7px] text-[12.5px] font-semibold text-[#7A2F0B] xs:px-[16px] xs:py-[8px] xs:text-[14px] sm:gap-[10px] sm:px-[20px] sm:py-[10px] sm:text-[16px] xl:text-[17px]">
             <Box className="h-[18px] w-[18px] shrink-0 text-[#D9631E] sm:h-5 sm:w-5" strokeWidth={1.8} aria-hidden="true" />
@@ -167,6 +173,18 @@ export default function ConfiguratorHero() {
             <span aria-hidden="true" className="hidden h-[16px] w-px shrink-0 bg-[#D9631E]/40 sm:block" />
             <span className="hidden shrink-0 whitespace-nowrap sm:inline">2D &amp; 3D</span>
           </p>
+          <p className="m-0 inline-flex shrink-0 items-center gap-[7px] whitespace-nowrap rounded-full bg-[linear-gradient(135deg,#1D2536_0%,#0B1220_60%)] py-[6px] pl-[6px] pr-[14px] text-[12.5px] font-bold text-white shadow-[0_8px_18px_-10px_rgba(11,18,32,0.45),0_0_0_1px_rgba(232,117,47,0.55)] xs:text-[14px] sm:py-[7px] sm:pr-[18px] sm:text-[15px]">
+            <span
+              aria-hidden="true"
+              className="grid h-[24px] w-[24px] place-items-center rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] sm:h-[28px] sm:w-[28px]"
+              style={{ background: "linear-gradient(160deg, #FFB27F 0%, #E8752F 45%, #C2510F 100%)" }}
+            >
+              <Zap className="h-[13px] w-[13px] fill-white text-white sm:h-[15px] sm:w-[15px]" strokeWidth={2} />
+            </span>
+            <span className="bg-[linear-gradient(180deg,#FFE3C8_0%,#FFB27F_55%,#E8752F_100%)] bg-clip-text text-transparent">Lightweight</span>
+            Plugin
+          </p>
+          </div>
 
           <h1 id="configurator-hero-title" className="m-0 mt-[24px] sm:mt-[34px]">
             <span className="block text-[clamp(30px,7.6vw,52px)] font-bold lg:text-[clamp(40px,3.45vw,56px)] leading-[1.08] max-[1199px]:leading-[1.26] tracking-[-0.035em] text-[#0B1220]">
@@ -201,7 +219,7 @@ export default function ConfiguratorHero() {
             colors and materials to components and configurations.
           </p>
 
-          <div className="mt-[28px] flex items-center gap-[24px] sm:mt-[40px]">
+          <div className="mt-[28px] flex flex-wrap items-center gap-[12px] sm:mt-[40px] sm:gap-[16px]">
             <a
               href="#pricing"
               className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[28px] py-[14px] text-[17px] font-semibold text-white sm:px-[34px] sm:py-[17px] sm:text-[19px] no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)] max-[767px]:py-[12px] max-[767px]:text-[16px]"
@@ -210,6 +228,13 @@ export default function ConfiguratorHero() {
               See Our Plans
               <ArrowDown className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
+            <Link
+              to={DEMO_PATH}
+              className="group inline-flex items-center gap-3 rounded-[12px] border border-[#0B1220]/15 bg-white px-[26px] py-[13px] text-[17px] font-semibold text-[#0B1220] no-underline shadow-[0_8px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9631E]/50 hover:text-[#C2510F] hover:shadow-[0_14px_28px_rgba(15,23,42,0.10)] sm:px-[32px] sm:py-[16px] sm:text-[19px] max-[767px]:py-[11px] max-[767px]:text-[16px]"
+            >
+              <MousePointerClick className="h-[19px] w-[19px] text-[#D9631E]" aria-hidden="true" />
+              See our Demo
+            </Link>
           </div>
 
           {/* Trust badges, below the button */}

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { BadgeCheck, Star } from "lucide-react";
 
 // Section 02 — Built for the platforms you trust (desktop).
 // Lists the current WordPress environment and planned native integrations.
@@ -144,26 +143,6 @@ export default function PlatformsSection() {
             <p className="mb-0 mt-[14px] max-w-[820px] font-['Golos_Text'] text-[16px] sm:text-[18px] leading-[1.6] text-[#3A4253]">
               Create your product experience with WordPress and connect your preferred tools.
             </p>
-          </div>
-
-          {/* Rating card */}
-          <div
-            className="mt-0 flex shrink-0 flex-col md:mt-[18px] gap-[8px] rounded-[18px] border border-[#D9631E]/20 bg-[#FBF8F5] px-[24px] py-[18px] shadow-[0_10px_28px_rgba(70,50,30,0.06)]"
-            role="img"
-            aria-label="Rated 5.0 out of 5, verified on WordPress.org"
-          >
-            <span className="flex items-center gap-[18px]">
-              <span className="flex gap-[3px]" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((star) => (
-                  <Star key={star} className="h-[20px] w-[20px] fill-[#F5A623] text-[#F5A623]" />
-                ))}
-              </span>
-              <span className="text-[24px] font-bold leading-none tracking-[-0.02em] text-[#0B1220]">5.0 / 5</span>
-            </span>
-            <span className="flex items-center gap-[7px] text-[14px] text-[#3A4253]">
-              <BadgeCheck className="h-[18px] w-[18px] fill-[#D9631E] text-white" aria-hidden="true" />
-              Verified on WordPress.org
-            </span>
           </div>
         </div>
 

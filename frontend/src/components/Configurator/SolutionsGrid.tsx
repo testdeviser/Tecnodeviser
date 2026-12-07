@@ -1,12 +1,12 @@
 import { useRef } from "react";
 import type { ComponentType } from "react";
 import SectionHeading from "./SectionHeading";
-import { ArDemo, BoxDemo, MugDemo, QuoteDemo, ShirtDemo, StoreDemo } from "./SolutionDemos";
+import { ChairDemo, CupDemo, QuoteDemo, ShoeDemo, StoreDemo } from "./SolutionDemos";
 import { useInView } from "./useInView";
 import "./solutions.css";
 
 // Section 04 — Our Product Configurator Solutions (desktop).
-// 3×2 grid; each card has a looping CSS/SVG demo, title and description.
+// Responsive grid; each card has a looping CSS/SVG demo, title and description.
 
 type Solution = {
   slug: string;
@@ -20,19 +20,19 @@ const solutions: Solution[] = [
     slug: "2d",
     title: "2D Product Configurator",
     description: "Image-based customization with layered visuals — fast, lightweight and ideal for apparel and print.",
-    Demo: ShirtDemo,
+    Demo: ShoeDemo,
   },
   {
     slug: "3d",
     title: "3D Product Configurator",
     description: "Interactive 3D visualization with rotation, zoom and realistic materials customers can explore.",
-    Demo: BoxDemo,
+    Demo: ChairDemo,
   },
   {
     slug: "visual-customizer",
     title: "Visual Product Customizer",
     description: "Let customers add text, images and logos to create personalized designs in real time.",
-    Demo: MugDemo,
+    Demo: CupDemo,
   },
   {
     slug: "ecommerce",
@@ -45,12 +45,6 @@ const solutions: Solution[] = [
     title: "CPQ Configurator",
     description: "Configure, Price & Quote — guide complex B2B products to an accurate quote in minutes.",
     Demo: QuoteDemo,
-  },
-  {
-    slug: "ar",
-    title: "AR Product Configurator",
-    description: "Let customers see products at true scale in their own space before they buy.",
-    Demo: ArDemo,
   },
 ];
 

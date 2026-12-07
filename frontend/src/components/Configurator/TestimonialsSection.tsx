@@ -3,14 +3,13 @@ import { Star } from "lucide-react";
 import { reviews } from "../ReviewSlider/reviews.data";
 
 // Section — Testimonials (desktop).
-// Big rating on the left, a two-weight heading on the right, then two rows of
-// review cards that drift in opposite directions. Hovering a row pauses it and
+// Big rating on the left, a two-weight heading on the right, then one row of
+// review cards drifting left. Hovering the row pauses it and
 // lights up the card under the cursor. Reviews are the client reviews already
 // published on the site (ReviewSlider).
 
 // Brand-neutral section: leave out reviews whose quote names the agency.
 const shown = reviews.filter((review) => !/techno ?deviser/i.test(review.text));
-const ROWS = [shown.slice(0, Math.ceil(shown.length / 2)), shown.slice(Math.ceil(shown.length / 2))];
 
 const MARQUEE_CSS = `
 .tm-track{display:flex;width:max-content;gap:16px;animation:tm-left var(--d) linear infinite}
@@ -106,9 +105,9 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Review rows */}
-      <div className="relative flex flex-col gap-[16px] pb-[44px] sm:pb-[60px]">
-        <Row items={ROWS[0]} duration={60} />
-        <Row items={ROWS[1]} reverse duration={70} />
+      <div className="relative pb-[44px] sm:pb-[60px]">
+        {/* All reviews in one row; duration scales with the count to keep the old drift speed. */}
+        <Row items={shown} duration={Math.round((60 / Math.ceil(shown.length / 2)) * shown.length)} />
       </div>
     </section>
   );

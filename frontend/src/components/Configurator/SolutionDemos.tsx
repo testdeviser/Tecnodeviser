@@ -1,84 +1,97 @@
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { ShoppingCart } from "lucide-react";
+import { ImageIcon, ShoppingCart, Smile, Star } from "lucide-react";
+import { useIsClient, usePrefersReducedMotion } from "./motion";
+import { useInView } from "./useInView";
+import shoeMidnight from "../../assets/images/industries/shoe-midnight.webp";
+import shoeBeach from "../../assets/images/industries/shoe-beach.webp";
+import shoeStreet from "../../assets/images/industries/shoe-street.webp";
+import chairPoster from "../../assets/images/solutions/sheen-chair-mango.webp";
+import cupRender from "../../assets/images/solutions/teacup-blank.webp";
 import Chair2D from "./Chair2D";
 import { defaultChairConfig } from "./configurator.data";
 
-// Looping card demos for Section 04. Animations live in solutions.css;
+// Looping card demos for Section 04. Cards 01–03 show real products: HD renders and a live
+// 3D model from the Khronos glTF Sample Assets (CC BY 4.0 / CC0, same source as Industries).
+// Animations live in solutions.css;
 // each element's default style is its finished state (used for reduced motion).
 
 const chairConfig = defaultChairConfig;
+const IndustryModel = lazy(() => import("./IndustryModel"));
 
-/* ---------- 01 · 2D Product Configurator: T-shirt recolour + print layer ---------- */
-export function ShirtDemo() {
-  const shirt =
-    "M128 34 L108 41 L84 60 L97 84 L114 76 L114 170 Q114 175 119 175 L201 175 Q206 175 206 170 L206 76 L223 84 L236 60 L212 41 L192 34 Q188 50 160 50 Q132 50 128 34 Z";
-  const swatches = ["#D9631E", "#2C4466", "#3F6B35", "#1C1C1E"];
+/* ---------- 01 · 2D Product Configurator: real shoe renders swap colourway ---------- */
+const shoes = [
+  { src: shoeMidnight, hex: "#1E2A4A" },
+  { src: shoeBeach, hex: "#C4A7A5" },
+  { src: shoeStreet, hex: "#C8352B" },
+];
+
+export function ShoeDemo() {
   return (
-    <svg viewBox="0 0 320 220" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="sol-shirt-shade" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#000" stopOpacity="0.2" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="160" cy="184" rx="62" ry="6" fill="#000" opacity="0.07" />
-      <path d={shirt} className="sol-shirt" fill="#D9631E" />
-      <path d={shirt} fill="url(#sol-shirt-shade)" />
-      <path d="M128 34 Q132 50 160 50 Q188 50 192 34" fill="none" stroke="#000" strokeOpacity="0.18" strokeWidth="3" />
-      {/* Print layer */}
-      <g className="sol-print sol-fb">
-        <circle cx="160" cy="106" r="22" fill="#fff" opacity="0.94" />
-        <path d="M146 116 L155 100 L161 110 L166 103 L175 116 Z" fill="#0B1220" opacity="0.8" />
-        <circle cx="167" cy="96" r="3" fill="#D9631E" />
-      </g>
-      {/* Swatches with moving selection ring */}
-      {swatches.map((color, index) => (
-        <circle key={color} cx={121 + index * 26} cy="203" r="8" fill={color} />
+    <div className="relative h-full w-full" aria-hidden="true">
+      {shoes.map((shoe, index) => (
+        <img
+          key={shoe.hex}
+          src={shoe.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className={`sol-shoe sol-shoe-${index} absolute inset-x-0 top-[2%] mx-auto h-[80%] w-full object-contain`}
+        />
       ))}
-      <circle cx="121" cy="203" r="11.5" fill="none" stroke="#D9631E" strokeWidth="2" className="sol-swatch-ring" />
-    </svg>
+      <div className="absolute bottom-[12px] left-1/2 flex -translate-x-1/2 items-center gap-[10px] rounded-full border border-[#0B1220]/[0.08] bg-white px-[12px] py-[7px] shadow-[0_4px_12px_rgba(70,50,30,0.08)]">
+        {shoes.map((shoe) => (
+          <span key={shoe.hex} className="h-[16px] w-[16px] rounded-full" style={{ background: shoe.hex }} />
+        ))}
+        <span className="sol-swatch-ring pointer-events-none absolute left-[9px] top-1/2 h-[22px] w-[22px] -translate-y-1/2 rounded-full border-2 border-[#D9631E]" />
+      </div>
+    </div>
   );
 }
 
-/* ---------- 02 · 3D Product Configurator: rotating box, changing finish ---------- */
-const cubeFaces: { transform: string; shade: string; logo?: boolean; tape?: boolean }[] = [
-  { transform: "translateZ(52px)", shade: "rgba(255,255,255,0.10)", logo: true },
-  { transform: "rotateY(180deg) translateZ(52px)", shade: "rgba(0,0,0,0.10)", logo: true },
-  { transform: "rotateY(90deg) translateZ(52px)", shade: "rgba(0,0,0,0.18)" },
-  { transform: "rotateY(-90deg) translateZ(52px)", shade: "rgba(0,0,0,0.05)" },
-  { transform: "rotateX(90deg) translateZ(52px)", shade: "rgba(255,255,255,0.22)", tape: true },
-  { transform: "rotateX(-90deg) translateZ(52px)", shade: "rgba(0,0,0,0.3)" },
-];
-const finishes = ["Kraft", "Matte Black", "Gloss White", "Signature Orange"];
+/* ---------- 02 · 3D Product Configurator: live 3D chair switching velvet ---------- */
+const SHEEN_CHAIR =
+  "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/SheenChair/glTF-Binary/SheenChair.glb";
+const chairFabrics = ["Mango Velvet", "Peacock Velvet"];
 
-export function BoxDemo() {
+export function ChairDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { inView, seen } = useInView(ref, "100px");
+  const reduced = usePrefersReducedMotion();
+  const isClient = useIsClient();
+  const [fabric, setFabric] = useState(0);
+
+  useEffect(() => {
+    if (!inView || reduced) return;
+    const timer = window.setInterval(() => setFabric((current) => (current + 1) % chairFabrics.length), 3200);
+    return () => window.clearInterval(timer);
+  }, [inView, reduced]);
+
+  const poster = (
+    <img src={chairPoster} alt="" loading="lazy" decoding="async" className="absolute inset-x-0 top-[4%] mx-auto h-[78%] w-full object-contain" />
+  );
+
   return (
-    <div className="relative flex h-full w-full items-center justify-center" aria-hidden="true">
-      <div className="absolute bottom-[46px] h-[14px] w-[130px] rounded-[50%] bg-black/10 blur-[6px]" />
-      <div className="-mt-[22px] [perspective:700px]">
-        <div className="sol-cube relative h-[104px] w-[104px]">
-          {cubeFaces.map((face) => (
-            <div
-              key={face.transform}
-              className="sol-face absolute inset-0 flex items-center justify-center overflow-hidden rounded-[3px] border border-black/10 bg-[#c9a27a]"
-              style={{ transform: face.transform }}
-            >
-              <div className="absolute inset-0" style={{ background: face.shade }} />
-              {face.logo && (
-                <span className="relative text-[13px] font-bold tracking-[0.2em] text-white mix-blend-difference">BRAND</span>
-              )}
-              {face.tape && <div className="absolute inset-y-0 left-1/2 w-[18px] -translate-x-1/2 bg-black/10" />}
-            </div>
-          ))}
-        </div>
+    <div ref={ref} className="relative h-full w-full" aria-hidden="true">
+      <div className="absolute inset-x-0 bottom-[44px] top-0">
+        {isClient && seen ? (
+          <Suspense fallback={poster}>
+            <IndustryModel url={SHEEN_CHAIR} variant={chairFabrics[fabric]} active={inView && !reduced} />
+          </Suspense>
+        ) : (
+          poster
+        )}
       </div>
-      <div className="absolute bottom-[14px] left-1/2 flex -translate-x-1/2 items-center gap-[8px] rounded-full border border-[#0B1220]/[0.08] bg-white px-[12px] py-[5px] text-[12px] shadow-[0_4px_12px_rgba(70,50,30,0.08)]">
-        <span className="text-[#3A4253]">Finish</span>
-        <span className="relative h-[20px] w-[112px] overflow-hidden">
-          <span className="sol-finish-label absolute inset-x-0 top-0 flex flex-col">
-            {finishes.map((finish) => (
-              <span key={finish} className="flex h-[20px] items-center font-semibold text-[#0B1220]">
-                {finish}
+      <div className="pointer-events-none absolute bottom-[12px] left-1/2 flex -translate-x-1/2 items-center gap-[8px] rounded-full border border-[#0B1220]/[0.08] bg-white px-[12px] py-[5px] text-[12px] shadow-[0_4px_12px_rgba(70,50,30,0.08)]">
+        <span className="text-[#3A4253]">Fabric</span>
+        <span className="relative h-[20px] w-[104px] overflow-hidden">
+          <span
+            className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-500"
+            style={{ transform: `translateY(${-20 * fabric}px)` }}
+          >
+            {chairFabrics.map((name) => (
+              <span key={name} className="flex h-[20px] items-center font-semibold text-[#0B1220]">
+                {name}
               </span>
             ))}
           </span>
@@ -88,52 +101,33 @@ export function BoxDemo() {
   );
 }
 
-/* ---------- 03 · Visual Product Customizer: typed name + logo on a mug ---------- */
-export function MugDemo() {
+/* ---------- 03 · Visual Product Customizer: name + logo on a real cup ---------- */
+export function CupDemo() {
   return (
-    <svg viewBox="0 0 320 220" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="sol-mug-shade" x1="0" x2="1">
-          <stop offset="0" stopColor="#000" stopOpacity="0.08" />
-          <stop offset="0.18" stopColor="#000" stopOpacity="0" />
-          <stop offset="0.82" stopColor="#000" stopOpacity="0" />
-          <stop offset="1" stopColor="#000" stopOpacity="0.1" />
-        </linearGradient>
-      </defs>
-
+    <div className="relative h-full w-full" aria-hidden="true">
       {/* Editor toolbar */}
-      <rect x="34" y="62" width="40" height="104" rx="12" fill="#fff" stroke="#0B1220" strokeOpacity="0.08" />
-      <rect x="40" y="70" width="28" height="26" rx="8" fill="#D9631E" />
-      <text x="54" y="88" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff" fontFamily="inherit">
-        Aa
-      </text>
-      <rect x="45" y="106" width="18" height="14" rx="3" fill="none" stroke="#3A4253" strokeWidth="1.6" />
-      <path d="M47 118 L52 112 L55 115 L58 111 L61 118" fill="none" stroke="#3A4253" strokeWidth="1.4" />
-      <circle cx="54" cy="145" r="8" fill="none" stroke="#3A4253" strokeWidth="1.6" />
-      <path d="M50.5 147 Q54 150 57.5 147" fill="none" stroke="#3A4253" strokeWidth="1.4" />
+      <div className="absolute left-[18px] top-1/2 z-10 flex -translate-y-1/2 flex-col items-center gap-[12px] rounded-[12px] border border-[#0B1220]/[0.08] bg-white px-[6px] py-[8px] shadow-[0_4px_12px_rgba(70,50,30,0.06)]">
+        <span className="flex h-[26px] w-[28px] items-center justify-center rounded-[8px] bg-[#D9631E] text-[12px] font-bold text-white">Aa</span>
+        <ImageIcon className="h-[16px] w-[16px] text-[#3A4253]" strokeWidth={1.7} />
+        <Smile className="h-[16px] w-[16px] text-[#3A4253]" strokeWidth={1.7} />
+      </div>
 
-      {/* Mug */}
-      <ellipse cx="166" cy="186" rx="64" ry="6" fill="#000" opacity="0.07" />
-      <path d="M222 82 h10 a24 24 0 0 1 0 48 h-10" fill="none" stroke="#E7DED4" strokeWidth="11" />
-      <rect x="104" y="56" width="122" height="126" rx="14" fill="#fff" stroke="#0B1220" strokeOpacity="0.08" />
-      <rect x="104" y="56" width="122" height="126" rx="14" fill="url(#sol-mug-shade)" />
-      <ellipse cx="165" cy="58" rx="60" ry="4" fill="#0B1220" opacity="0.06" />
-
-      {/* Logo dropping in */}
-      <g className="sol-logo-drop sol-fb">
-        <circle cx="165" cy="96" r="15" fill="#D9631E" />
-        <path d="M165 87 l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" fill="#fff" />
-      </g>
-
-      {/* Typed name: a clip window widens to reveal the text, caret follows */}
-      <clipPath id="sol-type-clip">
-        <rect x="115" y="122" width="102" height="26" className="sol-type-reveal" />
-      </clipPath>
-      <text x="117" y="140" fontSize="15" fontWeight="700" fill="#0B1220" fontFamily="inherit" clipPath="url(#sol-type-clip)">
-        Hello, Sarah
-      </text>
-      <rect x="115" y="125" width="2" height="18" rx="1" fill="#D9631E" className="sol-type-caret" />
-    </svg>
+      {/* Cup with the design printed on its face */}
+      <div className="absolute inset-y-[4%] left-[54%] aspect-[4/3] -translate-x-1/2">
+        <img src={cupRender} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+        <div className="absolute left-1/2 top-[30%] flex w-[40%] -translate-x-1/2 flex-col items-center gap-[4px]">
+          <span className="sol-logo-drop flex h-[22px] w-[22px] items-center justify-center rounded-full bg-[#D9631E]">
+            <Star className="h-[12px] w-[12px] fill-white text-white" />
+          </span>
+          <span className="flex items-center">
+            <span className="sol-cup-type block overflow-hidden whitespace-nowrap text-[13px] font-bold leading-[18px] text-[#0B1220]">
+              Hello, Sarah
+            </span>
+            <span className="sol-cup-caret ml-[1px] block h-[15px] w-[2px] rounded-full bg-[#D9631E]" />
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -234,50 +228,6 @@ export function QuoteDemo() {
         <span className="h-[4px] w-[90%] rounded bg-[#0B1220]/12" />
         <span className="h-[4px] w-[60%] rounded bg-[#0B1220]/12" />
         <span className="mt-auto h-[6px] w-[50%] self-end rounded bg-[#D9631E]/70" />
-      </div>
-    </div>
-  );
-}
-
-/* ---------- 06 · AR Product Configurator: scan → placement ring → chair lands ---------- */
-export function ArDemo() {
-  return (
-    <div className="relative flex h-full w-full items-center justify-center" aria-hidden="true">
-      <div className="relative h-[206px] w-[124px] overflow-hidden rounded-[22px] border-[5px] border-[#0B1220] bg-[#EFE6DC] shadow-[0_14px_30px_rgba(11,18,32,0.22)]">
-        {/* Room */}
-        <div className="absolute inset-x-0 top-0 h-[55%] bg-[linear-gradient(180deg,#F4ECE3,#EADFD3)]" />
-        <div className="absolute left-[14px] top-[18px] h-[48px] w-[38px] rounded-[3px] border-2 border-white/80 bg-[#DDEBF3]" />
-        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(180deg,#D8C4AE,#C9B096)]" />
-        {/* Notch */}
-        <div className="absolute left-1/2 top-[5px] h-[6px] w-[38px] -translate-x-1/2 rounded-full bg-[#0B1220]" />
-
-        <svg viewBox="0 0 114 196" className="absolute inset-0 h-full w-full">
-          {/* Plane-detection dots */}
-          <g className="sol-ar-dots" fill="#fff" opacity="0.9">
-            {[0, 1, 2, 3].map((row) =>
-              [0, 1, 2, 3, 4].map((col) => (
-                <circle key={`${row}-${col}`} cx={17 + col * 20 + row * 2} cy={124 + row * 12} r="1.4" />
-              )),
-            )}
-          </g>
-          {/* Placement ring */}
-          <g className="sol-ar-ring sol-fb">
-            <ellipse cx="57" cy="150" rx="34" ry="9" fill="#D9631E" fillOpacity="0.18" stroke="#fff" strokeWidth="2" />
-          </g>
-        </svg>
-
-        {/* Chair placed on the ring */}
-        <div className="absolute bottom-[34px] left-1/2 h-[92px] w-[88px] -translate-x-1/2">
-          <div className="sol-ar-chair h-full w-full">
-            <Chair2D config={chairConfig} shadow={false} className="h-full w-full" />
-          </div>
-        </div>
-
-        <div className="absolute bottom-[8px] left-1/2 -translate-x-1/2">
-          <span className="sol-ar-chip block whitespace-nowrap rounded-full bg-white/90 px-[8px] py-[3px] text-[8px] font-semibold text-[#0B1220]">
-            View in your space
-          </span>
-        </div>
       </div>
     </div>
   );
