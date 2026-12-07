@@ -22,6 +22,8 @@ const freeFeatures = [
 ];
 
 type ProTier = {
+  /** Plan name shown in the crown badge: Pro, Pro Plus, Pro Max. */
+  badge: string;
   name: string;
   audience: string;
   price: number;
@@ -49,6 +51,7 @@ const proFeatures = [
 
 const proTiers: ProTier[] = [
   {
+    badge: "Pro",
     name: "1 Website",
     audience: "Pro licence for 1 website",
     price: 85,
@@ -56,6 +59,7 @@ const proTiers: ProTier[] = [
     note: "Perfect for a single store",
   },
   {
+    badge: "Pro Plus",
     name: "3 Websites",
     audience: "Pro licence for up to 3 websites",
     price: 180,
@@ -64,6 +68,7 @@ const proTiers: ProTier[] = [
     popular: true,
   },
   {
+    badge: "Pro Max",
     name: "10 Websites",
     audience: "Pro licence for up to 10 websites",
     price: 340,
@@ -130,7 +135,7 @@ function ProTierCard({ tier }: { tier: ProTier }) {
   const off = Math.round((1 - tier.price / tier.was) * 100);
   return (
     <article
-      aria-label={`Pro plan, ${tier.name}`}
+      aria-label={`${tier.badge} plan, ${tier.name}`}
       className={`relative flex h-full flex-col rounded-[22px] border bg-white px-[22px] py-[22px] text-[#0B1220] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_60px_rgba(217,99,30,0.14)] ${
         popular
           ? "border-[#E8752F]/60 shadow-[0_18px_44px_-18px_rgba(217,99,30,0.35)]"
@@ -147,11 +152,11 @@ function ProTierCard({ tier }: { tier: ProTier }) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <span
-            className="inline-flex items-center gap-[5px] rounded-full py-[4px] pl-[7px] pr-[10px] text-[11.5px] font-bold uppercase leading-none tracking-[0.16em] text-white shadow-[0_4px_10px_-4px_rgba(217,99,30,0.6),inset_0_1px_0_rgba(255,255,255,0.35)]"
+            className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-full py-[4px] pl-[7px] pr-[10px] text-[11.5px] font-bold uppercase leading-none tracking-[0.16em] text-white shadow-[0_4px_10px_-4px_rgba(217,99,30,0.6),inset_0_1px_0_rgba(255,255,255,0.35)]"
             style={{ background: "linear-gradient(160deg, #FFB27F 0%, #E8752F 45%, #C2510F 100%)" }}
           >
             <Crown className="h-[12px] w-[12px]" strokeWidth={2.4} aria-hidden="true" />
-            Pro
+            {tier.badge}
           </span>
           <h3 className="m-0 mt-[8px] whitespace-nowrap text-[20px] font-bold leading-[1.15]">{tier.name}</h3>
         </div>
@@ -170,7 +175,7 @@ function ProTierCard({ tier }: { tier: ProTier }) {
 
       <Link
         to="/contact-us"
-        aria-label={`Buy Pro for ${tier.name}`}
+        aria-label={`Buy ${tier.badge} for ${tier.name}`}
         className={`group mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold text-white no-underline transition-all duration-300 hover:-translate-y-0.5 ${
           popular ? "shadow-[0_12px_26px_rgba(217,99,30,0.35)] hover:brightness-110" : "bg-[#0B1220] hover:bg-[#1A2233]"
         }`}
