@@ -273,7 +273,7 @@ export default function ConfiguratorFooter() {
         </div>
 
         {/* Legal row */}
-        <div className="mt-[44px] flex flex-col items-start justify-between gap-[16px] border-t border-white/10 pt-[24px] sm:mt-[64px] sm:pt-[28px] md:flex-row md:items-center md:gap-[24px]">
+        <div className="mt-[32px] flex flex-col items-start justify-between gap-[16px] border-white/10 sm:mt-[64px] sm:border-t sm:pt-[28px] md:flex-row md:items-center md:gap-[24px]">
           <p className="m-0 text-[15px] text-white/90 sm:text-[17px]">Copyright &copy; {YEAR} Deviser Smart Product Configurator. All Rights Reserved.</p>
           <ul className="m-0 flex list-none flex-wrap items-center gap-x-[24px] gap-y-[8px] p-0 md:gap-[28px]">
             {legalLinks.map((link) => (
