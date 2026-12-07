@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import ConfiguratorHeader from "../components/Configurator/ConfiguratorHeader";
 import ConfiguratorFooter from "../components/Configurator/ConfiguratorFooter";
 import { DEMO_EMBED_URL } from "../components/Configurator/configurator.data";
@@ -14,7 +14,7 @@ export default function ConfiguratorDemo() {
     <div className="min-h-screen bg-[#FBF8F5] font-['Golos_Text']">
       <ConfiguratorHeader />
       <main className="mx-auto w-full max-w-[1680px] px-[16px] pb-[56px] pt-[28px] xs:px-[20px] sm:px-[32px] sm:pb-[80px] sm:pt-[40px] lg:px-[48px] xxl:px-[70px]">
-        <div className="mb-[22px] flex flex-col gap-[16px] sm:mb-[28px] md:flex-row md:items-end md:justify-between">
+        <div className="mb-[22px] sm:mb-[28px]">
           <div>
             <span className="inline-flex items-center gap-[8px] rounded-full border border-[#D9631E]/20 bg-[#D9631E]/[0.08] px-[12px] py-[5px] text-[13px] font-semibold uppercase tracking-[0.08em] text-[#C2510F]">
               <span className="h-[7px] w-[7px] rounded-full bg-[#22C55E] shadow-[0_0_0_3px_rgba(34,197,94,0.2)]" aria-hidden="true" />
@@ -28,15 +28,6 @@ export default function ConfiguratorDemo() {
               chair in 3D and watch the price update.
             </p>
           </div>
-          <a
-            href={DEMO_EMBED_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-[8px] self-start rounded-[12px] border border-[#0F172A]/10 bg-white px-[18px] py-[11px] text-[15px] font-semibold text-[#0B1220] no-underline shadow-[0_4px_14px_rgba(15,23,42,0.06)] transition-colors hover:border-[#D9631E]/40 hover:text-[#D9631E] md:self-auto"
-          >
-            Open in new tab
-            <ExternalLink className="h-[16px] w-[16px]" aria-hidden="true" />
-          </a>
         </div>
 
         <div className="relative overflow-hidden rounded-[20px] border border-[#0F172A]/[0.08] bg-white shadow-[0_24px_60px_rgba(15,23,42,0.10)]">
