@@ -12,7 +12,7 @@ export default function ConfiguratorDemo() {
 
   return (
     <div className="min-h-screen bg-[#FBF8F5] font-['Golos_Text']">
-      <ConfiguratorHeader />
+      <ConfiguratorHeader bordered />
       <main className="mx-auto w-full max-w-[1680px] px-[16px] pb-[56px] pt-[28px] xs:px-[20px] sm:px-[32px] sm:pb-[80px] sm:pt-[40px] lg:px-[48px] xxl:px-[70px]">
         <div className="mb-[22px] sm:mb-[28px]">
           <div>

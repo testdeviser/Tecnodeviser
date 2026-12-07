@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { Download, Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Download, Menu, MousePointerClick, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
-import { PRICING_HREF } from "./configurator.data";
+import { DEMO_PATH, PRICING_HREF } from "./configurator.data";
 import { useSectionHref } from "./useSectionHref";
 
 // Landing-page header for /products/smart-product-configurator.
@@ -16,17 +16,26 @@ const navLinks = [
   { label: "Industries", href: "#industries" },
 ];
 
-export default function ConfiguratorHeader() {
+// `bordered`: keep a divider under the header even at the top of the page
+// (the demo page has no hero, so the header would otherwise blend into the content).
+export default function ConfiguratorHeader({ bordered = false }: { bordered?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const sectionHref = useSectionHref();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 10);
+      // "See Demo" joins the header once the hero (which has its own demo button) is scrolled away.
+      const hero = document.querySelector('[aria-labelledby="configurator-hero-title"]');
+      setPastHero(!!hero && hero.getBoundingClientRect().bottom <= 80);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   // Close the mobile menu on Escape or when the screen grows to desktop.
   useEffect(() => {
@@ -51,7 +60,9 @@ export default function ConfiguratorHeader() {
       className={`sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
         scrolled || menuOpen
           ? "border-[#0F172A]/[0.06] bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl"
-          : "border-transparent bg-[#FBF9F7]/80 backdrop-blur-md"
+          : bordered
+            ? "border-[#0F172A]/[0.08] bg-white/85 backdrop-blur-md"
+            : "border-transparent bg-[#FBF9F7]/80 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-[68px] w-full max-w-[1680px] items-center justify-between gap-4 px-[16px] xs:px-[20px] sm:h-[80px] sm:px-[32px] lg:px-[48px] xxl:px-[70px]">
@@ -79,6 +90,23 @@ export default function ConfiguratorHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+        <div
+          aria-hidden={!pastHero}
+          className={`hidden transition-[grid-template-columns,opacity,margin] duration-300 sm:grid ${
+            pastHero ? "grid-cols-[1fr] opacity-100" : "-mr-3 grid-cols-[0fr] opacity-0"
+          }`}
+        >
+          <div className="min-w-0 overflow-hidden">
+            <Link
+              to={DEMO_PATH}
+              tabIndex={pastHero ? 0 : -1}
+              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-[12px] border border-[#0B1220]/15 bg-white px-[20px] py-[11px] font-['Golos_Text'] text-[17px] font-semibold text-[#0B1220] no-underline transition-colors duration-300 hover:border-[#D9631E]/50 hover:text-[#C2510F]"
+            >
+              <MousePointerClick className="h-[18px] w-[18px] text-[#D9631E]" aria-hidden="true" />
+              See Demo
+            </Link>
+          </div>
+        </div>
         <a
           href={sectionHref(PRICING_HREF)}
           className="group hidden items-center gap-2 rounded-[12px] sm:inline-flex bg-[#D9631E] px-[22px] py-[12px] font-['Golos_Text'] text-[17px] font-semibold text-white no-underline shadow-[0_10px_24px_rgba(217,99,30,0.28)] transition-all duration-300 hover:bg-[#B94E12] hover:shadow-[0_14px_30px_rgba(217,99,30,0.38)]"
