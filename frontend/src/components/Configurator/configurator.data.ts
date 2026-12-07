@@ -104,3 +104,8 @@ export const PRICING_HREF = "#pricing";
 
 /** Free plan: the plugin's WordPress.org page. */
 export const FREE_PLAN_HREF = "https://wordpress.org/plugins/deviser-smart-product-configurator/";
+
+/** The landing page, its live-demo page, and the WordPress demo embedded there. */
+export const CONFIGURATOR_PATH = "/products/smart-product-configurator";
+export const DEMO_PATH = `${CONFIGURATOR_PATH}/demo`;
+export const DEMO_EMBED_URL = "https://tdcatalog.com/ai-search-visibility/3d-chair/";

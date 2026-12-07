@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Download, Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { PRICING_HREF } from "./configurator.data";
+import { useSectionHref } from "./useSectionHref";
 
 // Landing-page header for /products/smart-product-configurator.
 // Desktop (lg+): inline nav. Below lg: a menu button opens a drop-down panel.
@@ -18,6 +19,7 @@ const navLinks = [
 export default function ConfiguratorHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const sectionHref = useSectionHref();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -66,7 +68,7 @@ export default function ConfiguratorHeader() {
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={sectionHref(link.href)}
                   className="relative font-['Golos_Text'] text-[18px] font-medium text-[#1A2233] no-underline transition-colors duration-200 after:absolute after:-bottom-[6px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-[#D9631E] after:transition-transform after:duration-300 hover:text-[#D9631E] hover:after:scale-x-100"
                 >
                   {link.label}
@@ -78,7 +80,7 @@ export default function ConfiguratorHeader() {
 
         <div className="flex items-center gap-3">
         <a
-          href={PRICING_HREF}
+          href={sectionHref(PRICING_HREF)}
           className="group hidden items-center gap-2 rounded-[12px] sm:inline-flex bg-[#D9631E] px-[22px] py-[12px] font-['Golos_Text'] text-[17px] font-semibold text-white no-underline shadow-[0_10px_24px_rgba(217,99,30,0.28)] transition-all duration-300 hover:bg-[#B94E12] hover:shadow-[0_14px_30px_rgba(217,99,30,0.38)]"
         >
           <Download className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -111,7 +113,7 @@ export default function ConfiguratorHeader() {
               {navLinks.map((link) => (
                 <li key={link.href} className="border-b border-[#0F172A]/[0.06]">
                   <a
-                    href={link.href}
+                    href={sectionHref(link.href)}
                     onClick={() => setMenuOpen(false)}
                     tabIndex={menuOpen ? 0 : -1}
                     className="block py-[14px] font-['Golos_Text'] text-[17px] font-medium text-[#1A2233] no-underline hover:text-[#D9631E]"
@@ -122,7 +124,7 @@ export default function ConfiguratorHeader() {
               ))}
             </ul>
             <a
-              href={PRICING_HREF}
+              href={sectionHref(PRICING_HREF)}
               onClick={() => setMenuOpen(false)}
               tabIndex={menuOpen ? 0 : -1}
               className="mt-[18px] flex items-center justify-center gap-2 rounded-[12px] bg-[#D9631E] px-[22px] py-[13px] font-['Golos_Text'] text-[16px] font-semibold text-white no-underline shadow-[0_10px_24px_rgba(217,99,30,0.28)] sm:hidden"

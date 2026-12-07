@@ -9,6 +9,8 @@ import { useInView } from "./useInView";
 // Every industry has 2D colour variants (HD renders) with a live price; Furniture and Sports
 // can also switch to the live 3D model.
 // HD renders (assets/images/industries) and 3D models: Khronos glTF Sample Assets (CC BY 4.0 / CC0).
+// Automotive renders (car-*.webp) instead use the three.js example sports car (ferrari.glb, CC BY 4.0,
+// "Ferrari 458 Italia" by vicent091036 on Sketchfab) with every brand badge removed; 2D only.
 // TODO: CC BY 4.0 needs attribution somewhere on the site (e.g. footer credits), or replace with own photos.
 
 const IndustryModel = lazy(() => import("./IndustryModel"));

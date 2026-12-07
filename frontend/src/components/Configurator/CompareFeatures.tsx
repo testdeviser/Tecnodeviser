@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Minus, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Crown, Minus, Sparkles } from "lucide-react";
 import { FREE_PLAN_HREF } from "./configurator.data";
 
 // Section — Compare features. The plan header row (with a button per plan) stays
@@ -211,10 +211,16 @@ export default function CompareFeatures() {
                       )}
                       <div className="relative">
                         {plan.pro && (
-                          <span className="block text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#D9631E]">Pro</span>
+                          <span
+                            className="inline-flex items-center gap-[4px] rounded-full py-[3px] pl-[6px] pr-[8px] text-[10.5px] font-bold uppercase leading-none tracking-[0.16em] text-white shadow-[0_4px_10px_-4px_rgba(217,99,30,0.6),inset_0_1px_0_rgba(255,255,255,0.35)]"
+                            style={{ background: "linear-gradient(160deg, #FFB27F 0%, #E8752F 45%, #C2510F 100%)" }}
+                          >
+                            <Crown className="h-[11px] w-[11px]" strokeWidth={2.4} aria-hidden="true" />
+                            Pro
+                          </span>
                         )}
                         <span
-                          className={`mt-[2px] inline-flex items-center gap-[6px] whitespace-nowrap text-[14px] font-bold tracking-[-0.01em] ${
+                          className={`mt-[6px] flex justify-center items-center gap-[6px] whitespace-nowrap text-[14px] font-bold tracking-[-0.01em] ${
                             plan.popular ? "text-[#D9631E]" : "text-[#0B1220]"
                           }`}
                         >

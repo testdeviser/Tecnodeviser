@@ -33,6 +33,7 @@ import Testimonial from "./pages/Testimonial";
 import Technologies from "./pages/Technologies";
 import Shopify from "./pages/Shopify";
 import ProductConfigurator from "./pages/ProductConfigurator";
+import ConfiguratorDemo from "./pages/ConfiguratorDemo";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import NotFound from "./pages/NotFound";
 import Cart from "./pages/Cart";
@@ -93,6 +94,7 @@ function App() {
         <Route path="/technologies" element={<Technologies />} />
         <Route path="/shopify" element={<Shopify />} />
         <Route path="/products/smart-product-configurator" element={<ProductConfigurator />} />
+        <Route path="/products/smart-product-configurator/demo" element={<ConfiguratorDemo />} />
         <Route path="/smart-product-configurator" element={<Navigate to="/products/smart-product-configurator" replace />} />
         <Route path="/products/deviser-product-configurator" element={<Navigate to="/products/smart-product-configurator" replace />} />
         <Route path="/2d-3d-product-configurator" element={<Navigate to="/products/smart-product-configurator" replace />} />

@@ -146,8 +146,14 @@ function ProTierCard({ tier }: { tier: ProTier }) {
 
       <div className="flex items-start justify-between gap-3">
         <div>
-          <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#D9631E]">Pro</span>
-          <h3 className="m-0 mt-[2px] whitespace-nowrap text-[20px] font-bold leading-[1.15]">{tier.name}</h3>
+          <span
+            className="inline-flex items-center gap-[5px] rounded-full py-[4px] pl-[7px] pr-[10px] text-[11.5px] font-bold uppercase leading-none tracking-[0.16em] text-white shadow-[0_4px_10px_-4px_rgba(217,99,30,0.6),inset_0_1px_0_rgba(255,255,255,0.35)]"
+            style={{ background: "linear-gradient(160deg, #FFB27F 0%, #E8752F 45%, #C2510F 100%)" }}
+          >
+            <Crown className="h-[12px] w-[12px]" strokeWidth={2.4} aria-hidden="true" />
+            Pro
+          </span>
+          <h3 className="m-0 mt-[8px] whitespace-nowrap text-[20px] font-bold leading-[1.15]">{tier.name}</h3>
         </div>
         <span className="mt-[2px] shrink-0 rounded-full bg-[#FCE6D6] px-[10px] py-[3px] text-[12px] text-[#B94E12]">Save {off}%</span>
       </div>
