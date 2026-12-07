@@ -1,6 +1,8 @@
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Crown, Sparkles } from "lucide-react";
 import { FREE_PLAN_HREF } from "./configurator.data";
+import CustomQuoteModal from "./CustomQuoteModal";
 
 // Section — Pricing.
 // Free | three Pro plans (1, up to 3, up to 10 websites) grouped under one "Pro" label | Custom.
@@ -236,6 +238,8 @@ function ProGroup() {
 
 /** Priced on request, for needs beyond 10 websites. */
 function CustomCard() {
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const closeQuote = useCallback(() => setQuoteOpen(false), []);
   return (
     <article
       aria-label="Custom plan"
@@ -253,13 +257,16 @@ function CustomCard() {
       <p className="relative m-0 mt-[3px] text-[14px] text-white/80">For unique requirements</p>
       <p className="relative m-0 mt-[16px] text-[40px] font-bold leading-[0.95] tracking-[-0.03em]">Custom</p>
       <p className="relative m-0 mt-[8px] text-[13.5px] font-semibold text-[#FFB27F]">Tailored quote</p>
-      <Link
-        to="/contact-us"
-        className="group relative mt-[20px] inline-flex items-center justify-center gap-[8px] rounded-[13px] bg-white py-[13px] text-[15px] font-bold text-[#0B1220] no-underline shadow-[0_14px_30px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFF4EC]"
+      <button
+        type="button"
+        onClick={() => setQuoteOpen(true)}
+        aria-haspopup="dialog"
+        className="group relative mt-[20px] inline-flex cursor-pointer items-center justify-center gap-[8px] rounded-[13px] border-0 bg-white py-[13px] font-['Golos_Text'] text-[15px] font-bold text-[#0B1220] shadow-[0_14px_30px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFF4EC]"
       >
         Talk to our team
         <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-      </Link>
+      </button>
+      <CustomQuoteModal open={quoteOpen} onClose={closeQuote} />
       <ul className="relative m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-white/15 p-0 pt-[16px]">
         <li className="text-[13.5px] font-bold text-white">Everything in Pro, and:</li>
         {customFeatures.map((feature) => (
