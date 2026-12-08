@@ -164,9 +164,11 @@ export default function HowItWorks() {
       aria-labelledby="process-title"
       className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F7F6FC_55%,#F2F4FB_100%)] font-['Golos_Text'] text-[#0B1220]"
     >
-      <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[540px] h-[420px] w-[520px] rounded-full bg-[#0F9488]/[0.13] blur-[120px]" />
-      <span aria-hidden="true" className="pointer-events-none absolute -right-[140px] top-[520px] h-[420px] w-[520px] rounded-full bg-[#E0457B]/[0.12] blur-[120px]" />
-      <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[700px] h-[420px] w-[640px] -translate-x-1/2 rounded-full bg-[#5B5BD6]/[0.12] blur-[120px]" />
+      {/* Soft colour glows. Radial gradients rather than filter: blur(), which iOS Safari
+          re-rasterises while scrolling and makes the glow flicker behind the step cards. */}
+      <span aria-hidden="true" className="pointer-events-none absolute -left-[280px] top-[420px] h-[660px] w-[760px] bg-[radial-gradient(closest-side,rgba(15,148,136,0.13),rgba(15,148,136,0.05)_55%,transparent)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-[260px] top-[400px] h-[660px] w-[760px] bg-[radial-gradient(closest-side,rgba(224,69,123,0.12),rgba(224,69,123,0.045)_55%,transparent)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[580px] h-[660px] w-[880px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(91,91,214,0.12),rgba(91,91,214,0.045)_55%,transparent)]" />
 
       <div className="relative mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] py-[56px] sm:py-[72px] lg:py-[88px]">
         {/* Heading (brand orange, like the other sections) */}

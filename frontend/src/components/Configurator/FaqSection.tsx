@@ -56,7 +56,7 @@ export default function FaqSection() {
       className="relative overflow-clip bg-[linear-gradient(180deg,#F6EEE6_0%,#FBF6F1_40%,#FFFFFF_100%)] font-['Golos_Text'] text-[#0B1220]"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] top-[120px] h-[420px] w-[520px] rounded-full bg-[#E8752F]/[0.10] blur-[120px]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-[280px] top-[0px] h-[660px] w-[760px] bg-[radial-gradient(closest-side,rgba(232,117,47,0.1),rgba(232,117,47,0.038)_55%,transparent)]" />
 
       <div className="relative mx-auto grid w-full max-w-[1680px] grid-cols-1 items-start gap-[28px] md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-[48px] lg:gap-[64px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pt-[40px] pb-[56px] sm:pb-[72px] lg:pb-[88px]">
         {/* Heading + contact */}
