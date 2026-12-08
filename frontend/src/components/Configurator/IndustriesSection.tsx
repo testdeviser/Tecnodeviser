@@ -211,7 +211,7 @@ export default function IndustriesSection() {
             return (
               <div
                 key={industry.key}
-                className={`relative flex-[0_0_auto] cursor-pointer overflow-hidden rounded-[20px] border transition-[flex-grow,flex-basis,box-shadow,border-color] lg:rounded-[26px] lg:[flex:var(--f)] ${isOpen ? "" : "h-[68px] lg:h-auto"} duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${
+                className={`relative flex-[0_0_auto] ${isOpen ? "cursor-default" : "cursor-pointer"} overflow-hidden rounded-[20px] border transition-[flex-grow,flex-basis,box-shadow,border-color] lg:rounded-[26px] lg:[flex:var(--f)] ${isOpen ? "" : "h-[68px] lg:h-auto"} duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${
                   isOpen
                     ? "border-[#D9631E]/30 bg-white shadow-[0_24px_50px_-34px_rgba(217,99,30,0.3)]"
                     : "border-[#0B1220]/[0.06] bg-[#F3ECE5]"
@@ -387,6 +387,7 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
 
 
         <div className="mt-[20px] grid grid-cols-2 gap-[10px] sm:mt-auto sm:pt-[20px]">
+          {/* Info tiles, not controls: no link, no hover. */}
           <div className="rounded-[14px] bg-[#FBF6F1] px-[14px] py-[12px]">
             <b className="block text-[20px]">{has3D ? "2D & 3D" : "2D"}</b>
             <span className="text-[12.5px] text-[#3A4253]/80">Preview modes</span>
