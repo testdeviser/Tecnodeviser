@@ -3,6 +3,7 @@ import { caseStudies } from '../data/caseStudies.data'
 import { jobOpenings } from '../data/careers.data'
 import { courses } from '../data/schoolCourses.data'
 import { technologies } from '../data/technologies.data'
+import { DOCS_PATH, docPages, docPath } from '../components/Configurator/docs/configuratorDocs.data'
 
 export type RobotsDirective = `${'index' | 'noindex'},${'follow' | 'nofollow'}`
 
@@ -74,6 +75,10 @@ const fixedPages: Record<string, [string, string]> = {
   '/shopify': ['Shopify Store Design, Migration & Optimization', 'Build, migrate, and optimize your Shopify store with Techno Deviser development and integration services.'],
   '/products/smart-product-configurator': ['Smart Product Configurator: 2D & 3D Customization', 'Smart Product Configurator lets customers personalise products in 2D & 3D with real-time previews, live pricing and WooCommerce checkout. Start free on WordPress.'],
   '/products/smart-product-configurator/demo': ['Smart Product Configurator Live Demo', 'Try the Smart Product Configurator live: customise a 3D lounge chair by colour, material, shell and legs with real-time pricing on WooCommerce.'],
+  [DOCS_PATH]: ['Smart Product Configurator Pro Documentation', 'User guide for Smart Product Configurator Pro: install the plugin, build 2D and 3D product configurators, and connect them to WooCommerce, quote forms and page builders.'],
+  ...Object.fromEntries(
+    docPages.map((page) => [docPath(page.slug), [`${page.title} | Smart Product Configurator Docs`, `${page.summary} Smart Product Configurator Pro user guide.`]]),
+  ),
   '/blog-new': ['Blog & Insights', 'Explore Techno Deviser insights on website development, AI, digital marketing, and business growth.'],
 }
 

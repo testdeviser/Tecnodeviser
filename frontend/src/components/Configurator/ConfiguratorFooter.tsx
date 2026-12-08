@@ -17,6 +17,7 @@ const quickLinks = [
   { label: "Pricing", href: "#pricing" },
   { label: "Process", href: "#process" },
   { label: "Industries", href: "#industries" },
+  { label: "Documentation", href: "/products/smart-product-configurator/docs" },
 ];
 
 const accountLinks = [
@@ -250,9 +251,15 @@ export default function ConfiguratorFooter() {
           <FooterColumn title="Quick Links" label="Quick links">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={sectionHref(link.href)} className={linkClass}>
-                    {link.label}
-                  </a>
+                  {link.href.startsWith("/") ? (
+                    <Link to={link.href} className={linkClass}>
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a href={sectionHref(link.href)} className={linkClass}>
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
           </FooterColumn>
