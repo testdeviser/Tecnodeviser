@@ -108,4 +108,4 @@ export const FREE_PLAN_HREF = "https://wordpress.org/plugins/deviser-smart-produ
 /** The landing page, its live-demo page, and the WordPress demo embedded there. */
 export const CONFIGURATOR_PATH = "/products/smart-product-configurator";
 export const DEMO_PATH = `${CONFIGURATOR_PATH}/demo`;
-export const DEMO_EMBED_URL = "https://tdcatalog.com/smart-product-configurator/chair/";
+export const DEMO_EMBED_URL = "https://tdcatalog.com/smart-product-configurator/demo/?cache=false";
