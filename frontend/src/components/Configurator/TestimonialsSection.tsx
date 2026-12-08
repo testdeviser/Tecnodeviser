@@ -64,8 +64,8 @@ export default function TestimonialsSection() {
       className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#FBF6F1_55%,#F6EEE6_100%)] font-['Golos_Text'] text-[#0B1220]"
     >
       <style>{MARQUEE_CSS}</style>
-      <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[60px] h-[420px] w-[520px] rounded-full bg-[#E8752F]/[0.12] blur-[120px]" />
-      <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] bottom-[40px] h-[420px] w-[520px] rounded-full bg-[#D9631E]/[0.10] blur-[120px]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -left-[280px] -top-[60px] h-[660px] w-[760px] bg-[radial-gradient(closest-side,rgba(232,117,47,0.12),rgba(232,117,47,0.046)_55%,transparent)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-[280px] -bottom-[80px] h-[660px] w-[760px] bg-[radial-gradient(closest-side,rgba(217,99,30,0.1),rgba(217,99,30,0.038)_55%,transparent)]" />
 
       <div className="relative mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[44px] pt-[56px] sm:pt-[72px] lg:pt-[88px]">
         <div className="mx-auto flex max-w-[1460px] flex-col-reverse items-start gap-[28px] md:flex-row md:items-center md:gap-[64px]">

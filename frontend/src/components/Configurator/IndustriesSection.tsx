@@ -164,8 +164,8 @@ export default function IndustriesSection() {
       aria-labelledby="industries-title"
       className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#FBF6F1_60%,#F6EEE6_100%)] font-['Golos_Text'] text-[#0B1220]"
     >
-      <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[380px] h-[420px] w-[520px] rounded-full bg-[#E8752F]/[0.13] blur-[120px]" />
-      <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] top-[200px] h-[420px] w-[520px] rounded-full bg-[#D9631E]/[0.10] blur-[120px]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -left-[280px] top-[260px] h-[660px] w-[760px] bg-[radial-gradient(closest-side,rgba(232,117,47,0.13),rgba(232,117,47,0.049)_55%,transparent)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-[280px] top-[80px] h-[660px] w-[760px] bg-[radial-gradient(closest-side,rgba(217,99,30,0.1),rgba(217,99,30,0.038)_55%,transparent)]" />
 
       <div className="relative mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] py-[56px] sm:py-[72px] lg:py-[88px]">
         {/* Heading */}

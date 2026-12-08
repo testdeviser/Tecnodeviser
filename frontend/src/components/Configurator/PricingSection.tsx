@@ -402,8 +402,8 @@ export default function PricingSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(217,99,30,0.10)_1.1px,transparent_1.3px)] [background-size:26px_26px] [mask-image:radial-gradient(55%_40%_at_50%_18%,#000,transparent)]"
       />
-      <span aria-hidden="true" className="pointer-events-none absolute -left-[160px] top-[300px] h-[440px] w-[560px] rounded-full bg-[#E8752F]/[0.13] blur-[120px]" />
-      <span aria-hidden="true" className="pointer-events-none absolute -right-[160px] bottom-[80px] h-[440px] w-[560px] rounded-full bg-[#D9631E]/[0.12] blur-[120px]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -left-[280px] top-[180px] h-[680px] w-[800px] bg-[radial-gradient(closest-side,rgba(232,117,47,0.13),rgba(232,117,47,0.049)_55%,transparent)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-[280px] -bottom-[40px] h-[680px] w-[800px] bg-[radial-gradient(closest-side,rgba(217,99,30,0.12),rgba(217,99,30,0.046)_55%,transparent)]" />
 
       <div className="relative mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pt-[40px] pb-[44px]">
         {/* Heading */}
