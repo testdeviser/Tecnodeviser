@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type AnchorHTMLAttributes } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Download, Menu, MousePointerClick, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { DEMO_PATH, PRICING_HREF } from "./configurator.data";
+import { DOCS_PATH } from "./docs/configuratorDocs.data";
 import { useSectionHref } from "./useSectionHref";
 
 // Landing-page header for /products/smart-product-configurator.
@@ -14,7 +15,14 @@ const navLinks = [
   { label: "FAQ", href: "#faq" },
   { label: "Pricing", href: "#pricing" },
   { label: "Industries", href: "#industries" },
+  { label: "Docs", href: DOCS_PATH },
 ];
+
+// Section links stay plain anchors (so the browser jumps to the section every click);
+// links to other pages, such as Docs, go through the router.
+function NavItem({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+  return href.startsWith("/") ? <Link to={href} {...props} /> : <a href={href} {...props} />;
+}
 
 // `bordered`: keep a divider under the header even at the top of the page
 // (the demo page has no hero, so the header would otherwise blend into the content).
@@ -78,12 +86,12 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
           <ul className="m-0 flex list-none items-center gap-[36px] p-0 xl:gap-[52px]">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
+                <NavItem
                   href={sectionHref(link.href)}
                   className="relative font-['Golos_Text'] text-[18px] font-medium text-[#1A2233] no-underline transition-colors duration-200 after:absolute after:-bottom-[6px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-[#D9631E] after:transition-transform after:duration-300 hover:text-[#D9631E] hover:after:scale-x-100"
                 >
                   {link.label}
-                </a>
+                </NavItem>
               </li>
             ))}
           </ul>
@@ -140,14 +148,14 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
             <ul className="m-0 flex list-none flex-col p-0">
               {navLinks.map((link) => (
                 <li key={link.href} className="border-b border-[#0F172A]/[0.06]">
-                  <a
+                  <NavItem
                     href={sectionHref(link.href)}
                     onClick={() => setMenuOpen(false)}
                     tabIndex={menuOpen ? 0 : -1}
                     className="block py-[14px] font-['Golos_Text'] text-[17px] font-medium text-[#1A2233] no-underline hover:text-[#D9631E]"
                   >
                     {link.label}
-                  </a>
+                  </NavItem>
                 </li>
               ))}
             </ul>
