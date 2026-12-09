@@ -1,7 +1,8 @@
-import { useEffect, useState, type AnchorHTMLAttributes } from "react";
+import { useEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Download, Menu, MousePointerClick, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import StoreHeader from "../StoreHeader/StoreHeader";
 import { DEMO_PATH, PRICING_HREF } from "./configurator.data";
 import { DOCS_PATH } from "./docs/configuratorDocs.data";
 import { useSectionHref } from "./useSectionHref";
@@ -29,16 +30,16 @@ function NavItem({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & {
 export default function ConfiguratorHeader({ bordered = false }: { bordered?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
   const sectionHref = useSectionHref();
   const { pathname } = useLocation();
+  const storeHeaderRef = useRef<HTMLDivElement>(null);
 
+  // The main store header sits above and scrolls away; this header then sticks to the top.
+  // `scrolled` turns on once it is stuck, which adds the shadow.
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 10);
-      // "See Demo" joins the header once the hero (which has its own demo button) is scrolled away.
-      const hero = document.querySelector('[aria-labelledby="configurator-hero-title"]');
-      setPastHero(!!hero && hero.getBoundingClientRect().bottom <= 80);
+      const storeHeight = storeHeaderRef.current?.offsetHeight ?? 0;
+      setScrolled(window.scrollY > storeHeight + 10);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -64,6 +65,11 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
   }, [menuOpen]);
 
   return (
+    <>
+    {/* Main store header (as on /products), like a parent-brand bar above the product's own header */}
+    <div ref={storeHeaderRef} className="border-b border-[#0F172A]/[0.06] bg-white">
+      <StoreHeader />
+    </div>
     <header
       className={`sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
         scrolled || menuOpen
@@ -76,19 +82,19 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
       <div className="mx-auto flex h-[68px] w-full max-w-[1680px] items-center justify-between gap-4 px-[16px] xs:px-[20px] sm:h-[80px] sm:px-[32px] lg:px-[48px] xxl:px-[70px]">
         <Link
           to="/products/smart-product-configurator"
-          className="flex items-center no-underline"
+          className="flex flex-none items-center no-underline"
           aria-label="Product Configurator home"
         >
           <BrandLogo className="origin-left scale-[0.85] sm:scale-100" />
         </Link>
 
         <nav aria-label="Configurator page sections" className="hidden lg:block">
-          <ul className="m-0 flex list-none items-center gap-[36px] p-0 xl:gap-[52px]">
+          <ul className="m-0 flex list-none items-center gap-[22px] p-0 min-[1360px]:gap-[32px] xl:gap-[52px]">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <NavItem
                   href={sectionHref(link.href)}
-                  className="relative font-['Golos_Text'] text-[18px] font-medium text-[#1A2233] no-underline transition-colors duration-200 after:absolute after:-bottom-[6px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-[#D9631E] after:transition-transform after:duration-300 hover:text-[#D9631E] hover:after:scale-x-100"
+                  className="relative whitespace-nowrap font-['Golos_Text'] text-[16px] font-medium xl:text-[18px] text-[#1A2233] no-underline transition-colors duration-200 after:absolute after:-bottom-[6px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-[#D9631E] after:transition-transform after:duration-300 hover:text-[#D9631E] hover:after:scale-x-100"
                 >
                   {link.label}
                 </NavItem>
@@ -97,27 +103,17 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-        <div
-          aria-hidden={!pastHero}
-          className={`hidden transition-[grid-template-columns,opacity,margin] duration-300 sm:grid ${
-            pastHero ? "grid-cols-[1fr] opacity-100" : "-mr-3 grid-cols-[0fr] opacity-0"
-          }`}
+        <div className="flex flex-none items-center gap-[10px] xl:gap-3">
+        <Link
+          to={DEMO_PATH}
+          className="group hidden items-center gap-2 whitespace-nowrap rounded-[12px] border border-[#0B1220]/15 bg-white px-[16px] py-[11px] font-['Golos_Text'] text-[16px] font-semibold text-[#0B1220] no-underline transition-colors duration-300 hover:border-[#D9631E]/50 hover:text-[#C2510F] sm:inline-flex xl:px-[20px] xl:text-[17px]"
         >
-          <div className="min-w-0 overflow-hidden">
-            <Link
-              to={DEMO_PATH}
-              tabIndex={pastHero ? 0 : -1}
-              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-[12px] border border-[#0B1220]/15 bg-white px-[20px] py-[11px] font-['Golos_Text'] text-[17px] font-semibold text-[#0B1220] no-underline transition-colors duration-300 hover:border-[#D9631E]/50 hover:text-[#C2510F]"
-            >
-              <MousePointerClick className="h-[18px] w-[18px] text-[#D9631E]" aria-hidden="true" />
-              See Demo
-            </Link>
-          </div>
-        </div>
+          <MousePointerClick className="h-[18px] w-[18px] text-[#D9631E]" aria-hidden="true" />
+          See our Demo
+        </Link>
         <a
           href={sectionHref(PRICING_HREF)}
-          className="group hidden items-center gap-2 rounded-[12px] sm:inline-flex bg-[#D9631E] px-[22px] py-[12px] font-['Golos_Text'] text-[17px] font-semibold text-white no-underline shadow-[0_10px_24px_rgba(217,99,30,0.28)] transition-all duration-300 hover:bg-[#B94E12] hover:shadow-[0_14px_30px_rgba(217,99,30,0.38)]"
+          className="group hidden items-center gap-2 whitespace-nowrap rounded-[12px] sm:inline-flex bg-[#D9631E] px-[18px] py-[12px] font-['Golos_Text'] text-[16px] xl:px-[22px] xl:text-[17px] font-semibold text-white no-underline shadow-[0_10px_24px_rgba(217,99,30,0.28)] transition-all duration-300 hover:bg-[#B94E12] hover:shadow-[0_14px_30px_rgba(217,99,30,0.38)]"
         >
           <Download className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
           Download Plugin
@@ -159,11 +155,20 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
                 </li>
               ))}
             </ul>
+            <Link
+              to={DEMO_PATH}
+              onClick={() => setMenuOpen(false)}
+              tabIndex={menuOpen ? 0 : -1}
+              className="mt-[18px] flex items-center justify-center gap-2 rounded-[12px] border border-[#0B1220]/15 bg-white px-[22px] py-[12px] font-['Golos_Text'] text-[16px] font-semibold text-[#0B1220] no-underline sm:hidden"
+            >
+              <MousePointerClick className="h-[18px] w-[18px] text-[#D9631E]" aria-hidden="true" />
+              See our Demo
+            </Link>
             <a
               href={sectionHref(PRICING_HREF)}
               onClick={() => setMenuOpen(false)}
               tabIndex={menuOpen ? 0 : -1}
-              className="mt-[18px] flex items-center justify-center gap-2 rounded-[12px] bg-[#D9631E] px-[22px] py-[13px] font-['Golos_Text'] text-[16px] font-semibold text-white no-underline shadow-[0_10px_24px_rgba(217,99,30,0.28)] sm:hidden"
+              className="mt-[10px] flex items-center justify-center gap-2 rounded-[12px] bg-[#D9631E] px-[22px] py-[13px] font-['Golos_Text'] text-[16px] font-semibold text-white no-underline shadow-[0_10px_24px_rgba(217,99,30,0.28)] sm:hidden"
             >
               <Download className="h-[18px] w-[18px]" aria-hidden="true" />
               Download Plugin
@@ -172,5 +177,6 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
         </div>
       </div>
     </header>
+    </>
   );
 }
