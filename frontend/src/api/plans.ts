@@ -9,6 +9,7 @@ export interface SubscriptionPlan {
   plan_name: string;
   plan_price: string;
   plan_duration: number;
+  domain_limit: number;
   features?: Array<PlanFeature | string>;
   project: {
     id: number;

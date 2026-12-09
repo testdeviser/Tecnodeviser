@@ -57,6 +57,7 @@ const fixedPages: Record<string, [string, string]> = {
   '/about-us': ['About Us', 'Meet Techno Deviser and learn about our team, values, and approach to building digital experiences.'],
   '/case-studies': ['Case Studies', 'Explore Techno Deviser projects across website development, eCommerce, design, and digital marketing.'],
   '/our-services': ['Our Services', 'Explore website development, UI/UX design, SEO, digital marketing, hosting, and business consulting services.'],
+  '/products/buysell': ['TD BuySell Marketplace Software', 'Build and manage a buy and sell marketplace with TD BuySell.'],
   '/products': ['Our Products', 'Explore digital products and business solutions from Techno Deviser.'],
   '/products/contact': ['Contact Us - Products', 'Questions about Techno Deviser products, licences, or installation? Contact our team.'],
   '/buysell': ['Buy & Sell Marketplace Solutions', 'Build a classified marketplace with buyer and seller experiences, management tools, and scalable features.'],
@@ -151,7 +152,7 @@ export function getMetadata(pathname: string): PageMetadata {
     canonical: new URL(canonicalPath, siteUrl).href,
     type,
     // robots: page ? (override.robots ?? 'index,follow') : 'noindex,follow',
-    robots: 'noindex,nofollow',
+    robots: path === '/products/buysell' ? 'index,follow' : 'noindex,nofollow',
   }
 }
 

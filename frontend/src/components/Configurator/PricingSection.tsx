@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { getProjectPlans, type SubscriptionPlan } from "../../api/plans";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Crown, Sparkles } from "lucide-react";
 import { FREE_PLAN_HREF } from "./configurator.data";
@@ -12,72 +13,9 @@ import CustomQuoteModal from "./CustomQuoteModal";
 const ACCENT = "#D9631E";
 const ACCENT_GRADIENT = "linear-gradient(180deg, #E8752F, #D9631E)";
 
-const freeFeatures = [
-  "Single-angle 2D configurator",
-  "Up to 20 image mappings per product",
-  "4 layouts & 5 option display types",
-  "Real-time & option-based pricing",
-  "Default selections, summary & reset",
-  "Built-in inquiry form",
-  "Shortcode embedding",
-  "Typography, styling & currency settings",
-];
-
-type ProTier = {
-  /** Plan name shown in the crown badge: Pro, Pro Plus, Pro Max. */
-  badge: string;
-  name: string;
-  audience: string;
-  price: number;
-  /** Regular price before the launch discount. */
-  was: number;
-  note: string;
-  popular?: boolean;
-};
-
-// Every Pro plan has all Pro features (only the number of websites differs),
-// so all three cards list the same key points.
-const proFeatures = [
-  "3D configurator (GLB / glTF)",
-  "Multi-angle 2D, unlimited mappings",
-  "Accordion & multi-step layouts",
-  "Checkbox, slider, text & image upload",
-  "Option stock management",
-  "WooCommerce cart & order details",
-  "Elementor, Divi, Avada & more",
-  "Wishlist, PDF specs & share links",
-  "Templates, duplication & ZIP import",
-  "Analytics & advanced reporting",
-  "1 year of updates & support",
-];
-
-const proTiers: ProTier[] = [
-  {
-    badge: "Pro",
-    name: "1 Website",
-    audience: "Pro licence for 1 website",
-    price: 85,
-    was: 100,
-    note: "Perfect for a single store",
-  },
-  {
-    badge: "Pro Plus",
-    name: "3 Websites",
-    audience: "Pro licence for up to 3 websites",
-    price: 180,
-    was: 300,
-    note: "Just $60 per website, per year",
-    popular: true,
-  },
-  {
-    badge: "Pro Max",
-    name: "10 Websites",
-    audience: "Pro licence for up to 10 websites",
-    price: 340,
-    was: 1000,
-    note: "Just $34 per website, per year",
-  },
-];
+const featuresFor = (plan: SubscriptionPlan) => (plan.features ?? []).map((feature) => typeof feature === "string" ? feature : feature.name);
+const durationFor = (days: number) => days === 365 ? "year" : days === 30 ? "month" : days > 0 ? days + " days" : "lifetime";
+const priceFor = (price: string) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(price));
 
 const customFeatures = [
   "More than 10 websites",
@@ -98,17 +36,17 @@ function FeatureItem({ children, dark }: { children: string; dark?: boolean }) {
   );
 }
 
-function FreeCard() {
+function FreeCard({ plan }: { plan: SubscriptionPlan }) {
   return (
     <article
-      aria-label="Free plan"
+      aria-label={plan.plan_name + " plan"}
       className="relative flex flex-col rounded-[24px] border border-[#0B1220]/[0.08] bg-white px-[22px] py-[22px] text-[#0B1220] shadow-[0_18px_48px_rgba(70,50,30,0.07)] transition-all duration-500 hover:-translate-y-1 hover:border-[#D9631E]/25 hover:shadow-[0_28px_60px_rgba(217,99,30,0.12)] sm:px-[26px] sm:py-[26px]"
     >
-      <h3 className="m-0 text-[22px] font-bold">Free</h3>
-      <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">For 1 website</p>
+      <h3 className="m-0 text-[22px] font-bold">{plan.plan_name}</h3>
+      <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">For {plan.domain_limit} {plan.domain_limit === 1 ? "website" : "websites"}</p>
       <div className="mt-[16px] flex items-end gap-[6px]">
-        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em]">$0</span>
-        <span className="pb-[3px] text-[14px] text-[#4B5466]">/ year</span>
+        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em]">{priceFor(plan.plan_price)}</span>
+        <span className="pb-[3px] text-[14px] text-[#4B5466]">/ {durationFor(plan.plan_duration)}</span>
       </div>
       <p className="m-0 mt-[8px] text-[13.5px] font-medium text-[#C4561A]">Core 2D features to get started</p>
       <a
@@ -122,7 +60,7 @@ function FreeCard() {
         <span className="sr-only">(opens WordPress.org in a new tab)</span>
       </a>
       <ul className="m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-[#0B1220]/[0.12] p-0 pt-[16px]">
-        {freeFeatures.map((feature) => (
+        {featuresFor(plan).map((feature) => (
           <FeatureItem key={feature}>{feature}</FeatureItem>
         ))}
       </ul>
@@ -132,12 +70,11 @@ function FreeCard() {
 
 /** One Pro plan card. All three share one style so the Pro badge above them is the focus;
  *  the popular plan only gets an orange outline, a small tag and an orange button. */
-function ProTierCard({ tier }: { tier: ProTier }) {
-  const popular = !!tier.popular;
-  const off = Math.round((1 - tier.price / tier.was) * 100);
+function ProTierCard({ tier }: { tier: SubscriptionPlan }) {
+  const popular = tier.plan_name.toLowerCase() === "pro plus";
   return (
     <article
-      aria-label={`${tier.badge} plan, ${tier.name}`}
+      aria-label={`${tier.plan_name} plan, ${(tier.domain_limit + (tier.domain_limit === 1 ? " Website" : " Websites"))}`}
       className={`relative flex h-full flex-col rounded-[22px] border bg-white px-[22px] py-[22px] text-[#0B1220] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_60px_rgba(217,99,30,0.14)] ${
         popular
           ? "border-[#E8752F]/60 shadow-[0_18px_44px_-18px_rgba(217,99,30,0.35)]"
@@ -158,26 +95,21 @@ function ProTierCard({ tier }: { tier: ProTier }) {
             style={{ background: "linear-gradient(160deg, #FFB27F 0%, #E8752F 45%, #C2510F 100%)" }}
           >
             <Crown className="h-[12px] w-[12px]" strokeWidth={2.4} aria-hidden="true" />
-            {tier.badge}
+            {tier.plan_name}
           </span>
-          <h3 className="m-0 mt-[8px] whitespace-nowrap text-[20px] font-bold leading-[1.15]">{tier.name}</h3>
+          <h3 className="m-0 mt-[8px] whitespace-nowrap text-[20px] font-bold leading-[1.15]">{(tier.domain_limit + (tier.domain_limit === 1 ? " Website" : " Websites"))}</h3>
         </div>
-        <span className="mt-[2px] shrink-0 rounded-full bg-[#FCE6D6] px-[10px] py-[3px] text-[12px] text-[#B94E12]">Save {off}%</span>
       </div>
-      <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">{tier.audience}</p>
+      <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">Pro licence for up to {tier.domain_limit} {tier.domain_limit === 1 ? "website" : "websites"}</p>
 
       <div className="mt-[16px] flex items-end gap-[6px]">
-        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em] lg:text-[40px] xl:text-[46px]">${tier.price}</span>
-        <span className="whitespace-nowrap pb-[3px] text-[14px] text-[#4B5466]">/ year</span>
-        <s aria-label={`Regular price $${tier.was}`} className="ml-auto pb-[3px] text-[16px] text-[#6B7280] decoration-[#6B7280]">
-          ${tier.was}
-        </s>
+        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em] lg:text-[40px] xl:text-[46px]">{priceFor(tier.plan_price)}</span>
+        <span className="whitespace-nowrap pb-[3px] text-[14px] text-[#4B5466]">/ {durationFor(tier.plan_duration)}</span>
       </div>
-      <p className="m-0 mt-[8px] text-[13.5px] font-medium text-[#C4561A]">{tier.note}</p>
 
       <Link
-        to="/contact-us"
-        aria-label={`Buy ${tier.badge} for ${tier.name}`}
+        to={`/checkout?project=5&plan=${tier.id}`}
+        aria-label={`Buy ${tier.plan_name} for ${(tier.domain_limit + (tier.domain_limit === 1 ? " Website" : " Websites"))}`}
         className={`group mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold text-white no-underline transition-all duration-300 hover:-translate-y-0.5 ${
           popular ? "shadow-[0_12px_26px_rgba(217,99,30,0.35)] hover:brightness-110" : "bg-[#0B1220] hover:bg-[#1A2233]"
         }`}
@@ -189,7 +121,7 @@ function ProTierCard({ tier }: { tier: ProTier }) {
 
       <ul className="m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-[#0B1220]/[0.12] p-0 pt-[16px]">
         <li className="mb-[2px] text-[14px] font-bold text-[#0B1220]">Everything in Free, plus:</li>
-        {proFeatures.map((feature) => (
+        {featuresFor(tier).map((feature) => (
           <FeatureItem key={feature}>{feature}</FeatureItem>
         ))}
       </ul>
@@ -198,7 +130,7 @@ function ProTierCard({ tier }: { tier: ProTier }) {
 }
 
 /** The three Pro plans inside one tinted frame, crowned by a premium "Pro" badge. */
-function ProGroup() {
+function ProGroup({ plans }: { plans: SubscriptionPlan[] }) {
   return (
     <section
       aria-labelledby="pro-plans-title"
@@ -228,8 +160,8 @@ function ProGroup() {
         />
       </h3>
       <div className="grid grid-cols-1 items-stretch gap-[22px] md:grid-cols-3 md:gap-[14px]">
-        {proTiers.map((tier) => (
-          <ProTierCard key={tier.name} tier={tier} />
+        {plans.map((tier) => (
+          <ProTierCard key={tier.id} tier={tier} />
         ))}
       </div>
     </section>
@@ -392,6 +324,19 @@ function GuaranteeCard() {
 }
 
 export default function PricingSection() {
+  const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  useEffect(() => {
+    const controller = new AbortController();
+    getProjectPlans(5, controller.signal)
+      .then((loadedPlans) => {
+        setPlans([...loadedPlans].sort((a, b) => Number(a.plan_price) - Number(b.plan_price)));
+        setStatus("ready");
+      }).catch(() => { if (!controller.signal.aborted) setStatus("error"); });
+    return () => controller.abort();
+  }, []);
+  const freePlans = plans.filter((plan) => Number(plan.plan_price) === 0);
+  const paidPlans = plans.filter((plan) => Number(plan.plan_price) > 0);
   return (
     <section
       id="pricing"
@@ -427,10 +372,13 @@ export default function PricingSection() {
             Below lg: Free and Custom share a row, the Pro group sits full width under them. */}
         <div className="mx-auto mt-[48px] grid max-w-[520px] grid-cols-1 items-start gap-[30px] sm:max-w-[1460px] sm:grid-cols-2 sm:gap-x-[18px] lg:grid-cols-[1fr_3.5fr_1fr] lg:gap-[16px]">
           <div className="sm:order-1 lg:pt-[58px]">
-            <FreeCard />
+            {freePlans.map((plan) => <FreeCard key={plan.id} plan={plan} />)}
           </div>
           <div className="sm:order-3 sm:col-span-2 lg:order-2 lg:col-span-1">
-            <ProGroup />
+            {status === "loading" && <p role="status">Loading plans…</p>}
+            {status === "error" && <p role="alert">Unable to load plans. Please try again later.</p>}
+            {status === "ready" && plans.length === 0 && <p>No plans are currently available.</p>}
+            {paidPlans.length > 0 && <ProGroup plans={paidPlans} />}
           </div>
           <div className="sm:order-2 lg:order-3 lg:pt-[58px]">
             <CustomCard />
