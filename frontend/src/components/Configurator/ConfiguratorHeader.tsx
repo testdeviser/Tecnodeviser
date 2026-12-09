@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Download, Menu, MousePointerClick, X } from "lucide-react";
-import BrandLogo from "./BrandLogo";
+import spcLogo from "../../assets/images/spc-logo.svg";
 import StoreHeader from "../StoreHeader/StoreHeader";
 import { DEMO_PATH, PRICING_HREF } from "./configurator.data";
 import { DOCS_PATH } from "./docs/configuratorDocs.data";
@@ -85,7 +85,13 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
           className="flex flex-none items-center no-underline"
           aria-label="Product Configurator home"
         >
-          <BrandLogo className="origin-left scale-[0.85] sm:scale-100" />
+          <img
+            src={spcLogo}
+            alt="Deviser Smart Product Configurator Pro, powered by Technodeviser"
+            width={2071}
+            height={467}
+            className="block h-[38px] w-auto xs:h-[42px] sm:h-[50px]"
+          />
         </Link>
 
         <nav aria-label="Configurator page sections" className="hidden lg:block">
