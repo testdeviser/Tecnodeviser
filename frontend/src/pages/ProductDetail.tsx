@@ -1184,7 +1184,7 @@ const ProductDetail = () => {
             fontSize: 18,
           }}
         >
-          Loading product…
+          {slug === "buysell" ? <div><h1>TD BuySell marketplace software</h1><p>Build and manage a buy and sell marketplace with TD BuySell.</p><p>Loading product…</p></div> : "Loading product…"}
         </div>
         <StoreFooter />
       </>
