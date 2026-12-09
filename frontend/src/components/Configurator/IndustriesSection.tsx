@@ -404,7 +404,7 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
           className="group mt-[14px] inline-flex items-center justify-center gap-[8px] rounded-[14px] py-[14px] text-[15.5px] font-bold text-white no-underline shadow-[0_8px_18px_rgba(217,99,30,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
           style={{ background: ACCENT_GRADIENT }}
         >
-          Build one for {industry.name.split(" ")[0]}
+          Build One for {industry.name.split(" ")[0]}
           <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
         </a>
       </div>

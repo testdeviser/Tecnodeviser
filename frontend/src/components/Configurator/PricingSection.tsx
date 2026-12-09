@@ -55,7 +55,7 @@ function FreeCard({ plan }: { plan: SubscriptionPlan }) {
         rel="noopener noreferrer"
         className="group mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] border-[1.5px] border-[#D9631E]/45 bg-white py-[12px] text-[15px] font-semibold text-[#C4561A] no-underline transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFF4EC]"
       >
-        Get started free
+        Get Started Free
         <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
         <span className="sr-only">(opens WordPress.org in a new tab)</span>
       </a>
@@ -115,7 +115,7 @@ function ProTierCard({ tier }: { tier: SubscriptionPlan }) {
         }`}
         style={popular ? { background: ACCENT_GRADIENT } : undefined}
       >
-        Buy now
+        Buy Now
         <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </Link>
 
@@ -195,10 +195,10 @@ function CustomCard() {
         aria-haspopup="dialog"
         className="group relative mt-[20px] inline-flex cursor-pointer items-center justify-center gap-[8px] rounded-[13px] border-0 bg-white py-[13px] font-['Golos_Text'] text-[15px] font-bold text-[#0B1220] shadow-[0_14px_30px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFF4EC]"
       >
-        Talk to our team
+        Talk to Our Team
         <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </button>
-      <CustomQuoteModal open={quoteOpen} onClose={closeQuote} />
+      {quoteOpen && <CustomQuoteModal open onClose={closeQuote} />}
       <ul className="relative m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-white/15 p-0 pt-[16px]">
         <li className="text-[13.5px] font-bold text-white">Everything in Pro, and:</li>
         {customFeatures.map((feature) => (
@@ -316,7 +316,7 @@ function GuaranteeCard() {
         to="/refund-policy"
         className="group relative inline-flex md:mr-[8px] items-center gap-[8px] whitespace-nowrap rounded-[14px] border-[1.5px] border-[#E6B94A]/60 px-[22px] py-[13px] text-[15px] font-semibold text-[#FFF8E6] no-underline transition-all duration-300 hover:border-[#E6B94A] hover:bg-[#E6B94A]/10"
       >
-        Read refund policy
+        Read Refund Policy
         <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </Link>
     </aside>

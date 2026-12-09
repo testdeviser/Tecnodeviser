@@ -81,15 +81,7 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
     };
   }, [open, onClose]);
 
-  // Start fresh each time it opens.
-  useEffect(() => {
-    if (open) {
-      setSent(false);
-      setPicked([]);
-      setSending(false);
-      setError("");
-    }
-  }, [open]);
+  // The form starts fresh each time it opens: PricingSection mounts this only while open.
 
   if (!open) return null;
 
@@ -290,7 +282,7 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
                 aria-busy={sending}
                 className="group inline-flex cursor-pointer items-center disabled:cursor-wait disabled:opacity-80 justify-center gap-[8px] rounded-[12px] border-0 bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[26px] py-[13px] text-[15px] font-semibold text-white shadow-[0_12px_26px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_rgba(217,99,30,0.42)]"
               >
-                {sending ? "Sending…" : "Request a quote"}
+                {sending ? "Sending…" : "Request a Quote"}
                 {sending ? (
                   <Loader2 className="h-[16px] w-[16px] animate-spin" aria-hidden="true" />
                 ) : (
