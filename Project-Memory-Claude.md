@@ -37,6 +37,7 @@ These are larger than Tailwind's defaults. For example, `xl` starts at 1441px, n
 
   Shared pieces live in `components/Configurator/`.
 - **Header:** `ConfiguratorHeader` renders the main store header (`components/StoreHeader`, the same as on `/products`) on top. Below it is the configurator's own header, which is `sticky top-0`. When the page scrolls, the store header scrolls away and the configurator header stays pinned, like Zoho's product pages. The `bordered` prop keeps the divider line on pages without a hero.
+- **Logo:** the configurator header shows `assets/images/spc-logo.svg` (the Deviser mark, "Deviser" and "Smart Product Configurator"), with the "Powered by Technodeviser" line under it as text, not inside the SVG. The footer uses the same logo through `BrandLogo` (`tone="light"` loads `spc-logo-light.svg`, the same logo with white instead of black, for dark backgrounds). If the logo changes, update both SVG files.
 - **Links:**
   - Section links (`#features` etc.) go through `useSectionHref`, which adds the landing-page path when you're on another configurator page.
   - Page links (`/…`) use router `Link`. Section links stay plain `<a>`, so the browser jumps to the section on every click.

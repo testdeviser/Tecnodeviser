@@ -16,10 +16,10 @@ type Plan = { name: string; price: string; was?: string; popular?: boolean; pro?
 
 // Prices (and the struck-through "was" prices) mirror PricingSection.tsx.
 const plans: Plan[] = [
-  { name: "Free", price: "$0", cta: "Get started free", shortCta: "Start free" },
-  { name: "1 Website", price: "$85", was: "$100", pro: true, badge: "Pro", cta: "Buy now" },
-  { name: "3 Websites", price: "$180", was: "$300", popular: true, pro: true, badge: "Pro Plus", cta: "Buy now" },
-  { name: "10 Websites", price: "$340", was: "$1000", pro: true, badge: "Pro Max", cta: "Buy now" },
+  { name: "Free", price: "$0", cta: "Get Started Free", shortCta: "Start Free" },
+  { name: "1 Website", price: "$85", was: "$100", pro: true, badge: "Pro", cta: "Buy Now" },
+  { name: "3 Websites", price: "$180", was: "$300", popular: true, pro: true, badge: "Pro Plus", cta: "Buy Now" },
+  { name: "10 Websites", price: "$340", was: "$1000", pro: true, badge: "Pro Max", cta: "Buy Now" },
 ];
 
 // The Pro plans sit inside one rounded, dashed box with a "Pro" pill on its top edge

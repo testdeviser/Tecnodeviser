@@ -15,6 +15,9 @@ import ConfiguratorFooter from "../components/Configurator/ConfiguratorFooter";
 // Landing page: /products/smart-product-configurator (desktop build in progress).
 // Remaining blueprint sections are added below in later steps.
 
+// Testimonials are hidden for now (real reviews to be added later); set to true to show them again.
+const SHOW_TESTIMONIALS = false;
+
 export default function ProductConfigurator() {
   return (
     <div className="min-h-screen bg-[#FBF8F5]">
@@ -28,7 +31,7 @@ export default function ProductConfigurator() {
         <CompareFeatures />
         <HowItWorks />
         <IndustriesSection />
-        <TestimonialsSection />
+        {SHOW_TESTIMONIALS && <TestimonialsSection />}
         <FaqSection />
       </main>
       <ConfiguratorFooter />

@@ -82,16 +82,20 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
       <div className="mx-auto flex h-[68px] w-full max-w-[1680px] items-center justify-between gap-4 px-[16px] xs:px-[20px] sm:h-[80px] sm:px-[32px] lg:px-[48px] xxl:px-[70px]">
         <Link
           to="/products/smart-product-configurator"
-          className="flex flex-none items-center no-underline"
+          className="flex flex-none flex-col items-start no-underline"
           aria-label="Product Configurator home"
         >
           <img
             src={spcLogo}
-            alt="Deviser Smart Product Configurator Pro, powered by Technodeviser"
-            width={2071}
-            height={467}
-            className="block h-[38px] w-auto xs:h-[42px] sm:h-[50px]"
+            alt="Deviser Smart Product Configurator"
+            width={2410}
+            height={535}
+            className="block h-[30px] w-auto xs:h-[34px] sm:h-[40px]"
           />
+          {/* "Powered by Technodeviser" line under the logo (text, as on the earlier logo). */}
+          <span className="mt-[4px] font-['Golos_Text'] text-[10px] font-medium uppercase leading-none tracking-[0.14em] text-[#3A4253]/70 sm:mt-[5px] sm:text-[11px]">
+            Powered by <span className="font-bold text-[#217EB9]">Technodeviser</span>
+          </span>
         </Link>
 
         <nav aria-label="Configurator page sections" className="hidden lg:block">
@@ -115,7 +119,7 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
           className="group hidden items-center gap-2 whitespace-nowrap rounded-[12px] border border-[#0B1220]/15 bg-white px-[16px] py-[11px] font-['Golos_Text'] text-[16px] font-semibold text-[#0B1220] no-underline transition-colors duration-300 hover:border-[#D9631E]/50 hover:text-[#C2510F] sm:inline-flex xl:px-[20px] xl:text-[17px]"
         >
           <MousePointerClick className="h-[18px] w-[18px] text-[#D9631E]" aria-hidden="true" />
-          See our Demo
+          See Our Demo
         </Link>
         <a
           href={sectionHref(PRICING_HREF)}
@@ -168,7 +172,7 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
               className="mt-[18px] flex items-center justify-center gap-2 rounded-[12px] border border-[#0B1220]/15 bg-white px-[22px] py-[12px] font-['Golos_Text'] text-[16px] font-semibold text-[#0B1220] no-underline sm:hidden"
             >
               <MousePointerClick className="h-[18px] w-[18px] text-[#D9631E]" aria-hidden="true" />
-              See our Demo
+              See Our Demo
             </Link>
             <a
               href={sectionHref(PRICING_HREF)}

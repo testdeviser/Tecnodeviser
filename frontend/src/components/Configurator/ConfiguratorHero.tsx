@@ -233,7 +233,7 @@ export default function ConfiguratorHero() {
               className="group inline-flex items-center gap-3 rounded-[12px] border border-[#0B1220]/15 bg-white px-[26px] py-[13px] text-[17px] font-semibold text-[#0B1220] no-underline shadow-[0_8px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9631E]/50 hover:text-[#C2510F] hover:shadow-[0_14px_28px_rgba(15,23,42,0.10)] sm:px-[32px] sm:py-[16px] sm:text-[19px] max-[767px]:py-[11px] max-[767px]:text-[16px]"
             >
               <MousePointerClick className="h-[19px] w-[19px] text-[#D9631E]" aria-hidden="true" />
-              See our Demo
+              See Our Demo
             </Link>
           </div>
 
