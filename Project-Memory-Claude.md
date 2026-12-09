@@ -58,6 +58,22 @@ These are larger than Tailwind's defaults. For example, `xl` starts at 1441px, n
 
 ## Git and deployment
 
-- Work happens on the `Sahil-UI-Dynamic` branch. It reaches `main` through GitHub PRs, then gets deployed.
-- Deployment is manual for now: upload `frontend/dist` to `public_html`, and the PHP handlers to `public_html/backend/php`. Details are in `README.md` and `backend/php/README.md`.
+- The main (default) branch is **`Dev-llove`**, not `main`. Work happens on branches such as `Sahil-UI-Dynamic` and reaches `Dev-llove` through GitHub PRs. The old `main` branch is not used for releases.
+- **Deploys are automatic.** `.github/workflows/deploy.yml` runs on every push to `Dev-llove` (for example, a merged PR). You can also run it by hand from GitHub's Actions tab. It:
+  1. builds the site with Node from `.nvmrc`;
+  2. uploads `frontend/dist` to the site root over FTPS;
+  3. uploads `backend/` (the PHP handlers plus Composer `vendor/`) to `<site root>/backend/`.
+- **Only changed files are uploaded.** The action compares against state files it keeps on the server (`.ftp-deploy-site.json`, `.ftp-deploy-backend.json`).
+- **The server's `backend/.env` is never uploaded or changed.** It holds the live SMTP settings.
+- **The repo's `.htaccess` replaces the live one.** Host-specific rules must be in `frontend/public/.htaccess`.
+- **Secrets** (repo Settings → Secrets and variables → Actions):
+  - required: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`
+  - optional: `VITE_FACEBOOK_APP_ID`, `VITE_FACEBOOK_GRAPH_VERSION`, `VITE_GOOGLE_CLIENT_ID`
+- **Optional variables:**
+  - `FTP_SERVER_DIR`: default `public_html/`; use `./` if the FTP login opens inside it.
+  - `FTP_PROTOCOL`: `ftps` by default, or `ftp`.
+  - `FTP_PORT`
+- **License API:** live builds always use `https://license.tdcatalog.com` as `VITE_API_BASE_URL`. It's set as `LICENSE_API_URL` in the workflow. Products, plans and payments call this API. The local `frontend/.env` points at a development machine on the LAN and must not be used for a live build.
+- **SEO check:** `check:seo` runs as a non-blocking warning; it currently flags `/blog-new`.
+- **Manual deploy steps** are still in `README.md` and `backend/php/README.md`.
 - Never commit real credentials (`.env`), and never print the git remote URL, because it contains an access token.
