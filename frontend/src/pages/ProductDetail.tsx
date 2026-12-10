@@ -294,6 +294,7 @@ const ProductDetail = () => {
   const [template, setTemplate] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [retryCount, setRetryCount] = useState(0);
 
   useLayoutEffect(() => {
     const resources = [
@@ -342,6 +343,16 @@ const ProductDetail = () => {
 
   useEffect(() => {
     const controller = new AbortController();
+    setIsLoading(true);
+    setError("");
+    setProduct(null);
+    setProductPlans([]);
+    setTemplate("");
+    const timeout = window.setTimeout(() => {
+      controller.abort();
+      setError("Loading the product took too long. Please try again.");
+      setIsLoading(false);
+    }, 15000);
 
     Promise.all([
       slug
@@ -379,11 +390,15 @@ const ProductDetail = () => {
         setError(getDisplayErrorMessage(requestError, "Unable to load product."));
       })
       .finally(() => {
+        window.clearTimeout(timeout);
         if (!controller.signal.aborted) setIsLoading(false);
       });
 
-    return () => controller.abort();
-  }, [slug]);
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [slug, retryCount]);
 
   useEffect(() => {
     if (!product || !slug || getProjectSlug(product) === slug) return;
@@ -1174,18 +1189,19 @@ const ProductDetail = () => {
     return (
       <>
         <StoreHeader />
-        <div
-          role="status"
-          style={{
-            minHeight: "70vh",
-            display: "grid",
-            placeItems: "center",
-            fontFamily: "'Instrument Sans', sans-serif",
-            fontSize: 18,
-          }}
-        >
-          {slug === "buysell" ? <div><h1>TD BuySell marketplace software</h1><p>Build and manage a buy and sell marketplace with TD BuySell.</p><p>Loading product…</p></div> : "Loading product…"}
-        </div>
+        <main role="status" aria-label="Loading product" aria-busy="true" className="min-h-[70vh] bg-[#eaf4f9] px-6 py-14 animate-pulse">
+          <div className="mx-auto max-w-[1260px]">
+            <div className="h-4 w-48 rounded bg-[#cfe3ed]" />
+            <div className="mt-7 h-12 w-full max-w-2xl rounded bg-[#cfe3ed]" />
+            <div className="mt-4 h-12 w-3/4 max-w-xl rounded bg-[#cfe3ed]" />
+            <div className="mt-9 flex gap-3"><div className="h-8 w-32 rounded-full bg-white" /><div className="h-8 w-28 rounded-full bg-white" /></div>
+            <div className="mt-16 grid gap-6 md:grid-cols-[2fr_1fr]">
+              <div className="h-72 rounded-2xl bg-white/80" />
+              <div className="h-72 rounded-2xl bg-white/80" />
+            </div>
+          </div>
+          <span className="sr-only">Loading product details</span>
+        </main>
         <StoreFooter />
       </>
     );
@@ -1211,6 +1227,7 @@ const ProductDetail = () => {
             <p style={{ margin: "0 0 24px", color: "#444444", fontFamily: "'DM Sans', sans-serif" }}>
               {error || "Unable to load this product."}
             </p>
+            <button type="button" onClick={() => setRetryCount((count) => count + 1)} style={{ display: "inline-flex", padding: "13px 24px", marginRight: 12, borderRadius: 999, border: 0, cursor: "pointer", background: "#0b2536", color: "#fff", fontWeight: 700 }}>Try Again</button>
             <Link
               to="/products"
               style={{
