@@ -1,3 +1,4 @@
+import { formatPrice, usePricingCurrency, type PricingCurrency } from "../../context/PricingCurrencyContext";
 import { useCallback, useEffect, useState } from "react";
 import { getProjectPlans, type SubscriptionPlan } from "../../api/plans";
 import { Link } from "react-router-dom";
@@ -15,7 +16,7 @@ const ACCENT_GRADIENT = "linear-gradient(180deg, #E8752F, #D9631E)";
 
 const featuresFor = (plan: SubscriptionPlan) => (plan.features ?? []).map((feature) => typeof feature === "string" ? feature : feature.name);
 const durationFor = (days: number) => days === 365 ? "year" : days === 30 ? "month" : days > 0 ? days + " days" : "lifetime";
-const priceFor = (price: string) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(price));
+const priceFor = (plan: SubscriptionPlan, currency: PricingCurrency | null) => formatPrice(currency === "USD" ? (plan.plan_price_usd ?? (Number(plan.plan_price) === 0 ? "0" : null)) : plan.plan_price, currency);
 
 const customFeatures = [
   "More than 10 websites",
@@ -36,7 +37,7 @@ function FeatureItem({ children, dark }: { children: string; dark?: boolean }) {
   );
 }
 
-function FreeCard({ plan }: { plan: SubscriptionPlan }) {
+function FreeCard({ plan, currency }: { plan: SubscriptionPlan; currency: PricingCurrency | null }) {
   return (
     <article
       aria-label={plan.plan_name + " plan"}
@@ -45,7 +46,7 @@ function FreeCard({ plan }: { plan: SubscriptionPlan }) {
       <h3 className="m-0 text-[22px] font-bold">{plan.plan_name}</h3>
       <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">For {plan.domain_limit} {plan.domain_limit === 1 ? "website" : "websites"}</p>
       <div className="mt-[16px] flex items-end gap-[6px]">
-        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em]">{priceFor(plan.plan_price)}</span>
+        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em]">{priceFor(plan, currency)}</span>
         <span className="pb-[3px] text-[14px] text-[#4B5466]">/ {durationFor(plan.plan_duration)}</span>
       </div>
       <p className="m-0 mt-[8px] text-[13.5px] font-medium text-[#C4561A]">Core 2D features to get started</p>
@@ -70,7 +71,7 @@ function FreeCard({ plan }: { plan: SubscriptionPlan }) {
 
 /** One Pro plan card. All three share one style so the Pro badge above them is the focus;
  *  the popular plan only gets an orange outline, a small tag and an orange button. */
-function ProTierCard({ tier }: { tier: SubscriptionPlan }) {
+function ProTierCard({ tier, currency }: { tier: SubscriptionPlan; currency: PricingCurrency | null }) {
   const popular = tier.plan_name.toLowerCase() === "pro plus";
   return (
     <article
@@ -103,7 +104,7 @@ function ProTierCard({ tier }: { tier: SubscriptionPlan }) {
       <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">Pro licence for up to {tier.domain_limit} {tier.domain_limit === 1 ? "website" : "websites"}</p>
 
       <div className="mt-[16px] flex items-end gap-[6px]">
-        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em] lg:text-[40px] xl:text-[46px]">{priceFor(tier.plan_price)}</span>
+        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em] lg:text-[40px] xl:text-[46px]">{priceFor(tier, currency)}</span>
         <span className="whitespace-nowrap pb-[3px] text-[14px] text-[#4B5466]">/ {durationFor(tier.plan_duration)}</span>
       </div>
 
@@ -130,7 +131,7 @@ function ProTierCard({ tier }: { tier: SubscriptionPlan }) {
 }
 
 /** The three Pro plans inside one tinted frame, crowned by a premium "Pro" badge. */
-function ProGroup({ plans }: { plans: SubscriptionPlan[] }) {
+function ProGroup({ plans, currency }: { plans: SubscriptionPlan[]; currency: PricingCurrency | null }) {
   return (
     <section
       aria-labelledby="pro-plans-title"
@@ -161,7 +162,7 @@ function ProGroup({ plans }: { plans: SubscriptionPlan[] }) {
       </h3>
       <div className="grid grid-cols-1 items-stretch gap-[22px] md:grid-cols-3 md:gap-[14px]">
         {plans.map((tier) => (
-          <ProTierCard key={tier.id} tier={tier} />
+          <ProTierCard key={tier.id} tier={tier} currency={currency} />
         ))}
       </div>
     </section>
@@ -324,6 +325,7 @@ function GuaranteeCard() {
 }
 
 export default function PricingSection() {
+  const { currency } = usePricingCurrency();
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   useEffect(() => {
@@ -372,13 +374,13 @@ export default function PricingSection() {
             Below lg: Free and Custom share a row, the Pro group sits full width under them. */}
         <div className="mx-auto mt-[48px] grid max-w-[520px] grid-cols-1 items-start gap-[30px] sm:max-w-[1460px] sm:grid-cols-2 sm:gap-x-[18px] lg:grid-cols-[1fr_3.5fr_1fr] lg:gap-[16px]">
           <div className="sm:order-1 lg:pt-[58px]">
-            {freePlans.map((plan) => <FreeCard key={plan.id} plan={plan} />)}
+            {freePlans.map((plan) => <FreeCard key={plan.id} plan={plan} currency={currency} />)}
           </div>
           <div className="sm:order-3 sm:col-span-2 lg:order-2 lg:col-span-1">
             {status === "loading" && <p role="status">Loading plans…</p>}
             {status === "error" && <p role="alert">Unable to load plans. Please try again later.</p>}
             {status === "ready" && plans.length === 0 && <p>No plans are currently available.</p>}
-            {paidPlans.length > 0 && <ProGroup plans={paidPlans} />}
+            {paidPlans.length > 0 && <ProGroup plans={paidPlans} currency={currency} />}
           </div>
           <div className="sm:order-2 lg:order-3 lg:pt-[58px]">
             <CustomCard />

@@ -317,8 +317,20 @@ export default function CustomerDashboard() {
     return (
       <>
         <StoreHeader />
-        <main className="customer-dashboard dashboard-loading" role="status">
-          Checking your customer account…
+        <main className="customer-dashboard" role="status" aria-label="Loading your customer account" aria-busy="true">
+          <div className="account-shell account-skeleton" aria-hidden="true">
+            <div className="account-skeleton-line account-skeleton-breadcrumb" />
+            <div className="account-skeleton-heading">
+              <div><div className="account-skeleton-line account-skeleton-eyebrow" /><div className="account-skeleton-line account-skeleton-title" /><div className="account-skeleton-line account-skeleton-description" /></div>
+              <div className="account-skeleton-line account-skeleton-button" />
+            </div>
+            <div className="account-welcome account-skeleton-welcome">
+              <div className="account-identity"><div className="account-skeleton-line account-skeleton-avatar" /><div><div className="account-skeleton-line account-skeleton-short" /><div className="account-skeleton-line account-skeleton-name" /><div className="account-skeleton-line account-skeleton-email" /></div></div>
+              <div className="account-skeleton-stats"><div className="account-skeleton-line account-skeleton-stat" /><div className="account-skeleton-line account-skeleton-stat" /></div>
+            </div>
+            <div className="account-skeleton-tabs"><div className="account-skeleton-line account-skeleton-tab" /><div className="account-skeleton-line account-skeleton-tab" /><div className="account-skeleton-line account-skeleton-tab" /></div>
+            <div className="account-skeleton-content"><div className="account-skeleton-line account-skeleton-name" /><div className="account-skeleton-line account-skeleton-description" /><div className="account-skeleton-row" /><div className="account-skeleton-row" /></div>
+          </div>
         </main>
         <StoreFooter />
       </>

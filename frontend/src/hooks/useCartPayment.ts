@@ -16,7 +16,7 @@ export const useCartPayment = (refreshCart: () => Promise<void>) => {
   const [paymentPending, setPaymentPending] = useState(false);
   const [paymentResult, setPaymentResult] = useState<ProductPurchaseVerification | null>(null);
 
-  const startPayment = async (expectedTotal: number) => {
+  const startPayment = async (expectedTotal: number, currency: "INR" | "USD") => {
     if (locked.current) return;
     const session = getCustomerSession();
     if (!session) {
@@ -34,8 +34,8 @@ export const useCartPayment = (refreshCart: () => Promise<void>) => {
 
     try {
       const Razorpay = await loadRazorpayCheckout();
-      const order = await createProductPurchaseOrder({ checkout_cart: true });
-      if (order.amount !== Math.round(expectedTotal * 100)) {
+      const order = await createProductPurchaseOrder({ checkout_cart: true, currency });
+      if (order.currency !== currency || order.amount !== Math.round(expectedTotal * 100)) {
         await refreshCart();
         throw new Error("Your cart total changed. Review the updated amount and click Pay again.");
       }

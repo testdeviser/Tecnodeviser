@@ -1,3 +1,4 @@
+import { formatPrice, usePricingCurrency } from "../context/PricingCurrencyContext";
 import {
   type CSSProperties,
   useEffect,
@@ -49,18 +50,6 @@ const salesTeam = [
 const featureName = (feature: NonNullable<SubscriptionPlan["features"]>[number]) =>
   (typeof feature === "string" ? feature : feature.name).trim();
 
-const formatMoney = (value: string) => {
-  const amount = Number(value);
-  if (!Number.isFinite(amount)) return "Price unavailable";
-
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-};
-
 const formatDuration = (days: number) => {
   const duration = Number(days);
   if (!Number.isFinite(duration) || duration <= 0) return "No expiry";
@@ -107,6 +96,7 @@ const WhatsAppIcon = () => (
 );
 
 const ProductComparison = () => {
+  const { currency } = usePricingCurrency();
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const [product, setProduct] = useState<Project | null>(null);
@@ -297,6 +287,7 @@ const ProductComparison = () => {
   return (
     <>
       <StoreHeader />
+
       <div className="compare-page">
         <header className="fc-top">
           <div className="wrap fc-top-inner">
@@ -404,7 +395,7 @@ const ProductComparison = () => {
                     >
                       <span className="fc-name">{plan.plan_name}</span>
                       <span className="fc-price">
-                        {formatMoney(plan.plan_price)}
+                        {formatPrice(currency === "USD" ? plan.plan_price_usd : plan.plan_price, currency)}
                       </span>
                       <Link
                         className={`fc-btn${isFeatured(index) ? " primary" : ""}`}

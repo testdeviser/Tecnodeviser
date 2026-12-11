@@ -122,15 +122,8 @@ const Header = () => {
         image: technologyImages[technology.name] || defaultSubmenuImage,
       })),
     },
-    {
-      label: "Techno School",
-      to: "/techno-school",
-    },
-    {
-      label: "Blog",
-      to: "/blog/",
-      reloadDocument: true,
-    },
+
+    { label: "Products", to: "/products" },
   ];
 
   // ============================================

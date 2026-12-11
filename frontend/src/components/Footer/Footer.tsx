@@ -63,6 +63,8 @@ const Footer = ({ store = false }: { store?: boolean }) => {
     { name: "Careers", href: "/careers" },
     { name: "Client Stories", href: "/testimonial" },
      { name: "Contact Us", href: "/contact-us" },
+    { name: "Techno School", href: "/techno-school" },
+    { name: "Blog", href: "/blog/" },
 
   ];
 
@@ -283,6 +285,7 @@ const Footer = ({ store = false }: { store?: boolean }) => {
                   <li key={item.href}>
                     <Link
                       to={item.href}
+                      reloadDocument={item.href === "/blog/"}
                       className="text-white text-lg hover:text-[#217EB9] max-xl:text-[16px] max-xl:leading-[24px]"
                     >
                       {" "}

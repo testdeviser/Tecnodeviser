@@ -40,12 +40,13 @@ import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import NotFound from "./pages/NotFound";
 import Cart from "./pages/Cart";
 import { CartProvider } from "./context/CartContext";
+import { PricingCurrencyProvider } from "./context/PricingCurrencyContext";
 // import Blog from "./pages/Blog";
 import { Navigate } from "react-router-dom";
 
 function App() {
   return (
-    <CartProvider>
+    <PricingCurrencyProvider><CartProvider>
       <Seo />
       <ScrollToTop />
       <Routes>
@@ -107,7 +108,7 @@ function App() {
         <Route path="/blog" element={<Navigate to="/blog/" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </CartProvider>
+    </CartProvider></PricingCurrencyProvider>
   );
 }
 

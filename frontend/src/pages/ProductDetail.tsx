@@ -1,3 +1,4 @@
+import { formatPrice, usePricingCurrency, type PricingCurrency } from "../context/PricingCurrencyContext";
 import {
   useEffect,
   useLayoutEffect,
@@ -27,19 +28,14 @@ type DisplayPlan = {
   id: number;
   key: string;
   name: string;
-  price: number;
+  price: number | null;
+  currency: PricingCurrency | null;
+  priceLoading: boolean;
   tagline: string;
   durationLabel: string;
   features: string[];
   points: string[];
 };
-
-const formatMoney = (value: number) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(value);
 
 const formatDuration = (days: number) => {
   if (days <= 0) return "No expiry";
@@ -77,10 +73,13 @@ const getUsefulDescription = (product: Project) => {
 const createDisplayPlans = (
   plans: SubscriptionPlan[],
   product: Project,
+  currency: PricingCurrency | null,
+  priceLoading: boolean,
 ): DisplayPlan[] =>
   plans.map((plan) => {
     const durationLabel = formatDuration(Number(plan.plan_duration) || 0);
-    const price = Number(plan.plan_price);
+    const rawPrice = currency === "USD" ? plan.plan_price_usd : currency === "INR" ? plan.plan_price : null;
+    const price = rawPrice == null || rawPrice === "" ? null : Number(rawPrice);
     const features = [...(plan.features ?? [])]
       .sort(
         (first, second) =>
@@ -96,7 +95,9 @@ const createDisplayPlans = (
       id: plan.id,
       key: `plan-${plan.id}`,
       name: plan.plan_name.trim() || "Plan",
-      price: Number.isFinite(price) ? price : 0,
+      price: price !== null && Number.isFinite(price) ? price : null,
+      currency,
+      priceLoading,
       durationLabel,
       tagline:
         Number(plan.plan_duration) > 0
@@ -132,7 +133,7 @@ const buildPriceTable = (plans: DisplayPlan[]) => {
   const head = plans
     .map(
       (plan) =>
-        `<th scope="col" class="pt-plan" data-col="${plan.key}" data-pick-plan="${plan.key}" role="button" tabindex="0" aria-label="Select the ${escapeHtml(plan.name)} plan"><span class="pc-name">${escapeHtml(plan.name)}</span><span class="pc-price">${escapeHtml(formatMoney(plan.price))}</span></th>`,
+        `<th scope="col" class="pt-plan" data-col="${plan.key}" data-pick-plan="${plan.key}" role="button" tabindex="0" aria-label="Select the ${escapeHtml(plan.name)} plan"><span class="pc-name">${escapeHtml(plan.name)}</span><span class="pc-price">${escapeHtml((plan.priceLoading ? "Loading…" : formatPrice(plan.price, plan.currency)))}</span></th>`,
     )
     .join("");
   const durationRow = `<tr><th scope="row">Plan Duration</th>${plans
@@ -220,7 +221,7 @@ const buildApprovedMarkup = (
           (plan) => `
         <div class="pc-col" data-col="${plan.key}" data-pick-plan="${plan.key}" role="button" tabindex="0" aria-label="Select the ${escapeHtml(plan.name)} plan">
           <span class="pc-name">${escapeHtml(plan.name)}</span>
-          <span class="pc-price">${escapeHtml(formatMoney(plan.price))}</span>
+          <span class="pc-price">${escapeHtml((plan.priceLoading ? "Loading…" : formatPrice(plan.price, plan.currency)))}</span>
           <p class="pc-desc">${escapeHtml(plan.tagline)}</p>
           <ul class="pc-list">
             ${plan.points.map((point) => `<li>${checkIcon}<span>${escapeHtml(point)}</span></li>`).join("")}
@@ -238,7 +239,7 @@ const buildApprovedMarkup = (
           (plan) => `
           <button type="button" class="lic-opt" data-plan="${plan.key}">
             <span class="name"><span class="radio"></span>${escapeHtml(plan.name)}</span>
-            <span class="price">${escapeHtml(formatMoney(plan.price))}</span>
+            <span class="price">${escapeHtml((plan.priceLoading ? "Loading…" : formatPrice(plan.price, plan.currency)))}</span>
           </button>`,
         )
         .join("")
@@ -247,11 +248,11 @@ const buildApprovedMarkup = (
   markup = markup
     .replace(
       /<div class="plan-compare">[\s\S]*?<\/div>\s*(<a href="[^"]+" class="compare-link big">)/,
-      `<div class="plan-compare" style="grid-template-columns:repeat(${Math.max(plans.length, 1)},minmax(0,1fr))">${planCards}</div>\n    $1`,
+      (_match, nextLink: string) => `<div class="plan-compare" style="grid-template-columns:repeat(${Math.max(plans.length, 1)},minmax(0,1fr))">${planCards}</div>\n    ${nextLink}`,
     )
     .replace(
       /<div class="lic-options"[^>]*>[\s\S]*?<\/div>\s*(<!-- Selected plan details)/,
-      `<div class="lic-options" role="radiogroup" aria-label="Plan" style="grid-template-columns:repeat(${Math.min(Math.max(plans.length, 1), 2)},minmax(0,1fr))">${planOptions}</div>\n        $1`,
+      (_match, detailsComment: string) => `<div class="lic-options" role="radiogroup" aria-label="Plan" style="grid-template-columns:repeat(${Math.min(Math.max(plans.length, 1), 2)},minmax(0,1fr))">${planOptions}</div>\n        ${detailsComment}`,
     )
     .replace(/<table class="price-table">[\s\S]*?<\/table>/, () =>
       buildPriceTable(plans),
@@ -284,6 +285,7 @@ const safeExternalUrl = (value?: string | null) => {
 };
 
 const ProductDetail = () => {
+  const { currency, loading: priceLoading } = usePricingCurrency();
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -294,6 +296,7 @@ const ProductDetail = () => {
   const [template, setTemplate] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [retryCount, setRetryCount] = useState(0);
 
   useLayoutEffect(() => {
     const resources = [
@@ -342,6 +345,16 @@ const ProductDetail = () => {
 
   useEffect(() => {
     const controller = new AbortController();
+    setIsLoading(true);
+    setError("");
+    setProduct(null);
+    setProductPlans([]);
+    setTemplate("");
+    const timeout = window.setTimeout(() => {
+      controller.abort();
+      setError("Loading the product took too long. Please try again.");
+      setIsLoading(false);
+    }, 15000);
 
     Promise.all([
       slug
@@ -379,11 +392,15 @@ const ProductDetail = () => {
         setError(getDisplayErrorMessage(requestError, "Unable to load product."));
       })
       .finally(() => {
+        window.clearTimeout(timeout);
         if (!controller.signal.aborted) setIsLoading(false);
       });
 
-    return () => controller.abort();
-  }, [slug]);
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [slug, retryCount]);
 
   useEffect(() => {
     if (!product || !slug || getProjectSlug(product) === slug) return;
@@ -402,9 +419,11 @@ const ProductDetail = () => {
               (Number(first.plan_price) || 0) - (Number(second.plan_price) || 0),
           ),
           product,
+          currency,
+          priceLoading,
         )
         : [],
-    [product, productPlans],
+    [product, productPlans, currency, priceLoading],
   );
 
   const markup = useMemo(() => {
@@ -726,9 +745,9 @@ const ProductDetail = () => {
       if (summary) {
         summary.textContent = `${plan.name} plan · ${plan.durationLabel}`;
       }
-      if (amount) amount.textContent = formatMoney(plan.price);
+      if (amount) amount.textContent = (plan.priceLoading ? "Loading…" : formatPrice(plan.price, plan.currency));
       if (barPlan) barPlan.textContent = plan.name;
-      if (barPrice) barPrice.textContent = formatMoney(plan.price);
+      if (barPrice) barPrice.textContent = (plan.priceLoading ? "Loading…" : formatPrice(plan.price, plan.currency));
       if (barNote) barNote.textContent = plan.durationLabel;
       if (points) {
         points.replaceChildren();
@@ -1174,18 +1193,19 @@ const ProductDetail = () => {
     return (
       <>
         <StoreHeader />
-        <div
-          role="status"
-          style={{
-            minHeight: "70vh",
-            display: "grid",
-            placeItems: "center",
-            fontFamily: "'Instrument Sans', sans-serif",
-            fontSize: 18,
-          }}
-        >
-          {slug === "buysell" ? <div><h1>TD BuySell marketplace software</h1><p>Build and manage a buy and sell marketplace with TD BuySell.</p><p>Loading product…</p></div> : "Loading product…"}
-        </div>
+        <main role="status" aria-label="Loading product" aria-busy="true" className="min-h-[70vh] bg-[#eaf4f9] px-6 py-14 animate-pulse">
+          <div className="mx-auto max-w-[1260px]">
+            <div className="h-4 w-48 rounded bg-[#cfe3ed]" />
+            <div className="mt-7 h-12 w-full max-w-2xl rounded bg-[#cfe3ed]" />
+            <div className="mt-4 h-12 w-3/4 max-w-xl rounded bg-[#cfe3ed]" />
+            <div className="mt-9 flex gap-3"><div className="h-8 w-32 rounded-full bg-white" /><div className="h-8 w-28 rounded-full bg-white" /></div>
+            <div className="mt-16 grid gap-6 md:grid-cols-[2fr_1fr]">
+              <div className="h-72 rounded-2xl bg-white/80" />
+              <div className="h-72 rounded-2xl bg-white/80" />
+            </div>
+          </div>
+          <span className="sr-only">Loading product details</span>
+        </main>
         <StoreFooter />
       </>
     );
@@ -1211,6 +1231,7 @@ const ProductDetail = () => {
             <p style={{ margin: "0 0 24px", color: "#444444", fontFamily: "'DM Sans', sans-serif" }}>
               {error || "Unable to load this product."}
             </p>
+            <button type="button" onClick={() => setRetryCount((count) => count + 1)} style={{ display: "inline-flex", padding: "13px 24px", marginRight: 12, borderRadius: 999, border: 0, cursor: "pointer", background: "#0b2536", color: "#fff", fontWeight: 700 }}>Try Again</button>
             <Link
               to="/products"
               style={{
@@ -1234,6 +1255,7 @@ const ProductDetail = () => {
   return (
     <>
       <StoreHeader />
+
       <div
         ref={rootRef}
         className="product-detail-page"

@@ -5,6 +5,7 @@ interface ProductPurchaseOrderRequest {
   plan_id?: number;
   cart_item_id?: number;
   checkout_cart?: boolean;
+  currency?: "INR" | "USD";
 }
 
 export interface ProductPurchaseOrder {

@@ -1,3 +1,4 @@
+import { formatPrice, usePricingCurrency } from "../context/PricingCurrencyContext.tsx";
 import {
   useEffect,
   useId,
@@ -31,16 +32,9 @@ import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import { useCart } from "../context/CartContext.tsx";
 import { getDisplayErrorMessage, isHiddenNetworkErrorMessage } from "../utils/errors.ts";
-import { addCartItem, getCart, type CartSummary } from "../api/cart.ts";
+import { addCartItem, getCart, getCartSummary, type CartItem, type CartSummary } from "../api/cart.ts";
 import { useCartPayment } from "../hooks/useCartPayment.ts";
 import { copyToClipboard } from "../utils/clipboard.ts";
-
-const formatMoney = (value: number) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2,
-  }).format(value);
 
 const productPath = (project: { id: number; slug: string | null }) =>
   getProjectPath(project as Project);
@@ -139,33 +133,37 @@ function CouponSection({ summary, busy, onApply, onRemove }: CouponSectionProps)
 }
 
 function PriceBreakdown({ summary }: { summary: CartSummary }) {
+  const money = (value: number) => formatPrice(value, summary.currency);
   return (
     <dl className="m-0 space-y-3 text-sm">
       <div className="flex justify-between gap-4 text-[#111]/65">
         <dt>Sub Total</dt>
-        <dd className="m-0 font-semibold text-[#111]">{formatMoney(summary.subtotal)}</dd>
+        <dd className="m-0 font-semibold text-[#111]">{money(summary.subtotal)}</dd>
       </div>
       {summary.discount > 0 && (
         <>
         <div className="flex justify-between gap-4 text-emerald-700">
           <dt>Coupon discount</dt>
-          <dd className="m-0 font-semibold">-{formatMoney(summary.discount)}</dd>
+          <dd className="m-0 font-semibold">-{money(summary.discount)}</dd>
         </div>
         <div className="flex justify-between gap-4 text-[#111]/65">
           <dt>Subtotal (after discount)</dt>
-          <dd className="m-0 font-semibold text-[#111]">{formatMoney(summary.taxable_amount)}</dd>
+          <dd className="m-0 font-semibold text-[#111]">{money(summary.taxable_amount)}</dd>
         </div>
         </>
       )}
-      <div className="flex justify-between gap-4 text-[#111]/65">
-        <dt>GST ({summary.gst_rate}%)</dt>
-        <dd className="m-0 font-semibold text-[#111]">{formatMoney(summary.gst)}</dd>
-      </div>
+      {summary.currency === "INR" && (
+        <div className="flex justify-between gap-4 text-[#111]/65">
+          <dt>GST ({summary.gst_rate}%)</dt>
+          <dd className="m-0 font-semibold text-[#111]">{money(summary.gst)}</dd>
+        </div>
+      )}
     </dl>
   );
 }
 
 export default function Cart() {
+  const { currency, verified } = usePricingCurrency();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const entryProject = Number(searchParams.get("project"));
@@ -177,6 +175,7 @@ export default function Cart() {
   const {
     items,
     summary,
+    appliedCoupon,
     isLoading,
     error,
     setQuantity,
@@ -196,6 +195,39 @@ export default function Cart() {
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [isCouponBusy, setIsCouponBusy] = useState(false);
+  const [usdQuote, setUsdQuote] = useState<CartSummary | null>(null);
+  const [usdQuoteError, setUsdQuoteError] = useState("");
+  const [couponSwitchError, setCouponSwitchError] = useState("");
+  const couponRemovalPending = useRef(false);
+  const couponMismatch = Boolean(verified && currency && appliedCoupon && appliedCoupon.currency !== currency);
+  useEffect(() => {
+    if (!couponMismatch || isCartLocked || isCouponBusy || couponRemovalPending.current || couponSwitchError) return;
+    couponRemovalPending.current = true;
+    setIsCouponBusy(true);
+    void removeCoupon().then(() => {
+      setCouponSwitchError("");
+    }).catch(() => {
+      setCouponSwitchError("Could not update the coupon for this currency. Please try again.");
+    }).finally(() => {
+      couponRemovalPending.current = false;
+      setIsCouponBusy(false);
+    });
+  }, [couponMismatch, isCartLocked, isCouponBusy, couponSwitchError, removeCoupon]);
+  const quoteKey = JSON.stringify({ items, coupon: appliedCoupon });
+  useEffect(() => {
+    setUsdQuote(null);
+    setUsdQuoteError("");
+    if (currency !== "USD" || items.length === 0 || couponMismatch) return;
+    let cancelled = false;
+    void getCartSummary(undefined, "USD").then((result) => {
+      if (!cancelled) setUsdQuote(result.summary);
+    }).catch((err: unknown) => {
+      if (!cancelled) setUsdQuoteError(getDisplayErrorMessage(err, "Unable to calculate USD checkout."));
+    });
+    return () => { cancelled = true; };
+  }, [currency, quoteKey, couponMismatch]);
+  const payableSummary = currency === "USD" ? usdQuote : currency === "INR" ? summary : null;
+  const payableMoney = (value: number) => formatPrice(value, currency);
 
   useEffect(() => {
     document.title = "Checkout | Techno Deviser";
@@ -312,11 +344,11 @@ export default function Cart() {
   };
 
   const runApplyCoupon = async (code: string) => {
-    if (isCartLocked || isCouponBusy) return;
+    if (isCartLocked || isCouponBusy || !currency || !verified) return;
     setIsCouponBusy(true);
     setOperationError("");
     try {
-      await applyCoupon(code);
+      await applyCoupon(code, undefined, currency);
     } finally {
       setIsCouponBusy(false);
     }
@@ -335,7 +367,18 @@ export default function Cart() {
     }
   };
 
-  const payDisabled = isCartLocked || isLoading || isPreparingCart || Boolean(entryError) || pendingItemId !== null || isCouponBusy || items.length === 0;
+  const usdPlanPrice = (item: CartItem): number | null => {
+    const plan = plans.find((entry) => entry.id === item.selected_options.plan_id);
+    const value = plan?.plan_price_usd;
+    if (value === null || value === undefined || value.trim() === "") return null;
+    const amount = Number(value);
+    return Number.isFinite(amount) && amount >= 0 ? amount : null;
+  };
+  const usdLinePrice = (item: CartItem): number | null => {
+    const price = usdPlanPrice(item);
+    return price === null ? null : Math.round(price * 100) * item.quantity / 100;
+  };
+  const payDisabled = isCartLocked || isLoading || isPreparingCart || Boolean(entryError) || pendingItemId !== null || isCouponBusy || items.length === 0 || !currency || !verified || couponMismatch || (currency === "USD" && !usdQuote);
   const pay = () => {
     if (payDisabled) return;
     const hasUncommittedQuantity = items.some((item) => drafts[item.id] !== undefined && Number(drafts[item.id]) !== item.quantity);
@@ -344,7 +387,7 @@ export default function Cart() {
       return;
     }
     setOperationError("");
-    void startPayment(summary.total);
+    if (payableSummary && currency) void startPayment(payableSummary.total, currency);
   };
   const issuedLicenses = paymentResult?.licenses?.length
     ? paymentResult.licenses
@@ -355,6 +398,7 @@ export default function Cart() {
   return (
     <>
       <StoreHeader />
+
       <main className="min-h-[70vh] bg-[#f7f9fb] max-lg:pb-36">
         <section className="border-y border-[#217EB9]/10 bg-gradient-to-r from-[#eef6fb] via-[#f5f9ff] to-[#eefbfc]">
           <div className="mx-auto max-w-[1200px] px-5 py-10 max-sm:px-[15px] max-sm:py-7">
@@ -488,7 +532,7 @@ export default function Cart() {
                               {item.project.name}
                             </Link>
                             <p className="mb-0 mt-1 text-sm text-[#111]/55">
-                              {formatMoney(item.unit_price)} each
+                              {currency === "USD" ? formatPrice(usdPlanPrice(item), "USD") : formatPrice(item.unit_price, currency)} each{currency === "USD" ? " (plan price)" : ""}
                             </p>
                           </div>
 
@@ -601,7 +645,7 @@ export default function Cart() {
                                       {planDuration(plan.plan_duration)}
                                     </span>
                                     <span className={selected ? "text-white/80" : "text-[#217EB9]"}>
-                                      {formatMoney(Number(plan.plan_price))}
+                                      {currency === "USD" ? formatPrice(plan.plan_price_usd, "USD") : formatPrice(plan.plan_price, currency)}
                                     </span>
                                   </button>
                                 );
@@ -613,9 +657,9 @@ export default function Cart() {
                               Selected: <span className="font-semibold text-[#111]">{item.selected_options.plan_name}</span>
                             </p>
                             <div className="shrink-0 text-right">
-                              <p className="m-0 text-xs text-[#111]/50">Item total</p>
+                              <p className="m-0 text-xs text-[#111]/50">{currency === "USD" ? "Plan subtotal (USD)" : "Item total"}</p>
                               <p className="mb-0 mt-0.5 text-xl font-bold text-[#111]" aria-live="polite">
-                                {formatMoney(item.line_total)}
+                                {currency === "USD" ? formatPrice(usdLinePrice(item), "USD") : formatPrice(item.line_total, currency)}
                               </p>
                             </div>
                           </div>
@@ -646,6 +690,7 @@ export default function Cart() {
 
               <aside className="sticky top-5 rounded-[20px] border border-[#217EB9]/15 bg-[#f3f8ff] p-5 shadow-[0_12px_40px_rgba(33,126,185,0.08)] max-lg:hidden">
                 <h2 className="mb-5 text-xl font-bold text-[#111]">Order Summary</h2>
+                {usdQuoteError && <p role="alert" className="mb-4 text-sm text-red-700">{usdQuoteError}</p>}
 
                 <div className="space-y-3 border-b border-[#217EB9]/15 pb-4">
                   {items.map((item) => (
@@ -659,29 +704,34 @@ export default function Cart() {
                         </p>
                       </div>
                       <span className="shrink-0 font-bold text-[#111]">
-                        {formatMoney(item.line_total)}
+                        {currency === "USD" ? formatPrice(usdLinePrice(item), "USD") : formatPrice(item.line_total, currency)}
                       </span>
                     </div>
                   ))}
                 </div>
 
                 <div className="border-b border-[#217EB9]/15 py-4">
+                  
+                  {couponMismatch && (couponSwitchError ? (
+                    <button type="button" className="text-sm text-red-700 underline" onClick={() => setCouponSwitchError("")}>{couponSwitchError}</button>
+                  ) : <p className="text-sm text-[#111]/60" role="status">Updating coupon for your currency…</p>)}
                   <CouponSection
-                    summary={summary}
-                    busy={isCartLocked || isCouponBusy}
+                    summary={{ ...summary, coupon: couponMismatch ? null : appliedCoupon ?? null }}
+                    busy={isCartLocked || isCouponBusy || couponMismatch || !currency || !verified}
                     onApply={runApplyCoupon}
                     onRemove={runRemoveCoupon}
                   />
                 </div>
 
                 <div className="border-b border-[#217EB9]/15 py-4">
-                  <PriceBreakdown summary={summary} />
+                  
+                  {payableSummary && <PriceBreakdown summary={payableSummary} />}
                 </div>
 
                 <div className="flex items-center justify-between gap-4 py-5">
-                  <span className="text-xl font-bold text-[#111]">Total</span>
+                  <span className="text-xl font-bold text-[#111]">Total payable ({currency})</span>
                   <span className="text-[26px] font-bold leading-none text-[#111]">
-                    {formatMoney(summary.total)}
+                    {payableSummary ? payableMoney(payableSummary.total) : "—"}
                   </span>
                 </div>
 
@@ -692,12 +742,12 @@ export default function Cart() {
                   disabled={payDisabled}
                 >
                   <LockKeyhole size={18} aria-hidden="true" />
-                  {isPaying ? "Processing payment…" : `Pay ${formatMoney(summary.total)}`}
+                  {isPaying ? "Processing payment…" : `Pay ${payableSummary ? payableMoney(payableSummary.total) : "—"}`}
                 </button>
 
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-[#111]/50">
                   <ShieldCheck size={15} className="text-[#217EB9]" aria-hidden="true" />
-                  <span>Secure Checkout, processed via Card / UPI</span>
+                  <span>{currency === "USD" ? "Secure checkout through Razorpay, including PayPal" : "Secure Checkout, processed via Card / UPI"}</span>
                   <Link className="font-semibold text-[#217EB9] hover:underline" to="/privacy-policy">
                     Read Policy.
                   </Link>
@@ -715,10 +765,16 @@ export default function Cart() {
             {isSummaryOpen && (
               <div className="max-h-[55vh] overflow-y-auto border-b border-[#111]/10 bg-[#f7fbff] px-4 py-4">
                 <div className="mx-auto max-w-[700px] space-y-4">
-                  <PriceBreakdown summary={summary} />
+                  {usdQuoteError && <p role="alert" className="m-0 text-sm text-red-700">{usdQuoteError}</p>}
+                  
+                  {payableSummary && <PriceBreakdown summary={payableSummary} />}
+                  
+                  {couponMismatch && (couponSwitchError ? (
+                    <button type="button" className="text-sm text-red-700 underline" onClick={() => setCouponSwitchError("")}>{couponSwitchError}</button>
+                  ) : <p className="text-sm text-[#111]/60" role="status">Updating coupon for your currency…</p>)}
                   <CouponSection
-                    summary={summary}
-                    busy={isCartLocked || isCouponBusy}
+                    summary={{ ...summary, coupon: couponMismatch ? null : appliedCoupon ?? null }}
+                    busy={isCartLocked || isCouponBusy || couponMismatch || !currency || !verified}
                     onApply={runApplyCoupon}
                     onRemove={runRemoveCoupon}
                   />
@@ -734,14 +790,14 @@ export default function Cart() {
                 onClick={() => setIsSummaryOpen((current) => !current)}
               >
                 <span className="flex items-center gap-1 text-xs font-medium text-[#111]/55">
-                  Total
+                  Total payable ({currency})
                   <ChevronDown
                     className={`transition-transform ${isSummaryOpen ? "rotate-180" : ""}`}
                     size={14}
                     aria-hidden="true"
                   />
                 </span>
-                <strong className="block truncate text-lg text-[#111]">{formatMoney(summary.total)}</strong>
+                <strong className="block truncate text-lg text-[#111]">{payableSummary ? payableMoney(payableSummary.total) : "—"}</strong>
               </button>
 
               <button
@@ -751,7 +807,7 @@ export default function Cart() {
                 disabled={payDisabled}
               >
                 <LockKeyhole size={16} aria-hidden="true" />
-                {isPaying ? "Processing…" : `Pay ${formatMoney(summary.total)}`}
+                {isPaying ? "Processing…" : `Pay ${payableSummary ? payableMoney(payableSummary.total) : "—"}`}
               </button>
             </div>
           </section>

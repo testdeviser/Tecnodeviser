@@ -5,6 +5,7 @@ import {
   getCustomerSession,
   loginCustomer,
   registerCustomer,
+  requestCustomerPasswordReset,
   type RegisterCustomerRequest,
 } from "../api/auth";
 import {
@@ -39,6 +40,8 @@ export default function CustomerLogin() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [mode, setMode] = useState<"login" | "register">("login");
+  const [isForgotPassword, setIsForgotPassword] = useState(false);
+  const [resetMessage, setResetMessage] = useState("");
   const [login, setLogin] = useState({ email: "", password: "" });
   const [loginErrors, setLoginErrors] = useState<Partial<Record<"email" | "password", string>>>({});
   const [registration, setRegistration] = useState(emptyRegistration);
@@ -103,6 +106,21 @@ export default function CustomerLogin() {
       : undefined;
     return () => window.clearTimeout(redirect);
   }, [handleAuthenticationCompleted]);
+
+  const handleForgotPassword = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError("");
+    setResetMessage("");
+    setIsSubmitting(true);
+    try {
+      const response = await requestCustomerPasswordReset(login.email.trim());
+      setResetMessage(response.message);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Unable to send the reset link.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -178,14 +196,16 @@ export default function CustomerLogin() {
         <div className="checkout-auth-shell customer-login-shell">
           <div className="checkout-auth-card">
             <p className="checkout-eyebrow">Customer Portal</p>
-            <h1>{mode === "login" ? "Sign In to Your Account" : "Create Customer Account"}</h1>
+            <h1>{isForgotPassword ? "Reset your password" : mode === "login" ? "Sign In to Your Account" : "Create Customer Account"}</h1>
             <p className="checkout-intro">
-              {mode === "login"
+              {isForgotPassword
+                ? "Enter your account email and we will send you a secure reset link."
+                : mode === "login"
                 ? "Access your software licenses, purchase codes, and certificates."
                 : "Create an account to manage your purchases and software licenses."}
             </p>
 
-            <div className="auth-tabs" role="tablist">
+            {!isForgotPassword && <div className="auth-tabs" role="tablist">
               <button
                 type="button"
                 className={mode === "login" ? "is-active" : ""}
@@ -208,8 +228,20 @@ export default function CustomerLogin() {
                 <UserRoundPlus size={17} aria-hidden="true" />
                 <span>Register</span>
               </button>
-            </div>
+            </div>}
 
+            {isForgotPassword ? (
+              <form className="checkout-form" onSubmit={handleForgotPassword}>
+                <label className="form-wide">
+                  Email address
+                  <input name="email" type="email" autoComplete="email" required maxLength={255} value={login.email} onChange={(event) => { updateLogin("email", event.target.value); setResetMessage(""); }} />
+                </label>
+                {error && <p className="checkout-message is-error form-wide" role="alert">{error}</p>}
+                {resetMessage && <p className="checkout-message is-success form-wide" role="status">{resetMessage}</p>}
+                <button className="checkout-primary form-wide" type="submit" disabled={isSubmitting}>{isSubmitting ? "Please wait..." : "Send reset link"}</button>
+                <button className="forgot-password-link form-wide is-centered" type="button" onClick={() => { setIsForgotPassword(false); setError(""); setResetMessage(""); }}>Back to sign in</button>
+              </form>
+            ) : <>
             <form className="checkout-form" onSubmit={handleSubmit} noValidate>
               {mode === "register" ? (
                 <>
@@ -404,6 +436,7 @@ export default function CustomerLogin() {
                       <span id="login-password-error" className="registration-email-error" role="alert">{loginErrors.password}</span>
                     )}
                   </label>
+                  <button className="forgot-password-link form-wide" type="button" onClick={() => { setIsForgotPassword(true); setError(""); }}>Forgot password?</button>
                 </>
               )}
 
@@ -454,6 +487,8 @@ export default function CustomerLogin() {
                 onError={setError}
               />
             )}
+
+            </>}
 
             <div className="customer-login-catalog">
               <Link to="/products" className="customer-login-catalog-link">
