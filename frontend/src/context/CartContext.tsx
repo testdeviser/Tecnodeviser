@@ -41,6 +41,7 @@ const emptySummary: CartSummary = {
 interface CartContextValue {
   items: CartItem[];
   summary: CartSummary;
+  appliedCoupon: CartResponse["applied_coupon"];
   installationPackages: InstallationPackage[];
   isLoading: boolean;
   error: string;
@@ -51,7 +52,7 @@ interface CartContextValue {
     cartItemId: number,
     options: { plan_id?: number; installation_package?: string | null },
   ) => Promise<CartResponse>;
-  applyCoupon: (code: string, cartItemId?: number) => Promise<CartResponse>;
+  applyCoupon: (code: string, cartItemId?: number, currency?: "INR" | "USD") => Promise<CartResponse>;
   removeCoupon: () => Promise<CartResponse>;
   remove: (cartItemId: number) => Promise<CartResponse>;
   findItem: (projectId: number, planId: number) => CartItem | undefined;
@@ -114,6 +115,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     () => ({
       items: cart.items,
       summary: cart.summary,
+      appliedCoupon: cart.applied_coupon,
       installationPackages: cart.installation_packages,
       isLoading,
       error,

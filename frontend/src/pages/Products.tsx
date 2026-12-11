@@ -1,3 +1,4 @@
+import { formatPrice, usePricingCurrency } from "../context/PricingCurrencyContext";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
@@ -18,12 +19,6 @@ const siteLandingPages: Record<string, string> = {
   "deviser-product-configurator": "/products/smart-product-configurator",
 };
 
-const currencyFormatter = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  minimumFractionDigits: 2,
-});
-
 const countFormatter = new Intl.NumberFormat("en-IN", {
   notation: "compact",
   maximumFractionDigits: 1,
@@ -36,6 +31,7 @@ const getPrice = (value?: string | null) => {
 };
 
 const Products = () => {
+  const { currency } = usePricingCurrency();
   const [products, setProducts] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -92,8 +88,8 @@ const Products = () => {
       })
       .sort((a, b) => {
         if (sort === "low" || sort === "high") {
-          const aPrice = getPrice(a.basic_plan_price);
-          const bPrice = getPrice(b.basic_plan_price);
+          const aPrice = getPrice(currency === "USD" ? a.basic_plan_price_usd : currency === "INR" ? a.basic_plan_price : null);
+          const bPrice = getPrice(currency === "USD" ? b.basic_plan_price_usd : currency === "INR" ? b.basic_plan_price : null);
 
           if (aPrice === null) return 1;
           if (bPrice === null) return -1;
@@ -103,7 +99,7 @@ const Products = () => {
         if (sort === "popularity") return b.sales_count - a.sales_count;
         return a.name.localeCompare(b.name);
       });
-  }, [products, search, selectedCategory, sort]);
+  }, [products, search, selectedCategory, sort, currency]);
 
   const handleCategory = (category: string) => {
     setSelectedCategory(category);
@@ -222,8 +218,21 @@ const Products = () => {
             <div className="min-w-0 flex-1 max-lg:w-[calc(100%_-_300px)] max-md:w-full">
               <div className="grid grid-cols-3 gap-[24px] max-lg:gap-[20px] max-md:grid-cols-2 max-sm:gap-[15px] max-xs:grid-cols-1">
                 {isLoading ? (
-                  <div className="col-span-full py-[30px] text-center" role="status">
-                    <p className="m-0 text-[20px] text-black">Loading products...</p>
+                  <div className="col-span-full grid grid-cols-3 gap-[24px] max-lg:gap-[20px] max-md:grid-cols-2 max-sm:gap-[15px] max-xs:grid-cols-1" role="status" aria-label="Loading products" aria-busy="true">
+                    {[0, 1, 2].map((card) => (
+                      <div key={card} aria-hidden="true" className="flex animate-pulse flex-col rounded-[16px] border border-[#217EB9]/10 bg-white p-[16px] shadow-[0_2px_12px_rgba(17,17,17,0.04)] motion-reduce:animate-none max-sm:rounded-[12px] max-sm:p-[12px]">
+                        <div className="aspect-square w-full rounded-[10px] bg-[#e7f0f5]" />
+                        <div className="mt-5 h-5 w-2/3 rounded bg-[#e7f0f5]" />
+                        <div className="mt-3 h-3 w-1/3 rounded bg-[#e7f0f5]" />
+                        <div className="mt-6 flex items-end justify-between gap-3 border-t border-[#111111]/[0.06] pt-[14px]">
+                          <div className="flex flex-1 flex-col gap-3">
+                            <div className="h-5 w-1/2 rounded bg-[#e7f0f5]" />
+                            <div className="h-3 w-2/3 rounded bg-[#e7f0f5]" />
+                          </div>
+                          <div className="h-10 w-28 rounded-full bg-[#e7f0f5]" />
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 ) : error ? (
                   <div className="col-span-full py-[30px] text-center" role="alert">
@@ -238,7 +247,7 @@ const Products = () => {
                   </div>
                 ) : filteredProducts.length > 0 ? (
                   filteredProducts.map((product) => {
-                    const price = getPrice(product.basic_plan_price);
+                    const price = getPrice(currency === "USD" ? product.basic_plan_price_usd : currency === "INR" ? product.basic_plan_price : null);
                     const siteLandingPage = siteLandingPages[getProjectSlug(product)] ||
                       (product.key_prefix === "DPCON" ? "/products/smart-product-configurator" : null);
                     const productPath = siteLandingPage || getProjectPath(product);
@@ -261,7 +270,7 @@ const Products = () => {
                               <img
                                 src={image}
                                 alt={product.name}
-                                className="block aspect-[1/1] w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                className="block h-auto w-full object-contain"
                               />
                             </Link>
                           ) : (
@@ -335,7 +344,7 @@ const Products = () => {
                             <div className="flex min-w-0 flex-1 flex-col gap-[5px] max-sm:w-full max-sm:min-w-full">
                               <div className="flex flex-wrap items-center gap-[8px]">
                                 <span className="text-[20px] font-semibold leading-[28px] text-[#111111]">
-                                  {price === null ? "Contact for price" : currencyFormatter.format(price)}
+                                  {formatPrice(price, currency)}
                                 </span>
                                 {price !== null && <span className="text-[13px] leading-[20px] text-black/60">Basic plan</span>}
                               </div>

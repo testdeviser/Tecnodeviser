@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { getProjectPlans, type SubscriptionPlan } from "../../api/plans";
+import { formatPrice, usePricingCurrency } from "../../context/PricingCurrencyContext";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Crown, Minus, Sparkles } from "lucide-react";
 import { FREE_PLAN_HREF } from "./configurator.data";
@@ -12,14 +15,14 @@ import { FREE_PLAN_HREF } from "./configurator.data";
 
 type Cell = boolean | string;
 
-type Plan = { name: string; price: string; was?: string; popular?: boolean; pro?: boolean; badge?: string; cta: string; shortCta?: string };
+type Plan = { name: string; popular?: boolean; pro?: boolean; badge?: string; cta: string; shortCta?: string };
 
-// Prices (and the struck-through "was" prices) mirror PricingSection.tsx.
+// Table columns; prices are loaded from the plan API.
 const plans: Plan[] = [
-  { name: "Free", price: "$0", cta: "Get Started Free", shortCta: "Start Free" },
-  { name: "1 Website", price: "$85", was: "$100", pro: true, badge: "Pro", cta: "Buy Now" },
-  { name: "3 Websites", price: "$180", was: "$300", popular: true, pro: true, badge: "Pro Plus", cta: "Buy Now" },
-  { name: "10 Websites", price: "$340", was: "$1000", pro: true, badge: "Pro Max", cta: "Buy Now" },
+  { name: "Free", cta: "Get Started Free", shortCta: "Start Free" },
+  { name: "1 Website", pro: true, badge: "Pro", cta: "Buy Now" },
+  { name: "3 Websites", popular: true, pro: true, badge: "Pro Plus", cta: "Buy Now" },
+  { name: "10 Websites", pro: true, badge: "Pro Max", cta: "Buy Now" },
 ];
 
 // The Pro plans sit inside one rounded, dashed box with a "Pro" pill on its top edge
@@ -100,7 +103,7 @@ function CellValue({ value }: { value: Cell }) {
 
 /** Plan button in the table header: Free opens WordPress.org, paid plans go to contact. */
 function PlanButton({ plan }: { plan: Plan }) {
-  const free = plan.price === "$0";
+  const free = !plan.pro;
   const className = `group mx-auto mt-[12px] inline-flex w-full max-w-[160px] items-center justify-center gap-[6px] whitespace-nowrap rounded-[11px] px-[10px] py-[9px] text-[13.5px] font-semibold normal-case tracking-normal no-underline transition-all duration-300 hover:-translate-y-0.5 ${
     plan.popular
       ? "bg-[linear-gradient(180deg,#E8752F,#D9631E)] text-white shadow-[0_10px_22px_rgba(217,99,30,0.35)] hover:brightness-110"
@@ -140,6 +143,19 @@ function PlanButton({ plan }: { plan: Plan }) {
 
 
 export default function CompareFeatures() {
+  const { currency } = usePricingCurrency();
+  const [apiPlans, setApiPlans] = useState<SubscriptionPlan[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    getProjectPlans(5, controller.signal).then(setApiPlans).catch(() => {});
+    return () => controller.abort();
+  }, []);
+  const displayedPrice = (plan: Plan) => {
+    const selected = apiPlans.find((item) => item.plan_name.toLowerCase() === (plan.badge ?? "Free").toLowerCase());
+    if (!selected) return currency ? "Contact for price" : "Price unavailable";
+    const value = currency === "USD" ? (selected.plan_price_usd ?? (Number(selected.plan_price) === 0 ? "0" : null)) : selected.plan_price;
+    return formatPrice(value, currency);
+  };
   return (
     <section
       id="compare"
@@ -228,9 +244,9 @@ export default function CompareFeatures() {
                           {plan.name}
                         </span>
                         <span className="mt-[6px] flex flex-wrap items-baseline justify-center gap-x-[6px] gap-y-[2px]">
-                          <span className="whitespace-nowrap text-[20px] font-bold tracking-[-0.02em] text-[#0B1220] sm:text-[22px]">{plan.price}</span>
+                          <span className="whitespace-nowrap text-[20px] font-bold tracking-[-0.02em] text-[#0B1220] sm:text-[22px]">{displayedPrice(plan)}</span>
                           <span className="whitespace-nowrap text-[13px] text-[#4B5466]">/ year</span>
-                          {plan.was && <s className="text-[13px] text-[#4B5466]/60">{plan.was}</s>}
+
                         </span>
                         <PlanButton plan={plan} />
                       </div>

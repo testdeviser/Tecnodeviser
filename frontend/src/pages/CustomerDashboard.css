@@ -1058,3 +1058,38 @@ body:has(.customer-dashboard)::before {
     gap: 14px;
   }
 }
+
+/* Account placeholders keep the page layout stable while the session loads. */
+.customer-dashboard .account-skeleton-line, .customer-dashboard .account-skeleton-row {
+  background: linear-gradient(90deg, #e6edf1 25%, #f3f7f9 50%, #e6edf1 75%);
+  background-size: 200% 100%;
+  animation: account-skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 6px;
+}
+.customer-dashboard .account-skeleton-breadcrumb { width: 115px; height: 13px; }
+.customer-dashboard .account-skeleton-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 35px 0 30px; }
+.customer-dashboard .account-skeleton-eyebrow { width: 135px; height: 11px; margin-bottom: 12px; }
+.customer-dashboard .account-skeleton-title { width: 220px; height: 45px; margin-bottom: 12px; }
+.customer-dashboard .account-skeleton-description { width: min(380px, 70vw); height: 15px; }
+.customer-dashboard .account-skeleton-button { width: 160px; height: 44px; border-radius: 24px; }
+.customer-dashboard .account-skeleton-avatar { width: 72px; height: 72px; flex-shrink: 0; border-radius: 50%; }
+.customer-dashboard .account-skeleton-short { width: 90px; height: 12px; margin-bottom: 9px; }
+.customer-dashboard .account-skeleton-name { width: 175px; height: 22px; margin-bottom: 9px; }
+.customer-dashboard .account-skeleton-email { width: 200px; height: 13px; }
+.customer-dashboard .account-skeleton-stats { display: flex; gap: 28px; }
+.customer-dashboard .account-skeleton-stat { width: 110px; height: 45px; }
+.customer-dashboard .account-skeleton-tabs { display: flex; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--account-border); }
+.customer-dashboard .account-skeleton-tab { width: 140px; height: 20px; }
+.customer-dashboard .account-skeleton-content { padding: 32px 0; }
+.customer-dashboard .account-skeleton-content .account-skeleton-description { margin-bottom: 28px; }
+.customer-dashboard .account-skeleton-row { height: 72px; margin-bottom: 12px; border-radius: 12px; }
+@keyframes account-skeleton-shimmer { to { background-position: -200% 0; } }
+@media (max-width: 700px) {
+  .customer-dashboard .account-skeleton-button, .customer-dashboard .account-skeleton-stats { display: none; }
+  .customer-dashboard .account-skeleton-tabs { gap: 12px; }
+  .customer-dashboard .account-skeleton-tab { flex: 1; min-width: 0; }
+  .customer-dashboard .account-skeleton-email { width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .customer-dashboard .account-skeleton-line, .customer-dashboard .account-skeleton-row { animation: none; }
+}
