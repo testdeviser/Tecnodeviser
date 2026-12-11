@@ -38,11 +38,7 @@ const storeMenuItems: StoreMenuItem[] = [
         pathname.startsWith(`${storeLinks.products}/`)) &&
       !storeSectionPaths.some((path) => pathname.startsWith(path)),
   },
-  {
-    label: "Pricing",
-    to: storeLinks.pricing,
-    isActive: (pathname) => pathname.startsWith(storeLinks.pricing),
-  },
+
   {
     label: "FAQ",
     to: storeLinks.faq,
