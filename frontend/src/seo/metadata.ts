@@ -153,7 +153,7 @@ export function getMetadata(pathname: string): PageMetadata {
     canonical: new URL(canonicalPath, siteUrl).href,
     type,
     // robots: page ? (override.robots ?? 'index,follow') : 'noindex,follow',
-    robots: path === '/products/buysell' ? 'index,follow' : 'noindex,nofollow',
+    robots: ['/products', '/products/buysell'].includes(path) ? 'index,follow' : 'noindex,nofollow',
   }
 }
 
