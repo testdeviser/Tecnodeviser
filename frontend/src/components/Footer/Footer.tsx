@@ -75,7 +75,6 @@ const Footer = ({ store = false }: { store?: boolean }) => {
 
   const storeMenuLinks = [
     { name: "Products", href: storeLinks.products },
-    { name: "Pricing", href: storeLinks.pricing },
     { name: "FAQ", href: storeLinks.faq },
     { name: "Contact Us", href: storeLinks.contact },
     { name: "Main\u00a0Website\u00a0↗", href: storeLinks.mainWebsite },
