@@ -59,6 +59,7 @@ const fixedPages: Record<string, [string, string]> = {
   '/our-services': ['Our Services', 'Explore website development, UI/UX design, SEO, digital marketing, hosting, and business consulting services.'],
   '/products/buysell': ['TD BuySell Marketplace Software', 'Build and manage a buy and sell marketplace with TD BuySell.'],
   '/products': ['Our Products', 'Explore digital products and business solutions from Techno Deviser.'],
+  '/products/faq': ['FAQ - Products', 'Answers to common questions about Techno Deviser products, plans, payments, licensing, installation and support.'],
   '/products/contact': ['Contact Us - Products', 'Questions about Techno Deviser products, licences, or installation? Contact our team.'],
   '/buysell': ['Buy & Sell Marketplace Solutions', 'Build a classified marketplace with buyer and seller experiences, management tools, and scalable features.'],
   '/contact-us': ['Contact Us', 'Contact Techno Deviser to discuss website development, design, digital marketing, or your next digital project.'],
