@@ -1,6 +1,7 @@
 import { formatPrice, usePricingCurrency } from "../context/PricingCurrencyContext";
 import {
   type CSSProperties,
+  type ReactNode,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -17,6 +18,10 @@ import {
 } from "../api/projects.ts";
 import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
+import BuySellHeader from "./BuySellNew/components/BuySellHeader.tsx";
+import "./BuySellNew/buysell-page.css";
+import "./BuySellNew/buysell-new.css";
+import "./BuySellNew/buysell-compare.css";
 import { getDisplayErrorMessage } from "../utils/errors.ts";
 
 type ComparisonPlan = SubscriptionPlan & {
@@ -46,6 +51,33 @@ const salesTeam = [
     phoneValue: "+919876543212",
   },
 ];
+
+// Products whose compare page uses the new glass look (same header and branding as /products/buysell-new).
+// Only the look changes: data, prices, Buy Now links and the team slider are the same for every product.
+const NEW_LOOK_SLUGS = new Set(["buysell"]);
+
+const NEW_LOOK_FONTS =
+  "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap";
+
+const ComparisonShell = ({ newLook, children }: { newLook: boolean; children: ReactNode }) =>
+  newLook ? (
+    <div className="bsc">
+      <div className="bsc-bg" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="bsp bsp-contents">
+        <BuySellHeader />
+      </div>
+      {children}
+    </div>
+  ) : (
+    <>
+      <StoreHeader />
+      {children}
+    </>
+  );
 
 const featureName = (feature: NonNullable<SubscriptionPlan["features"]>[number]) =>
   (typeof feature === "string" ? feature : feature.name).trim();
@@ -98,6 +130,7 @@ const WhatsAppIcon = () => (
 const ProductComparison = () => {
   const { currency } = usePricingCurrency();
   const { slug } = useParams<{ slug: string }>();
+  const newLook = NEW_LOOK_SLUGS.has(slug ?? "");
   const navigate = useNavigate();
   const [product, setProduct] = useState<Project | null>(null);
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
@@ -128,6 +161,7 @@ const ProductComparison = () => {
         key: "product-comparison-dynamic-styles",
         href: "/product-detail/css/compare-dynamic.css",
       },
+      ...(newLook ? [{ key: "product-comparison-new-look-fonts", href: NEW_LOOK_FONTS }] : []),
     ];
     const addedLinks: HTMLLinkElement[] = [];
 
@@ -147,7 +181,7 @@ const ProductComparison = () => {
       document.body.classList.remove("compare-page");
       addedLinks.forEach((link) => link.remove());
     };
-  }, []);
+  }, [newLook]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -286,9 +320,10 @@ const ProductComparison = () => {
 
   return (
     <>
-      <StoreHeader />
-
+      <ComparisonShell newLook={newLook}>
       <div className="compare-page">
+        {/* New look: the back link sits in the hero instead, and View Pricing is left out */}
+        {!newLook && (
         <header className="fc-top">
           <div className="wrap fc-top-inner">
             <Link to={productPath} className="fc-back">
@@ -299,6 +334,7 @@ const ProductComparison = () => {
             </Link>
           </div>
         </header>
+        )}
 
         <div className="hero-band">
           <div className="wrap hero-head-wrap">
@@ -327,6 +363,11 @@ const ProductComparison = () => {
                 </div>
               </div>
               <div className="stack gap-16">
+                {newLook && (
+                  <Link to={productPath} className="fc-back bsc-back">
+                    ← Back to {product?.name || "Product"}
+                  </Link>
+                )}
                 <p className="lead">
                   See exactly what each plan includes, from launch essentials to
                   complete branding, then pick the one that fits your launch.
@@ -556,11 +597,12 @@ const ProductComparison = () => {
           </section>
         </main>
       </div>
+      </ComparisonShell>
 
       <StoreFooter />
       <button
         type="button"
-        className={`to-top${showToTop ? " is-visible" : ""}`}
+        className={`to-top${showToTop ? " is-visible" : ""}${newLook ? " bsc-to-top" : ""}`}
         aria-label="Back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       >

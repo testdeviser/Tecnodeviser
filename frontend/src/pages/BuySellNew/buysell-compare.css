@@ -1,0 +1,152 @@
+/* TDBuySell compare page (/products/buysell/compare) in the new page's look.
+   ProductComparison keeps its markup, data and the shared stylesheet (/product-detail/css/styles.css,
+   which also gives the layout and the phone and tablet sizes). For BuySell it wraps the page in .bsc and
+   uses the glass header; these rules only change the look: fonts, colours, glass, spacing.
+   Other products' compare pages never get .bsc, so they are unchanged. */
+
+.bsc {
+  --ink: #0f1530;
+  --ink-2: #3b4263;
+  --muted: #7a809c;
+  --brand: #217eb9;
+  --brand-2: #4a6cf7;
+  --violet: #7b6cf6;
+  --line: rgba(15, 21, 48, .08);
+  --display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  --head-h: 96px; /* the sticky glass header, so the plan names stick right under it */
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  min-height: 100vh;
+  font-family: var(--body);
+  color: var(--ink);
+  background: linear-gradient(180deg, #f3f4fb 0%, #eaf0f9 45%, #eef0fa 100%);
+  -webkit-font-smoothing: antialiased;
+}
+/* the header keeps its own styles (.bsp from buysell-page.css) without a box of its own, so it can stick */
+.bsc > .bsp-contents { display: contents; }
+
+/* soft colour fields, as on the product page */
+.bsc-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bsc-bg span { position: absolute; border-radius: 50%; filter: blur(80px); }
+.bsc-bg span:nth-child(1) { width: 820px; height: 820px; left: -260px; top: -280px; background: radial-gradient(circle, rgba(139, 124, 255, .32), transparent 70%); }
+.bsc-bg span:nth-child(2) { width: 760px; height: 760px; right: -240px; top: 160px; background: radial-gradient(circle, rgba(74, 160, 230, .28), transparent 70%); }
+.bsc-bg span:nth-child(3) { width: 700px; height: 700px; left: 20%; bottom: -320px; background: radial-gradient(circle, rgba(196, 180, 255, .3), transparent 70%); }
+
+.bsc .compare-page, .bsc .compare-page p { font-family: var(--body); }
+
+/* ---------- Back / View Pricing strip ---------- */
+.bsc .fc-top { position: relative; top: auto; z-index: 1; background: transparent; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.bsc .fc-top-inner { width: min(1320px, calc(100% - 96px)); max-width: none; margin: 18px auto 0; padding: 0; }
+.bsc .fc-back { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--ink-2);
+  background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 8px 18px -14px rgba(40, 52, 120, .5); transition: background .2s, color .2s; }
+.bsc .fc-back:hover { background: #fff; color: var(--ink); }
+/* the back link sits in the hero's right column, above the intro text */
+.bsc .bsc-back { align-self: flex-start; }
+.bsc .btn { font-family: var(--body); }
+.bsc .btn-dark, .bsc .fc-top-btn { height: 42px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 600; color: #fff;
+  background: linear-gradient(180deg, #2a2f45, #0f1530); box-shadow: 0 14px 26px -12px rgba(15, 21, 48, .75), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.bsc .btn-dark:hover { color: #fff; filter: brightness(1.15); }
+
+/* ---------- Hero ---------- */
+.bsc .hero-band { border-bottom: 0; }
+.bsc .hero-head-wrap { width: min(1320px, calc(100% - 96px)); max-width: none; padding: 52px 0 36px; }
+.bsc .eyebrow { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 14px 6px 10px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: .02em; text-transform: none; color: var(--ink-2);
+  background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .95); }
+.bsc .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-2); box-shadow: 0 0 0 4px rgba(74, 108, 247, .15); }
+.bsc .h1 { font-family: var(--display); font-weight: 300; font-size: clamp(36px, 5vw, 64px); line-height: 1.06; letter-spacing: -.035em; color: var(--ink); }
+.bsc .h1 .grad-text { font-weight: 500; background: linear-gradient(90deg, var(--brand) 10%, var(--violet) 90%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-bottom: .12em; margin-bottom: -.12em; }
+.bsc .h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
+.bsc .lead { font-size: 16px; line-height: 1.65; color: var(--ink-2); }
+.bsc .chip { padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--ink-2);
+  background: rgba(255, 255, 255, .65); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 8px 18px -14px rgba(40, 52, 120, .5);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.bsc .chip.stat b { color: var(--ink); }
+.bsc .chip.is-accent { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--brand-2), var(--violet)); box-shadow: 0 10px 20px -10px rgba(74, 108, 247, .9); }
+.bsc .chip.stat .dot { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .3); }
+
+/* ---------- Comparison table ---------- */
+.bsc .fc-wrap { width: min(1320px, calc(100% - 96px)); max-width: none; padding: 28px 0 110px; }
+.bsc .fc-table { border-radius: 28px; background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 24px 60px -28px rgba(40, 52, 120, .35), 0 2px 6px rgba(40, 52, 120, .05);
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); }
+.bsc .fc-header { top: var(--head-h); background: rgba(255, 255, 255, .92); border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.bsc .fc-corner .pc-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bsc .fc-plan, .bsc .fc-cell { border-left-color: var(--line); }
+.bsc .fc-name { font-family: var(--display); font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.bsc .fc-price { font-family: var(--display); font-size: 30px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bsc .fc-btn { height: 42px; border-radius: 12px; border: 1.5px solid rgba(15, 21, 48, .14); background: #fff; color: var(--ink); font-weight: 600;
+  transition: border-color .2s, color .2s, transform .2s; }
+.bsc .fc-btn:hover { border-color: var(--brand-2); color: var(--brand-2); background: #fff; transform: translateY(-1px); }
+.bsc .fc-row { border-bottom-color: var(--line); }
+.bsc .fc-row:hover { background: rgba(74, 108, 247, .035); }
+.bsc .fc-feature { font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.bsc .fc-duration { color: var(--ink); }
+.bsc .fc-mark.yes { color: #138a4c; background: rgba(61, 220, 132, .2); box-shadow: inset 0 0 0 1px rgba(19, 138, 76, .18); }
+.bsc .fc-mark.no { background: rgba(15, 21, 48, .16); }
+
+/* the top plan: the same warm highlight as Super in the plans drawer */
+.bsc .fc-plan.is-pop, .bsc .fc-cell.is-pop { background: linear-gradient(180deg, rgba(255, 248, 236, .9), rgba(255, 244, 236, .75)); }
+.bsc .fc-plan.is-pop::before { height: 4px; background: linear-gradient(90deg, #f5b544, #f08a5d 50%, #c77dff); }
+.bsc .fc-plan.is-pop .fc-name { color: #c2621c; }
+.bsc .fc-plan.is-pop .fc-price { background: linear-gradient(90deg, #d9821a, #e0573a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bsc .fc-btn.primary { border: 0; color: #fff; background: linear-gradient(135deg, #f5a524, #ef6f4f); box-shadow: 0 12px 24px -12px rgba(239, 111, 79, .8); }
+.bsc .fc-btn.primary:hover { color: #fff; filter: brightness(1.06); }
+
+/* loading, error and empty states inside the table */
+.bsc .fc-status strong { font-family: var(--display); font-weight: 600; color: var(--ink); }
+.bsc .fc-status p { color: var(--ink-2); }
+.bsc .fc-retry { border-radius: 12px; background: var(--ink); color: #fff; }
+.bsc .fine-print { color: var(--muted); }
+
+/* ---------- Talk to an expert ---------- */
+.bsc .team-pill { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .95); }
+.bsc .team-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-2); box-shadow: 0 0 0 4px rgba(74, 108, 247, .15); }
+.bsc .team-lead { font-size: 16px; }
+.bsc .team-card { border-radius: 22px; background: rgba(255, 255, 255, .7); border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 18px 40px -26px rgba(40, 52, 120, .4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.bsc .team-card:hover { border-color: #fff; box-shadow: 0 22px 46px -24px rgba(74, 108, 247, .45); }
+.bsc .team-avatar { font-family: var(--display); font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--brand-2), var(--violet)); }
+.bsc .team-card:nth-child(2) .team-avatar { color: #fff; background: linear-gradient(135deg, #2bb3c0, var(--brand)); }
+.bsc .team-card:nth-child(3) .team-avatar { color: #fff; background: linear-gradient(135deg, #ef5d8f, var(--violet)); }
+.bsc .team-name { font-family: var(--display); font-weight: 600; color: var(--ink); }
+.bsc .team-role { color: var(--brand-2); }
+.bsc .team-phone { color: var(--ink); }
+.bsc .team-phone:hover { color: var(--brand-2); }
+.bsc .team-wa { border-color: rgba(15, 21, 48, .1); color: #fff; background: #25d366; box-shadow: 0 10px 20px -10px rgba(37, 211, 102, .8); }
+.bsc .team-wa:hover { filter: brightness(1.05); }
+.bsc .slider-dots button.is-active { background: var(--brand-2); }
+.bsc .slider-arrow { border-radius: 12px; background: rgba(255, 255, 255, .7); border-color: rgba(255, 255, 255, .95); color: var(--ink); }
+.bsc .slider-arrow:hover { background: #fff; color: var(--brand-2); }
+
+/* back to top */
+.to-top.bsc-to-top { border-radius: 14px; background: linear-gradient(180deg, #2a2f45, #0f1530); }
+.to-top.bsc-to-top:hover { background: linear-gradient(135deg, var(--brand-2, #4a6cf7), #7b6cf6); }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1100px) {
+  .bsc { --head-h: 92px; }
+  .bsc .fc-top-inner, .bsc .hero-head-wrap, .bsc .fc-wrap { width: calc(100% - 40px); }
+}
+@media (max-width: 900px) {
+  .bsc { --head-h: 84px; }
+}
+@media (max-width: 767px) {
+  .bsc .fc-top-inner, .bsc .hero-head-wrap, .bsc .fc-wrap { width: calc(100% - 32px); padding-left: 0; padding-right: 0; }
+  .bsc .hero-head-wrap { padding-top: 28px; padding-bottom: 20px; }
+  .bsc .fc-price { font-size: 22px; }
+  .bsc .fc-name { font-size: 15px; }
+  .bsc .fc-wrap { padding-bottom: 80px; }
+}
+@media (max-width: 575px) {
+  .bsc .fc-price { font-size: 14px; letter-spacing: -.03em; }
+  .bsc .fc-name { font-size: 14px; }
+  .bsc .fc-plan { padding-left: 6px; padding-right: 6px; }
+  .bsc .fc-btn { height: 36px; font-size: 12.5px; border-radius: 10px; }
+  .bsc .hero-head .lead { margin-top: 6px; font-size: 15px; }
+}
