@@ -1,0 +1,67 @@
+/* New TDBuySell page: what the React version adds to the converted design (buysell-page.css).
+   Every rule starts with .bsp, so nothing reaches other pages. */
+
+@keyframes bsn-pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .bsp .ptab-row-wait { animation: none; } }
+
+/* ---------- Additions to the converted design (.bsp, see buysell-page.css) ---------- */
+.bsp { position: relative; isolation: isolate; overflow-x: clip; }
+/* the side card and drawer render in a layer at the end of <body> (a portal): it keeps the design's
+   variables and fonts, none of the page box, and sits above the site header (z 99) but below its phone menu */
+.bsp.bsp-overlay { position: static; isolation: auto; background: none; overflow: visible; }
+.bsp.bsp-overlay .pside { z-index: 150; }
+.bsp.bsp-overlay .pscrim { z-index: 200; }
+.bsp.bsp-overlay .pdrawer { z-index: 210; }
+/* the site sets a font on every <p>; on this page paragraphs follow the design */
+.bsp :where(p:not(.bsp-site *)) { font-family: inherit; }
+
+/* drawer: Buy is a button here (it runs the real checkout), quantity once the plan is in the cart */
+.bsp .pd-buy { width: 100%; border: 0; cursor: pointer; }
+.bsp .pd-buy:disabled, .bsp .pd-cart:disabled { opacity: .6; cursor: progress; }
+.bsp .pd-qty { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; height: 42px; border-radius: 12px; overflow: hidden;
+  border: 1.5px solid rgba(26, 157, 88, .45); background: rgba(26, 157, 88, .06); }
+.bsp .pd-qty button, .bsp .pd-qty input { border: 0; background: transparent; color: #1a7f49; font-weight: 700; font-size: 16px; text-align: center; height: 100%; }
+.bsp .pd-qty button { font-size: 20px; }
+.bsp .pd-qty button:hover:not(:disabled) { background: rgba(26, 157, 88, .12); }
+.bsp .pd-qty input { min-width: 0; width: 100%; border-inline: 1px solid rgba(26, 157, 88, .25); outline: 0; -moz-appearance: textfield; appearance: textfield; }
+.bsp .pd-qty input::-webkit-outer-spin-button, .bsp .pd-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.bsp .pd-qty :disabled { opacity: .5; cursor: not-allowed; }
+.bsp .pd-status { min-height: 20px; margin-top: 10px; font-size: 13px; font-weight: 600; color: #34506f; }
+.bsp .pd-status.is-success { color: #16803c; }
+.bsp .pd-status.is-error { color: #b42318; }
+.bsp .pd-empty { color: var(--ink-2); padding: 24px 0; }
+
+/* ---------- Header (BuySellHeader) ---------- */
+.bsp .bsp-nav .nav-pill a { color: var(--ink-2); }
+.bsp .bsp-nav .nav-pill a.active { color: var(--ink); }
+.bsp .bsp-nav .nav-logo img { width: auto; }
+.bsp .bsp-nav .nav-login { color: #fff; }
+.bsp .nav-account { display: flex; align-items: center; }
+.bsp .nav-burger { display: none; width: 46px; height: 46px; border-radius: 14px; place-content: center; gap: 4px;
+  background: rgba(255, 255, 255, .7); border: 1px solid rgba(15, 21, 48, .08); }
+.bsp .nav-burger span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .25s ease, opacity .2s ease; }
+.bsp .bsp-nav.is-open .nav-burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.bsp .bsp-nav.is-open .nav-burger span:nth-child(2) { opacity: 0; }
+.bsp .bsp-nav.is-open .nav-burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.bsp .nav-menu { width: min(1320px, calc(100% - 32px)); margin: 8px auto 0; padding: 10px; border-radius: 20px; display: grid; gap: 2px; }
+.bsp .nav-menu > a:not(.btn) { padding: 12px 14px; border-radius: 12px; font-size: 16px; font-weight: 500; color: var(--ink-2); }
+.bsp .nav-menu > a:not(.btn):hover { background: rgba(255, 255, 255, .8); color: var(--ink); }
+.bsp .nav-menu-main { display: inline-flex; align-items: center; gap: 6px; }
+.bsp .nav-menu .btn { margin-top: 8px; justify-content: center; color: #fff; }
+@media (min-width: 901px) { .bsp .nav-menu { display: none !important; } }
+@media (max-width: 1100px) {
+  .bsp .nav .wrap { width: calc(100% - 40px); }
+  .bsp .nav-pill a { padding: 10px 14px; }
+  .bsp .nav-right { gap: 12px; }
+}
+@media (max-width: 900px) {
+  .bsp .nav { top: 10px; padding-top: 10px; }
+  .bsp .nav .wrap { width: calc(100% - 32px); padding: 8px 8px 8px 16px; border-radius: 18px; }
+  .bsp .nav-logo img { height: 36px; }
+  .bsp .nav-pill, .bsp .nav-main, .bsp .nav-right > .nav-login, .bsp .nav-right > .nav-account { display: none; }
+  .bsp .nav-burger { display: grid; }
+}
+
+/* while the plans load */
+.bsp .ptab-row-wait { height: 30px; border-radius: 9px; background: rgba(15, 21, 48, .06); animation: bsn-pulse 1.4s ease-in-out infinite; }
+.bsp .pd-retry { margin-top: 12px; height: 42px; padding: 0 20px; border-radius: 12px; font-weight: 600; color: #fff; background: var(--ink); }

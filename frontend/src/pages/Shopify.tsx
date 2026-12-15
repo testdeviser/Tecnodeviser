@@ -26,7 +26,6 @@ import flytpath from "../assets/images/epic.webp";
 
 import logo2 from "../assets/images/Logo-2-Drf0LHWd.svg";
 import logo3 from "../assets/images/Logo-3-B-8sUp8L.svg";
-import logo4 from "../assets/images/Logo-4-B8amZX1S.svg";
 import logo5 from "../assets/images/Logo-5-3hMg7JWN.svg";
 
 import svcDesign from "../assets/images/svc-design.jpg";
@@ -144,14 +143,13 @@ const HERO_WORD_DELAY = 2200;
 const COLUMN_LEFT = [carCoverWorld, clarisound, bladnoch, epic];
 const COLUMN_RIGHT = [liveUltimate, verive, astromanch, flytpath];
 
+/* Shopify Partners badge removed on request; the strip shows the other three badges */
 const PARTNERS = [
   [logo2, "Top Rated Plus"],
   [logo3, "Meta"],
-  [logo4, "Shopify Partners"],
   [logo5, "Certified partner badge"],
   [logo2, "Top Rated Plus"],
   [logo3, "Meta"],
-  [logo4, "Shopify Partners"],
   [logo5, "Certified partner badge"],
 ];
 
