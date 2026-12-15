@@ -65,3 +65,21 @@
 /* while the plans load */
 .bsp .ptab-row-wait { height: 30px; border-radius: 9px; background: rgba(15, 21, 48, .06); animation: bsn-pulse 1.4s ease-in-out infinite; }
 .bsp .pd-retry { margin-top: 12px; height: 42px; padding: 0 20px; border-radius: 12px; font-weight: 600; color: #fff; background: var(--ink); }
+
+/* Revenue phone: glass payment cards in place of the old gold crown and coin */
+.bsp .rev-ph { position: relative; width: 270px; }
+.bsp .rev-ph > img { width: 100%; filter: drop-shadow(0 34px 40px rgba(40,52,120,.28)); }
+.bsp .rev-float { position: absolute; z-index: 2; white-space: nowrap; width: auto; text-align: left; padding: 10px 16px 10px 10px; }
+.bsp .rev-float::after { display: none; }
+.bsp .rev-float .rev-ic { width: 40px; height: 40px; border-radius: 12px; flex: none; }
+.bsp .rev-float .rev-ic .ic { width: 20px; height: 20px; }
+.bsp .rev-float-a { left: 44%; top: 9%; }
+.bsp .rev-float-b { right: 46%; top: 66%; }
+@media (max-width: 640px) {
+  .bsp .rev-float { gap: 9px; padding: 8px 12px 8px 8px; font-size: 13px; }
+  .bsp .rev-float small { font-size: 11px; }
+  .bsp .rev-float .rev-ic { width: 32px; height: 32px; border-radius: 10px; }
+  .bsp .rev-float .rev-ic .ic { width: 16px; height: 16px; }
+  .bsp .rev-float-a { left: 42%; }
+  .bsp .rev-float-b { right: 42%; }
+}
