@@ -24,7 +24,6 @@ import epic from "../assets/images/clarisound.webp";
 import astromanch from "../assets/images/bladnoch.webp";
 import flytpath from "../assets/images/epic.webp";
 
-import logo1 from "../assets/images/Logo-1-InHV7yY0.svg";
 import logo2 from "../assets/images/Logo-2-Drf0LHWd.svg";
 import logo3 from "../assets/images/Logo-3-B-8sUp8L.svg";
 import logo4 from "../assets/images/Logo-4-B8amZX1S.svg";
@@ -128,6 +127,9 @@ const CONTACT = {
   address: "Sector 75, Industrial Area Phase 8-A, Sahibzada Ajit Singh Nagar, Punjab 140307",
 };
 /* Same endpoint and payload shape as the main TD contact form */
+/* "Shopify Plus Partner" section is hidden for now; set to true to show it again. */
+const SHOW_SHOPIFY_PLUS = false;
+
 const CONTACT_ENDPOINT = `${import.meta.env.BASE_URL}api/contact.php`;
 const CASE_STUDIES_URL = "/case-studies";
 
@@ -143,12 +145,10 @@ const COLUMN_LEFT = [carCoverWorld, clarisound, bladnoch, epic];
 const COLUMN_RIGHT = [liveUltimate, verive, astromanch, flytpath];
 
 const PARTNERS = [
-  [logo1, "Shopify Plus"],
   [logo2, "Top Rated Plus"],
   [logo3, "Meta"],
   [logo4, "Shopify Partners"],
   [logo5, "Certified partner badge"],
-  [logo1, "Shopify Plus"],
   [logo2, "Top Rated Plus"],
   [logo3, "Meta"],
   [logo4, "Shopify Partners"],
@@ -570,8 +570,8 @@ function Hero({ onStart }: StartProps) {
       {/* Partner badges */}
       <div aria-label="Platform partners" className="relative z-[3] -mt-10 pb-[50px] max-[767px]:-mt-5 max-sm:pb-[40px]">
         <Marquee duration={30} groupClassName="items-center gap-[70px] pr-[70px] max-[767px]:gap-10 max-[767px]:pr-10">
-          {PARTNERS.map(([src, alt]) => (
-            <img onError={imageFallback} key={alt} src={src} alt={alt} className="h-[92px] w-auto max-[767px]:h-[70px]" />
+          {PARTNERS.map(([src, alt], i) => (
+            <img onError={imageFallback} key={`${alt}-${i}`} src={src} alt={alt} className="h-[92px] w-auto max-[767px]:h-[70px]" />
           ))}
         </Marquee>
       </div>
@@ -1394,7 +1394,7 @@ const Shopify = () => {
         <Industries />
         <Process />
         <GrowthEngine onStart={openModal} />
-        <ShopifyPlus onStart={openModal} />
+        {SHOW_SHOPIFY_PLUS && <ShopifyPlus onStart={openModal} />}
         <Ready onStart={openModal} />
         <Migrate onStart={openModal} />
         <Testimonials />
