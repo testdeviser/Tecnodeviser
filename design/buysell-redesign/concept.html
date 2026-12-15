@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TDBuySell hero concept (source for assets/img/hero-concept.webp)</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    /* This page is only rendered to an image (see README note in index.html). Transparent background. */
+    html, body { background: transparent !important; min-width: 0 !important; margin: 0; }
+    .cv { --bc: #217eb9; position: relative; width: 760px; height: 620px; }
+    .cv .piece { position: absolute; }
+    .cv .ptag { font-size: 10.5px; }
+    .w { left: 150px; top: 78px; width: 380px; z-index: 1; }
+    .w .ptag { left: 14px; top: -12px; }
+    .a { right: 4px; top: 50px; width: 228px; z-index: 3; }
+    .a .ptag { right: 14px; top: -12px; background: #c23a6b; }
+    .an { left: 6px; top: 236px; z-index: 4; }
+    .an .ptag { left: 50%; bottom: -12px; transform: translateX(-50%); background: #138a4c; }
+    .io { right: 26px; top: 258px; z-index: 4; }
+    .io .ptag { left: 50%; bottom: -12px; transform: translateX(-50%); background: #3651d8; }
+    .ichat { position: static; }
+
+    .top { position: absolute; left: 0; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 8px; border-radius: 999px; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+    .top b { color: var(--ink); }
+    .top .ic4 { display: flex; }
+    .top .ic4 i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; margin-left: -5px; }
+    .top .ic4 i:first-child { margin-left: 0; }
+
+    /* numbered flow steps */
+    .st { position: absolute; z-index: 8; display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .st b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 11px; flex: none; }
+    .st small { display: block; font-size: 9.5px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+    .s1 { left: 0; top: 194px; }
+    .s2 { right: 0; top: 2px; }
+    .s3 { left: 322px; top: 42px; }
+    .s4 { left: 418px; top: 432px; }
+    .s5 { left: 214px; top: 474px; }
+
+    /* dashed flow line behind everything */
+    .flow { position: absolute; inset: 0; z-index: 0; }
+    .pay { left: 196px; top: 404px; z-index: 7; }
+    .ma-b { transform: none; }
+    .ma-a { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="cv" id="cv">
+
+    <div class="top glass"><span class="ic4"><i style="background:#138a4c"></i><i style="background:#3651d8"></i><i style="background:#217eb9"></i><i style="background:#c23a6b"></i></span><b>TDBuySell</b>· Seller app, buyer app, website &amp; admin in one package</div>
+
+    <!-- Website: where customers browse -->
+    <div class="piece w">
+      <div class="mini-web glass">
+        <div class="mw-bar"><i></i><i></i><i></i><span>yourmarketplace.com</span></div>
+        <div class="mw-head"><span class="blogo"><img src="assets/img/buysell-logo.svg" alt="" /></span><span class="mw-search"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="mwQuery">Classic 350</span></span><span class="mw-post">+ Post Ad</span></div>
+        <div class="mw-grid">
+          <div class="mw-card mw-new"><img src="assets/img/bike.webp" alt="" /><div><b>₹1,25,000</b><span>Classic 350 · Pune</span></div><em>NEW</em></div>
+          <div class="mw-card"><img src="assets/img/camera.webp" alt="" /><div><b>₹18,500</b><span>Camera kit · Delhi</span></div></div>
+          <div class="mw-card"><img src="assets/img/sofa.webp" alt="" /><div><b>₹12,000</b><span>3-seater · Mumbai</span></div></div>
+          <div class="mw-card"><img src="assets/img/laptop.webp" alt="" /><div><b>₹42,000</b><span>Laptop · Jaipur</span></div></div>
+          <div class="mw-card"><img src="assets/img/house.webp" alt="" /><div><b>₹38k/mo</b><span>2 BHK · Powai</span></div></div>
+          <div class="mw-card"><img src="assets/img/cat.webp" alt="" /><div><b>₹6,000</b><span>Kitten · Pune</span></div></div>
+        </div>
+      </div>
+      <span class="ptag">Website · for everyone</span>
+    </div>
+
+    <!-- Admin panel: the owner -->
+    <div class="piece a">
+      <div class="mini-admin glass">
+        <div class="ma-title"><span>Admin panel</span><small>Pending ads</small></div>
+        <div class="ma-row">
+          <img src="assets/img/bike.webp" alt="" />
+          <div><b>Classic 350</b><span>New ad · ₹1,25,000</span></div>
+          <span class="ma-btn"><i class="ma-a">Approve</i><i class="ma-b">Approved ✓</i></span>
+        </div>
+        <div class="ma-stats"><div><small>Listings</small><b>1,285</b></div><div><small>Revenue</small><b>₹2.4L</b></div></div>
+      </div>
+      <span class="ptag">Admin panel · for you</span>
+    </div>
+
+    <!-- Android: seller -->
+    <div class="piece an">
+      <div class="mphone"><div class="mphone-screen"><span class="mnotch"></span>
+        <div class="post">
+          <div class="app-brand"><span class="blogo"><img src="assets/img/buysell-logo.svg" alt="" /></span></div>
+          <div class="post-h">Post your ad</div>
+          <div class="post-photo"><img src="assets/img/bike.webp" alt="" /></div>
+          <div class="post-field"><small>Title</small><b>Classic 350 · 2021</b></div>
+          <div class="post-field"><small>Price</small><b>₹1,25,000</b></div>
+          <span class="post-btn">Post Ad</span>
+        </div>
+      </div></div>
+      <span class="ptag">Android app · sellers</span>
+    </div>
+
+    <!-- iOS: buyer -->
+    <div class="piece io">
+      <div class="mphone"><div class="mphone-screen"><span class="mnotch"></span>
+        <div class="ichat">
+          <div class="ichat-h"><img src="assets/img/bike.webp" alt="" /><div><b>Classic 350</b><span>₹1,25,000 · Rohan</span></div></div>
+          <div class="ib ib-them">Hi! Is it still available?</div>
+          <div class="ib ib-me">Yes! Come and see it on Sunday 👍</div>
+          <div class="ib ib-them">Great, I'll offer ₹1,20,000</div>
+          <div class="ib ib-me">Deal, see you then!</div>
+        </div>
+      </div></div>
+      <span class="ptag">iOS app · buyers</span>
+    </div>
+
+    <div class="pay glass">
+      <span class="ic" style="background:linear-gradient(135deg,#2fb6a4,#16803c)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+      <div>₹499 featured ad<small>Payment received · Razorpay</small></div>
+    </div>
+
+    <!-- How it works, in order -->
+    <div class="st glass s1"><b>1</b><div>Seller posts an ad<small>from the app</small></div></div>
+    <div class="st glass s2"><b>2</b><div>You approve it<small>in the admin panel</small></div></div>
+    <div class="st glass s3"><b>3</b><div>It goes live<small>on website &amp; apps</small></div></div>
+    <div class="st glass s4"><b>4</b><div>Buyers chat &amp; deal<small>with the seller</small></div></div>
+    <div class="st glass s5"><b>5</b><div>You earn<small>from featured ads</small></div></div>
+  </div>
+</body>
+</html>
