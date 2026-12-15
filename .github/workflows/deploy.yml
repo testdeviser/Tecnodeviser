@@ -1,7 +1,7 @@
 # Build the site and upload it to the live server over FTP.
 #
-# Runs on every push to Dev-llove, the repo's main branch (e.g. when a PR is merged), and can be run by hand
-# from the Actions tab ("Run workflow").
+# Runs only when started by hand: Actions tab → "Deploy to live server" → "Run workflow", pick the
+# Dev-llove branch → "Run workflow". Merging or pushing does NOT deploy.
 #
 # Repository secrets (Settings → Secrets and variables → Actions → Secrets):
 #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   required
@@ -26,8 +26,6 @@
 name: Deploy to live server
 
 on:
-  push:
-    branches: [Dev-llove]
   workflow_dispatch:
 
 # One deploy at a time; a newer push waits for the running one to finish.
