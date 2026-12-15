@@ -66,7 +66,7 @@ const PlansSide = ({ plans, drawerOpen, onOpen }: Props) => {
         </div>
         <a
           className="pbar-wa"
-          href="https://wa.me/919915004993"
+          href="https://wa.me/917814299777"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with our sales team on WhatsApp"
@@ -138,18 +138,18 @@ const PlansSide = ({ plans, drawerOpen, onOpen }: Props) => {
           <span className="psup-q">Have a pre-sale query?</span>
           <div className="psup-who">
             <span className="psup-av" aria-hidden="true">
-              HK
+              VM
             </span>
             <span className="psup-txt">
-              <b>Harjit Kumar</b>
-              <small>Sales Executive</small>
+              <b>Vishnu Malhotra</b>
+              <small>Pre-sale Consultant</small>
             </span>
           </div>
           <div className="psup-acts">
             <a
               className="psup-call"
-              href="tel:+919915004993"
-              aria-label="Call Harjit Kumar on +91 99150 04993"
+              href="tel:+917814299777"
+              aria-label="Call Vishnu Malhotra on +91 78142 99777"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -160,14 +160,14 @@ const PlansSide = ({ plans, drawerOpen, onOpen }: Props) => {
                   strokeLinejoin="round"
                 />
               </svg>
-              +91 99150 04993
+              +91 78142 99777
             </a>
             <a
               className="psup-wa"
-              href="https://wa.me/919915004993"
+              href="https://wa.me/917814299777"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat with Harjit Kumar on WhatsApp"
+              aria-label="Chat with Vishnu Malhotra on WhatsApp"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
