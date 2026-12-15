@@ -1408,3 +1408,18 @@ main > section:not(.pf) > .wrap {
 .rv-slider .rv-role { font-size: 12.5px; }
 .rv-slider .avatar { width: 44px; height: 44px; font-size: 15px; }
 .admin-stage .float-b.rv-slider { right: 40px; width: 300px; }
+
+/* plans drawer: currency switch + link to the full comparison page */
+.pd-bar { display: flex; align-items: center; gap: 20px; margin: 16px 0 14px; }
+.pd-bar .pd-cur { margin: 0; }
+.pd-compare { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--brand-2);
+  padding: 8px 4px; border-bottom: 1.5px solid rgba(74,108,247,.3); transition: gap .25s ease, border-color .25s ease; }
+.pd-compare svg { width: 16px; height: 16px; }
+.pd-compare:hover { gap: 10px; border-color: var(--brand-2); }
+/* side Plans card: plan names and prices a little bigger */
+.pside .ptab-row { font-size: 14.5px; }
+
+/* App demo card: two store buttons, level with the other cards' Open … Demo buttons */
+.dcard .dc-access > .dc-stores { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dc-stores .btn { width: 100%; justify-content: center; gap: 10px; padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+.dc-stores .btn svg { width: 18px; height: 18px; flex: none; }
