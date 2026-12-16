@@ -59,7 +59,7 @@
 .bsc .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-2); box-shadow: 0 0 0 4px rgba(74, 108, 247, .15); }
 .bsc .h1 { font-family: var(--display); font-weight: 300; font-size: clamp(36px, 5vw, 64px); line-height: 1.06; letter-spacing: -.035em; color: var(--ink); }
 .bsc .h1 .grad-text { font-weight: 500; background: linear-gradient(90deg, var(--brand) 10%, var(--violet) 90%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  padding-bottom: .12em; margin-bottom: -.12em; }
+  padding: 0 .08em .12em 0; margin: 0 -.08em -.12em 0; } /* room so the last letter's gradient isn't cut off */
 .bsc .h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
 .bsc .lead { font-size: 16px; line-height: 1.65; color: var(--ink-2); }
 .bsc .chip { padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--ink-2);

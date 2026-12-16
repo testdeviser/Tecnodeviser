@@ -1,8 +1,12 @@
 import { formatPrice, usePricingCurrency } from "../context/PricingCurrencyContext";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
-import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
+import BuySellHeader from "./BuySellNew/components/BuySellHeader.tsx";
+import "./BuySellNew/buysell-page.css";
+import "./BuySellNew/buysell-new.css";
+import "./BuySellNew/buysell-compare.css";
+import "./products-page.css";
 import {
   getProjectPath,
   getProjectSlug,
@@ -24,6 +28,20 @@ const countFormatter = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 1,
 });
 
+// "₹4,000.00" -> "₹4,000", as on the BuySell page
+const shortPrice = (text: string) => text.replace(/\.00$/, "");
+
+const NEW_LOOK_FONTS =
+  "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap";
+
+// The same four sort choices as before, shown as tabs ("" = by name)
+const SORT_TABS = [
+  { value: "", label: "Name", title: "Name" },
+  { value: "low", label: "Price ↑", title: "Price: Low To High" },
+  { value: "high", label: "Price ↓", title: "Price: High To Low" },
+  { value: "popularity", label: "Most Popular", title: "Most Popular" },
+];
+
 const getPrice = (value?: string | null) => {
   if (value === null || value === undefined || value.trim() === "") return null;
   const price = Number(value);
@@ -40,6 +58,18 @@ const Products = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sort, setSort] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
+
+  // The BuySell page's fonts, only while this page is open
+  useLayoutEffect(() => {
+    const key = "products-new-look-fonts";
+    if (document.head.querySelector(`link[data-page-font="${key}"]`)) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = NEW_LOOK_FONTS;
+    link.dataset.pageFont = key;
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -113,18 +143,14 @@ const Products = () => {
   };
 
   const categoryOptions = (radioName: string) => (
-    <div className="flex flex-col gap-[8px]">
+    <div className="bsl-cats">
       {categories.map((category) => (
-        <label
-          key={category}
-          className="flex cursor-pointer items-center text-[18px] leading-[26px] text-black"
-        >
+        <label key={category} className="bsl-cat">
           <input
             type="radio"
             name={radioName}
             checked={selectedCategory === category}
             onChange={() => handleCategory(category)}
-            className="mr-[10px] h-[18px] w-[18px] accent-black"
           />
           <span>{category}</span>
         </label>
@@ -132,116 +158,101 @@ const Products = () => {
     </div>
   );
 
+  const storeIcon = "bsl-store";
+
   return (
     <>
-      <StoreHeader />
-
-      {/* ================= HERO BANNER (same style as Techno School, compact) ================= */}
-      <section className="abt-main-scn relative overflow-hidden">
-        <div className="container mx-auto w-full max-w-[960px] px-5 max-sm:px-[15px]">
-          <div className="abt_lft-section flex w-full flex-col items-center gap-4 pt-[50px] pb-[40px] max-lg:pt-[40px] max-lg:pb-[30px] max-md:gap-[10px] max-md:pt-[30px] max-md:pb-[25px]">
-            <div className="tech-text_outer flex w-fit rounded-full border border-[#01BDD0] px-5 py-[7px] max-md:px-4 max-md:py-[5px] max-sm:px-[12px] max-sm:py-[4px]">
-              <span className="bg-gradient-to-r from-[#047AF9] to-[#00C3D3] bg-clip-text font-['Instrument_Sans'] text-[14px] font-normal leading-[18px] tracking-[0.5px] text-transparent max-sm:text-[12px] max-sm:leading-[14px]">
-                BROWSE • BUY • LAUNCH
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center gap-3 max-sm:gap-2">
-              <h1 className="m-0 text-center font-['Instrument_Sans'] text-[44px] font-bold leading-[120%] text-[#111111] max-xl:text-[40px] max-lg:text-[36px] max-md:text-[30px] max-sm:text-[28px] max-xs:text-[26px]">
-                Our Products
-              </h1>
-
-              <p className="m-0 max-w-[640px] text-balance text-center font-['DM_Sans'] text-[18px] font-normal leading-[28px] text-[#111111cc] max-lg:text-[17px] max-lg:leading-[26px] max-sm:text-[16px] max-sm:leading-[24px]">
-                Ready-to-launch digital products and business solutions built
-                by Techno Deviser. Pick a product, choose your plan, and get
-                started faster.
-              </p>
-            </div>
-          </div>
+      <div className="bsc bsl">
+        <div className="bsc-bg" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="bsp bsp-contents">
+          <BuySellHeader />
         </div>
 
-      </section>
-
-      <section className="pt-[10px] pb-[120px] max-xl:pb-[100px] max-lg:pb-[80px] max-md:pb-[60px] max-sm:pb-[50px] devtest">
-        <div className="mx-auto w-full max-w-[1440px] px-[40px] max-lg:px-[20px] max-sm:px-[15px]">
-          <div className="flex flex-wrap items-center justify-between gap-x-[20px] gap-y-[12px] border-b border-[#217EB9]/15 pb-[20px] max-sm:pb-[15px]">
-            <p className="m-0 font-['DM_Sans'] text-[16px] leading-[24px] text-[#111111]/70 max-sm:text-[14px] max-sm:leading-[20px]">
-              {isLoading || error
-                ? "\u00a0"
-                : `Showing ${filteredProducts.length} ${filteredProducts.length === 1 ? "product" : "products"}`}
+        <section className="bsl-hero">
+          <div className="bsl-wrap">
+            <span className="bsl-kicker">Browse · Buy · Launch</span>
+            <h1 className="h1">
+              Our <span className="grad-text">Products</span>
+            </h1>
+            <p className="lead">
+              Ready-to-launch digital products and business solutions built
+              by Techno Deviser. Pick a product, choose your plan, and get
+              started faster.
             </p>
-
-            {categories.length > 1 && (
-              <button
-                type="button"
-                onClick={() => setFilterOpen(true)}
-                className="hidden h-[44px] rounded-full border border-[#111111]/15 bg-white bg-[url('/images/filter-svgrepo-com-1.svg')] bg-[length:18px] bg-[position:center_right_18px] bg-no-repeat px-[20px] pr-[46px] text-[16px] font-normal capitalize leading-[24px] text-[#111111] max-md:block"
-              >
-                Filter
-              </button>
-            )}
-
-            <div className="ml-auto flex items-center gap-[12px]">
-              <span className="text-[16px] leading-[24px] text-[#111111]/70 max-sm:hidden">Sort by:</span>
-              <select
-                value={sort}
-                onChange={(event) => setSort(event.target.value)}
-                className="h-[44px] w-[210px] cursor-pointer rounded-full border border-[#111111]/15 bg-white px-[20px] pr-[40px] text-[16px] leading-[24px] text-[#111111] outline-none transition-colors [appearance:none] [background-image:url('/images/down-arrow.png')] [background-position:right_18px_center] [background-repeat:no-repeat] [background-size:11px] hover:border-[#217EB9]/50 focus:border-[#217EB9] max-sm:h-[40px] max-sm:w-[180px] max-sm:text-[15px] max-xs:w-[165px]"
-              >
-                <option value="">Name</option>
-                <option value="low">Price: Low To High</option>
-                <option value="high">Price: High To Low</option>
-                <option value="popularity">Most Popular</option>
-              </select>
-            </div>
           </div>
-          <aside className="flex w-[350px] shrink-0 flex-col gap-[15px] max-lg:w-[280px] max-md:w-full max-md:pb-[20px] max-sm:pb-[15px]">
+        </section>
+
+        <section className="bsl-list">
+          <div className="bsl-wrap">
+            <div className="bsl-bar">
+              <h2 className="bsl-count">
+                All products
+                {!isLoading && !error && (
+                  <span
+                    className="bsl-count-n"
+                    aria-label={`Showing ${filteredProducts.length} ${filteredProducts.length === 1 ? "product" : "products"}`}
+                  >
+                    {filteredProducts.length}
+                  </span>
+                )}
+              </h2>
+
+              {categories.length > 1 && (
+                <button type="button" onClick={() => setFilterOpen(true)} className="bsl-filter-btn">
+                  Filter
+                </button>
+              )}
+
+              <div className="bsl-sort" role="group" aria-label="Sort products">
+                {SORT_TABS.map((tab) => (
+                  <button
+                    key={tab.value || "name"}
+                    type="button"
+                    className={sort === tab.value ? "is-on" : undefined}
+                    aria-pressed={sort === tab.value}
+                    title={tab.title}
+                    onClick={() => setSort(tab.value)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <input
               hidden
               type="search"
               placeholder="Search products..."
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              className="m-0 box-border w-full rounded-[5px] border border-black bg-white bg-[url('/images/search.svg')] bg-[length:25px] bg-[right_15px_center] bg-no-repeat px-[20px] py-[11px] pr-[55px] text-[18px] font-normal leading-[26px] text-black outline-none max-sm:h-[44px]"
             />
 
-            {categories.length > 1 && (
-              <div className="flex flex-col gap-[20px] rounded-[10px] bg-[#ddd] p-[20px] max-lg:gap-[15px] max-lg:p-[15px] max-md:hidden">
-                <h2 className="m-0 text-[24px] font-normal leading-[32px] text-black">Categories</h2>
-                {categoryOptions("category")}
-              </div>
-            )}
-          </aside>
-          <div className="flex gap-[30px] pt-[30px] max-lg:gap-[20px] max-md:block max-sm:pt-[20px]">
+            <div className={categories.length > 1 ? "bsl-body has-cats" : "bsl-body"}>
+              {categories.length > 1 && (
+                <aside className="bsl-side">
+                  <h2>Categories</h2>
+                  {categoryOptions("category")}
+                </aside>
+              )}
 
-
-            <div className="min-w-0 flex-1 max-lg:w-[calc(100%_-_300px)] max-md:w-full">
-              <div className="grid grid-cols-3 gap-[24px] max-lg:gap-[20px] max-md:grid-cols-2 max-sm:gap-[15px] max-xs:grid-cols-1">
+              <div className="bsl-grid">
                 {isLoading ? (
-                  <div className="col-span-full grid grid-cols-3 gap-[24px] max-lg:gap-[20px] max-md:grid-cols-2 max-sm:gap-[15px] max-xs:grid-cols-1" role="status" aria-label="Loading products" aria-busy="true">
-                    {[0, 1, 2].map((card) => (
-                      <div key={card} aria-hidden="true" className="flex animate-pulse flex-col rounded-[16px] border border-[#217EB9]/10 bg-white p-[16px] shadow-[0_2px_12px_rgba(17,17,17,0.04)] motion-reduce:animate-none max-sm:rounded-[12px] max-sm:p-[12px]">
-                        <div className="aspect-square w-full rounded-[10px] bg-[#e7f0f5]" />
-                        <div className="mt-5 h-5 w-2/3 rounded bg-[#e7f0f5]" />
-                        <div className="mt-3 h-3 w-1/3 rounded bg-[#e7f0f5]" />
-                        <div className="mt-6 flex items-end justify-between gap-3 border-t border-[#111111]/[0.06] pt-[14px]">
-                          <div className="flex flex-1 flex-col gap-3">
-                            <div className="h-5 w-1/2 rounded bg-[#e7f0f5]" />
-                            <div className="h-3 w-2/3 rounded bg-[#e7f0f5]" />
-                          </div>
-                          <div className="h-10 w-28 rounded-full bg-[#e7f0f5]" />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  [0, 1, 2].map((card) => (
+                    <div key={card} className="bsl-card is-wait" role={card === 0 ? "status" : undefined} aria-label={card === 0 ? "Loading products" : undefined} aria-busy="true">
+                      <div className="bsl-media" />
+                      <div className="bsl-line w60" />
+                      <div className="bsl-line w30" />
+                      <div className="bsl-line w45 tall" />
+                    </div>
+                  ))
                 ) : error ? (
-                  <div className="col-span-full py-[30px] text-center" role="alert">
-                    <p className="m-0 text-[20px] text-black">{error}</p>
-                    <button
-                      type="button"
-                      onClick={handleRetry}
-                      className="mt-[15px] rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-2 text-[18px] font-medium text-white"
-                    >
+                  <div className="bsl-msg" role="alert">
+                    <p>{error}</p>
+                    <button type="button" onClick={handleRetry} className="bsl-btn">
                       Try Again
                     </button>
                   </div>
@@ -257,116 +268,71 @@ const Products = () => {
                     const filledStars = Math.round(rating);
 
                     return (
-                      <article
-                        key={product.id}
-                        className="group relative flex flex-col overflow-hidden rounded-[16px] border border-[#217EB9]/10 bg-white p-[16px] shadow-[0_2px_12px_rgba(17,17,17,0.04)] transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_12px_30px_rgba(33,126,185,0.14)] max-sm:rounded-[12px] max-sm:p-[12px]"
-                      >
-                        <div className="group relative overflow-hidden rounded-[10px] bg-[#eef6fb]">
+                      <article key={product.id} className="bsl-card">
+                        <div className="bsl-media">
                           {image ? (
-                            <Link
-                              to={productPath}
-                              className="block"
-                            >
-                              <img
-                                src={image}
-                                alt={product.name}
-                                className="block h-auto w-full object-contain"
-                              />
+                            <Link to={productPath} className="block">
+                              <img src={image} alt={product.name} />
                             </Link>
                           ) : (
-                            <div
-                              className="flex aspect-[331/265] w-full items-center justify-center bg-gradient-to-br from-[#047AF9]/10 to-[#00C3D3]/20 text-[48px] font-bold text-[#047AF9]"
-                              aria-label={`${product.name} image unavailable`}
-                            >
+                            <div className="bsl-noimg" aria-label={`${product.name} image unavailable`}>
                               {product.name.charAt(0).toUpperCase()}
                             </div>
                           )}
 
                           {(landingUrl || product.google_play_url || product.apple_app_store_url) && (
-                            <div className="invisible absolute inset-0 z-[5] flex items-center justify-center gap-[20px] bg-black/45 opacity-0 transition-all duration-300 ease-in-out group-hover:visible group-hover:opacity-100">
+                            <div className="bsl-stores">
                               {landingUrl &&
                                 (landingUrl.startsWith("/") ? (
-                                  <Link
-                                    to={landingUrl}
-                                    className="flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110"
-                                  >
-                                    <img src={globeIcon} alt={`Visit ${product.name}`} className="h-full w-full object-contain !transform-none" />
+                                  <Link to={landingUrl} className={storeIcon}>
+                                    <img src={globeIcon} alt={`Visit ${product.name}`} />
                                   </Link>
                                 ) : (
-                                  <a
-                                    href={landingUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110"
-                                  >
-                                    <img src={globeIcon} alt={`Visit ${product.name}`} className="h-full w-full object-contain !transform-none" />
+                                  <a href={landingUrl} target="_blank" rel="noopener noreferrer" className={storeIcon}>
+                                    <img src={globeIcon} alt={`Visit ${product.name}`} />
                                   </a>
                                 ))}
                               {product.google_play_url && (
-                                <a
-                                  href={product.google_play_url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110"
-                                >
-                                  <img src={googlePlayIcon} alt={`Get ${product.name} on Google Play`} className="h-full w-full object-contain !transform-none" />
+                                <a href={product.google_play_url} target="_blank" rel="noopener noreferrer" className={storeIcon}>
+                                  <img src={googlePlayIcon} alt={`Get ${product.name} on Google Play`} />
                                 </a>
                               )}
                               {product.apple_app_store_url && (
-                                <a
-                                  href={product.apple_app_store_url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex h-[55px] w-[55px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-110"
-                                >
-                                  <img src={appleIcon} alt={`Download ${product.name} on the App Store`} className="h-full w-full object-contain !transform-none" />
+                                <a href={product.apple_app_store_url} target="_blank" rel="noopener noreferrer" className={storeIcon}>
+                                  <img src={appleIcon} alt={`Download ${product.name} on the App Store`} />
                                 </a>
                               )}
                             </div>
                           )}
                         </div>
 
-                        <div className="flex flex-1 flex-col gap-[12px] px-[4px] pt-[16px]">
-                          <h2 className="m-0 font-['Instrument_Sans'] text-[20px] font-semibold leading-[28px] text-[#111111]">
-                            <Link
-                              to={productPath}
-                              className="text-[#111111] no-underline transition-colors hover:text-[#047AF9]"
-                            >
-                              {product.name}
-                            </Link>
+                        <div className="bsl-info">
+                          <h2>
+                            <Link to={productPath}>{product.name}</Link>
                           </h2>
 
                           {product.description && product.description !== product.name && (
-                            <p className="m-0 line-clamp-2 text-[15px] leading-[22px] text-[#111111]/65">{product.description}</p>
+                            <p className="bsl-desc">{product.description}</p>
                           )}
 
-                          <div className="mt-auto flex flex-wrap items-end justify-between gap-[10px] border-t border-[#111111]/[0.06] pt-[14px]">
-                            <div className="flex min-w-0 flex-1 flex-col gap-[5px] max-sm:w-full max-sm:min-w-full">
-                              <div className="flex flex-wrap items-center gap-[8px]">
-                                <span className="text-[20px] font-semibold leading-[28px] text-[#111111]">
-                                  {formatPrice(price, currency)}
-                                </span>
-                                {price !== null && <span className="text-[13px] leading-[20px] text-black/60">Basic plan</span>}
-                              </div>
-                              <span className="text-[14px] leading-[18px] text-black">
-                                {product.sales_count.toLocaleString("en-IN")} sales
+                          <div className="bsl-meta">
+                            <span className="bsl-rating">
+                              <span className="bsl-stars" aria-label={`${rating.toFixed(1)} out of 5 stars`}>
+                                {"★".repeat(filledStars)}
+                                <span className="off">{"★".repeat(5 - filledStars)}</span>
                               </span>
-                              <div className="flex items-center gap-[5px]">
-                                <span className="text-[20px] text-yellow-400" aria-label={`${rating.toFixed(1)} out of 5 stars`}>
-                                  {"★".repeat(filledStars)}
-                                  <span className="text-gray-300">{"★".repeat(5 - filledStars)}</span>
-                                </span>
-                                <span className="text-[14px] leading-[18px] text-black">
-                                  {rating.toFixed(1)} ({countFormatter.format(product.review_count)})
-                                </span>
-                              </div>
-                            </div>
+                              <b>{rating.toFixed(1)}</b> ({countFormatter.format(product.review_count)})
+                            </span>
+                            <span className="bsl-sales">{product.sales_count.toLocaleString("en-IN")} sales</span>
+                          </div>
 
-                            <Link
-                              to={productPath}
-                              className="rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-5 py-[9px] text-[16px] font-medium leading-[22px] text-white transition-all duration-300 hover:bg-gradient-to-b hover:from-[#047AF9] hover:to-[#00C3D3]"
-                            >
-                              More Info
+                          <div className="bsl-foot">
+                            <div className="bsl-price">
+                              {price !== null && <small>Starting at · Basic plan</small>}
+                              <b>{shortPrice(formatPrice(price, currency))}</b>
+                            </div>
+                            <Link to={productPath} className="bsl-btn">
+                              More Info <i aria-hidden="true">→</i>
                             </Link>
                           </div>
                         </div>
@@ -374,15 +340,15 @@ const Products = () => {
                     );
                   })
                 ) : (
-                  <div className="col-span-full py-[30px] text-center">
-                    <p className="m-0 text-[20px] text-black">No Products Found</p>
+                  <div className="bsl-msg">
+                    <p>No Products Found</p>
                   </div>
                 )}
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {filterOpen && (
         <div className="fixed inset-0 z-[9998] bg-black/40" onClick={() => setFilterOpen(false)} />
