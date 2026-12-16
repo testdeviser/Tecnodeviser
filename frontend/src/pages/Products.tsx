@@ -35,12 +35,12 @@ const shortPrice = (text: string) => text.replace(/\.00$/, "");
 const NEW_LOOK_FONTS =
   "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap";
 
-// The same four sort choices as before, shown as tabs ("" = by name)
-const SORT_TABS = [
-  { value: "", label: "Name", title: "Name" },
-  { value: "low", label: "Price ↑", title: "Price: Low To High" },
-  { value: "high", label: "Price ↓", title: "Price: High To Low" },
-  { value: "popularity", label: "Most Popular", title: "Most Popular" },
+// The four sort choices ("" = by name)
+const SORT_OPTIONS = [
+  { value: "", label: "Name" },
+  { value: "low", label: "Price: Low To High" },
+  { value: "high", label: "Price: High To Low" },
+  { value: "popularity", label: "Most Popular" },
 ];
 
 const getPrice = (value?: string | null) => {
@@ -229,20 +229,21 @@ const Products = () => {
                 </button>
               )}
 
-              <div className="bsl-sort" role="group" aria-label="Sort products">
-                {SORT_TABS.map((tab) => (
-                  <button
-                    key={tab.value || "name"}
-                    type="button"
-                    className={sort === tab.value ? "is-on" : undefined}
-                    aria-pressed={sort === tab.value}
-                    title={tab.title}
-                    onClick={() => setSort(tab.value)}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
+              <label className="bsl-sort">
+                <span>Sort by</span>
+                <span className="bsl-select">
+                  <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                    {SORT_OPTIONS.map((option) => (
+                      <option key={option.value || "name"} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </label>
             </div>
 
             <input
