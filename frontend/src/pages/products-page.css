@@ -1,0 +1,133 @@
+/* Our Products (/products) in the BuySell page's look.
+   The page shell (.bsc: colours, fonts, background, glass header) comes from BuySellNew/buysell-compare.css;
+   these rules style the hero, the sort bar and the product cards. Data, sorting and links are unchanged. */
+
+.bsl .bsl-wrap { width: min(1320px, calc(100% - 96px)); margin: 0 auto; }
+
+/* ---------- Hero ---------- */
+.bsl .bsl-hero { padding: 56px 0 30px; text-align: center; }
+.bsl .bsl-hero .bsl-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.bsl .bsl-hero .h1 { margin: 0; }
+.bsl .bsl-hero .lead { margin: 0; max-width: 620px; text-wrap: balance; }
+/* small gradient label with a line on each side, no box */
+.bsl .bsl-kicker { display: inline-flex; align-items: center; gap: 14px; font: 600 12.5px/1 var(--body); letter-spacing: .22em; text-transform: uppercase;
+  background: linear-gradient(90deg, var(--brand) 0%, var(--violet) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bsl .bsl-kicker::before, .bsl .bsl-kicker::after { content: ""; width: 44px; height: 1px; }
+.bsl .bsl-kicker::before { background: linear-gradient(90deg, transparent, var(--brand)); }
+.bsl .bsl-kicker::after { background: linear-gradient(90deg, var(--violet), transparent); }
+
+/* ---------- Product count and sort tabs (no box, so only the header is a glass bar) ---------- */
+.bsl .bsl-list { padding: 18px 0 120px; }
+.bsl .bsl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.bsl .bsl-count { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 600 22px/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.bsl .bsl-count-n { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px;
+  font: 600 13px/1 var(--body); letter-spacing: 0; color: var(--brand-2); background: rgba(74, 108, 247, .12); }
+.bsl .bsl-sort { display: flex; gap: 4px; margin-left: auto; padding: 4px; border-radius: 14px; background: rgba(15, 21, 48, .05); }
+.bsl .bsl-sort button { height: 36px; padding: 0 14px; border: 0; border-radius: 10px; cursor: pointer; white-space: nowrap;
+  font: 500 14px/1 var(--body); color: var(--ink-2); background: transparent; transition: background .2s, color .2s, box-shadow .2s; }
+.bsl .bsl-sort button:hover { color: var(--ink); background: rgba(255, 255, 255, .7); }
+.bsl .bsl-sort button.is-on { color: #fff; background: linear-gradient(180deg, #2a2f45, #0f1530);
+  box-shadow: 0 10px 20px -10px rgba(15, 21, 48, .7), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.bsl .bsl-sort button:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+.bsl .bsl-filter-btn { display: none; height: 42px; padding: 0 40px 0 16px; border-radius: 12px; font: 500 14px/1 var(--body); color: var(--ink); cursor: pointer;
+  background: #fff url("/images/filter-svgrepo-com-1.svg") no-repeat right 16px center / 16px; border: 1px solid var(--line); }
+
+/* ---------- Categories (shown only when the products have more than one) ---------- */
+.bsl .bsl-body { padding-top: 28px; }
+.bsl .bsl-body.has-cats { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+.bsl .bsl-side { padding: 20px; border-radius: 20px; background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .95);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.bsl .bsl-side h2 { margin: 0 0 14px; font: 600 16px/1.3 var(--display); color: var(--ink); }
+.bsl-cats { display: flex; flex-direction: column; gap: 10px; }
+.bsl-cat { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; color: #3b4263; }
+.bsl-cat input { width: 16px; height: 16px; margin: 0; accent-color: #4a6cf7; }
+
+/* ---------- Product cards ---------- */
+.bsl .bsl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.bsl .bsl-card { position: relative; display: flex; flex-direction: column; padding: 14px; border-radius: 26px;
+  background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 24px 50px -30px rgba(40, 52, 120, .4), 0 2px 6px rgba(40, 52, 120, .04);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: transform .3s, box-shadow .3s; }
+.bsl .bsl-card:not(.is-wait):hover { transform: translateY(-4px); box-shadow: 0 32px 60px -28px rgba(40, 52, 120, .5), 0 2px 6px rgba(40, 52, 120, .05); }
+
+.bsl .bsl-media { position: relative; overflow: hidden; border-radius: 18px; background: #eef2fb; }
+.bsl .bsl-media img { display: block; width: 100%; height: auto; transition: transform .5s; }
+.bsl .bsl-card:hover .bsl-media > a img { transform: scale(1.03); }
+.bsl .bsl-noimg { display: flex; align-items: center; justify-content: center; aspect-ratio: 331 / 265; font: 600 48px/1 var(--display); color: var(--brand-2);
+  background: linear-gradient(135deg, rgba(74, 108, 247, .12), rgba(123, 108, 246, .22)); }
+
+/* website and store links over the picture on hover, as before */
+.bsl .bsl-stores { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 16px;
+  background: rgba(15, 21, 48, .45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.bsl .bsl-media:hover .bsl-stores, .bsl .bsl-media:focus-within .bsl-stores { opacity: 1; visibility: visible; }
+.bsl .bsl-store { display: flex; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: #fff; transition: transform .3s;
+  box-shadow: 0 10px 24px -10px rgba(15, 21, 48, .6); overflow: hidden; }
+.bsl .bsl-store:hover { transform: scale(1.1); }
+.bsl .bsl-store img { width: 100%; height: 100%; object-fit: contain; transform: none !important; }
+
+.bsl .bsl-info { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 18px 8px 6px; }
+.bsl .bsl-info h2 { margin: 0; font: 600 24px/1.2 var(--display); letter-spacing: -.02em; }
+.bsl .bsl-info h2 a { color: var(--ink); text-decoration: none; transition: color .2s; }
+.bsl .bsl-info h2 a:hover { color: var(--brand-2); }
+.bsl .bsl-desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.bsl .bsl-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.bsl .bsl-rating { display: inline-flex; align-items: center; gap: 6px; }
+.bsl .bsl-rating b { color: var(--ink); font-weight: 600; }
+.bsl .bsl-stars { font-size: 15px; letter-spacing: 1px; color: #f5a524; }
+.bsl .bsl-stars .off { color: rgba(15, 21, 48, .15); }
+.bsl .bsl-sales { padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; color: #1f7a4d; background: rgba(31, 157, 85, .1); }
+
+.bsl .bsl-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.bsl .bsl-price small { display: block; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+.bsl .bsl-price b { font: 500 30px/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
+
+.bsl .bsl-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 12px; cursor: pointer;
+  font: 600 14px/1 var(--body); color: #fff; text-decoration: none; white-space: nowrap;
+  background: linear-gradient(180deg, #2a2f45, #0f1530); box-shadow: 0 14px 26px -12px rgba(15, 21, 48, .75), inset 0 1px 0 rgba(255, 255, 255, .18);
+  transition: filter .2s; }
+.bsl .bsl-btn:hover { color: #fff; filter: brightness(1.18); }
+.bsl .bsl-btn i { font-style: normal; transition: transform .2s; }
+.bsl .bsl-btn:hover i { transform: translateX(3px); }
+
+/* loading cards and messages */
+.bsl .bsl-card.is-wait .bsl-media { aspect-ratio: 331 / 265; }
+.bsl .bsl-card.is-wait > div { animation: bsn-pulse 1.4s ease-in-out infinite; background-color: rgba(15, 21, 48, .06); }
+.bsl .bsl-line { height: 16px; margin: 16px 8px 0; border-radius: 8px; }
+.bsl .bsl-line.w60 { width: 60%; height: 22px; margin-top: 20px; }
+.bsl .bsl-line.w30 { width: 30%; }
+.bsl .bsl-line.w45 { width: 45%; height: 28px; margin: 26px 8px 8px; }
+.bsl .bsl-msg { grid-column: 1 / -1; padding: 40px 0; text-align: center; }
+.bsl .bsl-msg p { margin: 0 0 16px; font-size: 18px; color: var(--ink-2); }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1100px) {
+  .bsl .bsl-wrap { width: calc(100% - 40px); }
+  .bsl .bsl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+@media (max-width: 900px) {
+  .bsl .bsl-body.has-cats { display: block; }
+  .bsl .bsl-side { display: none; }
+  .bsl .bsl-filter-btn { display: block; }
+  .bsl .bsl-list { padding-bottom: 80px; }
+}
+@media (max-width: 640px) {
+  .bsl .bsl-wrap { width: calc(100% - 32px); }
+  .bsl .bsl-hero { padding: 36px 0 22px; }
+  .bsl .bsl-hero .lead { font-size: 15px; }
+  .bsl .bsl-kicker { letter-spacing: .16em; font-size: 11.5px; }
+  .bsl .bsl-kicker::before, .bsl .bsl-kicker::after { width: 28px; }
+  .bsl .bsl-count { font-size: 20px; }
+  /* tabs take the full row and scroll sideways if they don't fit */
+  .bsl .bsl-sort { width: 100%; margin-left: 0; overflow-x: auto; scrollbar-width: none; }
+  .bsl .bsl-sort::-webkit-scrollbar { display: none; }
+  .bsl .bsl-sort button { flex: 1 0 auto; padding: 0 12px; font-size: 13.5px; }
+  .bsl .bsl-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .bsl .bsl-card { border-radius: 22px; }
+  .bsl .bsl-info h2 { font-size: 22px; }
+  .bsl .bsl-price b { font-size: 26px; }
+  .bsl .bsl-list { padding-bottom: 60px; }
+}
