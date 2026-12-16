@@ -642,7 +642,7 @@ export default function Cart() {
                                     {selected && <CheckCircle2 size={13} aria-hidden="true" />}
                                     {plan.plan_name}
                                     <span className={selected ? "text-white/75" : "text-[#111]/50"}>
-                                      {planDuration(plan.plan_duration)}
+                                      {planDuration(item.selected_options.plan_duration === 0 ? 0 : plan.plan_duration)}
                                     </span>
                                     <span className={selected ? "text-white/80" : "text-[#217EB9]"}>
                                       {currency === "USD" ? formatPrice(plan.plan_price_usd, "USD") : formatPrice(plan.plan_price, currency)}

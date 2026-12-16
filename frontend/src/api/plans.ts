@@ -1,3 +1,5 @@
+import { getProjects } from "./projects";
+
 export interface PlanFeature {
   id: number;
   name: string;
@@ -79,4 +81,10 @@ export async function getProjectPlans(
   }
 
   return payload.data;
+}
+
+export async function getConfiguratorPlans(signal?: AbortSignal): Promise<SubscriptionPlan[]> {
+  const project = (await getProjects(signal)).find((item) => item.key_prefix === "DPCON");
+  if (!project) throw new Error("Configurator product not found.");
+  return getProjectPlans(project.id, signal);
 }

@@ -1,6 +1,6 @@
 import { formatPrice, usePricingCurrency, type PricingCurrency } from "../../context/PricingCurrencyContext";
 import { useCallback, useEffect, useState } from "react";
-import { getProjectPlans, type SubscriptionPlan } from "../../api/plans";
+import { getConfiguratorPlans, type SubscriptionPlan } from "../../api/plans";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Crown, Sparkles } from "lucide-react";
 import { FREE_PLAN_HREF } from "./configurator.data";
@@ -38,6 +38,10 @@ function FeatureItem({ children, dark }: { children: string; dark?: boolean }) {
 }
 
 function FreeCard({ plan, currency }: { plan: SubscriptionPlan; currency: PricingCurrency | null }) {
+  const amount = currency === "USD" ? plan.plan_price_usd : currency === "INR" ? plan.plan_price : null;
+  const isFree = amount !== null && amount !== undefined && amount.trim() !== "" && Number(amount) === 0;
+  const hasPrice = amount !== null && amount !== undefined && amount.trim() !== "" && Number.isFinite(Number(amount));
+  const buttonClass = "group mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] border-[1.5px] border-[#D9631E]/45 bg-white py-[12px] text-[15px] font-semibold text-[#C4561A] no-underline transition-all duration-300 hover:-translate-y-1 hover:bg-[#FFF4EC]";
   return (
     <article
       aria-label={plan.plan_name + " plan"}
@@ -50,16 +54,18 @@ function FreeCard({ plan, currency }: { plan: SubscriptionPlan; currency: Pricin
         <span className="pb-[3px] text-[14px] text-[#4B5466]">/ {durationFor(plan.plan_duration)}</span>
       </div>
       <p className="m-0 mt-[8px] text-[13.5px] font-medium text-[#C4561A]">Core 2D features to get started</p>
-      <a
-        href={FREE_PLAN_HREF}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] border-[1.5px] border-[#D9631E]/45 bg-white py-[12px] text-[15px] font-semibold text-[#C4561A] no-underline transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFF4EC]"
-      >
-        Get Started Free
-        <ArrowRight className="h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-        <span className="sr-only">(opens WordPress.org in a new tab)</span>
-      </a>
+      {isFree ? (
+        <a href={FREE_PLAN_HREF} target="_blank" rel="noopener noreferrer" className={buttonClass}>
+          Get Started Free <ArrowRight className="h-[16px] w-[16px]" aria-hidden="true" />
+          <span className="sr-only">(opens WordPress.org in a new tab)</span>
+        </a>
+      ) : hasPrice ? (
+        <Link to={`/checkout?project=${plan.project.id}&plan=${plan.id}`} className={buttonClass}>
+          Buy Now <ArrowRight className="h-[16px] w-[16px]" aria-hidden="true" />
+        </Link>
+      ) : (
+        <Link to="/contact-us" className={buttonClass}>Contact us <ArrowRight className="h-[16px] w-[16px]" aria-hidden="true" /></Link>
+      )}
       <ul className="m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-[#0B1220]/[0.12] p-0 pt-[16px]">
         {featuresFor(plan).map((feature) => (
           <FeatureItem key={feature}>{feature}</FeatureItem>
@@ -109,7 +115,7 @@ function ProTierCard({ tier, currency }: { tier: SubscriptionPlan; currency: Pri
       </div>
 
       <Link
-        to={`/checkout?project=5&plan=${tier.id}`}
+        to={`/checkout?project=${tier.project.id}&plan=${tier.id}`}
         aria-label={`Buy ${tier.plan_name} for ${(tier.domain_limit + (tier.domain_limit === 1 ? " Website" : " Websites"))}`}
         className={`group mt-[16px] inline-flex items-center justify-center gap-[8px] rounded-[13px] py-[12px] text-[15px] font-semibold text-white no-underline transition-all duration-300 hover:-translate-y-0.5 ${
           popular ? "shadow-[0_12px_26px_rgba(217,99,30,0.35)] hover:brightness-110" : "bg-[#0B1220] hover:bg-[#1A2233]"
@@ -330,15 +336,15 @@ export default function PricingSection() {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   useEffect(() => {
     const controller = new AbortController();
-    getProjectPlans(5, controller.signal)
+    getConfiguratorPlans(controller.signal)
       .then((loadedPlans) => {
         setPlans([...loadedPlans].sort((a, b) => Number(a.plan_price) - Number(b.plan_price)));
         setStatus("ready");
       }).catch(() => { if (!controller.signal.aborted) setStatus("error"); });
     return () => controller.abort();
   }, []);
-  const freePlans = plans.filter((plan) => Number(plan.plan_price) === 0);
-  const paidPlans = plans.filter((plan) => Number(plan.plan_price) > 0);
+  const freePlans = plans.filter((plan) => plan.plan_name.trim().toLowerCase() === "free");
+  const paidPlans = plans.filter((plan) => plan.plan_name.trim().toLowerCase() !== "free");
   return (
     <section
       id="pricing"

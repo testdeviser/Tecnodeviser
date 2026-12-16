@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getProjectPlans, type SubscriptionPlan } from "../../api/plans";
+import { getConfiguratorPlans, type SubscriptionPlan } from "../../api/plans";
 import { formatPrice, usePricingCurrency } from "../../context/PricingCurrencyContext";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Crown, Minus, Sparkles } from "lucide-react";
@@ -147,7 +147,7 @@ export default function CompareFeatures() {
   const [apiPlans, setApiPlans] = useState<SubscriptionPlan[]>([]);
   useEffect(() => {
     const controller = new AbortController();
-    getProjectPlans(5, controller.signal).then(setApiPlans).catch(() => {});
+    getConfiguratorPlans(controller.signal).then(setApiPlans).catch(() => {});
     return () => controller.abort();
   }, []);
   const displayedPrice = (plan: Plan) => {
