@@ -100,6 +100,8 @@ export const routeAliases: Record<string, string> = {
   '/2d-3d-product-configurator': '/products/smart-product-configurator',
   '/products/deviser-product-configurator': '/products/smart-product-configurator',
   '/ppc-executive': '/careers/ppc-executive',
+  // the preview URL of the new BuySell page (a 301 on the server, a redirect in the app)
+  '/products/buysell-new': '/products/buysell',
   '/complete-seo': '/techno-school/complete-seo',
   ...Object.fromEntries(technologies.map(({ slug }) => [`/technology/${slug}`, `/${slug}`])),
 }

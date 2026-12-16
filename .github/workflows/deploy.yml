@@ -1,0 +1,150 @@
+# Build the site and upload it to the live server over FTP.
+#
+# Runs only when started by hand: Actions tab → "Deploy to live server" → "Run workflow", pick the
+# Dev-llove branch → "Run workflow". Merging or pushing does NOT deploy.
+#
+# Repository secrets (Settings → Secrets and variables → Actions → Secrets):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   required
+#   VITE_FACEBOOK_APP_ID, VITE_FACEBOOK_GRAPH_VERSION, VITE_GOOGLE_CLIENT_ID   optional
+#
+# Repository variables (same page → Variables), all optional:
+#   FTP_SERVER_DIR   folder of the website root as seen by the FTP login. Default: ./
+#                    The FTP login already opens inside the website root (public_html), so the
+#                    default uploads straight into it. Do NOT set this to public_html/: that
+#                    creates a nested public_html/public_html folder and the site does not change.
+#   FTP_PROTOCOL     ftps (default, encrypted) or ftp if the host does not support FTPS.
+#   FTP_PORT         default 21
+#
+# The live site always talks to the license server (LICENSE_API_URL below) for products, plans
+# and payments. The local frontend/.env points at a development machine and is not used here.
+#
+# Only changed files are uploaded: the action keeps a .ftp-deploy-sync-state.json file on the
+# server to compare against. The first run uploads everything. Nothing on the server is deleted
+# except files this workflow uploaded earlier and that have since been removed from the build.
+# The server's backend/.env (mail settings) is never uploaded or touched.
+# robots.txt and sitemap.xml are the owner's hand-edited files on the server and are never uploaded,
+# replaced or deleted.
+
+name: Deploy to live server
+
+on:
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits for the running one to finish.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LICENSE_API_URL: https://license.tdcatalog.com
+      SERVER_DIR: ${{ vars.FTP_SERVER_DIR || './' }}
+      FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+      FTP_PORT: ${{ vars.FTP_PORT || '21' }}
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Check required secrets
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          missing=0
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Repository secret $name is not set."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Build the site
+        env:
+          VITE_API_BASE_URL: ${{ env.LICENSE_API_URL }}
+          VITE_FACEBOOK_APP_ID: ${{ secrets.VITE_FACEBOOK_APP_ID }}
+          VITE_FACEBOOK_GRAPH_VERSION: ${{ secrets.VITE_FACEBOOK_GRAPH_VERSION }}
+          VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+        run: npm --prefix frontend run build
+
+      # Reports problems in the generated HTML without blocking the deploy
+      # (it currently flags /blog-new). Make it blocking by removing continue-on-error.
+      - name: Check SEO output
+        continue-on-error: true
+        run: npm --prefix frontend run check:seo
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.1"
+          tools: composer:v2
+
+      - name: Install PHP mail dependencies
+        working-directory: backend/php
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+      # The website: everything in frontend/dist, including .htaccess and the api/ wrappers.
+      - name: Upload the website
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ env.FTP_PROTOCOL }}
+          port: ${{ env.FTP_PORT }}
+          local-dir: ./frontend/dist/
+          server-dir: ${{ env.SERVER_DIR }}
+          state-name: .ftp-deploy-site.json
+          # robots.txt and sitemap.xml are kept by hand on the server: never uploaded, overwritten or
+          # deleted by a deploy (the build still makes both for the SEO check; the action leaves
+          # excluded files alone on both sides).
+          exclude: |
+            **/.git*
+            **/.git*/**
+            robots.txt
+            sitemap.xml
+
+      # The PHP mail handlers and their Composer packages, into <site root>/backend/.
+      # backend/.env on the server holds the live SMTP settings and is never touched.
+      - name: Upload the PHP mail handlers
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ env.FTP_PROTOCOL }}
+          port: ${{ env.FTP_PORT }}
+          local-dir: ./backend/
+          server-dir: ${{ env.SERVER_DIR }}backend/
+          state-name: .ftp-deploy-backend.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .env
+            .env.*
+            node_modules/**
+            server.js
+            newsletter.js
+            newsletter.test.js
+            package.json
+            package-lock.json
+            php.zip
+            php/README.md

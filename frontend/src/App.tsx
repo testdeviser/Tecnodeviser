@@ -9,6 +9,7 @@ import SingleService from "./pages/SingleService";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import ProductComparison from "./pages/ProductComparison";
+import BuySellNew from "./pages/BuySellNew/BuySellNew";
 import StoreFaq from "./pages/StoreFaq";
 // import CheckoutAuth from "./pages/CheckoutAuth"; // Restore to re-enable the separate checkout page.
 import CheckoutRedirect from "./pages/CheckoutRedirect";
@@ -69,6 +70,9 @@ function App() {
         <Route path="/products" element={<Products />} />
         <Route path="/products/contact" element={<Contact store />} />
         <Route path="/products/faq" element={<StoreFaq />} />
+        {/* BuySell has its own page (pages/BuySellNew); the preview URL now points to it */}
+        <Route path="/products/buysell" element={<BuySellNew />} />
+        <Route path="/products/buysell-new" element={<Navigate to="/products/buysell" replace />} />
         <Route path="/products/:slug/compare" element={<ProductComparison />} />
         <Route path="/products/:slug" element={<ProductDetail />} />
         {/* Separate checkout temporarily disabled; source files are retained.

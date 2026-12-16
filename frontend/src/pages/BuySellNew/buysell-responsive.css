@@ -1,0 +1,232 @@
+/* TDBuySell page: tablet and phone layouts.
+   The design was drawn for desktop (buysell-page.css); these rules take over below 1100px (tablet)
+   and 640px (phone). Desktop stays exactly as designed. Loaded last, so equal selectors win here. */
+
+.bsp .orbit-list { display: none; }
+
+/* ---------- Bottom plans bar (tablet and phone stand-in for the side card) ---------- */
+.bsp .pbar { display: none; }
+
+@media (max-width: 1100px) {
+  .bsp .pside { display: none !important; }
+  .bsp .pbar {
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 150;
+    display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-radius: 20px;
+    background: rgba(255, 255, 255, .9); border: 1px solid #fff;
+    box-shadow: 0 20px 40px -18px rgba(40, 52, 120, .55), inset 0 1px 0 #fff;
+    -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+    transform: translateY(140%); opacity: 0; visibility: hidden;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease, visibility 0s linear .45s;
+  }
+  .bsp .pbar.is-on { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+  .bsp .pbar-copy { margin-right: auto; display: grid; line-height: 1.15; }
+  .bsp .pbar-copy small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+  .bsp .pbar-copy b { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  .bsp .pbar-wa { width: 46px; height: 46px; flex: none; border-radius: 14px; display: grid; place-items: center; color: #fff; background: #25d366; }
+  .bsp .pbar-wa svg { width: 22px; height: 22px; }
+  .bsp .pbar-btn { height: 46px; padding: 0 18px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14.5px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #141b3d, #2b3594);
+    box-shadow: 0 12px 24px -12px rgba(43, 53, 148, .9); }
+  .bsp .pbar-btn i { font-style: normal; }
+  /* room so the bar never covers the end of the page */
+  .bsp main { padding-bottom: 76px; }
+}
+@media (prefers-reduced-motion: reduce) { .bsp .pbar { transition: none; } }
+
+/* ================= TABLET (≤ 1100px) ================= */
+@media (max-width: 1100px) {
+  .bsp { --side: 0px; }
+  .bsp .wrap, .bsp .wrap.wide { width: calc(100% - 48px); }
+  .bsp main > section:not(.pf) > .wrap { width: calc(100% - 48px); margin-left: auto; margin-right: auto; }
+
+  .bsp .h2 { font-size: 38px; }
+  .bsp .cf-title { font-size: 36px; }
+
+  /* Hero: copy on top, product image below */
+  .bsp .pf-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 24px; max-height: none; }
+  .bsp .pf-copy { max-width: 680px; }
+  .bsp .pf-title { font-size: 60px; }
+  .bsp .pf-sub { font-size: 18px; }
+  .bsp .pf-right { max-width: 760px; width: 100%; margin: 0 auto; }
+
+  /* Live demo: one card per row */
+  .bsp .demo { padding-top: 72px; }
+  .bsp .demo-flow { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .bsp .dc-link { display: none; }
+
+  /* CTA strips and bands */
+  .bsp .cta-sec { padding-top: 72px; }
+  .bsp .cta-strip { flex-wrap: wrap; }
+  .bsp .cta-band { flex-wrap: wrap; padding: 28px; }
+
+  /* Orbit: the whole picture scales down; chips scale back up so they stay readable */
+  .bsp .build { padding-top: 80px; }
+  .bsp .orbit-stage { height: 440px; }
+  .bsp .rings { scale: .62; transform-origin: 50% 50%; }
+  .bsp .ring .cat { scale: 1.45; transform-origin: 0 0; }
+  .bsp .build-device { width: 230px; margin-left: -115px; bottom: -130px; }
+
+  /* Features: callouts move under the picture */
+  .bsp .feats, .bsp .revs, .bsp .launch, .bsp .pays, .bsp .supports, .bsp .faqs { padding-top: 72px; }
+  .bsp .feat-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .bsp .feat-hero .fh-stage { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .bsp .fh-ph { top: 16%; width: 25%; }
+  .bsp .fh-p1 { left: 22%; }
+  .bsp .fh-p2 { right: 22%; }
+  .bsp .feat-hero .fco { position: relative; left: auto; right: auto; top: auto; width: auto; min-width: 0; }
+  .bsp .feat-hero .fco::after, .bsp .feat-hero .fh-lines { display: none; }
+  .bsp .feat-hero .fco-top { top: 16px; }
+  .bsp .fgroup { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .bsp .fg-head { position: static; }
+  .bsp .fg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bsp .g-grow .fg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Admin: screenshots scale with the screen; chip and reviews sit underneath */
+  .bsp .admin { padding: 72px 0; }
+  .bsp .tags { flex-wrap: wrap; }
+  .bsp .admin-stage { height: auto; display: grid; gap: 18px; justify-items: center; margin-top: 40px; }
+  .bsp .adm-shots { position: relative; left: auto; margin: 0; width: 100%; height: auto; aspect-ratio: 940 / 520; }
+  .bsp .adm-shots .as-front { top: 13.5%; }
+  .bsp .admin-stage .float-a.ap-chip, .bsp .admin-stage .float-b.rv-slider {
+    position: relative !important; left: auto; right: auto; top: auto; }
+  .bsp .admin-stage .float-a.ap-chip::after { display: none; }
+  .bsp .admin-stage .float-b.rv-slider { width: 100%; max-width: 560px; }
+
+  /* Revenue */
+  .bsp .rev-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .bsp .rev-side { position: static; text-align: center; }
+  .bsp .rev-side .lead { margin-left: auto; margin-right: auto; max-width: 560px; }
+
+  /* Payments */
+  .bsp .pay-card { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px; text-align: center; }
+  .bsp .pay-copy .lead { margin-left: auto; margin-right: auto; }
+  .bsp .pay-img { width: min(380px, 100%); }
+
+  /* Support and FAQ */
+  .bsp .sup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bsp .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .bsp .faq-side { position: static; }
+
+  /* Plans drawer: two plans per row, each card stands on its own */
+  .bsp .pdrawer { top: 10px; right: 10px; left: 10px; bottom: 10px; width: auto; max-height: none; padding: 22px 20px 18px; display: flex; flex-direction: column; }
+  .bsp .pd-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 26px 14px; padding-top: 14px; }
+  .bsp .pd-plan { grid-row: auto; grid-template-rows: none; display: flex; flex-direction: column; }
+  .bsp .pd-plan .pd-acts { margin-top: auto; padding-top: 14px; align-self: stretch; }
+  .bsp .pd-plan.top, .bsp .pd-plan.rec { translate: none; }
+}
+
+/* ================= SMALL TABLET (≤ 900px) ================= */
+@media (max-width: 900px) {
+  .bsp .h2 { font-size: 34px; }
+  .bsp .pf-title { font-size: 52px; }
+  .bsp .steps { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-left: auto; margin-right: auto; }
+  .bsp .steps-line { display: none; }
+  .bsp .feat-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Orbit: the rings stay as background, the categories become a wrapped row above the phone */
+  .bsp .orbit-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; margin-top: 26px; }
+  .bsp .orbit-list .chip { position: relative; display: flex; align-items: center; padding: 6px 12px 6px 6px; gap: 8px; font-size: 12.5px; }
+  .bsp .orbit-list .thumb, .bsp .orbit-list .ic { width: 30px; height: 30px; border-radius: 9px; }
+  .bsp .orbit-list .ic { display: grid; place-items: center; color: #fff; font-weight: 700; }
+  .bsp .orbit-list small { font-size: 10.5px; }
+  .bsp .orbit-stage { height: 400px; margin-top: 6px; }
+  .bsp .rings { scale: .55; }
+  .bsp .ring .cat { display: none; }
+  .bsp .build-device { width: 220px; margin-left: -110px; bottom: -130px; }
+  .bsp .orbit-list { max-width: 640px; margin-left: auto; margin-right: auto; }
+}
+
+/* ================= PHONE (≤ 640px) ================= */
+@media (max-width: 640px) {
+  .bsp .wrap, .bsp .wrap.wide, .bsp main > section:not(.pf) > .wrap { width: calc(100% - 32px); }
+  .bsp .h2 { font-size: 30px; }
+  .bsp .lead { font-size: 15px; }
+  .bsp .cf-title { font-size: 28px; }
+  .bsp .eyebrow { font-size: 12px; }
+  .bsp .btn { white-space: normal; text-align: center; }
+
+  /* Hero */
+  .bsp .pf-grid { padding-top: 12px; gap: 28px; }
+  .bsp .pf-badges { flex-wrap: wrap; gap: 10px; }
+  .bsp .pf-title { font-size: 42px; letter-spacing: -.04em; }
+  .bsp .pf-sub { font-size: 16px; }
+  .bsp .incl { gap: 10px 12px; }
+  .bsp .incl li { font-size: 14.5px; gap: 8px; }
+  .bsp .incl .tk { width: 24px; height: 24px; }
+  .bsp .pf-buy { flex-wrap: wrap; gap: 10px; }
+  .bsp .pf-buy .from { flex: 1 0 100%; margin: 0 0 4px; }
+  .bsp .from b { font-size: 36px; }
+  .bsp .pf-buy .btn { flex: 1 1 0; height: 52px; padding: 0 16px; font-size: 15px; justify-content: center; }
+  .bsp .title-wrap .cur, .bsp .title-wrap .sel { display: none; }
+  .bsp .store small { font-size: 9.5px; white-space: nowrap; }
+  .bsp .ov-tag { font-size: 11px; padding: 5px 9px 5px 5px; column-gap: 6px; border-radius: 11px; }
+  .bsp .ov-tag i { width: 20px; height: 20px; font-size: 10px; border-radius: 6px; }
+  .bsp .ov-tag small { display: none; }
+  .bsp .ov-android { left: 4px; }
+  .bsp .ov-ios { right: 4px; }
+  .bsp .ov-hub { font-size: 9.5px; padding: 4px 9px; }
+  .bsp .stores { flex-wrap: wrap; padding: 14px; gap: 10px; }
+  .bsp .stores-label { flex: 1 0 100%; margin: 0 0 2px; }
+  .bsp .store { flex: 1 1 0; height: 52px; padding: 0 12px; gap: 8px; justify-content: center; }
+  .bsp .store span { font-size: 15px; }
+
+  /* Live demo cards */
+  .bsp .demo { padding-top: 56px; }
+  .bsp .dcard { padding: 16px; border-radius: 22px; }
+  .bsp .dcard:first-child .dc-access .cred, .bsp .cred { grid-template-columns: minmax(0, 1fr); }
+  .bsp .dcard .dc-access > .dc-stores { grid-template-columns: minmax(0, 1fr); }
+  .bsp .scan-row.two .scan-code { width: 112px; height: 112px; }
+
+  /* CTA strips and bands */
+  .bsp .cta-sec { padding-top: 56px; }
+  .bsp .cta-strip { padding: 18px; gap: 14px; }
+  .bsp .cta-copy { flex: 1 0 calc(100% - 70px); }
+  .bsp .cta-copy b { font-size: 18px; }
+  .bsp .cta-acts { flex: 1 0 100%; flex-wrap: wrap; }
+  .bsp .cta-acts .btn { flex: 1 1 auto; justify-content: center; }
+  .bsp .cta-band { padding: 24px 20px; border-radius: 24px; }
+  .bsp .cb-copy b { font-size: 24px; }
+  .bsp .cta-final { padding: 36px 18px; border-radius: 26px; }
+  .bsp .cf-badges { flex-wrap: wrap; }
+  .bsp .cta-final-sec { padding-bottom: 48px; }
+
+  .bsp .build { padding-top: 56px; }
+  .bsp .orbit-stage { height: 330px; }
+  .bsp .rings { scale: .4; }
+  .bsp .build-device { width: 190px; margin-left: -95px; bottom: -120px; }
+
+  /* Features */
+  .bsp .feats, .bsp .revs, .bsp .launch, .bsp .pays, .bsp .supports, .bsp .faqs { padding-top: 56px; }
+  .bsp .feat-hero { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+  .bsp .feat-hero .fh-stage { aspect-ratio: 1 / 1; }
+  .bsp .fh-ph { top: 16%; width: 38%; }
+  .bsp .fh-p1 { left: 9%; }
+  .bsp .fh-p2 { right: 9%; }
+  .bsp .fco-top { font-size: 11.5px; padding: 6px 12px; }
+  .bsp .fg-grid, .bsp .g-grow .fg-grid, .bsp .g-trust .fg-grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* Admin */
+  .bsp .admin { padding: 56px 0; }
+  .bsp .tags { gap: 8px; }
+  .bsp .tags .pill-tag { font-size: 13px; padding: 7px 13px; }
+  .bsp .hs-bar { height: 14px; padding: 0 5px; gap: 3px; }
+  .bsp .hs-bar i { width: 4px; height: 4px; }
+  .bsp .hs-bar span { display: none; }
+  .bsp .ap-chip { max-width: 100%; }
+
+  /* Revenue, support */
+  .bsp .rev-grid, .bsp .sup-grid { grid-template-columns: minmax(0, 1fr); }
+  .bsp .rev-badge { left: 4px; }
+
+  /* Payments */
+  .bsp .pay-card { padding: 24px 18px; border-radius: 24px; }
+
+  /* Plans drawer: one plan per row, the whole sheet scrolls */
+  .bsp .pdrawer { top: 0; right: 0; left: 0; bottom: 0; border-radius: 0; padding: 18px 16px 14px; overflow-y: auto; }
+  .bsp .pd-head h3 { font-size: 26px; }
+  .bsp .pd-list { grid-template-columns: minmax(0, 1fr); flex: none; overflow: visible; gap: 24px; }
+
+  .bsp .pbar { left: 8px; right: 8px; bottom: 8px; padding: 8px 8px 8px 14px; }
+  .bsp .pbar-copy b { font-size: 18px; }
+  .bsp .pbar-btn { padding: 0 14px; }
+}
