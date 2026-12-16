@@ -12,6 +12,7 @@ import {
 import globeIcon from "../assets/images/globe2.png";
 import googlePlayIcon from "../assets/images/googleplay_logo_icon_147281.webp";
 import appleIcon from "../assets/images/apple-logo.png";
+import { getProjectPlans, type SubscriptionPlan } from "../api/plans";
 import { getDisplayErrorMessage } from "../utils/errors.ts";
 
 // Dedicated product pages hosted on this site take precedence over API links.
@@ -33,6 +34,7 @@ const getPrice = (value?: string | null) => {
 const Products = () => {
   const { currency } = usePricingCurrency();
   const [products, setProducts] = useState<Project[]>([]);
+  const [plansByProduct, setPlansByProduct] = useState<Record<number, SubscriptionPlan[]>>({});
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [requestKey, setRequestKey] = useState(0);
@@ -45,7 +47,12 @@ const Products = () => {
     const controller = new AbortController();
 
     getProjects(controller.signal)
-      .then(setProducts)
+      .then(async (items) => {
+        const results = await Promise.allSettled(items.map((item) => getProjectPlans(item.id, controller.signal)));
+        if (controller.signal.aborted) return;
+        setProducts(items);
+        setPlansByProduct(Object.fromEntries(results.map((result, index) => [items[index].id, result.status === "fulfilled" ? result.value : []])));
+      })
       .catch((requestError: unknown) => {
         if (requestError instanceof DOMException && requestError.name === "AbortError") {
           return;
@@ -74,6 +81,20 @@ const Products = () => {
     [products],
   );
 
+  const lowestPlans = useMemo(() => {
+    const result: Record<number, { plan: SubscriptionPlan; price: number }> = {};
+    if (!currency) return result;
+    for (const product of products) {
+      for (const plan of plansByProduct[product.id] ?? []) {
+        const price = getPrice(currency === "USD" ? plan.plan_price_usd : plan.plan_price);
+        if (price !== null && price >= 0 && (!result[product.id] || price < result[product.id].price)) {
+          result[product.id] = { plan, price };
+        }
+      }
+    }
+    return result;
+  }, [products, plansByProduct, currency]);
+
   const filteredProducts = useMemo(() => {
     const searchTerm = search.trim().toLowerCase();
 
@@ -88,9 +109,10 @@ const Products = () => {
       })
       .sort((a, b) => {
         if (sort === "low" || sort === "high") {
-          const aPrice = getPrice(currency === "USD" ? a.basic_plan_price_usd : currency === "INR" ? a.basic_plan_price : null);
-          const bPrice = getPrice(currency === "USD" ? b.basic_plan_price_usd : currency === "INR" ? b.basic_plan_price : null);
+          const aPrice = lowestPlans[a.id]?.price ?? null;
+          const bPrice = lowestPlans[b.id]?.price ?? null;
 
+          if (aPrice === null && bPrice === null) return 0;
           if (aPrice === null) return 1;
           if (bPrice === null) return -1;
           return sort === "low" ? aPrice - bPrice : bPrice - aPrice;
@@ -99,7 +121,7 @@ const Products = () => {
         if (sort === "popularity") return b.sales_count - a.sales_count;
         return a.name.localeCompare(b.name);
       });
-  }, [products, search, selectedCategory, sort, currency]);
+  }, [products, search, selectedCategory, sort, lowestPlans]);
 
   const handleCategory = (category: string) => {
     setSelectedCategory(category);
@@ -247,7 +269,8 @@ const Products = () => {
                   </div>
                 ) : filteredProducts.length > 0 ? (
                   filteredProducts.map((product) => {
-                    const price = getPrice(currency === "USD" ? product.basic_plan_price_usd : currency === "INR" ? product.basic_plan_price : null);
+                    const lowestPlan = lowestPlans[product.id];
+                    const price = lowestPlan?.price ?? null;
                     const siteLandingPage = siteLandingPages[getProjectSlug(product)] ||
                       (product.key_prefix === "DPCON" ? "/products/smart-product-configurator" : null);
                     const productPath = siteLandingPage || getProjectPath(product);
@@ -346,7 +369,7 @@ const Products = () => {
                                 <span className="text-[20px] font-semibold leading-[28px] text-[#111111]">
                                   {formatPrice(price, currency)}
                                 </span>
-                                {price !== null && <span className="text-[13px] leading-[20px] text-black/60">Basic plan</span>}
+                                {price !== null && <span className="text-[13px] leading-[20px] text-black/60">{lowestPlan?.plan.plan_name} plan</span>}
                               </div>
                               <span className="text-[14px] leading-[18px] text-black">
                                 {product.sales_count.toLocaleString("en-IN")} sales

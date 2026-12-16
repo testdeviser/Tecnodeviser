@@ -77,7 +77,8 @@ const createDisplayPlans = (
   priceLoading: boolean,
 ): DisplayPlan[] =>
   plans.map((plan) => {
-    const durationLabel = formatDuration(Number(plan.plan_duration) || 0);
+    const duration = product.key_prefix === "TDBUYSELL" ? 0 : Number(plan.plan_duration) || 0;
+    const durationLabel = formatDuration(duration);
     const rawPrice = currency === "USD" ? plan.plan_price_usd : currency === "INR" ? plan.plan_price : null;
     const price = rawPrice == null || rawPrice === "" ? null : Number(rawPrice);
     const features = [...(plan.features ?? [])]
@@ -100,7 +101,7 @@ const createDisplayPlans = (
       priceLoading,
       durationLabel,
       tagline:
-        Number(plan.plan_duration) > 0
+        duration > 0
           ? `${durationLabel} access plan for ${product.name}.`
           : `Access plan for ${product.name} with no expiry.`,
       features,

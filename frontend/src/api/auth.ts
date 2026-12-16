@@ -153,6 +153,7 @@ export interface CustomerLicense {
   max_installs?: number;
   expires_at: string | null;
   support_until: string | null;
+  renewal?: { project_id: number; plan_id: number; activated: boolean } | null;
 }
 
 export interface CustomerPurchase {
@@ -177,6 +178,7 @@ export interface CustomerPurchase {
     filename: string;
   } | null;
   license?: CustomerLicense | null;
+  licenses?: CustomerLicense[];
 }
 export const loginCustomer = async (payload: LoginCustomerRequest) =>
   saveCustomerSession(
@@ -374,3 +376,21 @@ export const downloadPurchasedProduct = async (
   anchor.remove();
   window.URL.revokeObjectURL(url);
 };
+
+export async function createLicenseRenewalOrder(licenseId: number, currency: "INR" | "USD") {
+  const token = getCustomerAccessToken();
+  if (!token) throw new Error("Please sign in again.");
+  return request<{ key_id: string; order_id: string; amount: number; currency: string; name: string; description: string }>(
+    `/api/customer/licenses/${licenseId}/renew/order`,
+    { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({ currency }) },
+  );
+}
+
+export async function verifyLicenseRenewal(licenseId: number, payment: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) {
+  const token = getCustomerAccessToken();
+  if (!token) throw new Error("Please sign in again.");
+  return request<{ ok?: boolean; status?: string; message?: string }>(
+    `/api/customer/licenses/${licenseId}/renew/verify`,
+    { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify(payment) },
+  );
+}

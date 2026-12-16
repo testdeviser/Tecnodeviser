@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -16,6 +16,8 @@ import {
 import {
   validateCustomerSession,
   getCustomerPurchases,
+  createLicenseRenewalOrder,
+  verifyLicenseRenewal,
   logoutCustomer,
   // downloadPurchasePdf,
   downloadPurchasedProduct,
@@ -25,6 +27,10 @@ import {
   type CustomerLicense,
   type CustomerPurchase,
 } from "../api/auth";
+import { getProjectPlans } from "../api/plans";
+import { usePricingCurrency } from "../context/PricingCurrencyContext";
+import { loadRazorpayCheckout } from "../utils/razorpay";
+import type { RazorpayPaymentResponse } from "../api/payments";
 import StoreHeader from "../components/StoreHeader/StoreHeader";
 import StoreFooter from "../components/StoreFooter/StoreFooter";
 import CountryPhoneInput from "../components/CountryPhoneInput";
@@ -102,6 +108,9 @@ const getStatusType = (status: string) => {
 
 export default function CustomerDashboard() {
   const navigate = useNavigate();
+  const { currency, verified } = usePricingCurrency();
+  const renewalLocked = useRef(false);
+  const [renewingId, setRenewingId] = useState<number | null>(null);
   const [searchParams] = useSearchParams();
   const requestedTab = searchParams.get("tab");
   const activeTab = requestedTab === "transactions" || requestedTab === "profile" || requestedTab === "settings"
@@ -190,6 +199,57 @@ export default function CustomerDashboard() {
       console.error("Logout request failed:", error);
     } finally {
       navigate("/login", { replace: true });
+    }
+  };
+
+  const handleRenew = async (license: CustomerLicense) => {
+    if (!license.renewal || !currency || !verified || renewalLocked.current) return;
+    renewalLocked.current = true;
+    setRenewingId(license.id);
+    setError("");
+    const unlock = () => { renewalLocked.current = false; setRenewingId(null); };
+    try {
+      const plans = await getProjectPlans(license.renewal.project_id);
+      const plan = plans.find((item) => item.id === license.renewal!.plan_id);
+      const rawPrice = currency === "USD" ? plan?.plan_price_usd : plan?.plan_price;
+      if (!plan || rawPrice == null || rawPrice.trim() === "" || !Number.isFinite(Number(rawPrice)) || Number(rawPrice) <= 0) {
+        throw new Error("The current plan cannot be renewed at this price. Please contact support.");
+      }
+      if (!window.confirm(`Renew ${plan.plan_name} for ${formatPrice(Number(rawPrice), currency)} for ${plan.plan_duration} days?`)) { unlock(); return; }
+      const Razorpay = await loadRazorpayCheckout();
+      const order = await createLicenseRenewalOrder(license.id, currency);
+      if (order.currency !== currency || order.amount !== Math.round(Number(rawPrice) * 100)) {
+        throw new Error("The renewal price changed. Please review it and try again.");
+      }
+      let verificationStarted = false;
+      const checkout = new Razorpay({
+        key: order.key_id, order_id: order.order_id, amount: order.amount, currency: order.currency,
+        name: order.name, description: order.description,
+        prefill: { name: customer?.full_name, email: customer?.email, contact: customer?.mobile_number ?? "" },
+        handler: async (payment: RazorpayPaymentResponse) => {
+          if (verificationStarted) return;
+          verificationStarted = true;
+          try {
+            const result = await verifyLicenseRenewal(license.id, payment);
+            if (!result.ok || result.status !== "renewed") {
+              setError(result.message || "Payment received; renewal confirmation is pending. Please check again later.");
+              return;
+            }
+            setNotice("Your license was renewed successfully.");
+            unlock();
+            void getCustomerPurchases().then(setPurchases).catch(() => setError("Renewal succeeded, but the dashboard could not refresh. Reload the page to see the updated expiry."));
+          } catch {
+            setError("Payment received; renewal confirmation is pending. Please check your dashboard later before trying again.");
+          }
+        },
+        modal: { ondismiss: () => { if (!verificationStarted) unlock(); } },
+        theme: { color: "#217eb9" },
+      });
+      checkout.on("payment.failed", () => setError("Payment failed. Try again or close the payment window."));
+      checkout.open();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to start renewal.");
+      unlock();
     }
   };
 
@@ -298,7 +358,7 @@ export default function CustomerDashboard() {
     const matchesSearch =
       purchase.product_name.toLowerCase().includes(keyword) ||
       purchase.order_id.toLowerCase().includes(keyword) ||
-      (purchase.license?.key && purchase.license.key.toLowerCase().includes(keyword));
+      (purchase.licenses ?? (purchase.license ? [purchase.license] : [])).some((license) => license.key?.toLowerCase().includes(keyword));
 
     const matchesFilter =
       filter === "all" ||
@@ -521,22 +581,24 @@ export default function CustomerDashboard() {
                             </td>
 
                             {activeTab === "purchases" && <td>
-                              {purchase.license?.key ? (
-                                <div className="table-license-box">
-                                  <code className="license-code">{purchase.license.key}</code>
-                                  <button
-                                    type="button"
-                                    className="inline-copy-btn"
-                                    onClick={() => handleCopyCode(purchase.id, purchase.license!.key)}
-                                    title="Copy Purchase Code"
-                                  >
-                                    {copiedId === purchase.id ? "✓ Copied" : "Copy"}
-                                  </button>
-                                </div>
+                              {(purchase.licenses?.length ? purchase.licenses : purchase.license ? [purchase.license] : []).length ? (
+                                (purchase.licenses?.length ? purchase.licenses : purchase.license ? [purchase.license] : []).map((license) => (
+                                  <div key={license.id}>
+                                  <div className="table-license-box">
+                                    <code className="license-code">{license.key}</code>
+                                    <button type="button" className="inline-copy-btn" onClick={() => handleCopyCode(license.id, license.key)} title="Copy Purchase Code">
+                                      {copiedId === license.id ? "? Copied" : "Copy"}
+                                    </button>
+                                  </div>
+                                  {license.renewal && (license.renewal.activated ? (
+                                    <button type="button" className="inline-copy-btn" disabled={renewingId !== null || !currency || !verified} onClick={() => void handleRenew(license)}>
+                                      {renewingId === license.id ? "Preparing renewal?" : "Renew plan"}
+                                    </button>
+                                  ) : <span className="no-license-hint">Activate a website before renewing.</span>)}
+                                  </div>
+                                ))
                               ) : (
-                                <span className="no-license-hint">
-                                  {isPending(purchase.status) ? "Pending payment" : "No license issued"}
-                                </span>
+                                <span className="no-license-hint">{isPending(purchase.status) ? "Pending payment" : "No license issued"}</span>
                               )}
                             </td>}
 
