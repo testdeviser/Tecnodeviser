@@ -22,6 +22,8 @@
 # server to compare against. The first run uploads everything. Nothing on the server is deleted
 # except files this workflow uploaded earlier and that have since been removed from the build.
 # The server's backend/.env (mail settings) is never uploaded or touched.
+# robots.txt and sitemap.xml are the owner's hand-edited files on the server and are never uploaded,
+# replaced or deleted.
 
 name: Deploy to live server
 
@@ -111,9 +113,14 @@ jobs:
           local-dir: ./frontend/dist/
           server-dir: ${{ env.SERVER_DIR }}
           state-name: .ftp-deploy-site.json
+          # robots.txt and sitemap.xml are kept by hand on the server: never uploaded, overwritten or
+          # deleted by a deploy (the build still makes both for the SEO check; the action leaves
+          # excluded files alone on both sides).
           exclude: |
             **/.git*
             **/.git*/**
+            robots.txt
+            sitemap.xml
 
       # The PHP mail handlers and their Composer packages, into <site root>/backend/.
       # backend/.env on the server holds the live SMTP settings and is never touched.
