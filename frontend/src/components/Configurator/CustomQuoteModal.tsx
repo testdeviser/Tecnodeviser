@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { usePricingCurrency } from "../../context/PricingCurrencyContext";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, X } from "lucide-react";
 
 // Pop-up contact form for the Custom plan ("Talk to our team" in the Pricing section).
@@ -10,7 +11,12 @@ import { AlertCircle, ArrowRight, CheckCircle2, Loader2, X } from "lucide-react"
 
 const websiteCounts = ["11 – 25", "26 – 50", "51 – 100", "100+", "Not sure yet"];
 const needs = ["Custom integrations", "Custom 3D models", "Setup & onboarding", "Priority support", "Something else"];
-const budgets = ["Under $1,000", "$1,000 – $5,000", "$5,000 – $10,000", "$10,000+", "Not sure yet"];
+const usdBudgets = ["Under $1,000", "$1,000 – $5,000", "$5,000 – $10,000", "$10,000+", "Not sure yet"];
+function inrBudgets(rate: number) {
+  const format = (amount: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Math.round(amount * rate));
+  const [low, middle, high] = [1000, 5000, 10000].map(format);
+  return ["Under " + low, low + " – " + middle, middle + " – " + high, high + "+", "Not sure yet"];
+}
 
 const FIELD =
   "w-full rounded-[12px] border border-[#0B1220]/[0.12] bg-[#FBF8F5] px-[14px] py-[11px] font-['Golos_Text'] text-[16px] text-[#0B1220] sm:text-[15px] outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#98A2B3] hover:border-[#0B1220]/25 focus:border-[#D9631E] focus:bg-white focus:shadow-[0_0_0_4px_rgba(217,99,30,0.14)]";
@@ -36,12 +42,32 @@ function Field({ label, required, htmlFor, children }: { label: string; required
 
 export default function CustomQuoteModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const id = useId();
+  const { currency, loading } = usePricingCurrency();
   const panelRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [exchangeRate, setExchangeRate] = useState<number | null>(null);
+  const [rateError, setRateError] = useState(false);
+  useEffect(() => {
+    if (!open || currency !== "INR") return;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => { setExchangeRate(92.32); setRateError(true); controller.abort(); }, 5000);
+    setExchangeRate(null);
+    setRateError(false);
+    fetch("https://api.frankfurter.dev/v2/rate/USD/INR", { signal: controller.signal })
+      .then((response) => { if (!response.ok) throw new Error("Rate unavailable"); return response.json(); })
+      .then((data: { rate?: unknown }) => {
+        if (typeof data.rate !== "number" || !Number.isFinite(data.rate) || data.rate <= 0) throw new Error("Invalid rate");
+        setExchangeRate(data.rate);
+      })
+      .catch(() => { if (!controller.signal.aborted) { setExchangeRate(92.32); setRateError(true); } })
+      .finally(() => window.clearTimeout(timeout));
+    return () => { window.clearTimeout(timeout); controller.abort(); };
+  }, [open, currency]);
   const [sent, setSent] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   // Enter animation, focus, Escape to close, Tab kept inside, page scroll locked.
   useEffect(() => {
@@ -105,6 +131,23 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
       message: text("message"),
     };
 
+    const errors: Record<string, string> = {};
+    if (!payload.name) errors.name = "Please enter your full name.";
+    if (!payload.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) errors.email = "Please enter a valid email address.";
+    if (payload.website) {
+      try {
+        const url = new URL(payload.website);
+        if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+      } catch { errors.website = "Enter a valid URL starting with http:// or https://."; }
+    }
+    if (!payload.websites) errors.websites = "Please select the number of websites.";
+    if (payload.message.length < 10) errors.message = "Please enter at least 10 characters about your project.";
+    setFieldErrors(errors);
+    if (Object.keys(errors).length) {
+      const field = event.currentTarget.elements.namedItem(Object.keys(errors)[0]);
+      if (field instanceof HTMLElement) field.focus();
+      return;
+    }
     setSending(true);
     setError("");
     try {
@@ -117,7 +160,7 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
         throw new Error("We couldn't reach our server. Please try again later.");
       }
       const result = (await res.json().catch(() => null)) as { message?: string } | null;
-      if (!res.ok) throw new Error(result?.message || "Unable to send your request. Please try again.");
+      if (!res.ok || !result || !(result as { success?: boolean }).success) throw new Error(result?.message || "Unable to send your request. Please try again.");
       setSent(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -189,20 +232,23 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
             </button>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
+          <form noValidate onSubmit={onSubmit} onChange={(event) => { const name = (event.target as HTMLInputElement).name; if (name) setFieldErrors((current) => { const next = { ...current }; delete next[name]; return next; }); }} className="flex min-h-0 flex-1 flex-col">
             <div className="flex min-h-0 flex-1 flex-col gap-[16px] overflow-y-auto overscroll-contain px-[20px] py-[20px] sm:px-[28px] sm:py-[24px]">
               <div className="grid grid-cols-1 gap-[16px] sm:grid-cols-2">
                 <Field label="Full name" required htmlFor={`${id}-name`}>
-                  <input id={`${id}-name`} name="name" type="text" required autoComplete="name" placeholder="Your full name" className={FIELD} />
+                  <input id={`${id}-name`} name="name" type="text" required maxLength={255} autoComplete="name" placeholder="Your full name" className={FIELD} />
+                {fieldErrors.name && <span role="alert" className="text-[13px] text-[#B42318]">{fieldErrors.name}</span>}
                 </Field>
                 <Field label="Work email" required htmlFor={`${id}-email`}>
-                  <input id={`${id}-email`} name="email" type="email" required autoComplete="email" placeholder="Your email address" className={FIELD} />
+                  <input id={`${id}-email`} name="email" type="email" required maxLength={255} autoComplete="email" placeholder="Your email address" className={FIELD} />
+                {fieldErrors.email && <span role="alert" className="text-[13px] text-[#B42318]">{fieldErrors.email}</span>}
                 </Field>
                 <Field label="Company" htmlFor={`${id}-company`}>
-                  <input id={`${id}-company`} name="company" type="text" autoComplete="organization" placeholder="Your company name" className={FIELD} />
+                  <input id={`${id}-company`} name="company" type="text" maxLength={255} autoComplete="organization" placeholder="Your company name" className={FIELD} />
                 </Field>
                 <Field label="Website" htmlFor={`${id}-website`}>
-                  <input id={`${id}-website`} name="website" type="url" autoComplete="url" placeholder="Your website URL" className={FIELD} />
+                  <input id={`${id}-website`} name="website" type="url" maxLength={255} autoComplete="url" placeholder="Your website URL" className={FIELD} />
+                {fieldErrors.website && <span role="alert" className="text-[13px] text-[#B42318]">{fieldErrors.website}</span>}
                 </Field>
                 <Field label="Number of websites" required htmlFor={`${id}-sites`}>
                   <select id={`${id}-sites`} name="websites" required defaultValue="" className={`${FIELD} cursor-pointer`}>
@@ -213,13 +259,14 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
                       <option key={count}>{count}</option>
                     ))}
                   </select>
+                {fieldErrors.websites && <span role="alert" className="text-[13px] text-[#B42318]">{fieldErrors.websites}</span>}
                 </Field>
                 <Field label="Budget" htmlFor={`${id}-budget`}>
-                  <select id={`${id}-budget`} name="budget" defaultValue="" className={`${FIELD} cursor-pointer`}>
+                  <select key={currency ?? "unknown"} id={`${id}-budget`} name="budget" defaultValue="" disabled={!currency || (currency === "INR" && !exchangeRate)} className={`${FIELD} cursor-pointer`}>
                     <option value="" disabled>
                       Select your budget
                     </option>
-                    {budgets.map((budget) => (
+                    {(currency === "USD" ? usdBudgets : exchangeRate ? inrBudgets(exchangeRate) : []).map((budget) => (
                       <option key={budget}>{budget}</option>
                     ))}
                   </select>
@@ -260,7 +307,8 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
                   placeholder="Tell us about your project"
                   className={`${FIELD} resize-y`}
                 />
-              </Field>
+              {fieldErrors.message && <span role="alert" className="text-[13px] text-[#B42318]">{fieldErrors.message}</span>}
+                </Field>
             </div>
 
             {error && (
