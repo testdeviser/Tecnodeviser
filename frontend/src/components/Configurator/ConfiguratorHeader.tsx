@@ -1,8 +1,15 @@
-import { useEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Download, Menu, MousePointerClick, X } from "lucide-react";
-import spcLogo from "../../assets/images/spc-logo.svg";
-import StoreHeader from "../StoreHeader/StoreHeader";
+import BrandLogo from "./BrandLogo";
+import BuySellHeader from "../../pages/BuySellNew/components/BuySellHeader";
+import "../../pages/BuySellNew/buysell-page.css";
+import "../../pages/BuySellNew/buysell-new.css";
+import "./store-bar.css";
+
+// Fonts of the Techno Deviser glass header (same link and key as the Products page, so it loads once)
+const STORE_BAR_FONTS =
+  "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap";
 import { DEMO_PATH, PRICING_HREF } from "./configurator.data";
 import { DOCS_PATH } from "./docs/configuratorDocs.data";
 import { useSectionHref } from "./useSectionHref";
@@ -33,6 +40,16 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
   const sectionHref = useSectionHref();
   const { pathname } = useLocation();
   const storeHeaderRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const key = "products-new-look-fonts";
+    if (document.head.querySelector(`link[data-page-font="${key}"]`)) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = STORE_BAR_FONTS;
+    link.dataset.pageFont = key;
+    document.head.appendChild(link);
+  }, []);
 
   // The main store header sits above and scrolls away; this header then sticks to the top.
   // `scrolled` turns on once it is stuck, which adds the shadow.
@@ -66,9 +83,10 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
 
   return (
     <>
-    {/* Main store header (as on /products), like a parent-brand bar above the product's own header */}
-    <div ref={storeHeaderRef} className="border-b border-[#0F172A]/[0.06] bg-white">
-      <StoreHeader />
+    {/* Techno Deviser glass header, the same as on /products, above the product's own header.
+        It scrolls away; the configurator header below then sticks to the top. */}
+    <div ref={storeHeaderRef} className="bsp spc-store-bar">
+      <BuySellHeader />
     </div>
     <header
       className={`sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
@@ -82,20 +100,10 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
       <div className="mx-auto flex h-[68px] w-full max-w-[1680px] items-center justify-between gap-4 px-[16px] xs:px-[20px] sm:h-[80px] sm:px-[32px] lg:px-[48px] xxl:px-[70px]">
         <Link
           to="/products/smart-product-configurator"
-          className="flex flex-none flex-col items-start no-underline"
+          className="flex flex-none items-center no-underline"
           aria-label="Product Configurator home"
         >
-          <img
-            src={spcLogo}
-            alt="Deviser Smart Product Configurator"
-            width={2410}
-            height={535}
-            className="block h-[30px] w-auto xs:h-[34px] sm:h-[40px]"
-          />
-          {/* "Powered by Technodeviser" line under the logo (text, as on the earlier logo). */}
-          <span className="mt-[4px] font-['Golos_Text'] text-[10px] font-medium uppercase leading-none tracking-[0.14em] text-[#3A4253]/70 sm:mt-[5px] sm:text-[11px]">
-            Powered by <span className="font-bold text-[#217EB9]">Technodeviser</span>
-          </span>
+          <BrandLogo />
         </Link>
 
         <nav aria-label="Configurator page sections" className="hidden lg:block">

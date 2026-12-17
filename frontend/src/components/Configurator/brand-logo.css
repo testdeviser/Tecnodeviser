@@ -1,0 +1,45 @@
+/* Deviser Smart Product Configurator logo mark: "orbit sweep" + "finish swap".
+   Every 4s an orange streak sweeps once around the cube (behind it, then in front); as it passes the
+   front, the cube's top and right sides change to the next finish (blue -> orange -> violet). Then it rests.
+   Pointing at the logo plays the sweep right away and faster. Still for visitors who prefer reduced motion. */
+
+.spc-mark .spc-comet { stroke-dasharray: 28 172; stroke-dashoffset: 32; }
+.spc-mark.is-animated .spc-comet-back { animation: spc-comet-back 4s cubic-bezier(.45, 0, .55, 1) infinite; }
+.spc-mark.is-animated .spc-comet-front { animation: spc-comet-front 4s cubic-bezier(.45, 0, .55, 1) infinite; }
+.spc-mark.is-animated .spc-top { animation: spc-top 12s ease-in-out infinite; }
+.spc-mark.is-animated .spc-right { animation: spc-right 12s ease-in-out infinite; }
+
+/* hover: the same, three times faster (changing the animation name restarts it at once) */
+a:hover .spc-mark.is-animated .spc-comet-back, .spc-mark.is-animated:hover .spc-comet-back { animation: spc-comet-back-hover 1.33s cubic-bezier(.45, 0, .55, 1) infinite; }
+a:hover .spc-mark.is-animated .spc-comet-front, .spc-mark.is-animated:hover .spc-comet-front { animation: spc-comet-front-hover 1.33s cubic-bezier(.45, 0, .55, 1) infinite; }
+a:hover .spc-mark.is-animated .spc-top, .spc-mark.is-animated:hover .spc-top { animation: spc-top-hover 4s ease-in-out infinite; }
+a:hover .spc-mark.is-animated .spc-right, .spc-mark.is-animated:hover .spc-right { animation: spc-right-hover 4s ease-in-out infinite; }
+
+@keyframes spc-comet-back { 0% { stroke-dashoffset: 32; } 15%, 100% { stroke-dashoffset: -104; } }
+@keyframes spc-comet-front { 0%, 15% { stroke-dashoffset: 32; } 30%, 100% { stroke-dashoffset: -104; } }
+@keyframes spc-comet-back-hover { 0% { stroke-dashoffset: 32; } 15%, 100% { stroke-dashoffset: -104; } }
+@keyframes spc-comet-front-hover { 0%, 15% { stroke-dashoffset: 32; } 30%, 100% { stroke-dashoffset: -104; } }
+
+/* finish sets: A = --a, B = --b, C = --c (set per tone on the svg); each swaps as the streak passes the front */
+@keyframes spc-top {
+  0%, 7.5% { fill: var(--spc-top-a); } 10%, 40.8% { fill: var(--spc-top-b); }
+  43.3%, 74.2% { fill: var(--spc-top-c); } 76.7%, 100% { fill: var(--spc-top-a); } }
+@keyframes spc-right {
+  0%, 7.5% { fill: var(--spc-right-a); } 10%, 40.8% { fill: var(--spc-right-b); }
+  43.3%, 74.2% { fill: var(--spc-right-c); } 76.7%, 100% { fill: var(--spc-right-a); } }
+@keyframes spc-top-hover {
+  0%, 7.5% { fill: var(--spc-top-a); } 10%, 40.8% { fill: var(--spc-top-b); }
+  43.3%, 74.2% { fill: var(--spc-top-c); } 76.7%, 100% { fill: var(--spc-top-a); } }
+@keyframes spc-right-hover {
+  0%, 7.5% { fill: var(--spc-right-a); } 10%, 40.8% { fill: var(--spc-right-b); }
+  43.3%, 74.2% { fill: var(--spc-right-c); } 76.7%, 100% { fill: var(--spc-right-a); } }
+
+.spc-mark { --spc-top-a: #4A6CF7; --spc-top-b: #F08A4B; --spc-top-c: #9C8FFF;
+  --spc-right-a: #7B6CF6; --spc-right-b: #D9631E; --spc-right-c: #4A6CF7; }
+.spc-mark.is-light { --spc-top-a: #7F9BFF; --spc-top-b: #FFB27A; --spc-top-c: #C9C1FF;
+  --spc-right-a: #B3A9FF; --spc-right-b: #FF8A3D; --spc-right-c: #7F9BFF; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spc-mark.is-animated .spc-comet, .spc-mark.is-animated .spc-top, .spc-mark.is-animated .spc-right,
+  a:hover .spc-mark.is-animated .spc-comet, a:hover .spc-mark.is-animated .spc-top, a:hover .spc-mark.is-animated .spc-right { animation: none; }
+}

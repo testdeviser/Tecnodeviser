@@ -17,6 +17,29 @@ const ACCENT_GRADIENT = "linear-gradient(180deg, #E8752F, #D9631E)";
 const featuresFor = (plan: SubscriptionPlan) => (plan.features ?? []).map((feature) => typeof feature === "string" ? feature : feature.name);
 const durationFor = (days: number) => days === 365 ? "year" : days === 30 ? "month" : days > 0 ? days + " days" : "lifetime";
 const priceFor = (plan: SubscriptionPlan, currency: PricingCurrency | null) => formatPrice(currency === "USD" ? (plan.plan_price_usd ?? (Number(plan.plan_price) === 0 ? "0" : null)) : plan.plan_price, currency);
+const rawPriceFor = (plan: SubscriptionPlan, currency: PricingCurrency | null) => currency === "USD" ? (plan.plan_price_usd ?? (Number(plan.plan_price) === 0 ? "0" : null)) : plan.plan_price;
+
+/** Display only: the amount is unchanged. Whole amounts drop ".00" (₹9,000) while amounts with
+ *  paise/cents keep them (₹999.99), and the currency symbol is smaller and raised beside the number. */
+function PriceTag({ plan, currency, className }: { plan: SubscriptionPlan; currency: PricingCurrency | null; className: string }) {
+  const raw = rawPriceFor(plan, currency);
+  const amount = Number(raw);
+  if (!currency || raw === null || raw === undefined || raw === "" || !Number.isFinite(amount)) {
+    return <span className={className}>{priceFor(plan, currency)}</span>;
+  }
+  const whole = Number.isInteger(amount);
+  const parts = new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {
+    style: "currency", currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2,
+  }).formatToParts(amount);
+  const symbol = parts.filter((part) => part.type === "currency").map((part) => part.value).join("");
+  const number = parts.filter((part) => part.type !== "currency" && part.type !== "literal").map((part) => part.value).join("");
+  return (
+    <span className={className + " whitespace-nowrap"} aria-label={symbol + number}>
+      <span aria-hidden="true" className="mr-[2px] inline-block align-top text-[0.5em] font-semibold leading-none tracking-normal" style={{ transform: "translateY(0.12em)" }}>{symbol}</span>
+      <span aria-hidden="true">{number}</span>
+    </span>
+  );
+}
 
 const customFeatures = [
   "More than 10 websites",
@@ -49,9 +72,9 @@ function FreeCard({ plan, currency }: { plan: SubscriptionPlan; currency: Pricin
     >
       <h3 className="m-0 text-[22px] font-bold">{plan.plan_name}</h3>
       <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">For {plan.domain_limit} {plan.domain_limit === 1 ? "website" : "websites"}</p>
-      <div className="mt-[16px] flex items-end gap-[6px]">
-        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em]">{priceFor(plan, currency)}</span>
-        <span className="pb-[3px] text-[14px] text-[#4B5466]">/ {durationFor(plan.plan_duration)}</span>
+      <div className="@container mt-[16px] flex flex-nowrap items-end gap-[6px]">
+        <PriceTag plan={plan} currency={currency} className="text-[40px] font-bold leading-[0.9] tracking-[-0.04em]" />
+        <span className="whitespace-nowrap pb-[3px] text-[14px] text-[#4B5466]">/ {durationFor(plan.plan_duration)}</span>
       </div>
       <p className="m-0 mt-[8px] text-[13.5px] font-medium text-[#C4561A]">Core 2D features to get started</p>
       {isFree ? (
@@ -109,8 +132,8 @@ function ProTierCard({ tier, currency }: { tier: SubscriptionPlan; currency: Pri
       </div>
       <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">Pro licence for up to {tier.domain_limit} {tier.domain_limit === 1 ? "website" : "websites"}</p>
 
-      <div className="mt-[16px] flex items-end gap-[6px]">
-        <span className="text-[46px] font-bold leading-[0.9] tracking-[-0.04em] lg:text-[40px] xl:text-[46px]">{priceFor(tier, currency)}</span>
+      <div className="@container mt-[16px] flex flex-nowrap items-end gap-[6px]">
+        <PriceTag plan={tier} currency={currency} className="text-[clamp(24px,calc((100cqi-84px)/3.6),46px)] font-bold leading-[0.9] tracking-[-0.04em]" />
         <span className="whitespace-nowrap pb-[3px] text-[14px] text-[#4B5466]">/ {durationFor(tier.plan_duration)}</span>
       </div>
 

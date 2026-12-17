@@ -240,7 +240,7 @@ export default function ConfiguratorFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-3 sm:gap-x-[24px] sm:gap-y-[36px] md:grid-cols-[1.6fr_1fr_1fr_auto] md:gap-[48px] lg:gap-[64px]">
           <div className="mb-[20px] sm:col-span-3 sm:mb-0 md:col-span-1">
             <Link to="/products/smart-product-configurator" className="inline-flex no-underline" aria-label="Product Configurator home">
-              <BrandLogo tone="light" imgClassName="h-[40px] sm:h-[46px]" />
+              <BrandLogo tone="light" size="footer" />
             </Link>
             <p className="mb-0 mt-[18px] max-w-[380px] text-[16px] sm:text-[17px] leading-[1.55] text-white/80">
               Interactive 2D &amp; 3D product configurators that let your customers personalise, preview and price
