@@ -6,7 +6,7 @@ import { AlertCircle, ArrowRight, CheckCircle2, Loader2, X } from "lucide-react"
 
 // Pop-up contact form for the Custom plan ("Talk to our team" in the Pricing section).
 // Sends to /api/custom-quote.php as a "custom-plan" enquiry (same PHP mailer as the Contact
-// page). The backend emails it to CUSTOM_PLAN_MAIL_TO, a temporary test inbox for now.
+// page). The backend sends it to the address configured in MAIL_TO.
 // Phones: slides up as a bottom sheet. sm and up: a centred dialog.
 
 const websiteCounts = ["11 – 25", "26 – 50", "51 – 100", "100+", "Not sure yet"];
