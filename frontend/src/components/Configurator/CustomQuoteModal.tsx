@@ -5,7 +5,7 @@ import { usePricingCurrency } from "../../context/PricingCurrencyContext";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, X } from "lucide-react";
 
 // Pop-up contact form for the Custom plan ("Talk to our team" in the Pricing section).
-// Sends to /api/contact.php as a "custom-plan" enquiry (same PHP mailer as the Contact
+// Sends to /api/custom-quote.php as a "custom-plan" enquiry (same PHP mailer as the Contact
 // page). The backend emails it to CUSTOM_PLAN_MAIL_TO, a temporary test inbox for now.
 // Phones: slides up as a bottom sheet. sm and up: a centred dialog.
 
@@ -151,7 +151,7 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
     setSending(true);
     setError("");
     try {
-      const res = await fetch(`${import.meta.env.BASE_URL}api/contact.php`, {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/custom-quote.php`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
