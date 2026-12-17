@@ -2,7 +2,8 @@ import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import { Link } from "react-router-dom";
 import type { CSSProperties } from "react";
-import { jobOpenings } from "../data/careers.data";
+import { useCareerOpenings } from "../hooks/useCareerOpenings";
+import CareerLoader from "../components/CareerLoader";
 
 import ellipseBs from "../assets/images/Ellipse_sec-1.png";
 import stepLine from "../assets/images/step_line-img.png";
@@ -65,6 +66,7 @@ const steps = [
 ];
 
 const Careers = () => {
+  const { jobs, loading, error, retry } = useCareerOpenings();
   return (
     <>
       <Header />
@@ -116,7 +118,17 @@ const Careers = () => {
               </div>
             </div>
             <div className="flex flex-wrap gap-[40px] max-xl:gap-[30px] max-lg:gap-[20px] max-sm:gap-[15px]">
-              {jobOpenings.map((job) => (
+              {loading && <CareerLoader label="Loading current openings…" />}
+              {!loading && error && (
+                <div role="alert" className="w-full text-center">
+                  <p>{error}</p>
+                  <button type="button" onClick={retry} className="mt-4 rounded-full border border-[#217EB9] px-6 py-2 text-[#217EB9] cursor-pointer">Try again</button>
+                </div>
+              )}
+              {!loading && !error && jobs.length === 0 && (
+                <p role="status" className="w-full text-center">There are no active job openings right now. Please check back soon.</p>
+              )}
+              {!loading && !error && jobs.map((job) => (
                 <div
                   key={job.id}
                   className="w-[calc(33.33%-26.66px)] rounded-[24px] bg-[#217EB914] px-[24px] pb-[40px] flex flex-col gap-[32px] items-center max-xl:w-[calc(33.33%-20px)] max-xl:gap-[20px] max-xl:px-[20px] max-xl:pb-[20px] max-lg:w-[calc(33.33%-13.33px)] max-md:w-[calc(50%-10px)] max-md:rounded-[20px] max-sm:w-full max-sm:gap-[15px] max-sm:rounded-[10px]"
