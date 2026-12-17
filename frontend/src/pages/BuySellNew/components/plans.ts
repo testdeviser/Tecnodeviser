@@ -26,6 +26,30 @@ export const planMark = (plan: PurchasePlan) => {
   return null;
 };
 
+const isInstallation = (feature: string) => /install|app setup|publishing/i.test(feature);
+const isSelfInstall = (feature: string) => /self[- ]?install/i.test(feature);
+
+/** Splits a plan's live features (set in the license admin) into its installation line and everything else.
+ *  A plan with no installation feature gets no line, so the page never promises what the plan doesn't list. */
+export const splitInstallation = (plan: PurchasePlan) => {
+  const others = featureRows([plan]).filter((feature) => !isInstallation(feature));
+  const installation = plan.features.filter(isInstallation);
+  const done = installation.filter((feature) => !isSelfInstall(feature));
+  if (done.length > 0) {
+    // "Website & Admin Installation + App Setup" reads as "Website & Admin + App Setup" after "Installation:"
+    const parts = done.map((feature) => feature.replace(/\s+installation\b/i, ""));
+    return { others, install: { included: true, text: `Installation: ${parts.join(", ")}` } };
+  }
+  return { others, install: installation.length > 0 ? { included: false, text: installation[0] } : null };
+};
+
+/** Names of the plans that include a feature, e.g. "Premium & Super"; empty until the plans load. */
+export const plansWith = (plans: PurchasePlan[], feature: string) =>
+  plans.filter((plan) => plan.features.includes(feature)).map((plan) => plan.name).join(" & ");
+
+/** The lowest plan that comes with installation (plans are sorted by price). */
+export const firstInstalledPlan = (plans: PurchasePlan[]) => plans.find((plan) => splitInstallation(plan).install?.included)?.name;
+
 /** The site's price format, without a trailing ".00" (₹4,000 instead of ₹4,000.00). */
 export const planPrice = (plan: PurchasePlan) =>
   plan.priceLoading ? "Loading…" : formatPrice(plan.price, plan.currency).replace(/\.00$/, "");

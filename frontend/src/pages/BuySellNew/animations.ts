@@ -68,17 +68,8 @@ export function initBuySellAnimations(root: HTMLElement): () => void {
           const split = new SplitText(title, { type: "words", wordsClass: "w" });
           gsap
             .timeline({ defaults: { ease: "power4.out" } })
-            .from("[data-pf]", { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.09 }, 0.1)
+            .from("[data-pf]", { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.1)
             .from(split.words, { yPercent: 90, autoAlpha: 0, duration: 1, stagger: 0.05 }, 0.2)
-            .from(".incl li", { x: -16, autoAlpha: 0, duration: 0.5, stagger: 0.1 }, 0.7)
-            .from(".incl .tk", { scale: 0, rotate: -30, duration: 0.5, stagger: 0.1, ease: "back.out(3)" }, 0.75)
-            .from("#heroFrame", { y: 60, scale: 0.94, autoAlpha: 0, duration: 1.3 }, 0.45)
-            .from(".ov-tag", { scale: 0.6, autoAlpha: 0, duration: 0.6, stagger: 0.15, ease: "back.out(2)" }, 1.2)
-            .from("#heroStores", { y: 30, autoAlpha: 0, duration: 0.9 }, 1)
-            .from(".ov-hub", { scale: 0.5, autoAlpha: 0, duration: 0.5, ease: "back.out(2.5)" }, 1.9)
-            .add(() => {
-              gsap.to("#heroFrame", { y: -10, duration: 3.2, ease: "sine.inOut", repeat: -1, yoyo: true });
-            }, 1.8)
             .add(() => startCursors(split.words as HTMLElement[]), 1.5);
         });
       });
@@ -124,7 +115,7 @@ export function initBuySellAnimations(root: HTMLElement): () => void {
       $$("[data-reveal]").forEach((el) => {
         gsap.from(el, { y: 36, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
-      $$(".h2").forEach((h) => {
+      $$(".h2:not(.is-still)").forEach((h) => {
         const s = new SplitText(h, { type: "lines", linesClass: "ln" });
         // room below each line for descenders (g, y, p); the mask is removed once the reveal ends
         (s.lines as HTMLElement[]).forEach((l) => {

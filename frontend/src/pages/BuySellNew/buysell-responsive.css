@@ -230,3 +230,12 @@
   .bsp .pbar-copy b { font-size: 18px; }
   .bsp .pbar-btn { padding: 0 14px; }
 }
+
+/* Short laptop screens: tighten the banner so it fits the first screen */
+@media (min-width: 1101px) and (max-height: 840px) {
+  .bsp .hx { padding-top: 16px; }
+  .bsp .hx .pf-title { font-size: 56px; margin-top: 14px; }
+  .bsp .hx .pf-sub { font-size: 17px; margin-top: 12px; }
+  .bsp .hx-points { gap: 12px 20px; margin-top: 20px; }
+  .bsp .hx-compat { margin-top: 20px; }
+}
