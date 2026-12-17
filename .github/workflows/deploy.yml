@@ -6,6 +6,8 @@
 # Repository secrets (Settings → Secrets and variables → Actions → Secrets):
 #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   required
 #   VITE_FACEBOOK_APP_ID, VITE_FACEBOOK_GRAPH_VERSION, VITE_GOOGLE_CLIENT_ID   optional
+#     (the two Facebook ones have defaults in the "Build the site" step; without VITE_GOOGLE_CLIENT_ID
+#     the Google sign-in button is not shown)
 #
 # Repository variables (same page → Variables), all optional:
 #   FTP_SERVER_DIR   folder of the website root as seen by the FTP login. Default: ./
@@ -80,8 +82,9 @@ jobs:
       - name: Build the site
         env:
           VITE_API_BASE_URL: ${{ env.LICENSE_API_URL }}
-          VITE_FACEBOOK_APP_ID: ${{ secrets.VITE_FACEBOOK_APP_ID }}
-          VITE_FACEBOOK_GRAPH_VERSION: ${{ secrets.VITE_FACEBOOK_GRAPH_VERSION }}
+          # Both values are public (the browser receives them), so they have defaults here; a secret of the same name wins
+          VITE_FACEBOOK_APP_ID: ${{ secrets.VITE_FACEBOOK_APP_ID || '1115794854705292' }}
+          VITE_FACEBOOK_GRAPH_VERSION: ${{ secrets.VITE_FACEBOOK_GRAPH_VERSION || 'v26.0' }}
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
         run: npm --prefix frontend run build
 
