@@ -91,7 +91,7 @@ const PlansDrawer = ({ purchase, open, onClose, comparePath }: Props) => {
         ) : plans.length === 0 ? (
           <p className="pd-empty">No plans are available right now. Please contact us for pricing.</p>
         ) : (
-          <div className="pd-list" style={{ ["--pd-rows" as string]: rows.length }}>
+          <div className="pd-list">
             {plans.map((plan) => {
               const mark = planMark(plan);
               const item = cartItemFor(plan.id);
@@ -103,14 +103,13 @@ const PlansDrawer = ({ purchase, open, onClose, comparePath }: Props) => {
                     <span className="pd-name">{plan.name}</span>
                     <span className="pd-price">{planPrice(plan)}</span>
                   </div>
-                  {rows.map((feature) => {
-                    const included = plan.features.includes(feature);
+                  {/* only what the plan includes; the compare page shows what each plan leaves out */}
+                  {rows.filter((feature) => plan.features.includes(feature)).map((feature) => {
                     const platform = PLATFORMS.find(([name]) => name === feature);
                     return (
-                      <span key={feature} className={`pd-f ${included ? "y" : ""} ${platform?.[2] ?? ""}`}>
-                        <b aria-hidden="true">{included ? "✓" : "—"}</b>
+                      <span key={feature} className={`pd-f y ${platform?.[2] ?? ""}`}>
+                        <b aria-hidden="true">✓</b>
                         {platform ? platform[1] : feature}
-                        <span className="sr-only">{included ? " included" : " not included"}</span>
                       </span>
                     );
                   })}

@@ -18,6 +18,7 @@ import PlansDrawer from "./components/PlansDrawer.tsx";
 import PlansSide from "./components/PlansSide.tsx";
 import { cheapestPlan } from "./components/plans.ts";
 import Hero from "./sections/Hero.tsx";
+import Overview from "./sections/Overview.tsx";
 import DemoHub from "./sections/DemoHub.tsx";
 import CtaDemo from "./sections/CtaDemo.tsx";
 import Orbit from "./sections/Orbit.tsx";
@@ -89,12 +90,11 @@ const BuySellNew = () => {
   };
 
   const cheapest = cheapestPlan(purchase.plans);
-  const fromPrice = (animate: boolean) => (
+  const fromPrice = (
     <CountUpPrice
       value={cheapest?.price ?? null}
       currency={cheapest?.currency ?? null}
-      animate={animate}
-      delay={animate ? 0.9 : 0}
+      animate={false}
     />
   );
 
@@ -109,14 +109,15 @@ const BuySellNew = () => {
         </div>
         <BuySellHeader />
         <main>
-          <Hero fromPrice={fromPrice(true)} />
+          <Hero purchase={purchase} />
+          <Overview plans={purchase.plans} />
           <DemoHub />
           <CtaDemo />
           <Orbit />
           <Features />
           <AdminSection />
           <Revenue />
-          <CtaPrice fromPrice={fromPrice(false)} />
+          <CtaPrice fromPrice={fromPrice} />
           <Launch />
           <Payments />
           <Support />
