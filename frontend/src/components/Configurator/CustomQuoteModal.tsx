@@ -232,7 +232,7 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
             </button>
           </div>
         ) : (
-          <form noValidate onSubmit={onSubmit} onChange={(event) => { const name = (event.target as HTMLInputElement).name; if (name) setFieldErrors((current) => { const next = { ...current }; delete next[name]; return next; }); }} className="flex min-h-0 flex-1 flex-col">
+          <form noValidate onSubmit={onSubmit} onChange={(event) => { const target = event.target; const name = target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement ? target.name : ""; if (name) setFieldErrors((current) => { const next = { ...current }; delete next[name]; return next; }); }} className="flex min-h-0 flex-1 flex-col">
             <div className="flex min-h-0 flex-1 flex-col gap-[16px] overflow-y-auto overscroll-contain px-[20px] py-[20px] sm:px-[28px] sm:py-[24px]">
               <div className="grid grid-cols-1 gap-[16px] sm:grid-cols-2">
                 <Field label="Full name" required htmlFor={`${id}-name`}>
@@ -264,12 +264,17 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
                 <Field label="Budget" htmlFor={`${id}-budget`}>
                   <select key={currency ?? "unknown"} id={`${id}-budget`} name="budget" defaultValue="" disabled={!currency || (currency === "INR" && !exchangeRate)} className={`${FIELD} cursor-pointer`}>
                     <option value="" disabled>
-                      Select your budget
+                      {currency ? "Select your budget" : loading ? "Detecting currency..." : "Currency unavailable"}
                     </option>
                     {(currency === "USD" ? usdBudgets : exchangeRate ? inrBudgets(exchangeRate) : []).map((budget) => (
                       <option key={budget}>{budget}</option>
                     ))}
                   </select>
+                  {currency === "INR" && (!exchangeRate || rateError) && (
+                    <span role="status" className="text-[13px] text-[#667085]">
+                      {rateError ? "Using an estimated rate of ₹92.32 per USD." : "Loading exchange rate..."}
+                    </span>
+                  )}
                 </Field>
               </div>
 
