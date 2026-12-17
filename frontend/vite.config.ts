@@ -77,6 +77,10 @@ export default defineConfig({
         target: "http://127.0.0.1:5001",
         changeOrigin: true,
       },
+      "/api/custom-quote.php": {
+        target: "http://127.0.0.1:5001",
+        changeOrigin: true,
+      },
       "/api/contact.php": {
         target: "http://127.0.0.1:5001",
         changeOrigin: true,
