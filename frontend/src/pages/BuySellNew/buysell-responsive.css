@@ -233,7 +233,7 @@
 
 /* Short laptop screens: tighten the banner so it fits the first screen */
 @media (min-width: 1101px) and (max-height: 840px) {
-  .bsp .hx { padding-top: 16px; grid-template-rows: 280px auto 1fr; }
+  .bsp .hx { padding-top: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); grid-template-rows: 280px auto 1fr; }
   .bsp .hj { padding-top: 10px; }
 }
 
