@@ -14,7 +14,7 @@
   --line: rgba(15, 21, 48, .08);
   --display: "Inter Tight", "Inter", system-ui, sans-serif;
   --body: "Inter", system-ui, sans-serif;
-  --head-h: 96px; /* the sticky glass header, so the plan names stick right under it */
+  --head-h: 80px; /* the sticky glass header, so the plan names stick right under it */
 
   position: relative;
   isolation: isolate;
@@ -130,11 +130,11 @@
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1100px) {
-  .bsc { --head-h: 92px; }
+  .bsc { --head-h: 80px; }
   .bsc .fc-top-inner, .bsc .hero-head-wrap, .bsc .fc-wrap { width: calc(100% - 40px); }
 }
 @media (max-width: 900px) {
-  .bsc { --head-h: 84px; }
+  .bsc { --head-h: 74px; }
 }
 @media (max-width: 767px) {
   .bsc .fc-top-inner, .bsc .hero-head-wrap, .bsc .fc-wrap { width: calc(100% - 32px); padding-left: 0; padding-right: 0; }

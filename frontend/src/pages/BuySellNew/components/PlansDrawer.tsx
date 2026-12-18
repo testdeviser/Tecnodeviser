@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import type { useProductPurchase } from "../../../hooks/useProductPurchase.ts";
-import { PLATFORMS, featureRows, planMark, planPrice } from "./plans.ts";
+import { PLATFORMS, featureRows, planAdds, planMark, planPrice } from "./plans.ts";
 
 type Purchase = ReturnType<typeof useProductPurchase>;
 type Props = { purchase: Purchase; open: boolean; onClose: () => void; comparePath: string };
@@ -13,7 +13,6 @@ const PlansDrawer = ({ purchase, open, onClose, comparePath }: Props) => {
   const drawerRef = useRef<HTMLElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const rows = featureRows(plans);
 
   // open / close animation; the drawer stays mounted so it can slide out
   useLayoutEffect(() => {
@@ -63,19 +62,19 @@ const PlansDrawer = ({ purchase, open, onClose, comparePath }: Props) => {
               <i />
               TDBuySell plans
             </span>
-            <h3 id="pdrawerTitle">Pick your plan</h3>
+            <div className="pd-title">
+              <h3 id="pdrawerTitle">Pick your plan</h3>
+              <Link className="pd-compare" to={comparePath}>
+                See full comparison
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+            </div>
           </div>
           <button className="pd-close" ref={closeRef} type="button" aria-label="Close pricing" onClick={onClose}>
             ✕
           </button>
-        </div>
-        <div className="pd-bar">
-          <Link className="pd-compare" to={comparePath}>
-            See full comparison
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </Link>
         </div>
 
         {purchase.isLoading ? (
@@ -96,6 +95,7 @@ const PlansDrawer = ({ purchase, open, onClose, comparePath }: Props) => {
               const mark = planMark(plan);
               const item = cartItemFor(plan.id);
               const busy = pendingPlanId !== null;
+              const { base, features } = planAdds(plans, plan, (each) => featureRows([each]));
               return (
                 <article key={plan.id} className={`pd-plan ${mark?.className ?? ""}`}>
                   {mark && <span className={`pd-tag ${mark.className === "top" ? "pd-tag-top" : ""}`}>{mark.badge}</span>}
@@ -103,8 +103,9 @@ const PlansDrawer = ({ purchase, open, onClose, comparePath }: Props) => {
                     <span className="pd-name">{plan.name}</span>
                     <span className="pd-price">{planPrice(plan)}</span>
                   </div>
-                  {/* only what the plan includes; the compare page shows what each plan leaves out */}
-                  {rows.filter((feature) => plan.features.includes(feature)).map((feature) => {
+                  {/* only what the plan adds; the compare page lists every feature of every plan */}
+                  {base && <span className="pd-base">Everything in {base}, plus</span>}
+                  {features.map((feature) => {
                     const platform = PLATFORMS.find(([name]) => name === feature);
                     return (
                       <span key={feature} className={`pd-f y ${platform?.[2] ?? ""}`}>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { useProductPurchase } from "../../../hooks/useProductPurchase.ts";
-import { PLATFORMS, planMark, planPrice, splitInstallation } from "./plans.ts";
+import { PLATFORMS, planAdds, planMark, planPrice, splitInstallation } from "./plans.ts";
 
 type Props = { purchase: ReturnType<typeof useProductPurchase> };
 
@@ -21,13 +21,16 @@ const HeroBuyCard = ({ purchase }: Props) => {
   // until the visitor picks one: the recommended plan, or the cheapest if none is marked
   const selected =
     plans.find((plan) => plan.id === chosenId) ?? plans.find((plan) => planMark(plan)?.className === "rec") ?? plans[0];
-  const others = selected ? splitInstallation(selected).others : [];
+  const selectedInstall = selected ? splitInstallation(selected).install : null;
+  const { base, features } = selected
+    ? planAdds(plans, selected, (plan) => splitInstallation(plan).others)
+    : { base: null, features: [] };
   const busy = pendingPlanId !== null;
 
   return (
     <div className="hb glass" data-pf>
       <div className="hb-head">
-        <span id="hbTitle">Choose your plan</span>
+        <span id="hbTitle">Choose Your Launch Plan</span>
         <a href="#pricing">
           Compare plans <Arrow />
         </a>
@@ -47,17 +50,15 @@ const HeroBuyCard = ({ purchase }: Props) => {
         </div>
       ) : (
         <>
-          <div className="hb-rows" role="radiogroup" aria-labelledby="hbTitle">
+          <div className="hb-tabs" role="radiogroup" aria-labelledby="hbTitle">
             {plans.map((plan) => {
               const { install } = splitInstallation(plan);
               return (
-                <label key={plan.id} className={`hb-row ${plan.id === selected.id ? "is-on" : ""}`}>
+                <label key={plan.id} className={`hb-tab ${plan.id === selected.id ? "is-on" : ""}`}>
                   <input type="radio" name="hero-plan" checked={plan.id === selected.id} onChange={() => setChosenId(plan.id)} />
-                  <i aria-hidden="true" />
-                  <span className="hb-name">
-                    {plan.name}
-                    {planMark(plan)?.className === "rec" && <em>Recommended</em>}
-                  </span>
+                  {planMark(plan)?.className === "rec" && <em>Recommended</em>}
+                  <span>{plan.name}</span>
+                  <b>{plan.priceLoading ? "…" : planPrice(plan)}</b>
                   {install && (
                     <small className={install.included ? "is-included" : ""}>
                       {install.included && (
@@ -65,18 +66,29 @@ const HeroBuyCard = ({ purchase }: Props) => {
                           <path d="M5 12.5l4.5 4.5L19 7" />
                         </svg>
                       )}
-                      {install.text}
+                      {install.label}
                     </small>
                   )}
-                  <b>{plan.priceLoading ? "…" : planPrice(plan)}</b>
                 </label>
               );
             })}
           </div>
 
-          {others.length > 0 && (
+          {/* the selected plan's installation in full, then the rest of what it includes */}
+          {selectedInstall && (
+            <p className={`hb-install ${selectedInstall.included ? "is-included" : ""}`} aria-live="polite">
+              {selectedInstall.included && (
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M5 12.5l4.5 4.5L19 7" />
+                        </svg>
+              )}
+              {selectedInstall.text}
+            </p>
+          )}
+          {features.length > 0 && (
             <p className="hb-incl" aria-live="polite">
-              <b>{selected.name} includes:</b> {others.map(featureLabel).join(" · ")}
+              <b>{base ? `Everything in ${base}, plus:` : `${selected.name} includes:`}</b>{" "}
+              {features.map(featureLabel).join(" · ")}
             </p>
           )}
 
@@ -87,7 +99,7 @@ const HeroBuyCard = ({ purchase }: Props) => {
             </div>
             {cartItemFor(selected.id) ? (
               <Link to="/cart" className="btn btn-glass hb-cart">
-                View Cart
+                {selected.name.toLowerCase() === "source code" ? "Get Source Code" : "View Cart"}
               </Link>
             ) : (
               <button type="button" className="btn btn-glass hb-cart" disabled={busy} onClick={() => addToCart(selected.id)}>

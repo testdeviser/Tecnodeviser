@@ -511,7 +511,7 @@
 .bsp [hidden] { display: none !important; }
 .bsp .pf-visual { position: relative; }
 .bsp .pf-visual img { width: 100%; max-width: 760px; height: auto; margin-left: auto; }
-.bsp .nav { position: sticky; top: 14px; padding: 14px 0 0; z-index: 50; }
+.bsp .nav { position: sticky; top: 12px; padding: 0; z-index: 50; }
 .bsp .nav .wrap {
   width: min(1320px, calc(100% - 96px));
   padding: 10px 10px 10px 22px; border-radius: 22px;

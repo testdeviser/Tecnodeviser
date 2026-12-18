@@ -16,7 +16,7 @@ const Faq = () => (
               </details>
               <details className="faq glass" data-faq>
                 <summary><span>Is there a mobile app?</span><i aria-hidden="true">+</i></summary>
-                <p>Yes. You get dedicated Android and iOS apps (the iOS app is included from the Premium plan), along with the website and admin panel.</p>
+                <p>Yes. You get dedicated Android and iOS apps along with the website and admin panel. Our team sets the apps up for you from the Full Launch plan.</p>
               </details>
               <details className="faq glass" data-faq>
                 <summary><span>Can it be customised to my business?</span><i aria-hidden="true">+</i></summary>

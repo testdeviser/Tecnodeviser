@@ -1,12 +1,13 @@
 import { formatPrice } from "../../../context/PricingCurrencyContext";
 import type { PurchasePlan } from "../../../hooks/useProductPurchase.ts";
 
+// The features are the ones listed on the Installation page (/products/installation) and come from the license admin.
 // Platforms first, in this order; every other feature follows in the order the plans list it
 export const PLATFORMS: Array<[feature: string, label: string, tone: string]> = [
-  ["Marketplace Website", "Website", "p-web"],
-  ["Android App", "Android App", "p-and"],
-  ["iPhone App", "iOS App", "p-ios"],
-  ["Admin Dashboard", "Admin Panel", "p-adm"],
+  ["Website source code", "Website source code", "p-web"],
+  ["Android app source code", "Android app source code", "p-and"],
+  ["iOS app source code", "iOS app source code", "p-ios"],
+  ["Admin panel source code", "Admin panel source code", "p-adm"],
 ];
 
 export const featureRows = (plans: PurchasePlan[]) => {
@@ -21,12 +22,18 @@ export const featureRows = (plans: PurchasePlan[]) => {
 
 export const planMark = (plan: PurchasePlan) => {
   const name = plan.name.toLowerCase();
-  if (name === "premium") return { className: "rec", badge: "Recommended" };
-  if (name === "super") return { className: "top", badge: "★ Everything included" };
+  if (name === "full launch") return { className: "rec", badge: "Recommended" };
+  if (name === "brand launch") return { className: "top", badge: "★ Everything included" };
   return null;
 };
 
-const isInstallation = (feature: string) => /install|app setup|publishing/i.test(feature);
+const isInstallation = (feature: string) => /install|app set ?up|publishing/i.test(feature);
+// What our team installs, in short: "Website installed on your server" reads as "Website"
+const INSTALLED: Array<[pattern: RegExp, label: string]> = [
+  [/website.*install/i, "Website"],
+  [/admin.*install/i, "Admin Panel"],
+  [/app set ?up/i, "Mobile Apps"],
+];
 const isSelfInstall = (feature: string) => /self[- ]?install/i.test(feature);
 
 /** Splits a plan's live features (set in the license admin) into its installation line and everything else.
@@ -36,19 +43,36 @@ export const splitInstallation = (plan: PurchasePlan) => {
   const installation = plan.features.filter(isInstallation);
   const done = installation.filter((feature) => !isSelfInstall(feature));
   if (done.length > 0) {
-    // "Website & Admin Installation + App Setup" reads as "Website & Admin + App Setup" after "Installation:"
-    const parts = done.map((feature) => feature.replace(/\s+installation\b/i, ""));
-    return { others, install: { included: true, text: `Installation: ${parts.join(", ")}` } };
+    const known = INSTALLED.filter(([pattern]) => done.some((feature) => pattern.test(feature))).map(([, label]) => label);
+    const other = done.filter((feature) => !INSTALLED.some(([pattern]) => pattern.test(feature)));
+    const parts = [...known, ...other];
+    const text = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} & ${parts[parts.length - 1]}` : parts[0];
+    return { others, install: { included: true, label: "Installation", text: `Installation: ${text}` } };
   }
-  return { others, install: installation.length > 0 ? { included: false, text: installation[0] } : null };
+  return { others, install: installation.length > 0 ? { included: false, label: "Self-install", text: installation[0] } : null };
 };
 
-/** Names of the plans that include a feature, e.g. "Premium & Super"; empty until the plans load. */
+/** A plan that has everything the one before it has only lists what it adds: "Everything in <base>, plus <features>".
+ *  Otherwise base is null and the plan's own features come back in full. */
+export const planAdds = (plans: PurchasePlan[], plan: PurchasePlan, featuresOf: (plan: PurchasePlan) => string[]) => {
+  const all = featuresOf(plan);
+  const before = plans[plans.indexOf(plan) - 1];
+  const inherited = before ? featuresOf(before).filter((feature) => !isSelfInstall(feature)) : [];
+  const added = all.filter((feature) => !inherited.includes(feature));
+  const builds = added.length > 0 && inherited.length > 0 && inherited.every((feature) => all.includes(feature));
+  return builds ? { base: before.name, features: added } : { base: null, features: all };
+};
+
+/** Names of the plans that include a feature, e.g. "Full Launch & Brand Launch"; empty until the plans load. */
 export const plansWith = (plans: PurchasePlan[], feature: string) =>
   plans.filter((plan) => plan.features.includes(feature)).map((plan) => plan.name).join(" & ");
 
-/** The lowest plan that comes with installation (plans are sorted by price). */
-export const firstInstalledPlan = (plans: PurchasePlan[]) => plans.find((plan) => splitInstallation(plan).install?.included)?.name;
+/** The lowest plan whose installation is done for the buyer (plans are sorted by price). Pass a pattern for one part of it, such as the app setup. */
+export const firstInstalledPlan = (plans: PurchasePlan[], part = /./) =>
+  plans.find((plan) => {
+    const { install } = splitInstallation(plan);
+    return install?.included && part.test(install.text);
+  })?.name;
 
 /** The site's price format, without a trailing ".00" (₹4,000 instead of ₹4,000.00). */
 export const planPrice = (plan: PurchasePlan) =>

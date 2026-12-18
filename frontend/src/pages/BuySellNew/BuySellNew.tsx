@@ -18,7 +18,6 @@ import PlansDrawer from "./components/PlansDrawer.tsx";
 import PlansSide from "./components/PlansSide.tsx";
 import { cheapestPlan } from "./components/plans.ts";
 import Hero from "./sections/Hero.tsx";
-import Overview from "./sections/Overview.tsx";
 import DemoHub from "./sections/DemoHub.tsx";
 import CtaDemo from "./sections/CtaDemo.tsx";
 import Orbit from "./sections/Orbit.tsx";
@@ -110,7 +109,6 @@ const BuySellNew = () => {
         <BuySellHeader />
         <main>
           <Hero purchase={purchase} />
-          <Overview plans={purchase.plans} />
           <DemoHub />
           <CtaDemo />
           <Orbit />
