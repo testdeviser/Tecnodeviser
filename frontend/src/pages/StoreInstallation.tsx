@@ -3,15 +3,19 @@ import { Link } from "react-router-dom";
 import {
   AppWindow,
   ArrowRight,
+  ArrowUpRight,
   Check,
   Code2,
+  ExternalLink,
   Globe,
+  Headphones,
   LayoutDashboard,
   Minus,
   Palette,
   Plus,
   Rocket,
   Server,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   Store,
@@ -184,6 +188,14 @@ const NEEDS = [
   { title: "Domain name", text: "The domain you want to use, with access to its DNS settings.", from: "Web Launch" },
   { title: "App store accounts", text: "A Google Play Console and an Apple Developer account in your name.", from: "Full Launch" },
   { title: "Brand files", text: "Your logo, brand colours and any screenshots or images you want used.", from: "Brand Launch" },
+];
+
+// Hosting partner (shown after "What we need from you")
+const HOSTING_PARTNER = { name: "IndeedHost", url: "https://indeedhost.com", domain: "indeedhost.com" };
+const HOSTING_POINTS = [
+  { icon: ShieldCheck, title: "Tested with our products", text: "A setup our team knows, so installation is quicker and smoother." },
+  { icon: Rocket, title: "Ready for your launch", text: "Pick a plan that fits now, and move up as your business grows." },
+  { icon: Headphones, title: "We handle the setup", text: "Buy hosting, share the access, and we install your product on it." },
 ];
 
 const installFaqs = allFaqGroups.find((group) => group.id === "installation-support")?.items ?? [];
@@ -395,6 +407,56 @@ const StoreInstallation = () => {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Hosting partner */}
+        <section className="bsi-section">
+          <div className="bsl-wrap">
+            <div className="bsi-host">
+              <div className="bsi-host-main">
+                <span className="bsi-host-tag"><Server aria-hidden="true" />Need hosting?</span>
+                <h2>Get your product a reliable home with our hosting partner</h2>
+                <p>
+                  No server yet? We recommend <b>{HOSTING_PARTNER.name}</b>. Get
+                  hosting from them, share the access with us, and our team takes
+                  care of the rest.
+                </p>
+                <div className="bsi-host-actions">
+                  <a href={HOSTING_PARTNER.url} target="_blank" rel="noopener noreferrer" className="bsi-btn is-white">
+                    Visit {HOSTING_PARTNER.domain}
+                    <ExternalLink aria-hidden="true" />
+                  </a>
+                  <Link to={storeLinks.contact} className="bsi-host-link">
+                    Ask which plan to choose
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+              <div className="bsi-host-side">
+                <a href={HOSTING_PARTNER.url} target="_blank" rel="noopener noreferrer" className="bsi-host-partner">
+                  <span className="bsi-host-mark" aria-hidden="true"><Server /></span>
+                  <span className="bsi-host-id">
+                    <span className="bsi-host-badge"><ShieldCheck aria-hidden="true" /><span className="bsi-host-badge-x">Official&nbsp;</span>hosting partner</span>
+                    <b>{HOSTING_PARTNER.name}</b>
+                    <small>{HOSTING_PARTNER.domain}</small>
+                  </span>
+                  <span className="bsi-host-go" aria-hidden="true"><ArrowUpRight /></span>
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+                <ul className="bsi-host-points">
+                  {HOSTING_POINTS.map(({ icon: Icon, title, text }) => (
+                    <li key={title}>
+                      <span className="bsi-host-ic"><Icon aria-hidden="true" /></span>
+                      <div>
+                        <b>{title}</b>
+                        <p>{text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
