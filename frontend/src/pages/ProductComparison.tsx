@@ -24,7 +24,6 @@ import BuySellHeader from "./BuySellNew/components/BuySellHeader.tsx";
 import "./BuySellNew/buysell-page.css";
 import "./BuySellNew/buysell-new.css";
 import "./BuySellNew/buysell-compare.css";
-import "./products-page.css";
 import { getDisplayErrorMessage } from "../utils/errors.ts";
 
 type ComparisonPlan = SubscriptionPlan & {
@@ -61,7 +60,7 @@ const NEW_LOOK_FONTS =
   "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap";
 
 const ComparisonShell = ({ children }: { children: ReactNode }) => (
-  <div className="bsc bsl">
+  <div className="bsc">
     <div className="bsc-bg" aria-hidden="true">
       <span />
       <span />
@@ -122,6 +121,34 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
+// Holds the table's space while the plans load: the same cells as the real table, with grey bars
+const SKELETON_PLANS = 4;
+const SKELETON_ROWS = 20;
+
+const TableSkeleton = () => (
+  <>
+    <div className="fc-status fc-sr" role="status">Loading plans</div>
+    <div className="fc-header fc-skel" aria-hidden="true">
+      <div className="fc-corner"><span className="pc-label">Features</span></div>
+      {Array.from({ length: SKELETON_PLANS }, (_, plan) => (
+        <div className="fc-plan" key={plan}>
+          <span className="fc-name"><i /></span>
+          <span className="fc-price"><i /></span>
+          <span className="fc-btn" />
+        </div>
+      ))}
+    </div>
+    {Array.from({ length: SKELETON_ROWS }, (_, row) => (
+      <div className="fc-row fc-skel" aria-hidden="true" key={row}>
+        <span className="fc-feature"><i /></span>
+        {Array.from({ length: SKELETON_PLANS }, (_, plan) => (
+          <span className="fc-cell" key={plan}><span className="fc-mark" /></span>
+        ))}
+      </div>
+    ))}
+  </>
+);
+
 const ProductComparison = () => {
   const { currency } = usePricingCurrency();
   const [searchParams] = useSearchParams();
@@ -136,6 +163,12 @@ const ProductComparison = () => {
     message: string;
   } | null>(null);
   const [requestKey, setRequestKey] = useState(0);
+  // The page shows once, in place: when its stylesheet, the product's name and the product choices are in
+  const [stylesReady, setStylesReady] = useState(false);
+  const [productSettled, setProductSettled] = useState(false);
+  const [choicesSettled, setChoicesSettled] = useState(false);
+  const [waitedLongEnough, setWaitedLongEnough] = useState(false);
+  const isReady = waitedLongEnough || (stylesReady && productSettled && choicesSettled);
   const [showToTop, setShowToTop] = useState(false);
   const [teamIndex, setTeamIndex] = useState(0);
   const [teamPerView, setTeamPerView] = useState(2);
@@ -161,6 +194,8 @@ const ProductComparison = () => {
       { key: "product-comparison-new-look-fonts", href: NEW_LOOK_FONTS },
     ];
     const addedLinks: HTMLLinkElement[] = [];
+    const pending: Promise<void>[] = [];
+    let active = true;
 
     resources.forEach(({ key, href }) => {
       if (document.head.querySelector(`link[data-approved-page="${key}"]`)) {
@@ -170,14 +205,32 @@ const ProductComparison = () => {
       link.rel = "stylesheet";
       link.href = href;
       link.dataset.approvedPage = key;
+      // fonts may arrive later; the layout only needs the two page stylesheets
+      if (href.startsWith("/")) {
+        pending.push(new Promise((resolve) => {
+          link.onload = () => resolve();
+          link.onerror = () => resolve();
+        }));
+      }
       document.head.appendChild(link);
       addedLinks.push(link);
     });
 
+    void Promise.all(pending).then(() => {
+      if (active) setStylesReady(true);
+    });
+
     return () => {
+      active = false;
       document.body.classList.remove("compare-page");
       addedLinks.forEach((link) => link.remove());
     };
+  }, []);
+
+  // Never keep the page hidden for long on a slow connection
+  useEffect(() => {
+    const timer = window.setTimeout(() => setWaitedLongEnough(true), 4_000);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // The product choices above the table; without them the page still compares the product in the link
@@ -185,17 +238,23 @@ const ProductComparison = () => {
     const controller = new AbortController();
     getProjects(controller.signal)
       .then((loaded) => setProducts(loaded.filter((item) => getProjectSlug(item) !== CONFIGURATOR_SLUG)))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (!controller.signal.aborted) setChoicesSettled(true);
+      });
     return () => controller.abort();
   }, []);
 
   useEffect(() => {
     const controller = new AbortController();
     const requestedSlug = slug;
-    const request = getProject(slug, controller.signal).then(async (loadedProduct) => [
-      loadedProduct,
-      await getProjectPlans(loadedProduct.id, controller.signal),
-    ] as const);
+    const request = getProject(slug, controller.signal).then(async (loadedProduct) => {
+      if (!controller.signal.aborted) {
+        setProduct(loadedProduct);
+        setProductSettled(true);
+      }
+      return [loadedProduct, await getProjectPlans(loadedProduct.id, controller.signal)] as const;
+    });
 
     request
       .then(([loadedProduct, loadedPlans]) => {
@@ -211,6 +270,7 @@ const ProductComparison = () => {
         ) {
           return;
         }
+        setProductSettled(true);
         setRequestError({
           projectId: requestedSlug,
           message: getDisplayErrorMessage(requestError, "Unable to load product plans."),
@@ -258,8 +318,9 @@ const ProductComparison = () => {
   }, [teamPaused, teamPositions, teamIndex]);
 
   useEffect(() => {
+    if (!product) return;
     const previousTitle = document.title;
-    const nextTitle = `${product?.name ?? "Techno Deviser"} | Compare Plans`;
+    const nextTitle = `${product.name} | Compare Plans`;
     document.title = nextTitle;
     return () => {
       if (document.title === nextTitle) document.title = previousTitle;
@@ -320,46 +381,51 @@ const ProductComparison = () => {
   const isFeatured = (index: number) =>
     comparison.plans.length > 1 && index === comparison.featuredIndex;
   const tableStyle = {
-    "--plan-count": Math.max(comparison.plans.length, 1),
+    "--plan-count": isLoading ? SKELETON_PLANS : Math.max(comparison.plans.length, 1),
   } as CSSProperties;
 
   return (
     <>
       <ComparisonShell>
-      <div className="compare-page">
-        {/* Hero, the same as the Products page */}
-        <section className="bsl-hero">
-          <div className="bsl-wrap">
-            <span className="bsl-kicker">Full Plan Comparison</span>
-            <h1 className="h1">
-              Compare Every{" "}
-              <span className="grad-text">
-                {product?.name || "Product"} Plan
-              </span>{" "}
-              Side by Side.
-            </h1>
-            <p className="lead">
-              See exactly what each plan includes, from launch essentials to
-              complete branding, then pick the one that fits your launch.
-            </p>
-            <div className="chips">
-              <Link to={productPath} className="fc-back">
-                ← Back to {product?.name || "Product"}
-              </Link>
-              <span className="chip stat">
-                <b>{isLoading ? "—" : comparison.plans.length}</b>
-                {comparison.plans.length === 1 ? "Plan" : "Plans"}
-              </span>
-              <span className="chip stat"><b>Live</b>Pricing</span>
-              <span className="chip stat is-accent">
-                <span className="dot" />
-                {featuredIncludesAll && featuredPlan
-                  ? `${featuredPlan.plan_name} includes everything`
-                  : "Features compared side by side"}
-              </span>
+      <div className={`compare-page${isReady ? "" : " is-waiting"}`}>
+        <div className="hero-band">
+          <div className="wrap hero-head-wrap">
+            <div className="hero-head">
+              <div className="hero-intro">
+                <span className="eyebrow">Full Plan Comparison</span>
+                <h1 className="h1">
+                  Compare Every{" "}
+                  <span className="grad-text">
+                    {product?.name || "Product"} Plan
+                  </span>{" "}
+                  Side by Side.
+                </h1>
+                <div className="chips">
+                  <span className="chip stat">
+                    <b className="bsc-count">{isLoading ? "–" : comparison.plans.length}</b>
+                    {comparison.plans.length === 1 ? "Plan" : "Plans"}
+                  </span>
+                  <span className="chip stat"><b>Live</b>Pricing</span>
+                  <span className="chip stat is-accent">
+                    <span className="dot" />
+                    {featuredIncludesAll && featuredPlan
+                      ? `${featuredPlan.plan_name} includes everything`
+                      : "Features compared side by side"}
+                  </span>
+                </div>
+              </div>
+              <div className="stack gap-16">
+                <Link to={productPath} className="fc-back bsc-back">
+                  ← Back to {product?.name || "Product"}
+                </Link>
+                <p className="lead">
+                  See exactly what each plan includes, from launch essentials to
+                  complete branding, then pick the one that fits your launch.
+                </p>
+              </div>
             </div>
           </div>
-        </section>
+        </div>
 
         <main className="wrap fc-wrap">
           <div className="stack pricing-head">
@@ -391,11 +457,7 @@ const ProductComparison = () => {
             style={tableStyle}
           >
             {isLoading ? (
-              <div className="fc-status" role="status">
-                <span className="fc-loader" />
-                <strong>Loading plans</strong>
-                <p>Fetching the latest prices and features…</p>
-              </div>
+              <TableSkeleton />
             ) : error ? (
               <div className="fc-status" role="alert">
                 <strong>Unable to load plans</strong>

@@ -41,10 +41,8 @@
 .bsc .fc-back { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--ink-2);
   background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 8px 18px -14px rgba(40, 52, 120, .5); transition: background .2s, color .2s; }
 .bsc .fc-back:hover { background: #fff; color: var(--ink); }
-/* the compare page's hero (.bsl-hero): heading on two even lines, back link and facts in one centred row */
-.bsc .compare-page .bsl-hero .h1 { max-width: 900px; text-wrap: balance; }
-.bsc .compare-page .bsl-hero .chips { justify-content: center; align-items: center; gap: 10px; margin: 8px 0 0; }
-.bsc .compare-page .fc-wrap { padding-top: 20px; }
+/* the back link sits in the hero's right column, above the intro text */
+.bsc .bsc-back { align-self: flex-start; }
 .bsc .btn { font-family: var(--body); }
 .bsc .btn-dark, .bsc .fc-top-btn { height: 42px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 600; color: #fff;
   background: linear-gradient(180deg, #2a2f45, #0f1530); box-shadow: 0 14px 26px -12px rgba(15, 21, 48, .75), inset 0 1px 0 rgba(255, 255, 255, .18); }
@@ -106,7 +104,24 @@
 .bsc .fc-btn.primary { border: 0; color: #fff; background: linear-gradient(135deg, #f5a524, #ef6f4f); box-shadow: 0 12px 24px -12px rgba(239, 111, 79, .8); }
 .bsc .fc-btn.primary:hover { color: #fff; filter: brightness(1.06); }
 
-/* loading, error and empty states inside the table */
+/* the page waits for its stylesheet and product name, then appears once in its final place */
+.bsc .compare-page.is-waiting { height: 100vh; overflow: hidden; visibility: hidden; }
+.bsc .bsc-count { display: inline-block; min-width: .7em; text-align: center; }
+
+/* grey bars in the table's own cells while the plans load, so nothing below moves */
+.bsc .fc-table[aria-busy="true"] > .fc-skel { display: grid; pointer-events: none; }
+.bsc .fc-table > .fc-sr { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.bsc .fc-skel i { display: inline-block; width: 70%; max-width: 190px; height: .7em; border-radius: 6px; vertical-align: middle; background: rgba(15, 21, 48, .09); }
+.bsc .fc-skel .fc-name, .bsc .fc-skel .fc-price { display: block; width: 100%; }
+.bsc .fc-skel .fc-name::after, .bsc .fc-skel .fc-price::after, .bsc .fc-skel .fc-feature::after { content: "\00a0"; }
+.bsc .fc-skel .fc-btn { border-color: transparent; background: rgba(15, 21, 48, .06); }
+.bsc .fc-skel .fc-mark { background: rgba(15, 21, 48, .07); }
+@media (max-width: 767px) { .bsc .fc-row.fc-skel { height: 81px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .bsc .fc-skel :is(i, .fc-btn, .fc-mark) { animation: bsn-pulse 1.4s ease-in-out infinite; }
+}
+
+/* error and empty states inside the table */
 .bsc .fc-status strong { font-family: var(--display); font-weight: 600; color: var(--ink); }
 .bsc .fc-status p { color: var(--ink-2); }
 .bsc .fc-retry { border-radius: 12px; background: var(--ink); color: #fff; }
