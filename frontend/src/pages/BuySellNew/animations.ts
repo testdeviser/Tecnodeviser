@@ -69,6 +69,7 @@ export function initBuySellAnimations(root: HTMLElement): () => void {
           gsap
             .timeline({ defaults: { ease: "power4.out" } })
             .from("[data-pf]", { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.1)
+            .from(".pf-visual .ov-tag, .pf-visual .ov-hub", { scale: 0.6, autoAlpha: 0, duration: 0.6, stagger: 0.12, ease: "back.out(2)" }, 0.9)
             .from(split.words, { yPercent: 90, autoAlpha: 0, duration: 1, stagger: 0.05 }, 0.2)
             .add(() => startCursors(split.words as HTMLElement[]), 1.5);
         });
@@ -87,10 +88,13 @@ export function initBuySellAnimations(root: HTMLElement): () => void {
         };
         // headline words: 0 Launch · 1 Your · 2 Own · 3 Buy · 4 & · 5 Sell · 6 Marketplace
         const end = (i: number) => box(i, i);
+        // "You" rests beside "Own"; when there is no room before the product picture, it rests just below it
+        const own = end(2), roomX = wrap.clientWidth - 76, tight = own.x + own.w + 16 > roomX;
+        const ownerRest = tight ? { x: roomX, y: own.y + own.h - 2 } : { x: own.x + own.w + 16, y: own.y - 4 };
         const plan = [
           { who: "seller", box: box(0, 0), rest: { x: end(5).x + end(5).w + 70, y: end(5).y + 4 } },
           { who: "buyer", box: box(3, 5), rest: { x: end(6).x + end(6).w + 34, y: end(6).y + 6 } },
-          { who: "owner", box: box(1, 2), rest: { x: end(2).x + end(2).w + 16, y: end(2).y - 4 } },
+          { who: "owner", box: box(1, 2), rest: ownerRest },
         ];
         plan.forEach((p) => {
           gsap.set(`[data-cur="${p.who}"]`, { x: p.rest.x, y: p.rest.y });

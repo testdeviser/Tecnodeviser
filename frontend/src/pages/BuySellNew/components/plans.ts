@@ -34,7 +34,7 @@ const INSTALLED: Array<[pattern: RegExp, label: string]> = [
   [/admin.*install/i, "Admin Panel"],
   [/app set ?up/i, "Mobile Apps"],
 ];
-const isSelfInstall = (feature: string) => /self[- ]?install/i.test(feature);
+export const isSelfInstall = (feature: string) => /self[- ]?install/i.test(feature);
 
 /** Splits a plan's live features (set in the license admin) into its installation line and everything else.
  *  A plan with no installation feature gets no line, so the page never promises what the plan doesn't list. */
