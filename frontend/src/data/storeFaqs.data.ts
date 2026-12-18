@@ -149,7 +149,7 @@ export const productFaqGroups: FaqGroup[] = [
       },
       {
         q: "Can I add my own branding?",
-        a: "Yes. You can set up your own branding, categories and marketplace settings. Custom logo and banner design is included in the Premium and Super plans, and complete branding with app graphics is included in the Super plan.",
+        a: "Yes. You can set up your own branding, categories and marketplace settings. In the Brand Launch plan our team does it for you: your logo and brand colours, app icon, splash screen and app store screenshots.",
       },
       {
         q: "Is there a demo I can try?",
