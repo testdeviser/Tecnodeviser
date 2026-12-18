@@ -8,20 +8,23 @@ import {
   useRef,
   useState,
 } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { getProjectPlans, type SubscriptionPlan } from "../api/plans.ts";
 import {
+  CONFIGURATOR_SLUG,
+  getComparePath,
   getProject,
   getProjectPath,
   getProjectSlug,
+  getProjects,
   type Project,
 } from "../api/projects.ts";
-import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
 import BuySellHeader from "./BuySellNew/components/BuySellHeader.tsx";
 import "./BuySellNew/buysell-page.css";
 import "./BuySellNew/buysell-new.css";
 import "./BuySellNew/buysell-compare.css";
+import "./products-page.css";
 import { getDisplayErrorMessage } from "../utils/errors.ts";
 
 type ComparisonPlan = SubscriptionPlan & {
@@ -52,32 +55,24 @@ const salesTeam = [
   },
 ];
 
-// Products whose compare page uses the new glass look (same header and branding as /products/buysell-new).
-// Only the look changes: data, prices, Buy Now links and the team slider are the same for every product.
-const NEW_LOOK_SLUGS = new Set(["buysell"]);
+const DEFAULT_SLUG = "buysell";
 
 const NEW_LOOK_FONTS =
   "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap";
 
-const ComparisonShell = ({ newLook, children }: { newLook: boolean; children: ReactNode }) =>
-  newLook ? (
-    <div className="bsc">
-      <div className="bsc-bg" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="bsp bsp-contents">
-        <BuySellHeader />
-      </div>
-      {children}
+const ComparisonShell = ({ children }: { children: ReactNode }) => (
+  <div className="bsc bsl">
+    <div className="bsc-bg" aria-hidden="true">
+      <span />
+      <span />
+      <span />
     </div>
-  ) : (
-    <>
-      <StoreHeader />
-      {children}
-    </>
-  );
+    <div className="bsp bsp-contents">
+      <BuySellHeader />
+    </div>
+    {children}
+  </div>
+);
 
 const featureName = (feature: NonNullable<SubscriptionPlan["features"]>[number]) =>
   (typeof feature === "string" ? feature : feature.name).trim();
@@ -129,10 +124,12 @@ const WhatsAppIcon = () => (
 
 const ProductComparison = () => {
   const { currency } = usePricingCurrency();
-  const { slug } = useParams<{ slug: string }>();
-  const newLook = NEW_LOOK_SLUGS.has(slug ?? "");
+  const [searchParams] = useSearchParams();
+  const slug = searchParams.get("product") || DEFAULT_SLUG;
+  const [products, setProducts] = useState<Project[]>([]);
   const navigate = useNavigate();
   const [product, setProduct] = useState<Project | null>(null);
+  const [loadedSlug, setLoadedSlug] = useState("");
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [requestError, setRequestError] = useState<{
     projectId: string;
@@ -161,7 +158,7 @@ const ProductComparison = () => {
         key: "product-comparison-dynamic-styles",
         href: "/product-detail/css/compare-dynamic.css",
       },
-      ...(newLook ? [{ key: "product-comparison-new-look-fonts", href: NEW_LOOK_FONTS }] : []),
+      { key: "product-comparison-new-look-fonts", href: NEW_LOOK_FONTS },
     ];
     const addedLinks: HTMLLinkElement[] = [];
 
@@ -181,22 +178,30 @@ const ProductComparison = () => {
       document.body.classList.remove("compare-page");
       addedLinks.forEach((link) => link.remove());
     };
-  }, [newLook]);
+  }, []);
+
+  // The product choices above the table; without them the page still compares the product in the link
+  useEffect(() => {
+    const controller = new AbortController();
+    getProjects(controller.signal)
+      .then((loaded) => setProducts(loaded.filter((item) => getProjectSlug(item) !== CONFIGURATOR_SLUG)))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    const requestedSlug = slug ?? "";
-    const request = slug
-      ? getProject(slug, controller.signal).then(async (loadedProduct) => [
-        loadedProduct,
-        await getProjectPlans(loadedProduct.id, controller.signal),
-      ] as const)
-      : Promise.reject(new Error("Product not found."));
+    const requestedSlug = slug;
+    const request = getProject(slug, controller.signal).then(async (loadedProduct) => [
+      loadedProduct,
+      await getProjectPlans(loadedProduct.id, controller.signal),
+    ] as const);
 
     request
       .then(([loadedProduct, loadedPlans]) => {
         setProduct(loadedProduct);
         setPlans(loadedPlans);
+        setLoadedSlug(requestedSlug);
         setRequestError(null);
       })
       .catch((requestError: unknown) => {
@@ -216,9 +221,10 @@ const ProductComparison = () => {
   }, [requestKey, slug]);
 
   useEffect(() => {
-    if (!product || !slug || getProjectSlug(product) === slug) return;
-    navigate(`${getProjectPath(product)}/compare`, { replace: true });
-  }, [navigate, product, slug]);
+    // A link by id (?product=2) becomes the product's own slug
+    if (!product || loadedSlug !== slug || getProjectSlug(product) === slug) return;
+    navigate(getComparePath(getProjectSlug(product)), { replace: true });
+  }, [loadedSlug, navigate, product, slug]);
 
   useEffect(() => {
     const handleScroll = () => setShowToTop(window.scrollY > 600);
@@ -252,9 +258,8 @@ const ProductComparison = () => {
   }, [teamPaused, teamPositions, teamIndex]);
 
   useEffect(() => {
-    if (!product) return;
     const previousTitle = document.title;
-    const nextTitle = `${product.name} | Compare Plans`;
+    const nextTitle = `${product?.name ?? "Techno Deviser"} | Compare Plans`;
     document.title = nextTitle;
     return () => {
       if (document.title === nextTitle) document.title = previousTitle;
@@ -301,12 +306,12 @@ const ProductComparison = () => {
   }, [plans]);
   const productPath = product
     ? getProjectPath(product)
-    : `/products/${encodeURIComponent(slug ?? "")}`;
-  const error = requestError?.projectId === (slug ?? "")
+    : `/products/${encodeURIComponent(slug)}`;
+  const error = requestError?.projectId === slug
     ? requestError.message
     : "";
   const isLoading =
-    !error && (!product || getProjectSlug(product) !== (slug ?? ""));
+    !error && loadedSlug !== slug;
   const featuredPlan = comparison.plans[comparison.featuredIndex];
   const featuredIncludesAll =
     comparison.plans.length > 1 &&
@@ -320,62 +325,41 @@ const ProductComparison = () => {
 
   return (
     <>
-      <ComparisonShell newLook={newLook}>
+      <ComparisonShell>
       <div className="compare-page">
-        {/* New look: the back link sits in the hero instead, and View Pricing is left out */}
-        {!newLook && (
-        <header className="fc-top">
-          <div className="wrap fc-top-inner">
-            <Link to={productPath} className="fc-back">
-              ← Back to {product?.name || "Product"}
-            </Link>
-            <Link to={`${productPath}#pricing`} className="btn btn-dark fc-top-btn">
-              View Pricing
-            </Link>
-          </div>
-        </header>
-        )}
-
-        <div className="hero-band">
-          <div className="wrap hero-head-wrap">
-            <div className="hero-head">
-              <div className="hero-intro">
-                <span className="eyebrow">Full Plan Comparison</span>
-                <h1 className="h1">
-                  Compare Every{" "}
-                  <span className="grad-text">
-                    {product?.name || "Product"} Plan
-                  </span>{" "}
-                  Side by Side.
-                </h1>
-                <div className="chips">
-                  <span className="chip stat">
-                    <b>{isLoading ? "—" : comparison.plans.length}</b>
-                    {comparison.plans.length === 1 ? "Plan" : "Plans"}
-                  </span>
-                  <span className="chip stat"><b>Live</b>Pricing</span>
-                  <span className="chip stat is-accent">
-                    <span className="dot" />
-                    {featuredIncludesAll && featuredPlan
-                      ? `${featuredPlan.plan_name} includes everything`
-                      : "Features compared side by side"}
-                  </span>
-                </div>
-              </div>
-              <div className="stack gap-16">
-                {newLook && (
-                  <Link to={productPath} className="fc-back bsc-back">
-                    ← Back to {product?.name || "Product"}
-                  </Link>
-                )}
-                <p className="lead">
-                  See exactly what each plan includes, from launch essentials to
-                  complete branding, then pick the one that fits your launch.
-                </p>
-              </div>
+        {/* Hero, the same as the Products page */}
+        <section className="bsl-hero">
+          <div className="bsl-wrap">
+            <span className="bsl-kicker">Full Plan Comparison</span>
+            <h1 className="h1">
+              Compare Every{" "}
+              <span className="grad-text">
+                {product?.name || "Product"} Plan
+              </span>{" "}
+              Side by Side.
+            </h1>
+            <p className="lead">
+              See exactly what each plan includes, from launch essentials to
+              complete branding, then pick the one that fits your launch.
+            </p>
+            <div className="chips">
+              <Link to={productPath} className="fc-back">
+                ← Back to {product?.name || "Product"}
+              </Link>
+              <span className="chip stat">
+                <b>{isLoading ? "—" : comparison.plans.length}</b>
+                {comparison.plans.length === 1 ? "Plan" : "Plans"}
+              </span>
+              <span className="chip stat"><b>Live</b>Pricing</span>
+              <span className="chip stat is-accent">
+                <span className="dot" />
+                {featuredIncludesAll && featuredPlan
+                  ? `${featuredPlan.plan_name} includes everything`
+                  : "Features compared side by side"}
+              </span>
             </div>
           </div>
-        </div>
+        </section>
 
         <main className="wrap fc-wrap">
           <div className="stack pricing-head">
@@ -386,6 +370,18 @@ const ProductComparison = () => {
               configured for your server, so you save time, avoid technical
               issues and go live with confidence.
             </p>
+            {products.length > 1 && (
+              <nav className="bsc-products" aria-label="Choose a product to compare">
+                {products.map((item) => {
+                  const itemSlug = getProjectSlug(item);
+                  return (
+                    <Link key={item.id} to={getComparePath(itemSlug)} replace aria-current={itemSlug === slug ? "page" : undefined}>
+                      {item.name}
+                    </Link>
+                  );
+                })}
+              </nav>
+            )}
           </div>
           <div
             className="fc-table"
@@ -409,6 +405,7 @@ const ProductComparison = () => {
                   className="fc-retry"
                   onClick={() => {
                     setProduct(null);
+                    setLoadedSlug("");
                     setPlans([]);
                     setRequestError(null);
                     setRequestKey((value) => value + 1);
@@ -501,7 +498,7 @@ const ProductComparison = () => {
                 </h2>
               </div>
               <p className="lead team-lead">
-                Tell us about your marketplace idea and we’ll suggest the plan
+                Tell us about your idea and we’ll suggest the plan
                 that fits your budget, timeline and launch goals. Reach us by
                 call or WhatsApp.
               </p>
@@ -602,7 +599,7 @@ const ProductComparison = () => {
       <StoreFooter />
       <button
         type="button"
-        className={`to-top${showToTop ? " is-visible" : ""}${newLook ? " bsc-to-top" : ""}`}
+        className={`to-top bsc-to-top${showToTop ? " is-visible" : ""}`}
         aria-label="Back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       >

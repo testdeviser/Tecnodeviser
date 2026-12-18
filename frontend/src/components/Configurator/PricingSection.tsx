@@ -7,8 +7,8 @@ import { FREE_PLAN_HREF } from "./configurator.data";
 import CustomQuoteModal from "./CustomQuoteModal";
 
 // Section — Pricing.
-// Free | three Pro plans (1, up to 3, up to 10 websites) grouped under one "Pro" label | Custom.
-// Then a full-width 30-day money-back guarantee.
+// Three Pro plans (1, up to 3, up to 10 websites) grouped under one "Pro" label | Custom.
+// Then the Free plan as a full-width card, and a full-width 30-day money-back guarantee.
 // TODO confirm: currency (USD), checkout links and the Custom plan's feature list.
 
 const ACCENT = "#D9631E";
@@ -60,6 +60,7 @@ function FeatureItem({ children, dark }: { children: string; dark?: boolean }) {
   );
 }
 
+/** Full-width card under the paid plans: price and button on the left, features on the right (stacked below md). */
 function FreeCard({ plan, currency }: { plan: SubscriptionPlan; currency: PricingCurrency | null }) {
   const amount = currency === "USD" ? plan.plan_price_usd : currency === "INR" ? plan.plan_price : null;
   const isFree = amount !== null && amount !== undefined && amount.trim() !== "" && Number(amount) === 0;
@@ -68,8 +69,9 @@ function FreeCard({ plan, currency }: { plan: SubscriptionPlan; currency: Pricin
   return (
     <article
       aria-label={plan.plan_name + " plan"}
-      className="relative flex flex-col rounded-[24px] border border-[#0B1220]/[0.08] bg-white px-[22px] py-[22px] text-[#0B1220] shadow-[0_18px_48px_rgba(70,50,30,0.07)] transition-all duration-500 hover:-translate-y-1 hover:border-[#D9631E]/25 hover:shadow-[0_28px_60px_rgba(217,99,30,0.12)] sm:px-[26px] sm:py-[26px]"
+      className="relative flex flex-col rounded-[24px] border border-[#0B1220]/[0.08] bg-white md:grid md:grid-cols-[280px_1fr] md:items-center md:gap-[32px] lg:grid-cols-[320px_1fr] lg:gap-[44px] px-[22px] py-[22px] text-[#0B1220] shadow-[0_18px_48px_rgba(70,50,30,0.07)] transition-all duration-500 hover:-translate-y-1 hover:border-[#D9631E]/25 hover:shadow-[0_28px_60px_rgba(217,99,30,0.12)] sm:px-[26px] sm:py-[26px]"
     >
+      <div className="flex flex-col">
       <h3 className="m-0 text-[22px] font-bold">{plan.plan_name}</h3>
       <p className="m-0 mt-[3px] text-[14px] text-[#4B5466]">For {plan.domain_limit} {plan.domain_limit === 1 ? "website" : "websites"}</p>
       <div className="@container mt-[16px] flex flex-nowrap items-end gap-[6px]">
@@ -89,7 +91,8 @@ function FreeCard({ plan, currency }: { plan: SubscriptionPlan; currency: Pricin
       ) : (
         <Link to="/contact-us" className={buttonClass}>Contact us <ArrowRight className="h-[16px] w-[16px]" aria-hidden="true" /></Link>
       )}
-      <ul className="m-0 mt-[18px] flex list-none flex-col gap-[9px] border-t border-dashed border-[#0B1220]/[0.12] p-0 pt-[16px]">
+      </div>
+      <ul className="m-0 mt-[18px] grid list-none grid-cols-1 gap-x-[28px] sm:grid-cols-2 gap-y-[9px] border-t border-dashed border-[#0B1220]/[0.12] p-0 pt-[16px] md:mt-0 md:gap-y-[14px] md:border-l md:border-t-0 md:py-[8px] md:pl-[32px] lg:pl-[44px] xl:grid-cols-3">
         {featuresFor(plan).map((feature) => (
           <FeatureItem key={feature}>{feature}</FeatureItem>
         ))}
@@ -399,21 +402,23 @@ export default function PricingSection() {
           </p>
         </div>
 
-        {/* Free | Pro (1 / 3 / 10 websites) | Custom.
-            Below lg: Free and Custom share a row, the Pro group sits full width under them. */}
-        <div className="mx-auto mt-[48px] grid max-w-[520px] grid-cols-1 items-start gap-[30px] sm:max-w-[1460px] sm:grid-cols-2 sm:gap-x-[18px] lg:grid-cols-[1fr_3.5fr_1fr] lg:gap-[16px]">
-          <div className="sm:order-1 lg:pt-[58px]">
-            {freePlans.map((plan) => <FreeCard key={plan.id} plan={plan} currency={currency} />)}
-          </div>
-          <div className="sm:order-3 sm:col-span-2 lg:order-2 lg:col-span-1">
+        {/* Pro (1 / 3 / 10 websites) | Custom, then Free full width at the bottom.
+            Below lg everything stacks in that order. */}
+        <div className="mx-auto mt-[48px] grid max-w-[520px] grid-cols-1 items-start gap-[30px] sm:max-w-[1460px] lg:grid-cols-[3.5fr_1fr] lg:gap-[16px]">
+          <div>
             {status === "loading" && <p role="status">Loading plans…</p>}
             {status === "error" && <p role="alert">Unable to load plans. Please try again later.</p>}
             {status === "ready" && plans.length === 0 && <p>No plans are currently available.</p>}
             {paidPlans.length > 0 && <ProGroup plans={paidPlans} currency={currency} />}
           </div>
-          <div className="sm:order-2 lg:order-3 lg:pt-[58px]">
+          <div className="lg:pt-[58px]">
             <CustomCard />
           </div>
+          {freePlans.length > 0 && (
+            <div className="lg:col-span-2 lg:mt-[6px]">
+              {freePlans.map((plan) => <FreeCard key={plan.id} plan={plan} currency={currency} />)}
+            </div>
+          )}
         </div>
 
         {/* Money-back guarantee, full width */}

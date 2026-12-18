@@ -3,11 +3,11 @@ import gsap from "gsap";
 import type { PurchasePlan } from "../../../hooks/useProductPurchase.ts";
 import { cheapestPlan, planPrice } from "./plans.ts";
 
-type Props = { plans: PurchasePlan[]; drawerOpen: boolean; onOpen: () => void };
+type Props = { plans: PurchasePlan[]; drawerOpen: boolean; onOpen: () => void; label?: string };
 
 /** Desktop: a fixed right column with the plans card (opens the drawer) and the pre-sale contact. Appears once the hero has scrolled away; steps aside again for the site footer.
  *  Tablets and phones: the same job as a slim bar at the bottom of the screen. */
-const PlansSide = ({ plans, drawerOpen, onOpen }: Props) => {
+const PlansSide = ({ plans, drawerOpen, onOpen, label = "TDBuySell plans" }: Props) => {
   const sideRef = useRef<HTMLDivElement>(null);
   const [pastHero, setPastHero] = useState(false);
 
@@ -61,7 +61,7 @@ const PlansSide = ({ plans, drawerOpen, onOpen }: Props) => {
     <>
       <div className={`pbar ${barOn ? "is-on" : ""}`} aria-hidden={!barOn}>
         <div className="pbar-copy">
-          <small>TDBuySell plans from</small>
+          <small>{label} from</small>
           <b>{cheapest ? planPrice(cheapest) : "…"}</b>
         </div>
         <a
@@ -101,7 +101,7 @@ const PlansSide = ({ plans, drawerOpen, onOpen }: Props) => {
           type="button"
           aria-controls="pdrawer"
           aria-expanded={drawerOpen}
-          aria-label="View all TDBuySell plans and prices"
+          aria-label={`View all ${label} and prices`}
           onClick={onOpen}
         >
           <span className="ptab-ic" aria-hidden="true">

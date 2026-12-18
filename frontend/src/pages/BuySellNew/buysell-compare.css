@@ -1,8 +1,6 @@
-/* TDBuySell compare page (/products/buysell/compare) in the new page's look.
-   ProductComparison keeps its markup, data and the shared stylesheet (/product-detail/css/styles.css,
-   which also gives the layout and the phone and tablet sizes). For BuySell it wraps the page in .bsc and
-   uses the glass header; these rules only change the look: fonts, colours, glass, spacing.
-   Other products' compare pages never get .bsc, so they are unchanged. */
+/* The compare page (/products/compare, one page for every product) in the new look.
+   ProductComparison uses the shared stylesheet (/product-detail/css/styles.css) for the layout and the
+   phone and tablet sizes; these rules change the look: fonts, colours, glass, spacing. */
 
 .bsc {
   --ink: #0f1530;
@@ -43,8 +41,10 @@
 .bsc .fc-back { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--ink-2);
   background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 8px 18px -14px rgba(40, 52, 120, .5); transition: background .2s, color .2s; }
 .bsc .fc-back:hover { background: #fff; color: var(--ink); }
-/* the back link sits in the hero's right column, above the intro text */
-.bsc .bsc-back { align-self: flex-start; }
+/* the compare page's hero (.bsl-hero): heading on two even lines, back link and facts in one centred row */
+.bsc .compare-page .bsl-hero .h1 { max-width: 900px; text-wrap: balance; }
+.bsc .compare-page .bsl-hero .chips { justify-content: center; align-items: center; gap: 10px; margin: 8px 0 0; }
+.bsc .compare-page .fc-wrap { padding-top: 20px; }
 .bsc .btn { font-family: var(--body); }
 .bsc .btn-dark, .bsc .fc-top-btn { height: 42px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 600; color: #fff;
   background: linear-gradient(180deg, #2a2f45, #0f1530); box-shadow: 0 14px 26px -12px rgba(15, 21, 48, .75), inset 0 1px 0 rgba(255, 255, 255, .18); }
@@ -68,6 +68,14 @@
 .bsc .chip.stat b { color: var(--ink); }
 .bsc .chip.is-accent { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--brand-2), var(--violet)); box-shadow: 0 10px 20px -10px rgba(74, 108, 247, .9); }
 .bsc .chip.stat .dot { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .3); }
+
+/* ---------- Product choice ---------- */
+.bsc .bsc-products { display: flex; flex-wrap: wrap; justify-content: center; align-self: center; gap: 4px; max-width: 100%; margin: 10px auto 0; padding: 5px; border-radius: 16px;
+  background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 14px 30px -20px rgba(40, 52, 120, .5); }
+.bsc .bsc-products a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--ink-2); transition: background .2s, color .2s; }
+.bsc .bsc-products a:hover { color: var(--ink); background: rgba(255, 255, 255, .8); }
+.bsc .bsc-products a:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+.bsc .bsc-products a[aria-current] { color: #fff; background: linear-gradient(135deg, var(--brand-2), var(--violet)); box-shadow: 0 10px 20px -10px rgba(74, 108, 247, .9); }
 
 /* ---------- Comparison table ---------- */
 .bsc .fc-wrap { width: min(1320px, calc(100% - 96px)); max-width: none; padding: 28px 0 110px; }

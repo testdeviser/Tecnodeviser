@@ -85,6 +85,8 @@
 
 .bsl .bsl-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
 .bsl .bsl-price small { display: block; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+.bsl .bsl-price .bsl-per { font-size: 13px; color: var(--muted); }
+.bsl .bsl-foot .bsl-btn { flex-shrink: 0; }
 .bsl .bsl-price b { font: 500 30px/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
 
 .bsl .bsl-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 12px; cursor: pointer;

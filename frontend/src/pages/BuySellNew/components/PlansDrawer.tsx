@@ -5,10 +5,10 @@ import type { useProductPurchase } from "../../../hooks/useProductPurchase.ts";
 import { PLATFORMS, featureRows, planAdds, planMark, planPrice } from "./plans.ts";
 
 type Purchase = ReturnType<typeof useProductPurchase>;
-type Props = { purchase: Purchase; open: boolean; onClose: () => void; comparePath: string };
+type Props = { purchase: Purchase; open: boolean; onClose: () => void; comparePath: string; label?: string };
 
 /** Slides in from the right with all plans side by side. Buy, Add to cart and quantity use the real cart. */
-const PlansDrawer = ({ purchase, open, onClose, comparePath }: Props) => {
+const PlansDrawer = ({ purchase, open, onClose, comparePath, label = "TDBuySell plans" }: Props) => {
   const { plans, status, pendingPlanId, cartItemFor, buyNow, addToCart, updateQuantity, decrease, increase } = purchase;
   const drawerRef = useRef<HTMLElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
@@ -60,7 +60,7 @@ const PlansDrawer = ({ purchase, open, onClose, comparePath }: Props) => {
           <div>
             <span className="eyebrow">
               <i />
-              TDBuySell plans
+              {label}
             </span>
             <div className="pd-title">
               <h3 id="pdrawerTitle">Pick your plan</h3>

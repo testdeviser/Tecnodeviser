@@ -141,9 +141,10 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
           aria-controls="configurator-mobile-menu"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[12px] border border-[#0F172A]/10 bg-white text-[#0B1220] shadow-[0_4px_14px_rgba(15,23,42,0.06)] lg:hidden"
+          aria-label={menuOpen ? "Close sections menu" : "Open sections menu"}
+          className="flex h-[44px] cursor-pointer gap-[7px] px-[12px] font-['Golos_Text'] text-[15px] font-semibold sm:w-[44px] sm:px-0 items-center justify-center rounded-[12px] border border-[#0F172A]/10 bg-white text-[#0B1220] shadow-[0_4px_14px_rgba(15,23,42,0.06)] lg:hidden"
         >
+          <span className="max-[359px]:hidden sm:hidden">Sections</span>
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
         </div>
@@ -157,7 +158,7 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
           menuOpen ? "grid-rows-[1fr] border-t border-[#0F172A]/[0.06] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
         }`}
       >
-        <div className="overflow-hidden">
+        <div className="max-h-[calc(100dvh-69px)] overflow-y-auto overflow-x-hidden sm:max-h-[calc(100dvh-81px)]">
           <nav aria-label="Configurator page sections (menu)" className="px-[16px] pb-[20px] pt-[8px] xs:px-[20px] sm:px-[32px]">
             <ul className="m-0 flex list-none flex-col p-0">
               {navLinks.map((link) => (

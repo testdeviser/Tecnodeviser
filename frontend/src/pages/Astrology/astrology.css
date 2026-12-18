@@ -1,0 +1,129 @@
+/* /products/astrology: only what the BuySell styles don't have, mainly the drawn sample screens.
+   Phone screens are sized in cqw of the phone frame (.sp), windows in cqw of the window (.ax-win). */
+
+/* phone: home and birth chart */
+.bsp.ast .ax-home { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 3.4cqw; padding: 2cqw 4.500cqw 0; background: #fffaf3; color: var(--ink); font-size: 4cqw; line-height: 1.3; }
+.bsp.ast .ax-home .ic { width: 5.600cqw; height: 5.600cqw; flex: none; }
+.bsp.ast .ax-top { display: flex; align-items: center; justify-content: space-between; padding: 1.500cqw 0; }
+.bsp.ast .ax-top b { font-size: 6cqw; font-weight: 700; letter-spacing: -.02em; }
+.bsp.ast .ax-top span { display: flex; align-items: center; gap: 1.400cqw; padding: 1.400cqw 3cqw; border-radius: 99px; background: #fde4ee; color: #ad1457; font-size: 4cqw; font-weight: 700; }
+.bsp.ast .ax-today { display: flex; align-items: center; gap: 4cqw; padding: 5cqw; border-radius: 6cqw; color: #fff; background: linear-gradient(125deg, #a3144d, #d81b60); }
+.bsp.ast .ax-today .ic { width: 16cqw; height: 16cqw; color: #ffe1a1; }
+.bsp.ast .ax-today small { display: block; font-size: 3.600cqw; opacity: .9; }
+.bsp.ast .ax-today b { display: block; font-size: 7cqw; font-weight: 700; line-height: 1.15; }
+.bsp.ast .ax-today p { margin: .8cqw 0 0; font-size: 3.700cqw; line-height: 1.3; color: #fff; }
+.bsp.ast .ax-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2cqw; }
+.bsp.ast .ax-tiles span { display: grid; justify-items: center; gap: 1.600cqw; font-size: 3.500cqw; font-weight: 600; white-space: nowrap; }
+.bsp.ast .ax-tiles i { width: 15cqw; height: 15cqw; display: grid; place-items: center; border-radius: 4.500cqw; background: #fff; color: #c2185b; box-shadow: 0 1px 3px rgba(110, 30, 60, .12); }
+.bsp.ast .ax-tiles .ic { width: 7.500cqw; height: 7.500cqw; }
+.bsp.ast .ax-label { display: flex; align-items: baseline; justify-content: space-between; margin-top: 1cqw; }
+.bsp.ast .ax-label b { font-size: 4.800cqw; font-weight: 700; }
+.bsp.ast .ax-label span { font-size: 3.600cqw; font-weight: 600; color: #ad1457; }
+.bsp.ast .ax-person { display: flex; align-items: center; gap: 3cqw; padding: 3cqw; border-radius: 4.500cqw; background: #fff; box-shadow: 0 1px 3px rgba(110, 30, 60, .08); }
+.bsp.ast .ax-person i, .bsp.ast .ax-av { flex: none; width: 12cqw; height: 12cqw; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #ffe3c2, #fbd3e2); color: #880e4f; font-style: normal; font-size: 4cqw; font-weight: 700; }
+.bsp.ast .ax-person div { flex: 1; min-width: 0; }
+.bsp.ast .ax-person b { display: block; font-size: 4.300cqw; font-weight: 700; }
+.bsp.ast .ax-person small { display: block; font-size: 3.300cqw; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bsp.ast .ax-person em { padding: 1.600cqw 3.600cqw; border-radius: 99px; background: var(--ink); color: #fff; font-style: normal; font-size: 3.600cqw; font-weight: 600; }
+.bsp.ast .ax-nav { display: flex; justify-content: space-around; margin: auto -4.500cqw 0; padding: 3.500cqw 0 6cqw; background: #fff; border-top: 1px solid #f3e3dc; color: #a58a93; }
+.bsp.ast .ax-nav .ic { width: 6.500cqw; height: 6.500cqw; }
+.bsp.ast .ax-nav .ic:first-child { color: #c2185b; }
+.bsp.ast .ax-chart { display: block; width: 100%; height: auto; }
+.bsp.ast .ax-chart path { fill: #fff; stroke: #c8772a; stroke-width: 1.600; }
+.bsp.ast .ax-chart text { font: 600 13px var(--body); fill: #866876; }
+.bsp.ast .ax-chart .p { font-size: 14px; font-weight: 700; fill: #ad1457; }
+.bsp.ast .ax-planet { display: flex; align-items: center; gap: 2cqw; padding: 3.200cqw 4cqw; border-radius: 4cqw; background: #fff; font-size: 4.200cqw; }
+.bsp.ast .ax-planet b { width: 20cqw; font-weight: 700; }
+.bsp.ast .ax-planet small { margin-left: auto; font-size: 3.700cqw; color: var(--ink-2); }
+.bsp.ast .ax-cta { padding: 4cqw; border-radius: 4cqw; background: var(--ink); color: #fff; font-size: 4.200cqw; font-weight: 600; text-align: center; }
+.bsp.ast .ch-in i .ic { width: 5cqw; height: 5cqw; }
+.bsp.ast .ax-balance { padding: 6cqw; border-radius: 6cqw; color: #fff; background: linear-gradient(125deg, #a3144d, #d81b60); }
+.bsp.ast .ax-balance small { display: block; font-size: 4cqw; }
+.bsp.ast .ax-balance b { font-size: 12cqw; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.bsp.ast .ax-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.400cqw; }
+.bsp.ast .ax-amounts span { padding: 3cqw 0; border-radius: 4cqw; background: #fff; border: 1px solid #f3e3dc; font-size: 4.200cqw; font-weight: 700; text-align: center; }
+.bsp.ast .ax-amounts .on { background: #fde4ee; border-color: #c2185b; color: #ad1457; }
+.bsp.ast .ax-person strong { font-size: 4.300cqw; font-weight: 700; }
+
+/* windows: admin panel and website */
+.bsp.ast .ax-win { container-type: inline-size; }
+.bsp.ast .ax-admin { display: grid; grid-template-columns: 21cqw 1fr; min-height: 51cqw; background: #fffaf3; color: var(--ink); font-size: 1.700cqw; line-height: 1.35; }
+.bsp.ast .ax-win .ic { width: 2.200cqw; height: 2.200cqw; flex: none; }
+.bsp.ast .ax-menu { display: flex; flex-direction: column; gap: .7cqw; padding: 2.200cqw 1.400cqw; background: #fff; border-right: 1px solid #f3e3dc; }
+.bsp.ast .ax-menu b { padding: 0 1cqw 1.600cqw; font-size: 2.300cqw; font-weight: 700; letter-spacing: -.02em; }
+.bsp.ast .ax-menu span { display: flex; align-items: center; gap: 1cqw; padding: .95cqw 1cqw; border-radius: 1cqw; color: var(--ink-2); white-space: nowrap; }
+.bsp.ast .ax-menu .on { background: #fde4ee; color: #ad1457; font-weight: 600; }
+.bsp.ast .ax-page { padding: 2.600cqw; min-width: 0; }
+.bsp.ast .ax-page-top { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; margin-bottom: 1.800cqw; }
+.bsp.ast .ax-page-top b { display: block; font-size: 2.700cqw; font-weight: 700; letter-spacing: -.02em; }
+.bsp.ast .ax-page-top small { display: block; font-size: 1.600cqw; color: var(--ink-2); }
+.bsp.ast .ax-page-top em { flex: none; padding: 1.100cqw 1.800cqw; border-radius: 1cqw; background: #ad1457; color: #fff; font-style: normal; font-weight: 600; }
+.bsp.ast .ax-row { display: grid; grid-template-columns: 1.300fr 1.200fr .8fr .9fr; align-items: center; padding: 1.150cqw 1.600cqw; background: #fff; border-bottom: 1px solid #f6e9e2; }
+.bsp.ast .ax-row > span { display: flex; align-items: center; gap: 1.200cqw; white-space: nowrap; }
+.bsp.ast .ax-row:last-child { border-radius: 0 0 1.400cqw 1.400cqw; border-bottom: 0; }
+.bsp.ast .ax-row-head { border-radius: 1.400cqw 1.400cqw 0 0; font-weight: 600; color: var(--ink-2); }
+.bsp.ast .ax-row i { width: 4cqw; height: 4cqw; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #ffe3c2, #fbd3e2); color: #880e4f; font-style: normal; font-size: 1.400cqw; font-weight: 700; }
+.bsp.ast .ax-row em { padding: .5cqw 1.300cqw; border-radius: 99px; background: #def5e8; color: #14693a; font-style: normal; font-size: 1.500cqw; font-weight: 600; }
+.bsp.ast .ax-row em.wait { background: #fdeed2; color: #8a5208; }
+.bsp.ast .ax-set { display: flex; align-items: center; justify-content: space-between; padding: 1.800cqw; margin-bottom: 1.200cqw; border-radius: 1.200cqw; background: #fff; border: 1px solid #f3e3dc; }
+.bsp.ast .ax-set b { padding: .6cqw 1.800cqw; border-radius: .8cqw; background: #fdf1e2; }
+.bsp.ast .ax-web { background: #fff; color: var(--ink); font-size: 2.200cqw; }
+.bsp.ast .ax-web-nav { display: flex; align-items: center; gap: 3cqw; padding: 2cqw 3cqw; color: var(--ink-2); }
+.bsp.ast .ax-web-nav b { margin-right: auto; font-size: 3cqw; font-weight: 700; color: var(--ink); }
+.bsp.ast .ax-web em { padding: 1.200cqw 2.400cqw; border-radius: 99px; background: var(--ink); color: #fff; font-style: normal; font-weight: 600; }
+.bsp.ast .ax-web-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2cqw; padding: 0 3cqw; }
+.bsp.ast .ax-web-hero > div { padding: 3cqw; border-radius: 2.400cqw; }
+.bsp.ast .ax-web-hero b { display: block; font-family: var(--display); font-size: 3.600cqw; font-weight: 700; line-height: 1.12; }
+.bsp.ast .ax-web-kundli { display: grid; grid-template-columns: 1fr 17cqw; align-items: center; gap: 2cqw; background: #fdf0d8; color: #5a3416; }
+.bsp.ast .ax-web-kundli em { display: inline-block; margin-top: 2cqw; background: #ffd21f; color: #4a148c; white-space: nowrap; }
+.bsp.ast .ax-web-panchang { background: #c2185b; color: #fff; }
+.bsp.ast .ax-web-panchang b { color: #ffd8aa; }
+.bsp.ast .ax-web-panchang p { display: flex; gap: 1.200cqw; margin: 1.800cqw 0; font-size: 2cqw; font-weight: 600; white-space: nowrap; }
+.bsp.ast .ax-web-panchang p span { padding: 1cqw 1.600cqw; border-radius: 1.200cqw; background: #fff; color: #4a0d2b; }
+.bsp.ast .ax-web-panchang small { display: block; font-size: 2.100cqw; line-height: 1.6; }
+.bsp.ast .ax-web-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.800cqw; padding: 2.400cqw 3cqw 3cqw; }
+.bsp.ast .ax-web-cards span { display: flex; align-items: center; justify-content: center; gap: 1.200cqw; padding: 1.900cqw 0; border-radius: 1.600cqw; background: #fdf1e2; font-weight: 600; }
+.bsp.ast .ax-web-cards .ic { width: 3.200cqw; height: 3.200cqw; color: #c2185b; }
+
+/* where the screens sit */
+.bsp.ast .ax-stage { position: relative; aspect-ratio: 760 / 600; border-radius: 20px; background: linear-gradient(150deg, #fff6ea, #fde3e0 55%, #ffe9c9); }
+.bsp.ast .ax-s-admin { left: 19%; top: 5%; width: 62%; }
+.bsp.ast .ax-s-web { left: 25%; bottom: 5%; width: 50%; }
+.bsp.ast .ax-s-left { left: 2.500%; top: 30%; width: 22%; rotate: -4deg; }
+.bsp.ast .ax-s-right { right: 2.500%; top: 30%; width: 22%; rotate: 4deg; }
+.bsp.ast .v-web .ax-dc-web { left: 18px; top: 18px; width: 420px; }
+.bsp.ast .v-web .search-card .result { margin-top: 0; }
+.bsp.ast .ax-face { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #ffe3c2, #fbd3e2); color: #880e4f; font-size: 15px; font-weight: 700; }
+.bsp.ast .approve .row .ax-face { font-size: 15px; color: #880e4f; }
+.bsp.ast .ax-list { display: grid; gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 14.500px; color: var(--ink-2); }
+.bsp.ast .ax-list li { display: flex; align-items: center; gap: 10px; }
+.bsp.ast .ax-list svg { width: 16px; height: 16px; flex: none; color: #16a36a; }
+.bsp.ast .ax-chip-ic { background: linear-gradient(135deg, #e07a1f, #c2185b); }
+.bsp.ast .chip .ax-chip-ic .ic { width: 19px; height: 19px; }
+.bsp.ast .ax-rev-phone { position: relative; width: 250px; margin: 0 auto; box-shadow: 0 34px 50px -20px rgba(110, 30, 60, .4); }
+.bsp.ast .admin-stage .ax-chip-b { right: 20px; top: 380px; width: auto; z-index: 4; }
+.bsp.ast .ax-chip-b::after { display: none; }
+
+@media (max-width: 1100px) {
+  .bsp.ast .admin-stage .ax-chip-b { position: relative !important; right: auto; top: auto; }
+}
+@media (max-width: 600px) {
+  .bsp.ast .ax-stage { aspect-ratio: 760 / 640; }
+}
+
+/* the product's round zodiac mark, simplified */
+.bsp.ast .ax-brand { display: flex; align-items: center; gap: .35em; white-space: nowrap; }
+.bsp.ast .ax-brand i { flex: none; width: 1.250em; height: 1.250em; border-radius: 50%; background: radial-gradient(circle, #f6c945 0 22%, #2f5fb3 24% 44%, #1d1a2c 46% 50%, transparent 51%), repeating-conic-gradient(#1d1a2c 0 8deg, #f6c945 8deg 30deg); box-shadow: 0 0 0 .07em #1d1a2c; }
+.bsp.ast .ax-web-nav .ax-brand, .bsp.ast .ax-menu .ax-brand { letter-spacing: -.02em; }
+
+/* the "You" label sits above its pointer, clear of the Astrologer label beside it */
+.bsp.ast .cur-owner { flex-direction: column-reverse; margin-top: -34px; }
+
+/* softer background, and warm colours where the BuySell design uses blue pictures or tints */
+.bsp.ast .bg .b1 { --c: rgba(240, 98, 146, .22); }
+.bsp.ast .cta-final { background: radial-gradient(520px 300px at 8% 100%, rgba(255, 193, 100, .5), transparent 75%), radial-gradient(520px 300px at 94% 0%, rgba(240, 98, 146, .3), transparent 75%), #fffaf3; }
+.bsp.ast .g-use .feat-ic, .bsp.ast .c-use > i { background: #fff0d6; color: #a34a0c; }
+.bsp.ast .v-web .search-card { background: rgba(255, 255, 255, .95); }
+.bsp.ast .ax-menu .ax-brand { font-size: 2cqw; }
+.bsp.ast .ax-pay { position: relative; width: 230px; margin: 0 auto; }
+.bsp.ast .ax-pay .sp { position: relative; width: 100%; }

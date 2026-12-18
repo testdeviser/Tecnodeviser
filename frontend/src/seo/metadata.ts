@@ -58,6 +58,7 @@ const fixedPages: Record<string, [string, string]> = {
   '/case-studies': ['Case Studies', 'Explore Techno Deviser projects across website development, eCommerce, design, and digital marketing.'],
   '/our-services': ['Our Services', 'Explore website development, UI/UX design, SEO, digital marketing, hosting, and business consulting services.'],
   '/products/buysell': ['TD BuySell Marketplace Software', 'Build and manage a buy and sell marketplace with TD BuySell.'],
+  '/products/astrology': ['Astrology App & Website Software', 'Launch your own branded astrology platform with horoscopes, Kundli and paid astrologer consultations.'],
   '/products': ['Our Products', 'Explore digital products and business solutions from Techno Deviser.'],
   '/products/support': ['Support - Products', 'Answers to common questions about Techno Deviser products, plans, payments, licensing, installation and support.'],
   '/products/installation': ['Installation - Products', 'How Techno Deviser installs and sets up your product, from your order to going live.'],

@@ -160,7 +160,7 @@ export default function CompareFeatures() {
     <section
       id="compare"
       aria-labelledby="compare-title"
-      className="relative hidden bg-[#F6EEE6] font-['Golos_Text'] text-[#0B1220] sm:block"
+      className="relative bg-[#F6EEE6] font-['Golos_Text'] text-[#0B1220]"
     >
       <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[56px] sm:pb-[72px] lg:pb-[88px] pt-[50px]">
         <div className="mx-auto max-w-[1460px]">
@@ -181,7 +181,7 @@ export default function CompareFeatures() {
             </p>
           </div>
 
-          <p className="m-0 mt-[28px] text-center text-[13px] text-[#4B5466] lg:hidden" aria-hidden="true">
+          <p className="m-0 mt-[28px] text-center text-[13px] text-[#4B5466] md:hidden" aria-hidden="true">
             Swipe sideways to see every plan &rarr;
           </p>
           {/* Below lg the box scrolls both ways (so the header can stick inside it);
@@ -244,9 +244,14 @@ export default function CompareFeatures() {
                           {plan.name}
                         </span>
                         <span className="mt-[6px] flex flex-wrap items-baseline justify-center gap-x-[6px] gap-y-[2px]">
-                          <span className="whitespace-nowrap text-[20px] font-bold tracking-[-0.02em] text-[#0B1220] sm:text-[22px]">{displayedPrice(plan)}</span>
-                          <span className="whitespace-nowrap text-[13px] text-[#4B5466]">/ year</span>
-
+                          {/\d/.test(displayedPrice(plan)) ? (
+                            <>
+                              <span className="whitespace-nowrap text-[20px] font-bold tracking-[-0.02em] text-[#0B1220] sm:text-[22px]">{displayedPrice(plan)}</span>
+                              <span className="whitespace-nowrap text-[13px] text-[#4B5466]">/ year</span>
+                            </>
+                          ) : (
+                            <span className="text-[14px] font-semibold leading-[1.35] text-[#0B1220] lg:text-[16px]">{displayedPrice(plan)}</span>
+                          )}
                         </span>
                         <PlanButton plan={plan} />
                       </div>

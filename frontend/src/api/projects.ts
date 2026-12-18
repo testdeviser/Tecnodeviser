@@ -38,6 +38,13 @@ export const getProjectSlug = (project: Project) =>
 export const getProjectPath = (project: Project) =>
   `/products/${encodeURIComponent(getProjectSlug(project))}`;
 
+/** One compare page for every product; the link says which product is chosen. */
+export const getComparePath = (slug: string) => `/products/compare?product=${encodeURIComponent(slug)}`;
+
+// The Configurator compares its plans on its own page, so it isn't a choice on the shared one
+export const CONFIGURATOR_SLUG = "deviser-product-configurator";
+export const CONFIGURATOR_COMPARE_PATH = "/products/smart-product-configurator#compare";
+
 export async function getProjects(signal?: AbortSignal): Promise<Project[]> {
   if (!apiBaseUrl) {
     throw new Error("VITE_API_BASE_URL is not configured.");

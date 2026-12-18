@@ -1,0 +1,160 @@
+/* Checkout (/checkout) in the Products page's look.
+   The shell (.bsc: colours, fonts, background, glass header) comes from BuySellNew/buysell-compare.css and the
+   hero, width and dark button (.bsl) from products-page.css; these rules style the order, the summary and the
+   phone pay bar. The cart, coupon and payment logic is unchanged. */
+
+/* above the footer, so the fixed pay bar isn't covered by it */
+.bsc.ck { z-index: 1; }
+.ck .ck-main { min-height: 70vh; padding-bottom: 90px; }
+.ck p { margin: 0; }
+.ck p:not(.lead) { font-family: var(--body); }
+.ck button { font-family: var(--body); }
+.ck button:disabled { cursor: not-allowed; }
+.ck :is(button, a):focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+
+.ck .ck-body { padding-top: 28px; }
+
+/* ---------- Shared pieces ---------- */
+.ck .ck-card { border-radius: 26px; background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 24px 50px -30px rgba(40, 52, 120, .4), 0 2px 6px rgba(40, 52, 120, .04);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.ck .ck-h2 { margin: 0; font: 600 22px/1.25 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.ck .ck-text { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.ck .ck-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--brand-2); text-decoration: none; }
+.ck .ck-link:hover { text-decoration: underline; }
+.ck .ck-alert { margin-bottom: 20px; padding: 14px 18px; border-radius: 16px; font-size: 14px; font-weight: 500; color: #2f4fd0; background: rgba(74, 108, 247, .1); border: 1px solid rgba(74, 108, 247, .22); }
+.ck .ck-alert.is-error { font-weight: 600; color: #b3261e; background: #fdeeee; border-color: #f5c9c6; }
+.ck .ck-inline-error { font-size: 13px; font-weight: 500; color: #b3261e; }
+.ck .ck-inline-error.is-link { padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; cursor: pointer; }
+.ck svg.animate-spin { color: var(--brand-2); }
+
+.ck .ck-pay { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 22px; border: 0; border-radius: 14px; cursor: pointer;
+  font-size: 16px; font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--brand-2), var(--violet)); box-shadow: 0 16px 30px -14px rgba(74, 108, 247, .9), inset 0 1px 0 rgba(255, 255, 255, .22);
+  transition: filter .2s, transform .2s; }
+.ck .ck-pay:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+.ck .ck-pay:disabled { cursor: wait; opacity: .6; }
+
+/* ---------- Loading, empty, paid ---------- */
+.ck .ck-loading { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 260px; color: var(--ink-2); }
+.ck .ck-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 64px 24px; text-align: center; }
+.ck .ck-empty .bsl-btn { margin-top: 16px; }
+.ck .ck-empty-icon { display: grid; place-items: center; width: 84px; height: 84px; margin-bottom: 10px; border-radius: 26px; color: var(--brand-2); background: linear-gradient(135deg, rgba(74, 108, 247, .12), rgba(123, 108, 246, .22)); }
+.ck .ck-done { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 760px; margin: 0 auto; padding: 32px; }
+.ck .ck-license { width: 100%; padding: 16px 18px; border-radius: 16px; background: rgba(74, 108, 247, .07); border: 1px solid rgba(74, 108, 247, .18); }
+.ck .ck-license-name { margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.ck .ck-license-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ck .ck-license code { font-size: 15px; word-break: break-all; color: var(--ink); }
+.ck .ck-btn-light { height: 38px; padding: 0 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink); background: #fff; border: 1.5px solid rgba(15, 21, 48, .14); }
+.ck .ck-btn-light:hover { color: var(--brand-2); border-color: var(--brand-2); }
+
+/* ---------- Order items ---------- */
+.ck .ck-grid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 28px; align-items: start; }
+.ck .ck-items-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; margin-bottom: 16px; }
+.ck .ck-count { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--brand-2); background: rgba(74, 108, 247, .12); }
+.ck .ck-items { display: grid; gap: 20px; }
+.ck .ck-item { padding: 20px; }
+.ck .ck-item-top { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.ck .ck-thumb { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 18px; background: #eef2fb; text-decoration: none; }
+.ck .ck-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ck .ck-thumb span { font: 600 32px/1 var(--display); color: var(--brand-2); }
+.ck .ck-item-name a { font: 600 21px/1.25 var(--display); letter-spacing: -.02em; color: var(--ink); text-decoration: none; transition: color .2s; }
+.ck .ck-item-name a:hover { color: var(--brand-2); }
+.ck .ck-item-name p { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.ck .ck-item-acts { display: flex; align-items: center; }
+
+.ck .ck-qty { display: inline-flex; align-items: center; overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 22px -16px rgba(40, 52, 120, .45); }
+.ck .ck-qty button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.ck .ck-qty button:hover:not(:disabled) { color: var(--brand-2); background: rgba(74, 108, 247, .08); }
+.ck .ck-qty button:disabled { cursor: not-allowed; opacity: .4; }
+.ck .ck-qty button:focus-visible { outline-offset: -2px; }
+.ck .ck-qty input { width: 42px; height: 44px; padding: 0; border: 0; outline: none; text-align: center; font: 600 15px/1 var(--body); color: var(--ink); background: none; }
+.ck .ck-qty input:focus-visible { box-shadow: inset 0 -2px 0 var(--brand-2); }
+
+.ck .ck-plans { min-width: 0; margin: 20px 0 0; padding: 18px; border-radius: 18px; background: rgba(74, 108, 247, .05); border: 1px solid rgba(74, 108, 247, .12); }
+.ck .ck-plans-head { display: flex; align-items: center; gap: 12px; }
+.ck .ck-plans-head p { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.ck .ck-plans-head .ck-plans-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+.ck .ck-plans-icon { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: #fff; background: linear-gradient(135deg, var(--brand-2), var(--violet)); }
+.ck .ck-plan-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.ck .ck-plan { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 14px; text-align: left; cursor: pointer;
+  background: #fff; border: 1.5px solid var(--line); transition: border-color .2s, box-shadow .2s; }
+.ck .ck-plan:hover:not(:disabled) { border-color: rgba(74, 108, 247, .5); }
+.ck .ck-plan:disabled { opacity: .6; }
+.ck .ck-plan b { padding-right: 20px; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.ck .ck-plan-price { order: 1; font: 600 18px/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.ck .ck-plan-dur { order: 2; font-size: 12px; color: var(--ink-2); }
+.ck .ck-plan.is-on { border-color: var(--brand-2); box-shadow: 0 14px 26px -18px rgba(74, 108, 247, .9), 0 0 0 3px rgba(74, 108, 247, .12); }
+.ck .ck-plan.is-on .ck-plan-price { color: #3d5be0; }
+.ck .ck-plan svg { position: absolute; top: 12px; right: 12px; color: #fff; fill: var(--brand-2); }
+
+.ck .ck-item-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.ck .ck-item-foot p { font-size: 13px; color: var(--ink-2); }
+.ck .ck-item-foot b { font-weight: 600; color: var(--ink); }
+.ck .ck-item-total { flex-shrink: 0; text-align: right; }
+.ck .ck-item-foot .ck-item-price { margin-top: 2px; font: 600 24px/1.15 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.ck .ck-updating { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; font-weight: 500; color: var(--brand-2); }
+.ck .ck-continue { min-height: 44px; margin-top: 14px; font-size: 14px; }
+
+/* ---------- Order summary ---------- */
+.ck .ck-summary { position: sticky; top: 100px; margin-top: 48px; padding: 24px; }
+.ck .ck-sum-part { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.ck .ck-sum-items { display: grid; gap: 14px; }
+.ck .ck-sum-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; font-size: 14px; }
+.ck .ck-sum-item > div { min-width: 0; }
+.ck .ck-sum-item p { font-size: 13px; color: var(--ink-2); }
+.ck .ck-sum-item .ck-sum-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--ink); }
+.ck .ck-sum-item > b { flex-shrink: 0; font-weight: 600; color: var(--ink); }
+.ck .ck-prices { display: grid; gap: 12px; margin: 0; font-size: 14px; }
+.ck .ck-prices > div { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-2); }
+.ck .ck-prices dd { margin: 0; font-weight: 600; color: var(--ink); }
+.ck .ck-prices .is-off, .ck .ck-prices .is-off dd { color: #15784a; }
+.ck .ck-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 20px 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.ck .ck-total-price { font: 600 30px/1 var(--display); letter-spacing: -.03em; }
+.ck .ck-secure { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin-top: 16px; text-align: center; font-size: 12.5px; color: var(--ink-2); }
+.ck .ck-secure svg { color: #15784a; }
+
+.ck .ck-coupon-open { padding: 4px 0; border: 0; background: none; font-size: 14px; cursor: pointer; }
+.ck .ck-coupon-form { display: flex; gap: 8px; margin-top: 12px; }
+.ck .ck-coupon-form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 12px; outline: none; text-transform: uppercase; font: 500 16px/1 var(--body); color: var(--ink); background: #fff; border: 1px solid rgba(15, 21, 48, .14); }
+.ck .ck-coupon-form input::placeholder { font-size: 14px; text-transform: none; color: #6b7190; }
+.ck .ck-coupon-form input:focus { border-color: var(--brand-2); box-shadow: 0 0 0 4px rgba(74, 108, 247, .15); }
+.ck .bsl-btn:disabled { opacity: .5; }
+.ck .ck-coupon-form + .ck-inline-error { margin-top: 8px; }
+.ck .ck-coupon-on { padding: 12px 14px; border-radius: 14px; background: rgba(31, 157, 85, .1); border: 1px solid rgba(31, 157, 85, .25); }
+.ck .ck-coupon-on > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ck .ck-coupon-on > div > div { min-width: 0; }
+.ck .ck-coupon-on p { font-size: 12.5px; font-weight: 500; color: #15784a; }
+.ck .ck-coupon-on .ck-coupon-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; color: #0d5232; }
+.ck .ck-coupon-on button { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; cursor: pointer; color: #0d5232; background: none; }
+.ck .ck-coupon-on button:hover:not(:disabled) { background: rgba(31, 157, 85, .16); }
+
+/* ---------- Pay bar on tablets and phones ---------- */
+.ck .ck-bar { display: none; position: fixed; inset: auto 0 0; z-index: 50; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -14px 36px -12px rgba(40, 52, 120, .3); padding-bottom: env(safe-area-inset-bottom); }
+.ck .ck-bar-more { max-height: 55vh; overflow-y: auto; padding: 18px 20px; border-bottom: 1px solid var(--line); background: #f5f7fd; }
+.ck .ck-bar-in { display: grid; gap: 16px; max-width: 900px; margin: 0 auto; }
+.ck .ck-bar-row { display: flex; align-items: center; gap: 12px; max-width: 940px; margin: 0 auto; padding: 12px 20px; }
+.ck .ck-bar-total { flex: 1; min-width: 0; padding: 4px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.ck .ck-bar-total span { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.ck .ck-bar-total strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 20px/1.25 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.ck .ck-bar .ck-pay { flex-shrink: 0; width: auto; min-height: 48px; padding: 0 20px; font-size: 15px; }
+
+@media (max-width: 1200px) {
+  .ck .ck-grid { grid-template-columns: minmax(0, 1fr); }
+  .ck .ck-summary { display: none; }
+  .ck .ck-bar { display: block; }
+}
+@media (max-width: 767px) {
+  .ck .ck-body { padding-top: 22px; }
+  .ck .ck-main { padding-bottom: 64px; }
+  .ck .ck-item { padding: 14px; border-radius: 22px; }
+  .ck .ck-item-top { grid-template-columns: 72px minmax(0, 1fr); gap: 12px 14px; }
+  .ck .ck-item-name a { font-size: 18px; }
+  .ck .ck-item-acts { grid-column: 1 / -1; }
+  .ck .ck-plans { margin-top: 14px; padding: 14px; }
+  .ck .ck-plan-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ck .ck-plan { padding: 12px; }
+  .ck .ck-plan-price { font-size: 16px; }
+  .ck .ck-done { padding: 22px; }
+  .ck .ck-bar-row { padding: 10px 16px; }
+  .ck .ck-bar .ck-pay { padding: 0 16px; font-size: 14px; }
+}
