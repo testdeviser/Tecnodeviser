@@ -1,7 +1,10 @@
 import { useId } from "react";
 import "./brand-logo.css";
+import deviserLogo from "../../assets/images/deviser-logo.png";
 
-// Deviser Smart Product Configurator logo (version A): the "360 view" mark beside the name.
+// BrandLogo shows the final logo image (assets/images/deviser-logo.png); on the dark footer it sits on a white chip.
+// SpcMark below is the earlier animated mark, kept but no longer used by BrandLogo.
+// Earlier: Deviser Smart Product Configurator logo (version A): the "360 view" mark beside the name.
 // The mark is a cube (one product, three finishes) with an orange arrow turning around it.
 // The name is live text in Golos Text (loaded site-wide), so it stays sharp at any size.
 // The mark is animated (orbit sweep + finish swap, see brand-logo.css); pass animated={false} for a still one.
@@ -43,30 +46,17 @@ export function SpcMark({ tone = "dark", animated = true, className = "" }: Mark
 }
 
 export default function BrandLogo({ tone = "dark", size = "header", className = "" }: Props) {
-  const light = tone === "light";
   const footer = size === "footer";
-  return (
-    <span className={`inline-flex items-center ${footer ? "gap-[12px]" : "gap-[9px] sm:gap-[11px]"} ${className}`}>
-      <SpcMark
-        tone={tone}
-        className={`block flex-none ${footer ? "h-[54px] w-[54px] sm:h-[60px] sm:w-[60px]" : "h-[44px] w-[44px] sm:h-[54px] sm:w-[54px]"}`}
-      />
-      <span className="flex flex-col items-start font-['Golos_Text'] leading-none" aria-hidden="true">
-        <span
-          className={`font-bold tracking-[-0.02em] ${light ? "text-white" : "text-[#0F1530]"} ${
-            footer ? "text-[26px] sm:text-[30px]" : "text-[22px] sm:text-[26px]"
-          }`}
-        >
-          Deviser
-        </span>
-        <span
-          className={`mt-[4px] font-semibold uppercase tracking-[0.13em] ${light ? "text-[#9FB4FF]" : "text-[#217EB9]"} ${
-            footer ? "text-[10px] sm:text-[11px]" : "text-[8.5px] sm:text-[10px]"
-          }`}
-        >
-          Smart Product Configurator
-        </span>
-      </span>
-    </span>
+  // The logo has dark "Deviser" text, so on the dark footer (tone="light") it sits on a white chip.
+  const img = (
+    <img
+      src={deviserLogo}
+      alt="Deviser Smart Product Configurator"
+      width={1858}
+      height={480}
+      className={`block w-auto flex-none ${footer ? "h-[52px] sm:h-[60px]" : "h-[44px] sm:h-[60px]"} ${tone === "light" ? "" : className}`}
+    />
   );
+  if (tone !== "light") return img;
+  return <span className={`inline-flex rounded-[12px] bg-white px-[14px] py-[10px] ${className}`}>{img}</span>;
 }
