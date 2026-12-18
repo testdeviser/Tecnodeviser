@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { useProductPurchase } from "../../../hooks/useProductPurchase.ts";
-import { PLATFORMS, planAdds, planMark, planPrice, splitInstallation } from "./plans.ts";
+import type { PurchasePlan, useProductPurchase } from "../../../hooks/useProductPurchase.ts";
+import { PLATFORMS, featureRows, isSelfInstall, planAdds, planMark, planPrice, splitInstallation } from "./plans.ts";
 
 type Props = { purchase: ReturnType<typeof useProductPurchase> };
 
@@ -10,6 +10,15 @@ const Arrow = () => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
+
+const Tick = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 12.5l4.5 4.5L19 7" />
+  </svg>
+);
+
+// everything the plan lists, setup work included; "Self-install" is already said in the plan's tab
+const listedFeatures = (plan: PurchasePlan) => featureRows([plan]).filter((feature) => !isSelfInstall(feature));
 
 const featureLabel = (feature: string) => PLATFORMS.find(([name]) => name === feature)?.[1] ?? feature;
 
@@ -23,7 +32,7 @@ const HeroBuyCard = ({ purchase }: Props) => {
     plans.find((plan) => plan.id === chosenId) ?? plans.find((plan) => planMark(plan)?.className === "rec") ?? plans[0];
   const selectedInstall = selected ? splitInstallation(selected).install : null;
   const { base, features } = selected
-    ? planAdds(plans, selected, (plan) => splitInstallation(plan).others)
+    ? planAdds(plans, selected, listedFeatures)
     : { base: null, features: [] };
   const busy = pendingPlanId !== null;
 
@@ -56,16 +65,13 @@ const HeroBuyCard = ({ purchase }: Props) => {
               return (
                 <label key={plan.id} className={`hb-tab ${plan.id === selected.id ? "is-on" : ""}`}>
                   <input type="radio" name="hero-plan" checked={plan.id === selected.id} onChange={() => setChosenId(plan.id)} />
+                  {plan.id === selected.id && <i className="hb-on"><Tick /></i>}
                   {planMark(plan)?.className === "rec" && <em>Recommended</em>}
                   <span>{plan.name}</span>
                   <b>{plan.priceLoading ? "…" : planPrice(plan)}</b>
                   {install && (
                     <small className={install.included ? "is-included" : ""}>
-                      {install.included && (
-                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M5 12.5l4.5 4.5L19 7" />
-                        </svg>
-                      )}
+                      {install.included && <Tick />}
                       {install.label}
                     </small>
                   )}
@@ -77,19 +83,19 @@ const HeroBuyCard = ({ purchase }: Props) => {
           {/* the selected plan's installation in full, then the rest of what it includes */}
           {selectedInstall && (
             <p className={`hb-install ${selectedInstall.included ? "is-included" : ""}`} aria-live="polite">
-              {selectedInstall.included && (
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M5 12.5l4.5 4.5L19 7" />
-                        </svg>
-              )}
+              {selectedInstall.included && <Tick />}
               {selectedInstall.text}
             </p>
           )}
           {features.length > 0 && (
-            <p className="hb-incl" aria-live="polite">
-              <b>{base ? `Everything in ${base}, plus:` : `${selected.name} includes:`}</b>{" "}
-              {features.map(featureLabel).join(" · ")}
-            </p>
+            <div className="hb-incl" aria-live="polite">
+              <b id="hbIncl">{base ? `Everything in ${base}, plus:` : `${selected.name} includes:`}</b>
+              <ul aria-labelledby="hbIncl">
+                {features.map((feature) => (
+                  <li key={feature}><Tick />{featureLabel(feature)}</li>
+                ))}
+              </ul>
+            </div>
           )}
 
           <div className="hb-buy">
