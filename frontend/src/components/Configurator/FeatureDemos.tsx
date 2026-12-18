@@ -107,7 +107,7 @@ export function PreviewDemo({ playing, reduced }: DemoProps) {
                   onClick={(event) => userPick(action, event)}
                   aria-label={color.label}
                   aria-pressed={selected}
-                  className={`h-[28px] w-[28px] cursor-pointer rounded-full border-2 bg-transparent p-[2px] transition-colors duration-300 ${
+                  className={`relative h-[28px] w-[28px] cursor-pointer before:absolute before:-inset-[7px] before:rounded-full before:content-[''] rounded-full border-2 bg-transparent p-[2px] transition-colors duration-300 ${
                     selected ? "border-[#D9631E]" : "border-transparent hover:border-[#0B1220]/20"
                   }`}
                 >
@@ -415,9 +415,9 @@ export function OptionStylesDemo() {
     {
       name: "Swatch",
       body: (
-        <span className="flex gap-[3px]">
+        <span className="flex gap-[3px] min-[992px]:max-[1120px]:gap-px">
           {colorOptions.slice(0, 3).map((c) => (
-            <span key={c.id} className="h-[10px] w-[10px] rounded-full" style={{ backgroundColor: c.hex }} />
+            <span key={c.id} className="h-[10px] w-[10px] rounded-full min-[992px]:max-[1120px]:h-[7px] min-[992px]:max-[1120px]:w-[7px]" style={{ backgroundColor: c.hex }} />
           ))}
         </span>
       ),
@@ -433,13 +433,14 @@ export function OptionStylesDemo() {
     },
   ];
   return (
-    <div className="grid w-full grid-cols-5 gap-[6px]" aria-hidden="true">
+    <div className="grid w-full grid-cols-5 gap-[6px] min-[992px]:max-[1120px]:gap-[4px]" aria-hidden="true">
       {styles.map((style, i) => (
         <div key={style.name} className="flex flex-col items-center gap-[6px]">
           <div className={`${item} w-full`} style={delay(i)}>
             {style.body}
           </div>
-          <span className="text-[10px] font-medium text-[#3A4253]">{style.name}</span>
+          {/* too narrow for the names between 992 and 1120px */}
+          <span className="text-[10px] font-medium text-[#3A4253] min-[992px]:max-[1120px]:hidden">{style.name}</span>
         </div>
       ))}
     </div>
@@ -494,8 +495,8 @@ export function ResponsiveDemo() {
 
 export function ShortcodeDemo() {
   return (
-    <div className="flex items-center gap-[8px]" aria-hidden="true">
-      <code className="flex h-[34px] items-center rounded-[8px] bg-[#0B1220] px-[12px] font-mono text-[12px] text-[#F5B88F]">
+    <div className="flex flex-wrap items-center justify-center gap-[8px]" aria-hidden="true">
+      <code className="flex h-[34px] items-center rounded-[8px] bg-[#0B1220] px-[12px] font-mono text-[12px] min-[992px]:max-[1120px]:px-[8px] min-[992px]:max-[1120px]:text-[10.5px] text-[#F5B88F]">
         <span className="ft-type whitespace-nowrap" style={vars({ "--ft-steps": "24" })}>
           [dpcon_product id=&quot;123&quot;]
         </span>

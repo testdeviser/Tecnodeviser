@@ -184,7 +184,7 @@ export default function IndustriesSection() {
           </div>
           <div className="max-w-[470px] pb-[6px]">
             <p className="m-0 text-[16px] leading-[1.6] text-[#3A4253] sm:text-[17px]">
-              Hover an industry to explore it. Pick a colour to update the product and its price live.
+              Choose an industry to explore it. Pick a colour to update the product and its price live.
             </p>
             <div className="mt-[14px] flex items-center gap-[10px] text-[13px] text-[#3A4253]">
               <span aria-hidden="true" className="h-[4px] w-[120px] overflow-hidden rounded-full bg-[#EADFD4]">

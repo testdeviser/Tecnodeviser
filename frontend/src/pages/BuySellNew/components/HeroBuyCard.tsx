@@ -100,7 +100,7 @@ const HeroBuyCard = ({ purchase }: Props) => {
 
           <div className="hb-buy">
             <div className="hb-price">
-              <small>{selected.name} plan</small>
+              <small>{selected.name.replace(/ plan$/i, "")} plan</small>
               <b>{selected.priceLoading ? "…" : planPrice(selected)}</b>
             </div>
             {cartItemFor(selected.id) ? (

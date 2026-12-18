@@ -27,6 +27,12 @@ const siteLandingPages: Record<string, string> = {
   "deviser-product-configurator": "/products/smart-product-configurator",
 };
 
+// Ratings from the product's WordPress.org page (checked 18 Dec 2026), by key prefix.
+// Used only while our own API has no reviews for the product; update when they change.
+const wordpressRatings: Record<string, { rating: number; count: number }> = {
+  DPCON: { rating: 5, count: 2 },
+};
+
 const countFormatter = new Intl.NumberFormat("en-IN", {
   notation: "compact",
   maximumFractionDigits: 1,
@@ -144,16 +150,23 @@ const Products = () => {
     [products],
   );
 
+  // Price shown on each card: the cheapest paid plan. A free plan's price (0) is only
+  // shown when the product has no paid plan.
   const lowestPlans = useMemo(() => {
-    const result: Record<number, { plan: SubscriptionPlan; price: number }> = {};
+    const result: Record<number, { plan: SubscriptionPlan; price: number; hasFree: boolean }> = {};
     if (!currency) return result;
     for (const product of products) {
-      for (const plan of plansByProduct[product.id] ?? []) {
-        const price = getPrice(currency === "USD" ? plan.plan_price_usd : plan.plan_price);
-        if (price !== null && price >= 0 && (!result[product.id] || price < result[product.id].price)) {
-          result[product.id] = { plan, price };
-        }
-      }
+      const priced = (plansByProduct[product.id] ?? [])
+        .map((plan) => ({ plan, price: getPrice(currency === "USD" ? plan.plan_price_usd : plan.plan_price) }))
+        .filter((item): item is { plan: SubscriptionPlan; price: number } => item.price !== null && item.price >= 0)
+        .sort((a, b) => a.price - b.price);
+      const paid = priced.filter((item) => item.price > 0);
+      const shown = paid[0] ?? priced[0];
+      if (!shown) continue;
+      result[product.id] = {
+        ...shown,
+        hasFree: paid.length > 0 && paid.length < priced.length,
+      };
     }
     return result;
   }, [products, plansByProduct, currency]);
@@ -331,9 +344,12 @@ const Products = () => {
                     const siteLandingPage = siteLandingPages[getProjectSlug(product)] ||
                       (product.key_prefix === "DPCON" ? "/products/smart-product-configurator" : null);
                     const productPath = siteLandingPage || getProjectPath(product);
-                    const landingUrl = siteLandingPage || product.landing_page_url || null;
+                    // Pages on this site open from the image itself; only outside links get a hover icon.
+                    const landingUrl = siteLandingPage ? null : product.landing_page_url || null;
                     const image = product.images?.[0];
-                    const rating = Math.min(5, Math.max(0, Number(product.overall_rating) || 0));
+                    const wordpressRating = product.review_count > 0 ? undefined : wordpressRatings[product.key_prefix ?? ""];
+                    const reviewCount = wordpressRating?.count ?? product.review_count;
+                    const rating = Math.min(5, Math.max(0, wordpressRating?.rating ?? (Number(product.overall_rating) || 0)));
                     const filledStars = Math.round(rating);
 
                     return (
@@ -386,22 +402,21 @@ const Products = () => {
                               <p className="bsl-desc">{product.description}</p>
                             )}
 
-                          {(product.category || landingUrl || product.google_play_url || product.apple_app_store_url) && (
+                          {(product.category || product.google_play_url || product.apple_app_store_url) && (
                             <ul className="bsl-tags" aria-label="Product details">
                               {product.category && <li className="is-cat">{product.category}</li>}
-                              {landingUrl && <li>Website</li>}
                               {product.google_play_url && <li>Android</li>}
                               {product.apple_app_store_url && <li>iOS</li>}
                             </ul>
                           )}
 
                           <div className="bsl-meta">
-                            <span className="bsl-rating">
+                            <span className="bsl-rating" title={wordpressRating ? "Rating on WordPress.org" : undefined}>
                               <span className="bsl-stars" aria-label={`${rating.toFixed(1)} out of 5 stars`}>
                                 {"★".repeat(filledStars)}
                                 <span className="off">{"★".repeat(5 - filledStars)}</span>
                               </span>
-                              <b>{rating.toFixed(1)}</b> ({countFormatter.format(product.review_count)})
+                              <b>{rating.toFixed(1)}</b> ({countFormatter.format(reviewCount)})
                             </span>
                             <span className="bsl-sales">{product.sales_count.toLocaleString("en-IN")} sales</span>
                           </div>
@@ -410,6 +425,7 @@ const Products = () => {
                             <div className="bsl-price">
                               {price !== null && <small>Starting at · {lowestPlan?.plan.plan_name} plan</small>}
                               <b>{shortPrice(formatPrice(price, currency))}</b>
+                              {lowestPlan?.hasFree && lowestPlan.plan.plan_duration === 365 && <span className="bsl-per"> / year</span>}
                             </div>
                             <Link to={productPath} className="bsl-btn">
                               More Info <i aria-hidden="true">→</i>

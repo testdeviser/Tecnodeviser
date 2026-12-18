@@ -9,6 +9,7 @@ import SingleService from "./pages/SingleService";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import ProductComparison from "./pages/ProductComparison";
+import AstrologyPage from "./pages/Astrology/AstrologyPage";
 import BuySellNew from "./pages/BuySellNew/BuySellNew";
 import StoreFaq from "./pages/StoreFaq";
 import StoreInstallation from "./pages/StoreInstallation";
@@ -39,6 +40,7 @@ import Shopify from "./pages/Shopify";
 import ProductConfigurator from "./pages/ProductConfigurator";
 import ConfiguratorDemo from "./pages/ConfiguratorDemo";
 import ConfiguratorDocs from "./pages/ConfiguratorDocs";
+import CompareRedirect from "./components/CompareRedirect/CompareRedirect";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import NotFound from "./pages/NotFound";
 import Cart from "./pages/Cart";
@@ -77,7 +79,9 @@ function App() {
         {/* BuySell has its own page (pages/BuySellNew); the preview URL now points to it */}
         <Route path="/products/buysell" element={<BuySellNew />} />
         <Route path="/products/buysell-new" element={<Navigate to="/products/buysell" replace />} />
-        <Route path="/products/:slug/compare" element={<ProductComparison />} />
+        <Route path="/products/astrology" element={<AstrologyPage />} />
+        <Route path="/products/compare" element={<ProductComparison />} />
+        <Route path="/products/:slug/compare" element={<CompareRedirect />} />
         <Route path="/products/:slug" element={<ProductDetail />} />
         {/* Separate checkout temporarily disabled; source files are retained.
         <Route path="/checkout/auth" element={<CheckoutAuth />} />

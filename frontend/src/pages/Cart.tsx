@@ -2,6 +2,7 @@ import { formatPrice, usePricingCurrency } from "../context/PricingCurrencyConte
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ChangeEvent,
@@ -13,7 +14,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
-  ChevronRight,
   LoaderCircle,
   LockKeyhole,
   Minus,
@@ -29,12 +29,20 @@ import { getCustomerSession } from "../api/auth.ts";
 import { getProjectPath, type Project } from "../api/projects.ts";
 import { getPlans, type SubscriptionPlan } from "../api/plans.ts";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
-import StoreHeader from "../components/StoreHeader/StoreHeader.tsx";
 import { useCart } from "../context/CartContext.tsx";
 import { getDisplayErrorMessage, isHiddenNetworkErrorMessage } from "../utils/errors.ts";
 import { addCartItem, getCart, getCartSummary, type CartItem, type CartSummary } from "../api/cart.ts";
 import { useCartPayment } from "../hooks/useCartPayment.ts";
 import { copyToClipboard } from "../utils/clipboard.ts";
+import BuySellHeader from "./BuySellNew/components/BuySellHeader.tsx";
+import "./BuySellNew/buysell-page.css";
+import "./BuySellNew/buysell-new.css";
+import "./BuySellNew/buysell-compare.css";
+import "./products-page.css";
+import "./checkout-page.css";
+
+const NEW_LOOK_FONTS =
+  "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap";
 
 const productPath = (project: { id: number; slug: string | null }) =>
   getProjectPath(project as Project);
@@ -57,18 +65,17 @@ function CouponSection({ summary, busy, onApply, onRemove }: CouponSectionProps)
 
   if (summary.coupon) {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="m-0 text-xs font-semibold text-emerald-700">Coupon applied</p>
-            <p className="mb-0 mt-0.5 truncate text-sm font-bold text-emerald-900">
+      <div className="ck-coupon-on">
+        <div>
+          <div>
+            <p>Coupon applied</p>
+            <p className="ck-coupon-name">
               {summary.coupon.label}
             </p>
           </div>
           <button
             type="button"
             disabled={busy}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-emerald-800 hover:bg-emerald-100 disabled:opacity-50"
             aria-label="Remove coupon"
             onClick={() => void onRemove()}
           >
@@ -83,7 +90,7 @@ function CouponSection({ summary, busy, onApply, onRemove }: CouponSectionProps)
     <div>
       <button
         type="button"
-        className="flex items-center gap-2 text-sm font-semibold text-[#217EB9] hover:underline cursor-pointer"
+        className="ck-link ck-coupon-open"
         aria-expanded={isOpen}
         onClick={() => {
           setIsOpen((current) => !current);
@@ -95,7 +102,7 @@ function CouponSection({ summary, busy, onApply, onRemove }: CouponSectionProps)
       </button>
       {isOpen && (
         <form
-          className="mt-3 flex gap-2"
+          className="ck-coupon-form"
           onSubmit={(event) => {
             event.preventDefault();
             if (!code.trim()) {
@@ -111,7 +118,6 @@ function CouponSection({ summary, busy, onApply, onRemove }: CouponSectionProps)
           <label className="sr-only" htmlFor={inputId}>Coupon code</label>
           <input
             id={inputId}
-            className="min-w-0 flex-1 rounded-xl border border-[#111]/15 bg-white px-3 py-2 text-sm uppercase outline-none focus:border-[#217EB9]"
             value={code}
             disabled={busy}
             autoComplete="off"
@@ -121,13 +127,13 @@ function CouponSection({ summary, busy, onApply, onRemove }: CouponSectionProps)
           <button
             type="submit"
             disabled={busy}
-            className="rounded-xl bg-[#111] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="bsl-btn"
           >
             Apply
           </button>
         </form>
       )}
-      {message && <p className="mb-0 mt-2 text-xs font-medium text-red-600" role="alert">{message}</p>}
+      {message && <p className="ck-inline-error" role="alert">{message}</p>}
     </div>
   );
 }
@@ -135,27 +141,27 @@ function CouponSection({ summary, busy, onApply, onRemove }: CouponSectionProps)
 function PriceBreakdown({ summary }: { summary: CartSummary }) {
   const money = (value: number) => formatPrice(value, summary.currency);
   return (
-    <dl className="m-0 space-y-3 text-sm">
-      <div className="flex justify-between gap-4 text-[#111]/65">
+    <dl className="ck-prices">
+      <div>
         <dt>Sub Total</dt>
-        <dd className="m-0 font-semibold text-[#111]">{money(summary.subtotal)}</dd>
+        <dd>{money(summary.subtotal)}</dd>
       </div>
       {summary.discount > 0 && (
         <>
-        <div className="flex justify-between gap-4 text-emerald-700">
+        <div className="is-off">
           <dt>Coupon discount</dt>
-          <dd className="m-0 font-semibold">-{money(summary.discount)}</dd>
+          <dd>-{money(summary.discount)}</dd>
         </div>
-        <div className="flex justify-between gap-4 text-[#111]/65">
+        <div>
           <dt>Subtotal (after discount)</dt>
-          <dd className="m-0 font-semibold text-[#111]">{money(summary.taxable_amount)}</dd>
+          <dd>{money(summary.taxable_amount)}</dd>
         </div>
         </>
       )}
       {summary.currency === "INR" && (
-        <div className="flex justify-between gap-4 text-[#111]/65">
+        <div>
           <dt>GST ({summary.gst_rate}%)</dt>
-          <dd className="m-0 font-semibold text-[#111]">{money(summary.gst)}</dd>
+          <dd>{money(summary.gst)}</dd>
         </div>
       )}
     </dl>
@@ -163,6 +169,15 @@ function PriceBreakdown({ summary }: { summary: CartSummary }) {
 }
 
 export default function Cart() {
+  // the same fonts as the Products page
+  useLayoutEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = NEW_LOOK_FONTS;
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, []);
+
   const { currency, verified } = usePricingCurrency();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -397,49 +412,46 @@ export default function Cart() {
 
   return (
     <>
-      <StoreHeader />
+      <div className="bsc bsl ck">
+      <div className="bsc-bg" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="bsp bsp-contents">
+        <BuySellHeader />
+      </div>
 
-      <main className="min-h-[70vh] bg-[#f7f9fb] max-lg:pb-36">
-        <section className="border-y border-[#217EB9]/10 bg-gradient-to-r from-[#eef6fb] via-[#f5f9ff] to-[#eefbfc]">
-          <div className="mx-auto max-w-[1200px] px-5 py-10 max-sm:px-[15px] max-sm:py-7">
-            <nav
-              className="mb-6 flex items-center gap-1.5 text-sm text-[#111]/55 max-sm:mb-4"
-              aria-label="Breadcrumb"
-            >
-              <Link className="font-medium transition-colors hover:text-[#217EB9]" to="/products">
-                Home
-              </Link>
-              <ChevronRight size={14} aria-hidden="true" />
-              <span className="font-semibold text-[#111]" aria-current="page">
-                Checkout
-              </span>
-            </nav>
-            <h1 className="m-0 text-[38px] font-bold leading-tight text-[#111] max-sm:text-[30px]">
-              {paymentResult ? "Payment Complete!" : paymentPending ? "Payment confirmation pending" : "Checkout"}
+      <main className="ck-main">
+        <section className="bsl-hero">
+          <div className="bsl-wrap">
+            <span className="bsl-kicker">{paymentResult || paymentPending ? "Your order" : "Checkout"}</span>
+            <h1 className="h1">
+              {paymentResult ? <>Payment <span className="grad-text">Complete!</span></> : paymentPending ? <>Payment confirmation <span className="grad-text">pending</span></> : <>Complete your <span className="grad-text">order</span></>}
             </h1>
-            <p className="mb-0 mt-2 max-w-[620px] text-[15px] leading-6 text-[#111]/60">
+            <p className="lead">
               {paymentResult ? "Thank you for your purchase." : paymentPending ? "Check your order status before making another payment." : "Review your order and pay securely to complete your purchase."}
             </p>
           </div>
         </section>
 
-        <div className="mx-auto max-w-[1200px] px-5 py-10 max-sm:px-[15px] max-sm:py-7">
+        <div className="bsl-wrap ck-body">
           {(operationError || entryError || error) && !paymentResult && !isHiddenNetworkErrorMessage(operationError || entryError || error) && (
             <p
-              className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+              className="ck-alert is-error"
               role="alert"
             >
               {operationError || entryError || error}
             </p>
           )}
 
-          {paymentError && <p className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">{paymentError}</p>}
-          {paymentMessage && <p className="mb-6 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-[#217EB9]" role="status">{paymentMessage}</p>}
+          {paymentError && <p className="ck-alert is-error" role="alert">{paymentError}</p>}
+          {paymentMessage && <p className="ck-alert" role="status">{paymentMessage}</p>}
 
           {paymentResult || paymentPending ? (
-            <section className="rounded-[20px] border border-[#217EB9]/15 bg-white p-7 shadow-sm" aria-labelledby="payment-confirmation-title">
-              <h2 id="payment-confirmation-title" className="mb-3 text-2xl font-bold">{paymentResult ? "Your payment has been received" : "Your payment is being confirmed"}</h2>
-              <p className="text-sm leading-6 text-[#111]/70">
+            <section className="ck-card ck-done" aria-labelledby="payment-confirmation-title">
+              <h2 id="payment-confirmation-title" className="ck-h2">{paymentResult ? "Your payment has been received" : "Your payment is being confirmed"}</h2>
+              <p className="ck-text">
                 {paymentResult?.ok
                   ? `Your purchase codes and invoice PDF have been sent to ${getCustomerSession()?.user.email ?? "your email address"}.`
                   : paymentResult
@@ -447,38 +459,38 @@ export default function Cart() {
                     : "We could not finish verifying the payment yet. Please check Transaction History or contact support before paying again."}
               </p>
               {issuedLicenses.map((license) => (
-                <div key={license.key} className="my-4 rounded-xl border border-[#217EB9]/20 bg-[#f3f8ff] p-4">
-                  <p className="mb-2 text-sm font-semibold">{license.product} — Purchase code</p>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <code className="break-all text-sm">{license.key}</code>
-                    <button type="button" className="rounded-lg bg-[#217EB9] px-3 py-2 text-xs font-semibold text-white" onClick={() => void copyToClipboard(license.key).then((copied) => { if (copied) setCopiedCode(license.key); })}>
+                <div key={license.key} className="ck-license">
+                  <p className="ck-license-name">{license.product} — Purchase code</p>
+                  <div className="ck-license-row">
+                    <code>{license.key}</code>
+                    <button type="button" className="ck-btn-light" onClick={() => void copyToClipboard(license.key).then((copied) => { if (copied) setCopiedCode(license.key); })}>
                       {copiedCode === license.key ? "Copied!" : "Copy Code"}
                     </button>
                   </div>
                 </div>
               ))}
-              {paymentResult && <p className="my-4 text-sm" role="status">Redirecting to your dashboard in {countdown} {countdown === 1 ? "second" : "seconds"}…</p>}
-              <Link to="/account/dashboard" className="inline-flex rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-3 font-semibold text-white">Go to Dashboard</Link>
+              {paymentResult && <p className="ck-text" role="status">Redirecting to your dashboard in {countdown} {countdown === 1 ? "second" : "seconds"}…</p>}
+              <Link to="/account/dashboard" className="bsl-btn">Go to Dashboard</Link>
             </section>
           ) : isPreparingCart || (isLoading && items.length === 0) ? (
             <div
-              className="flex min-h-64 items-center justify-center gap-3 rounded-[20px] border border-[#217EB9]/10 bg-white text-[#111]/60 shadow-[0_10px_35px_rgba(17,17,17,0.04)]"
+              className="ck-card ck-loading"
               role="status"
             >
-              <LoaderCircle className="animate-spin text-[#217EB9]" size={20} aria-hidden="true" />
+              <LoaderCircle className="animate-spin" size={20} aria-hidden="true" />
               {isPreparingCart ? "Preparing your checkout…" : "Loading your order…"}
             </div>
           ) : items.length === 0 ? (
-            <section className="rounded-[20px] border border-[#217EB9]/10 bg-white px-6 py-16 text-center shadow-[0_10px_35px_rgba(17,17,17,0.04)]">
-              <span className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full bg-[#eef6fb] text-[#217EB9]">
+            <section className="ck-card ck-empty">
+              <span className="ck-empty-icon">
                 <ShoppingBag size={38} aria-hidden="true" />
               </span>
-              <h2 className="mb-2 text-2xl font-bold text-[#111]">No items to checkout</h2>
-              <p className="mb-7 text-[#111]/60">
+              <h2 className="ck-h2">No items to checkout</h2>
+              <p className="ck-text">
                 Explore our products and choose the license that works for you.
               </p>
               <Link
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-7 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5"
+                className="bsl-btn"
                 to="/products"
               >
                 Continue Shopping
@@ -486,60 +498,57 @@ export default function Cart() {
               </Link>
             </section>
           ) : (
-            <div className="grid grid-cols-[minmax(0,1fr)_370px] items-start gap-7 max-lg:grid-cols-1">
+            <div className="ck-grid">
               <section aria-labelledby="cart-items-title">
-                <div className="mb-4 flex items-center justify-between gap-4">
-                  <h2 id="cart-items-title" className="m-0 text-[24px] font-bold text-[#111] max-sm:text-xl">
+                <div className="ck-items-head">
+                  <h2 id="cart-items-title" className="bsl-count">
                     Order Items
                   </h2>
-                  <span className="whitespace-nowrap text-sm font-semibold text-[#111]/60">
+                  <span className="ck-count">
                     {items.length} {items.length === 1 ? "Item" : "Items"}
                   </span>
                 </div>
 
-                <div className="space-y-4">
+                <div className="ck-items">
                   {items.map((item) => {
                     const isPending = pendingItemId === item.id;
 
                     return (
                       <article
                         key={item.id}
-                        className="rounded-[20px] border border-[#111]/10 bg-white p-5 shadow-[0_10px_35px_rgba(17,17,17,0.04)] max-sm:p-4"
+                        className="ck-card ck-item"
                       >
-                        <div className="grid grid-cols-[72px_minmax(0,1fr)_auto] items-start gap-4 max-sm:grid-cols-[58px_minmax(0,1fr)] max-sm:gap-3">
+                        <div className="ck-item-top">
                           <Link
-                            className="grid aspect-square place-items-center overflow-hidden rounded-2xl border border-[#217EB9]/10 bg-[#eef6fb] p-2"
+                            className="ck-thumb"
                             to={productPath(item.project)}
                           >
                             {item.project.image ? (
                               <img
-                                className="h-full w-full object-contain"
                                 src={item.project.image}
                                 alt={item.project.name}
                               />
                             ) : (
-                              <span className="text-2xl font-bold text-[#217EB9]">
+                              <span>
                                 {item.project.name.charAt(0)}
                               </span>
                             )}
                           </Link>
 
-                          <div className="min-w-0 pt-1">
+                          <div className="ck-item-name">
                             <Link
-                              className="line-clamp-2 text-[17px] font-bold leading-6 text-[#111] transition-colors hover:text-[#217EB9]"
                               to={productPath(item.project)}
                             >
                               {item.project.name}
                             </Link>
-                            <p className="mb-0 mt-1 text-sm text-[#111]/55">
+                            <p>
                               {currency === "USD" ? formatPrice(usdPlanPrice(item), "USD") : formatPrice(item.unit_price, currency)} each{currency === "USD" ? " (plan price)" : ""}
                             </p>
                           </div>
 
-                          <div className="flex items-center gap-3 max-sm:col-span-2 max-sm:col-start-1 max-sm:mt-2 max-sm:w-full max-sm:justify-between">
+                          <div className="ck-item-acts">
                             <button
                               type="button"
-                              className="grid h-9 w-9 place-items-center rounded-full text-[#111]/45 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
                               disabled={isCartLocked || pendingItemId !== null}
                               aria-label={`Remove ${item.project.name}`}
                               onClick={() => void runRemove(item.id)}
@@ -549,12 +558,11 @@ export default function Cart() {
                             </button>
 
                             <div
-                              className="inline-flex h-10 items-center overflow-hidden rounded-full border border-[#111]/10 bg-[#f7f9fb]"
+                              className="ck-qty"
                               aria-label={`Quantity for ${item.project.name}`}
                             >
                               <button
                                 type="button"
-                                className="grid h-10 w-10 place-items-center text-[#111] transition-colors hover:bg-[#eef6fb] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
                                 disabled={isCartLocked || pendingItemId !== null}
                                 aria-label={item.quantity === 1 ? "Remove item" : "Decrease quantity"}
                                 onClick={() =>
@@ -570,7 +578,6 @@ export default function Cart() {
                                 )}
                               </button>
                               <input
-                                className="h-10 w-11 border-x border-y-0 border-[#111]/10 bg-white p-0 text-center text-sm font-bold text-[#111] outline-none"
                                 inputMode="numeric"
                                 min={1}
                                 max={item.max_quantity}
@@ -590,7 +597,6 @@ export default function Cart() {
                               />
                               <button
                                 type="button"
-                                className="grid h-10 w-10 place-items-center text-[#111] transition-colors hover:bg-[#eef6fb] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer "
                                 disabled={isCartLocked || pendingItemId !== null || item.quantity >= item.max_quantity}
                                 aria-label="Increase quantity"
                                 onClick={() => void runQuantityChange(item.id, item.quantity + 1)}
@@ -601,21 +607,21 @@ export default function Cart() {
                           </div>
                         </div>
 
-                        <fieldset className="mt-5 rounded-2xl border border-[#217EB9]/15 bg-[#f3f8ff] px-4 py-3.5">
+                        <fieldset className="ck-plans">
                           <legend className="sr-only">Select a product plan</legend>
-                          <div className="flex items-start gap-3">
-                            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#217EB9] shadow-sm">
+                          <div className="ck-plans-head">
+                            <span className="ck-plans-icon">
                               <Rocket size={18} aria-hidden="true" />
                             </span>
                             <div>
-                              <p className="m-0 text-sm font-bold text-[#111]">Skip the setup hassle</p>
-                              <p className="mb-0 mt-0.5 text-xs leading-5 text-[#111]/55">
+                              <p className="ck-plans-title">Skip the setup hassle</p>
+                              <p>
                                 Our team installs &amp; configures your app on your server — so you go live faster.
                               </p>
                             </div>
                           </div>
 
-                          <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label={`Plans for ${item.project.name}`}>
+                          <div className="ck-plan-list" role="radiogroup" aria-label={`Plans for ${item.project.name}`}>
                             {plans
                               .filter((plan) => plan.project.id === item.project.id)
                               .sort((first, second) => (Number(first.plan_price) || 0) - (Number(second.plan_price) || 0))
@@ -628,10 +634,7 @@ export default function Cart() {
                                     role="radio"
                                     aria-checked={selected}
                                     disabled={isCartLocked || pendingItemId !== null}
-                                    className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected
-                                        ? "border-[#217EB9] bg-[#217EB9] text-white"
-                                        : "border-[#217EB9]/20 bg-white text-[#111] hover:border-[#217EB9]"
-                                      }`}
+                                    className={`ck-plan${selected ? " is-on" : ""}`}
                                     onClick={() =>
                                       void runOptionsChange(item.id, {
                                         plan_id: plan.id,
@@ -639,12 +642,12 @@ export default function Cart() {
                                       })
                                     }
                                   >
-                                    {selected && <CheckCircle2 size={13} aria-hidden="true" />}
-                                    {plan.plan_name}
-                                    <span className={selected ? "text-white/75" : "text-[#111]/50"}>
+                                    {selected && <CheckCircle2 size={18} aria-hidden="true" />}
+                                    <b>{plan.plan_name}</b>{" "}
+                                    <span className="ck-plan-dur">
                                       {planDuration(item.selected_options.plan_duration === 0 ? 0 : plan.plan_duration)}
-                                    </span>
-                                    <span className={selected ? "text-white/80" : "text-[#217EB9]"}>
+                                    </span>{" "}
+                                    <span className="ck-plan-price">
                                       {currency === "USD" ? formatPrice(plan.plan_price_usd, "USD") : formatPrice(plan.plan_price, currency)}
                                     </span>
                                   </button>
@@ -652,13 +655,13 @@ export default function Cart() {
                               })}
                           </div>
 
-                          <div className="mt-3 flex items-end justify-between gap-4 border-t border-[#217EB9]/10 pt-3">
-                            <p className="m-0 text-xs text-[#111]/50">
-                              Selected: <span className="font-semibold text-[#111]">{item.selected_options.plan_name}</span>
+                          <div className="ck-item-foot">
+                            <p>
+                              Selected: <b>{item.selected_options.plan_name}</b>
                             </p>
-                            <div className="shrink-0 text-right">
-                              <p className="m-0 text-xs text-[#111]/50">{currency === "USD" ? "Plan subtotal (USD)" : "Item total"}</p>
-                              <p className="mb-0 mt-0.5 text-xl font-bold text-[#111]" aria-live="polite">
+                            <div className="ck-item-total">
+                              <p>{currency === "USD" ? "Plan subtotal (USD)" : "Item total"}</p>
+                              <p className="ck-item-price" aria-live="polite">
                                 {currency === "USD" ? formatPrice(usdLinePrice(item), "USD") : formatPrice(item.line_total, currency)}
                               </p>
                             </div>
@@ -667,7 +670,7 @@ export default function Cart() {
 
                         {isPending && (
                           <span
-                            className="mt-3 flex items-center gap-2 text-xs font-medium text-[#217EB9]"
+                            className="ck-updating"
                             role="status"
                           >
                             <LoaderCircle className="animate-spin" size={14} aria-hidden="true" />
@@ -680,7 +683,7 @@ export default function Cart() {
                 </div>
 
                 <Link
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#217EB9] hover:underline"
+                  className="ck-link ck-continue"
                   to="/products"
                 >
                   <ChevronLeft size={16} aria-hidden="true" />
@@ -688,33 +691,33 @@ export default function Cart() {
                 </Link>
               </section>
 
-              <aside className="sticky top-5 rounded-[20px] border border-[#217EB9]/15 bg-[#f3f8ff] p-5 shadow-[0_12px_40px_rgba(33,126,185,0.08)] max-lg:hidden">
-                <h2 className="mb-5 text-xl font-bold text-[#111]">Order Summary</h2>
-                {usdQuoteError && <p role="alert" className="mb-4 text-sm text-red-700">{usdQuoteError}</p>}
+              <aside className="ck-card ck-summary">
+                <h2 className="ck-h2">Order Summary</h2>
+                {usdQuoteError && <p role="alert" className="ck-inline-error">{usdQuoteError}</p>}
 
-                <div className="space-y-3 border-b border-[#217EB9]/15 pb-4">
+                <div className="ck-sum-part ck-sum-items">
                   {items.map((item) => (
-                    <div key={item.id} className="flex items-start justify-between gap-4 text-sm">
-                      <div className="min-w-0">
-                        <p className="m-0 truncate font-semibold text-[#111]/75">
+                    <div key={item.id} className="ck-sum-item">
+                      <div>
+                        <p className="ck-sum-name">
                           {item.project.name}
                         </p>
-                        <p className="mb-0 mt-0.5 text-xs text-[#111]/50">
+                        <p>
                           {item.selected_options.plan_name} · Qty {item.quantity}
                         </p>
                       </div>
-                      <span className="shrink-0 font-bold text-[#111]">
+                      <b>
                         {currency === "USD" ? formatPrice(usdLinePrice(item), "USD") : formatPrice(item.line_total, currency)}
-                      </span>
+                      </b>
                     </div>
                   ))}
                 </div>
 
-                <div className="border-b border-[#217EB9]/15 py-4">
+                <div className="ck-sum-part">
                   
                   {couponMismatch && (couponSwitchError ? (
-                    <button type="button" className="text-sm text-red-700 underline" onClick={() => setCouponSwitchError("")}>{couponSwitchError}</button>
-                  ) : <p className="text-sm text-[#111]/60" role="status">Updating coupon for your currency…</p>)}
+                    <button type="button" className="ck-inline-error is-link" onClick={() => setCouponSwitchError("")}>{couponSwitchError}</button>
+                  ) : <p className="ck-text" role="status">Updating coupon for your currency…</p>)}
                   <CouponSection
                     summary={{ ...summary, coupon: couponMismatch ? null : appliedCoupon ?? null }}
                     busy={isCartLocked || isCouponBusy || couponMismatch || !currency || !verified}
@@ -723,21 +726,21 @@ export default function Cart() {
                   />
                 </div>
 
-                <div className="border-b border-[#217EB9]/15 py-4">
+                <div className="ck-sum-part">
                   
                   {payableSummary && <PriceBreakdown summary={payableSummary} />}
                 </div>
 
-                <div className="flex items-center justify-between gap-4 py-5">
-                  <span className="text-xl font-bold text-[#111]">Total payable ({currency})</span>
-                  <span className="text-[26px] font-bold leading-none text-[#111]">
+                <div className="ck-total">
+                  <span>Total payable ({currency})</span>
+                  <span className="ck-total-price">
                     {payableSummary ? payableMoney(payableSummary.total) : "—"}
                   </span>
                 </div>
 
                 <button
                   type="button"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-6 py-3.5 font-semibold text-white shadow-[0_8px_20px_rgba(4,122,249,0.18)] transition-transform hover:-translate-y-0.5 cursor-pointer disabled:cursor-wait disabled:opacity-60"
+                  className="ck-pay"
                   onClick={pay}
                   disabled={payDisabled}
                 >
@@ -745,10 +748,10 @@ export default function Cart() {
                   {isPaying ? "Processing payment…" : `Pay ${payableSummary ? payableMoney(payableSummary.total) : "—"}`}
                 </button>
 
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-[#111]/50">
-                  <ShieldCheck size={15} className="text-[#217EB9]" aria-hidden="true" />
+                <div className="ck-secure">
+                  <ShieldCheck size={15} aria-hidden="true" />
                   <span>{currency === "USD" ? "Secure checkout through Razorpay, including PayPal" : "Secure Checkout, processed via Card / UPI"}</span>
-                  <Link className="font-semibold text-[#217EB9] hover:underline" to="/privacy-policy">
+                  <Link className="ck-link" to="/privacy-policy">
                     Read Policy.
                   </Link>
                 </div>
@@ -759,19 +762,19 @@ export default function Cart() {
 
         {items.length > 0 && !paymentResult && !paymentPending && !isPreparingCart && (
           <section
-            className="fixed inset-x-0 bottom-0 z-50 border-t border-[#217EB9]/15 bg-white shadow-[0_-12px_35px_rgba(17,17,17,0.12)] lg:hidden"
+            className="ck-bar"
             aria-label="Mobile checkout"
           >
             {isSummaryOpen && (
-              <div className="max-h-[55vh] overflow-y-auto border-b border-[#111]/10 bg-[#f7fbff] px-4 py-4">
-                <div className="mx-auto max-w-[700px] space-y-4">
-                  {usdQuoteError && <p role="alert" className="m-0 text-sm text-red-700">{usdQuoteError}</p>}
+              <div className="ck-bar-more">
+                <div className="ck-bar-in">
+                  {usdQuoteError && <p role="alert" className="ck-inline-error">{usdQuoteError}</p>}
                   
                   {payableSummary && <PriceBreakdown summary={payableSummary} />}
                   
                   {couponMismatch && (couponSwitchError ? (
-                    <button type="button" className="text-sm text-red-700 underline" onClick={() => setCouponSwitchError("")}>{couponSwitchError}</button>
-                  ) : <p className="text-sm text-[#111]/60" role="status">Updating coupon for your currency…</p>)}
+                    <button type="button" className="ck-inline-error is-link" onClick={() => setCouponSwitchError("")}>{couponSwitchError}</button>
+                  ) : <p className="ck-text" role="status">Updating coupon for your currency…</p>)}
                   <CouponSection
                     summary={{ ...summary, coupon: couponMismatch ? null : appliedCoupon ?? null }}
                     busy={isCartLocked || isCouponBusy || couponMismatch || !currency || !verified}
@@ -782,14 +785,14 @@ export default function Cart() {
               </div>
             )}
 
-            <div className="mx-auto flex max-w-[700px] items-center gap-3 px-4 py-3 max-sm:gap-2 max-sm:px-[15px]">
+            <div className="ck-bar-row">
               <button
                 type="button"
-                className="min-w-0 flex-1 text-left"
+                className="ck-bar-total"
                 aria-expanded={isSummaryOpen}
                 onClick={() => setIsSummaryOpen((current) => !current)}
               >
-                <span className="flex items-center gap-1 text-xs font-medium text-[#111]/55">
+                <span>
                   Total payable ({currency})
                   <ChevronDown
                     className={`transition-transform ${isSummaryOpen ? "rotate-180" : ""}`}
@@ -797,12 +800,12 @@ export default function Cart() {
                     aria-hidden="true"
                   />
                 </span>
-                <strong className="block truncate text-lg text-[#111]">{payableSummary ? payableMoney(payableSummary.total) : "—"}</strong>
+                <strong>{payableSummary ? payableMoney(payableSummary.total) : "—"}</strong>
               </button>
 
               <button
                 type="button"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] px-5 py-3 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-60"
+                className="ck-pay"
                 onClick={pay}
                 disabled={payDisabled}
               >
@@ -813,6 +816,7 @@ export default function Cart() {
           </section>
         )}
       </main>
+      </div>
       <StoreFooter />
     </>
   );

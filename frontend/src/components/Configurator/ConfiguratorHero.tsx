@@ -161,7 +161,7 @@ export default function ConfiguratorHero() {
         <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_45%,rgba(255,255,255,0.45)_55%,transparent_66%)]" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1680px] flex-col items-stretch gap-6 px-[16px] py-[36px] xs:px-[20px] sm:px-[32px] sm:py-[48px] lg:min-h-[max(820px,calc(100vh-80px))] lg:flex-row lg:items-center lg:px-[48px] lg:py-[60px] xxl:px-[70px]">
+      <div className="mx-auto flex w-full max-w-[1680px] flex-col items-stretch gap-6 px-[16px] py-[36px] xs:px-[20px] sm:px-[32px] sm:py-[48px] lg:min-h-[max(820px,calc(100vh-80px))] lg:flex-row lg:items-center lg:px-[48px] lg:py-[60px] xxl:px-[70px] [@media_(min-width:1201px)_and_(max-height:800px)]:py-[24px]">
         {/* ===== Left: copy ===== */}
         <div className="relative z-10 w-full shrink-0 lg:w-[42%]">
           {/* Product name pill + highlighted "Lightweight Plugin" badge (wraps under it on narrow screens). */}
@@ -186,8 +186,8 @@ export default function ConfiguratorHero() {
           </p>
           </div>
 
-          <h1 id="configurator-hero-title" className="m-0 mt-[24px] sm:mt-[34px]">
-            <span className="block text-[clamp(30px,7.6vw,52px)] font-bold lg:text-[clamp(40px,3.45vw,56px)] leading-[1.08] max-[1199px]:leading-[1.26] tracking-[-0.035em] text-[#0B1220]">
+          <h1 id="configurator-hero-title" className="m-0 mt-[24px] sm:mt-[34px] [@media_(min-width:1201px)_and_(max-height:800px)]:mt-[20px]">
+            <span className="block text-[clamp(30px,7.6vw,52px)] font-bold lg:text-[clamp(40px,3.45vw,56px)] [@media_(min-width:1201px)_and_(max-height:800px)]:text-[clamp(38px,3.05vw,50px)] leading-[1.08] max-[1199px]:leading-[1.26] tracking-[-0.035em] text-[#0B1220]">
               Don&rsquo;t Just Display Products. Let Customers
               <br className="hidden xs:inline" />{" "}
               <span className="relative inline-block text-[#D9631E]">
@@ -209,7 +209,7 @@ export default function ConfiguratorHero() {
                 </svg>
               </span>
             </span>
-            <span className="mt-[32px] block text-[18px] sm:mt-[44px] sm:text-[clamp(20px,1.45vw,25px)] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]">
+            <span className="mt-[32px] block text-[18px] sm:mt-[44px] [@media_(min-width:1201px)_and_(max-height:800px)]:mt-[30px] sm:text-[clamp(20px,1.45vw,25px)] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]">
               Custom 2D &amp; 3D Product Configurator Development
             </span>
           </h1>
@@ -219,7 +219,7 @@ export default function ConfiguratorHero() {
             colors and materials to components and configurations.
           </p>
 
-          <div className="mt-[28px] flex flex-wrap items-center gap-[12px] sm:mt-[40px] sm:gap-[16px]">
+          <div className="mt-[28px] flex flex-wrap items-center gap-[12px] sm:mt-[40px] [@media_(min-width:1201px)_and_(max-height:800px)]:mt-[24px] sm:gap-[16px]">
             <a
               href="#pricing"
               className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[28px] py-[14px] text-[17px] font-semibold text-white sm:px-[34px] sm:py-[17px] sm:text-[19px] no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)] max-[767px]:py-[12px] max-[767px]:text-[16px]"
@@ -308,7 +308,7 @@ export default function ConfiguratorHero() {
             </div>
             )}
 
-            <div className="absolute inset-x-0 bottom-[56px] top-[64px] lg:bottom-[60px] lg:top-[110px]">
+            <div className="absolute inset-x-0 bottom-[56px] top-[64px] lg:-inset-x-[40px] lg:bottom-[60px] lg:top-[110px]">
               {mode === "3d" && mounted ? (
                 <Suspense fallback={<Chair2D config={config} className="h-full w-full animate-pulse opacity-60" />}>
                   <ChairScene config={config} assemblyRun={0} animate={animate} active={inView} />
@@ -326,7 +326,7 @@ export default function ConfiguratorHero() {
           {/* Customize panel */}
           <aside
             aria-label="Customize your product"
-            className="relative z-10 w-full max-w-[420px] shrink-0 self-center rounded-[22px] border border-white bg-white/90 p-[20px] sm:w-[300px] sm:p-[24px] lg:w-[clamp(280px,19vw,322px)] shadow-[0_24px_60px_rgba(70,50,30,0.14)] backdrop-blur-md"
+            className="relative z-10 w-full max-w-[420px] shrink-0 self-center rounded-[22px] border border-white bg-white/90 p-[20px] sm:w-[304px] sm:p-[24px] lg:w-[clamp(304px,19vw,322px)] shadow-[0_24px_60px_rgba(70,50,30,0.14)] backdrop-blur-md"
           >
             <h2 className="m-0 border-b border-[#0B1220]/10 pb-[16px] text-[21px] font-semibold tracking-[-0.01em] text-[#0B1220]">
               Customize Your Product
@@ -390,16 +390,16 @@ export default function ConfiguratorHero() {
                 {componentRows.map((row) => (
                   <li
                     key={row.label}
-                    className="flex items-center gap-[8px] rounded-[12px] border border-[#0B1220]/[0.07] bg-white px-[8px] py-[8px] shadow-[0_2px_8px_rgba(15,23,42,0.04)]"
+                    className="flex items-center gap-[6px] rounded-[12px] border border-[#0B1220]/[0.07] bg-white px-[6px] py-[8px] shadow-[0_2px_8px_rgba(15,23,42,0.04)]"
                   >
-                    <PartIcon part={row.part} config={config} className="h-[22px] w-[32px] shrink-0" />
+                    <PartIcon part={row.part} config={config} className="h-[22px] w-[28px] shrink-0" />
                     <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-[#0B1220]">{row.label}</span>
                     <div className="flex items-center">
                       <button
                         type="button"
                         onClick={() => row.step(-1)}
                         aria-label={`Previous ${row.label.toLowerCase()} option`}
-                        className="flex h-[26px] w-[22px] cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-[#1A2233] hover:bg-[#D9631E]/10"
+                        className="relative flex h-[26px] w-[22px] cursor-pointer before:absolute before:-inset-x-[9px] before:-inset-y-[9px] before:content-[''] items-center justify-center rounded-md border-0 bg-transparent p-0 text-[#1A2233] hover:bg-[#D9631E]/10"
                       >
                         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -410,7 +410,7 @@ export default function ConfiguratorHero() {
                         type="button"
                         onClick={() => row.step(1)}
                         aria-label={`Next ${row.label.toLowerCase()} option`}
-                        className="flex h-[26px] w-[22px] cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-[#1A2233] hover:bg-[#D9631E]/10"
+                        className="relative flex h-[26px] w-[22px] cursor-pointer before:absolute before:-inset-x-[9px] before:-inset-y-[9px] before:content-[''] items-center justify-center rounded-md border-0 bg-transparent p-0 text-[#1A2233] hover:bg-[#D9631E]/10"
                       >
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                       </button>

@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { usePricingCurrency } from "../../context/PricingCurrencyContext";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, X } from "lucide-react";
 
 // Pop-up contact form for the Custom plan ("Talk to our team" in the Pricing section).
@@ -11,12 +10,6 @@ import { AlertCircle, ArrowRight, CheckCircle2, Loader2, X } from "lucide-react"
 
 const websiteCounts = ["11 – 25", "26 – 50", "51 – 100", "100+", "Not sure yet"];
 const needs = ["Custom integrations", "Custom 3D models", "Setup & onboarding", "Priority support", "Something else"];
-const usdBudgets = ["Under $1,000", "$1,000 – $5,000", "$5,000 – $10,000", "$10,000+", "Not sure yet"];
-function inrBudgets(rate: number) {
-  const format = (amount: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Math.round(amount * rate));
-  const [low, middle, high] = [1000, 5000, 10000].map(format);
-  return ["Under " + low, low + " – " + middle, middle + " – " + high, high + "+", "Not sure yet"];
-}
 
 const FIELD =
   "w-full rounded-[12px] border border-[#0B1220]/[0.12] bg-[#FBF8F5] px-[14px] py-[11px] font-['Golos_Text'] text-[16px] text-[#0B1220] sm:text-[15px] outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#98A2B3] hover:border-[#0B1220]/25 focus:border-[#D9631E] focus:bg-white focus:shadow-[0_0_0_4px_rgba(217,99,30,0.14)]";
@@ -42,27 +35,8 @@ function Field({ label, required, htmlFor, children }: { label: string; required
 
 export default function CustomQuoteModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const id = useId();
-  const { currency, loading } = usePricingCurrency();
   const panelRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const [exchangeRate, setExchangeRate] = useState<number | null>(null);
-  const [rateError, setRateError] = useState(false);
-  useEffect(() => {
-    if (!open || currency !== "INR") return;
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => { setExchangeRate(92.32); setRateError(true); controller.abort(); }, 5000);
-    setExchangeRate(null);
-    setRateError(false);
-    fetch("https://api.frankfurter.dev/v2/rate/USD/INR", { signal: controller.signal })
-      .then((response) => { if (!response.ok) throw new Error("Rate unavailable"); return response.json(); })
-      .then((data: { rate?: unknown }) => {
-        if (typeof data.rate !== "number" || !Number.isFinite(data.rate) || data.rate <= 0) throw new Error("Invalid rate");
-        setExchangeRate(data.rate);
-      })
-      .catch(() => { if (!controller.signal.aborted) { setExchangeRate(92.32); setRateError(true); } })
-      .finally(() => window.clearTimeout(timeout));
-    return () => { window.clearTimeout(timeout); controller.abort(); };
-  }, [open, currency]);
   const [sent, setSent] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
@@ -126,7 +100,6 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
       company: text("company"),
       website: text("website"),
       websites: text("websites"),
-      budget: text("budget"),
       needs: picked,
       message: text("message"),
     };
@@ -250,6 +223,7 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
                   <input id={`${id}-website`} name="website" type="url" maxLength={255} autoComplete="url" placeholder="Your website URL" className={FIELD} />
                 {fieldErrors.website && <span role="alert" className="text-[13px] text-[#B42318]">{fieldErrors.website}</span>}
                 </Field>
+                <div className="sm:col-span-2">
                 <Field label="Number of websites" required htmlFor={`${id}-sites`}>
                   <select id={`${id}-sites`} name="websites" required defaultValue="" className={`${FIELD} cursor-pointer`}>
                     <option value="" disabled>
@@ -261,21 +235,7 @@ export default function CustomQuoteModal({ open, onClose }: { open: boolean; onC
                   </select>
                 {fieldErrors.websites && <span role="alert" className="text-[13px] text-[#B42318]">{fieldErrors.websites}</span>}
                 </Field>
-                <Field label="Budget" htmlFor={`${id}-budget`}>
-                  <select key={currency ?? "unknown"} id={`${id}-budget`} name="budget" defaultValue="" disabled={!currency || (currency === "INR" && !exchangeRate)} className={`${FIELD} cursor-pointer`}>
-                    <option value="" disabled>
-                      {currency ? "Select your budget" : loading ? "Detecting currency..." : "Currency unavailable"}
-                    </option>
-                    {(currency === "USD" ? usdBudgets : exchangeRate ? inrBudgets(exchangeRate) : []).map((budget) => (
-                      <option key={budget}>{budget}</option>
-                    ))}
-                  </select>
-                  {currency === "INR" && (!exchangeRate || rateError) && (
-                    <span role="status" className="text-[13px] text-[#667085]">
-                      {rateError ? "Using an estimated rate of ₹92.32 per USD." : "Loading exchange rate..."}
-                    </span>
-                  )}
-                </Field>
+                </div>
               </div>
 
               <fieldset className="m-0 border-0 p-0">
