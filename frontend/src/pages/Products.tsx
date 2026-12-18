@@ -18,6 +18,9 @@ import googlePlayIcon from "../assets/images/googleplay_logo_icon_147281.webp";
 import appleIcon from "../assets/images/apple-logo.png";
 import { getProjectPlans, type SubscriptionPlan } from "../api/plans";
 import { getDisplayErrorMessage } from "../utils/errors.ts";
+import { ArrowRight, BookOpen, Code2, MonitorPlay, Plus, Wrench } from "lucide-react";
+import { storeLinks } from "../components/StoreHeader/storeLinks.ts";
+import { allFaqGroups } from "../data/storeFaqs.data.ts";
 
 // Dedicated product pages hosted on this site take precedence over API links.
 const siteLandingPages: Record<string, string> = {
@@ -42,6 +45,36 @@ const SORT_OPTIONS = [
   { value: "high", label: "Price: High To Low" },
   { value: "popularity", label: "Most Popular" },
 ];
+
+// Trust strip under the hero. Each point matches what the store FAQ says.
+const TRUST_POINTS = [
+  { icon: MonitorPlay, title: "Live demos", text: "Try web, app and admin demos first" },
+  { icon: Code2, title: "Source code", text: "Included with selected plans" },
+  { icon: Wrench, title: "Installation help", text: "We help you set up and go live" },
+  { icon: BookOpen, title: "Docs & support", text: "Guides plus a team to talk to" },
+];
+
+const HOW_IT_WORKS = [
+  { title: "Pick a product", text: "Browse the store, try the live demo and compare the plans." },
+  { title: "Choose your plan", text: "Add the plan that fits your business to the cart and check out." },
+  { title: "We help you set up", text: "Our team helps install and configure the product for you." },
+  { title: "Launch your business", text: "Go live faster than building from scratch, with support when you need it." },
+];
+
+// A few common questions from the store FAQ (src/data/storeFaqs.data.ts).
+const FAQ_PREVIEW_QUESTIONS = [
+  "Can I try a product before I buy it?",
+  "Is the source code included?",
+  "Do you help with installation?",
+  "Can you customise a product for my business?",
+];
+const faqPreview = FAQ_PREVIEW_QUESTIONS
+  .map((question) => allFaqGroups.flatMap((group) => group.items).find((item) => item.q === question))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+// "TDBUYSELL" and "TDBuySell" count as the same text, so a code is not shown as a description.
+const sameText = (a?: string | null, b?: string | null) =>
+  Boolean(a && b) && a!.replace(/[^a-z0-9]/gi, "").toLowerCase() === b!.replace(/[^a-z0-9]/gi, "").toLowerCase();
 
 const getPrice = (value?: string | null) => {
   if (value === null || value === undefined || value.trim() === "") return null;
@@ -182,6 +215,7 @@ const Products = () => {
 
   const storeIcon = "bsl-store";
 
+
   return (
     <>
       <div className="bsc bsl">
@@ -205,6 +239,17 @@ const Products = () => {
               by Techno Deviser. Pick a product, choose your plan, and get
               started faster.
             </p>
+            <ul className="bsl-trust" aria-label="Why buy from Techno Deviser">
+              {TRUST_POINTS.map(({ icon: Icon, title, text }) => (
+                <li key={title}>
+                  <span className="bsl-trust-ic"><Icon aria-hidden="true" /></span>
+                  <span>
+                    <b>{title}</b>
+                    <small>{text}</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -335,8 +380,19 @@ const Products = () => {
                             <Link to={productPath}>{product.name}</Link>
                           </h2>
 
-                          {product.description && product.description !== product.name && (
-                            <p className="bsl-desc">{product.description}</p>
+                          {product.description &&
+                            !sameText(product.description, product.name) &&
+                            !sameText(product.description, product.key_prefix) && (
+                              <p className="bsl-desc">{product.description}</p>
+                            )}
+
+                          {(product.category || landingUrl || product.google_play_url || product.apple_app_store_url) && (
+                            <ul className="bsl-tags" aria-label="Product details">
+                              {product.category && <li className="is-cat">{product.category}</li>}
+                              {landingUrl && <li>Website</li>}
+                              {product.google_play_url && <li>Android</li>}
+                              {product.apple_app_store_url && <li>iOS</li>}
+                            </ul>
                           )}
 
                           <div className="bsl-meta">
@@ -369,6 +425,72 @@ const Products = () => {
                   </div>
                 )}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How buying works */}
+        <section className="bsl-more" aria-labelledby="bsl-how-title">
+          <div className="bsl-wrap">
+            <div className="bsl-head">
+              <span className="bsl-kicker">How it works</span>
+              <h2 id="bsl-how-title" className="h2">From idea to launch in four steps</h2>
+            </div>
+            <ol className="bsl-steps">
+              {HOW_IT_WORKS.map((step, index) => (
+                <li key={step.title}>
+                  <span className="bsl-step-n">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="bsl-steps-link">
+              <Link to={storeLinks.installation}>
+                See how installation works <ArrowRight aria-hidden="true" />
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        {/* Common questions, from the store FAQ */}
+        {faqPreview.length > 0 && (
+          <section className="bsl-more" aria-labelledby="bsl-faq-title">
+            <div className="bsl-wrap bsl-faq">
+              <div className="bsl-head is-left">
+                <span className="bsl-kicker">FAQ</span>
+                <h2 id="bsl-faq-title" className="h2">Common questions</h2>
+                <p>Quick answers before you buy. Find more on the FAQ page.</p>
+                <Link to={storeLinks.support} className="bsl-btn is-light">
+                  Visit Support Center <i aria-hidden="true">→</i>
+                </Link>
+              </div>
+              <div className="bsl-faq-list">
+                {faqPreview.map((item) => (
+                  <details key={item.q}>
+                    <summary>
+                      {item.q}
+                      <Plus aria-hidden="true" />
+                    </summary>
+                    <p>{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Custom work call to action */}
+        <section className="bsl-more is-last">
+          <div className="bsl-wrap">
+            <div className="bsl-cta">
+              <div>
+                <h2>Need something custom?</h2>
+                <p>Tell us what you need and our team will shape a product around your business.</p>
+              </div>
+              <Link to={storeLinks.contact} className="bsl-btn is-white">
+                Talk to us <i aria-hidden="true">→</i>
+              </Link>
             </div>
           </div>
         </section>

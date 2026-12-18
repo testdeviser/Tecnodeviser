@@ -1,0 +1,65 @@
+/* Store Contact page (/products/contact): same glass look as the Products page */
+.bsct .bsct-main { padding: 18px 0 56px; }
+.bsct .bsct-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.bsct .bsct-info { display: flex; flex-direction: column; gap: 24px; }
+.bsct .bsct-card { padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 18px 40px -30px rgba(40, 52, 120, .45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.bsct .bsct-card h2 { margin: 0 0 18px; font: 600 21px/1.25 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.bsct .bsct-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 8px 18px -10px rgba(74, 108, 247, .7); }
+.bsct .bsct-ic svg { width: 18px; height: 18px; }
+
+/* contact details */
+.bsct .bsct-methods { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.bsct .bsct-methods li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--line); }
+.bsct .bsct-methods li:first-child { padding-top: 0; border-top: 0; }
+.bsct .bsct-methods li:last-child { padding-bottom: 0; }
+.bsct .bsct-methods small { display: block; margin-bottom: 2px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.bsct .bsct-methods a, .bsct .bsct-methods b { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.bsct .bsct-methods a:hover { color: var(--brand); }
+
+/* quick help links */
+.bsct .bsct-quick { display: flex; flex-direction: column; gap: 10px; }
+.bsct .bsct-quick h2 { margin-bottom: 8px; }
+.bsct .bsct-quick a { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 16px; text-decoration: none;
+  background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px var(--line); transition: transform .2s, box-shadow .2s, background .2s; }
+.bsct .bsct-quick a:hover { transform: translateY(-1px); background: #fff; box-shadow: inset 0 0 0 1px rgba(33, 126, 185, .25); }
+.bsct .bsct-quick a > span:nth-child(2) { flex: 1; min-width: 0; }
+.bsct .bsct-quick b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+.bsct .bsct-quick small { display: block; font-size: 13px; color: var(--muted); }
+.bsct .bsct-arrow { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform .2s, color .2s; }
+.bsct .bsct-quick a:hover .bsct-arrow { transform: translateX(2px); color: var(--brand); }
+
+/* form card */
+.bsct .bsct-form { display: flex; flex-direction: column; }
+.bsct .bsct-form h2 { margin-bottom: 6px; }
+.bsct .bsct-sub { margin: 0 0 20px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.bsct .bsct-form > form { flex: 1; }
+
+/* map */
+.bsct .bsct-map-sec { padding: 0 0 80px; }
+.bsct .bsct-map { height: 420px; overflow: hidden; border-radius: 22px; border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 18px 40px -30px rgba(40, 52, 120, .45); }
+.bsct .bsct-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+@media (min-width: 641px) { .bsct .bsct-main { padding-bottom: 80px; } }
+@media (max-width: 900px) {
+  .bsct .bsct-grid { grid-template-columns: minmax(0, 1fr); }
+  .bsct .bsct-form { order: -1; }
+}
+@media (max-width: 640px) {
+  .bsct .bsl-hero { padding: 46px 0 8px; }
+  .bsct .bsct-main { padding: 16px 0 56px; }
+  .bsct .bsct-grid, .bsct .bsct-info { gap: 16px; }
+  .bsct .bsct-card { padding: 20px; border-radius: 18px; }
+  .bsct .bsct-card h2 { font-size: 19px; }
+  .bsct .bsct-map-sec { padding-bottom: 56px; }
+  .bsct .bsct-map { height: 300px; border-radius: 18px; }
+}
+
+/* the shared contact form, in the store's type on this page only */
+.bsct .bsct-form, .bsct .bsct-form :is(p, label, input, textarea, select, button, span) { font-family: var(--body); }
+.bsct .bsct-form h3 { font: 600 15px/1.4 var(--body) !important; letter-spacing: 0; color: var(--ink); }
+.bsct .bsct-form :is(input:not(.sr-only), textarea) { font-size: 14.5px; }
+.bsct .bsct-form button[type="submit"] { font: 600 15px/1 var(--body) !important; padding: 15px 30px !important; border-radius: 14px;
+  box-shadow: 0 12px 24px -14px rgba(53, 120, 241, .8); }

@@ -1,13 +1,15 @@
 import { useLayoutEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Plus, Search } from "lucide-react";
+import { ArrowRight, Check, Code2, Plus, Search } from "lucide-react";
 import StoreFooter from "../components/StoreFooter/StoreFooter.tsx";
+import SupportRequestForm from "../components/SupportRequestForm/SupportRequestForm.tsx";
 import BuySellHeader from "./BuySellNew/components/BuySellHeader.tsx";
 import "./BuySellNew/buysell-page.css";
 import "./BuySellNew/buysell-new.css";
 import "./BuySellNew/buysell-compare.css";
 import "./products-page.css";
 import "./store-faq.css";
+import "../components/SupportRequestForm/support-request-form.css";
 import { storeLinks } from "../components/StoreHeader/storeLinks.ts";
 import {
   allFaqGroups,
@@ -16,10 +18,22 @@ import {
   type FaqGroup,
 } from "../data/storeFaqs.data.ts";
 
-// Store FAQ page (/products/faq). Content lives in src/data/storeFaqs.data.ts;
-// adding a product there adds its filter and section here.
+// Store Support center (/products/support; /products/faq redirects here):
+// the support request form, then the FAQ.
+// FAQ content lives in src/data/storeFaqs.data.ts; adding a product there adds its filter and section here.
 
 const ALL = "all";
+
+// What custom development covers (custom card beside the form)
+const CUSTOM_WORK = ["New features", "Integrations", "Design changes", "Mobile apps"];
+
+// Details that help the team solve a request faster (shown beside the form)
+const REQUEST_CHECKLIST = [
+  "The exact error message you saw",
+  "The steps that lead to the problem",
+  "The browser or device you were using",
+  "When the problem started",
+];
 
 // The BuySell page's fonts (Inter Tight + Inter), shared with the Products page.
 const NEW_LOOK_FONTS =
@@ -103,6 +117,30 @@ const StoreFaq = () => {
     );
   };
 
+  // custom work goes to the team, not to support (beside the form on desktop, after it on small screens)
+  const customCard = (className: string) => (
+    <div className={`bss-custom ${className}`}>
+      <div className="bss-custom-top">
+        <span className="bss-custom-ic"><Code2 aria-hidden="true" /></span>
+        <span className="bss-custom-kicker">Custom development</span>
+      </div>
+      <h3>Need something built for you?</h3>
+      <p>Our team can extend your product around the way your business works.</p>
+      <ul className="bss-custom-list">
+        {CUSTOM_WORK.map((item) => (
+          <li key={item}>
+            <Check aria-hidden="true" strokeWidth={2.6} />
+            {item}
+          </li>
+        ))}
+      </ul>
+      <Link to={storeLinks.contact} className="bss-custom-btn">
+        Discuss your project
+        <ArrowRight aria-hidden="true" />
+      </Link>
+    </div>
+  );
+
   const contactCard = (className: string) => (
     <div className={`bsf-help ${className}`}>
       <h2>Still have questions?</h2>
@@ -133,31 +171,71 @@ const StoreFaq = () => {
         {/* Hero, the same as the Products page */}
         <section className="bsl-hero">
           <div className="bsl-wrap">
-            <span className="bsl-kicker">Help Center · FAQ</span>
+            <span className="bsl-kicker">Support Center</span>
             <h1 className="h1">
-              Frequently Asked <span className="grad-text">Questions</span>
+              How can we <span className="grad-text">help?</span>
             </h1>
             <p className="lead">
-              Answers about our products, plans, payments, licensing and
-              support. Can&apos;t find what you need? Our team is happy to help.
+              Send a request to our support team, or find a quick answer in
+              our frequently asked questions below.
             </p>
 
-            <label className="bsf-search">
-              <span className="sr-only">Search questions</span>
-              <Search aria-hidden="true" />
-              <input
-                type="search"
-                value={search}
-                onChange={(event) => {
-                  // A search always looks across every topic.
-                  setSearch(event.target.value);
-                  setActiveGroup(ALL);
-                }}
-                placeholder="Search questions..."
-              />
-            </label>
           </div>
         </section>
+
+        {/* Support request form, with what to include beside it */}
+        <section className="bss-request" id="support-request">
+          <div className="bsl-wrap">
+            <div className="bss-request-card">
+              <div className="bss-request-text">
+                <span className="bsl-kicker">Technical support</span>
+                <h2 className="h2">Submit a support request</h2>
+                <p>
+                  Tell us which product you need help with and what is going
+                  wrong. Our team replies by email, Mon–Fri, 9:30am – 6:30pm.
+                </p>
+                <p className="bss-check-title">Helpful to include</p>
+                <ul className="bss-check">
+                  {REQUEST_CHECKLIST.map((item) => (
+                    <li key={item}>
+                      <span><Check aria-hidden="true" strokeWidth={2.6} /></span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="bss-alt">
+                  Prefer email? Write to{" "}
+                  <a href="mailto:support@technodeviser.com">support@technodeviser.com</a>
+                </p>
+
+                {customCard("is-side")}
+              </div>
+              <div className="bss-form-card">
+                <SupportRequestForm />
+              </div>
+              {customCard("is-bottom")}
+            </div>
+          </div>
+        </section>
+
+        <div className="bsl-wrap bss-faq-head" id="faq">
+          <span className="bsl-kicker">FAQ</span>
+          <h2 className="h2">Frequently asked questions</h2>
+          <label className="bsf-search">
+            <span className="sr-only">Search questions</span>
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => {
+                // A search always looks across every topic.
+                setSearch(event.target.value);
+                setActiveGroup(ALL);
+              }}
+              placeholder="Search questions..."
+            />
+          </label>
+        </div>
 
         <section className="bsf-main">
           <div className="bsl-wrap bsf-layout">
@@ -272,6 +350,7 @@ const StoreFaq = () => {
             </div>
           </div>
         </section>
+
       </div>
 
       <StoreFooter />

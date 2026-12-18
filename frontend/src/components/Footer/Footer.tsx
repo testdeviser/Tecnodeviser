@@ -75,7 +75,8 @@ const Footer = ({ store = false }: { store?: boolean }) => {
 
   const storeMenuLinks = [
     { name: "Products", href: storeLinks.products },
-    { name: "FAQ", href: storeLinks.faq },
+    { name: "Installation", href: storeLinks.installation },
+    { name: "Support", href: storeLinks.support },
     { name: "Contact Us", href: storeLinks.contact },
     { name: "Main\u00a0Website\u00a0↗", href: storeLinks.mainWebsite },
   ];
@@ -110,7 +111,7 @@ const Footer = ({ store = false }: { store?: boolean }) => {
         <div className={`${
           store
             ? "pt-[50px] max-xl:pt-[45px] max-lg:pt-[40px] max-md:pt-[30px] max-sm:pt-[20px]"
-            : "pt-[120px] max-xl:pt-[100px] max-lg:pt-[90px] max-md:pt-[70px] max-sm:pt-[50px]"
+            : "pt-[36px] max-md:pt-[30px]"
         } pb-[198px] flex flex-col gap-9 relative max-xl:pb-[150px] max-lg:pb-[120px] max-md:pb-[100px] max-md:gap-[30px] max-sm:pb-[80px] max-xs:pb-[60px]`}>
           <img
             src={footerText}

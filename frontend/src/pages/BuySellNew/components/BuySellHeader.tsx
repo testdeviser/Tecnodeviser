@@ -12,7 +12,8 @@ import { storeLinks } from "../../../components/StoreHeader/storeLinks";
  */
 const MENU = [
   { label: "Products", to: storeLinks.products },
-  { label: "FAQ", to: storeLinks.faq },
+  { label: "Installation", to: storeLinks.installation },
+  { label: "Support", to: storeLinks.support },
   { label: "Contact Us", to: storeLinks.contact },
 ];
 
@@ -59,8 +60,9 @@ const BuySellHeader = () => {
         </Link>
         <nav className="nav-links nav-pill" aria-label="Store">
           {MENU.map((item) => {
-            // this page lives under /products, so Products is the current section
-            const active = item.to === storeLinks.products ? pathname.startsWith(storeLinks.products) : pathname.startsWith(item.to);
+            // every store page lives under /products, so Products is current only when no other section matches
+            const inOtherSection = MENU.some((other) => other.to !== storeLinks.products && pathname.startsWith(other.to));
+            const active = item.to === storeLinks.products ? pathname.startsWith(storeLinks.products) && !inOtherSection : pathname.startsWith(item.to);
             return (
               <Link key={item.to} to={item.to} className={active ? "active" : undefined} aria-current={active ? "page" : undefined}>
                 {item.label}
@@ -80,6 +82,17 @@ const BuySellHeader = () => {
               <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
             </svg>
             {count > 0 && <span className="cart-n">{count > 99 ? "99+" : count}</span>}
+          </Link>
+          {/* phones and small tablets: an account icon next to the cart (Login, or My Account when signed in) */}
+          <Link
+            to={loggedIn ? storeLinks.account : storeLinks.login}
+            className="nav-cart nav-user"
+            aria-label={loggedIn ? "My account" : "Login"}
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
           </Link>
           {loggedIn ? (
             <div className="bsp-site nav-account">

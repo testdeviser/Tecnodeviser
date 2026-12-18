@@ -53,6 +53,9 @@
 .bsp .nav-menu-main { display: inline-flex; align-items: center; gap: 6px; }
 .bsp .nav-menu .btn { margin-top: 8px; justify-content: center; color: #fff; }
 @media (min-width: 901px) { .bsp .nav-menu { display: none !important; } }
+/* account icon in the header: phones and small tablets only (desktop shows the Login button) */
+.bsp .nav-right > .nav-user { display: none; }
+@media (max-width: 900px) { .bsp .nav-right > .nav-user { display: grid; } }
 @media (max-width: 1100px) {
   .bsp .nav .wrap { width: calc(100% - 40px); }
   .bsp .nav-pill a { padding: 10px 14px; }
@@ -193,4 +196,10 @@
   .bsp .ovw-dot { width: 24px; height: 24px; border-radius: 8px; font-size: 12px; }
   .bsp .ovw-part h3 { font-size: 18px; }
   .bsp .ovw-part p { font-size: 14px; }
+}
+/* very small phones: smaller header buttons so the logo keeps its room */
+@media (max-width: 360px) {
+  .bsp .nav-right { gap: 6px; }
+  .bsp .nav-right > .nav-cart, .bsp .nav-burger { width: 40px; height: 40px; border-radius: 12px; }
+  .bsp .nav-logo img { height: 32px; }
 }

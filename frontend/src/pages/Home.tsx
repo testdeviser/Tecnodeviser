@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { homeServices } from "../data/services.data";
@@ -13,17 +14,15 @@ import ProcessSteps from "../components/ProcessSteps/ProcessSteps.tsx";
 
 // Shared images
 import {
-  partnerLogo1,
   partnerLogo2,
   partnerLogo3,
-  partnerLogo4,
   partnerLogo5,
-  partnerLogo6,
   goalIcon1,
   goalIcon2,
   goalIcon3,
   goalIcon4,
 } from "../assets/images";
+import googlePartnerLogo from "../assets/images/google-partner.jpg";
 
 // Home-specific images
 import {
@@ -58,13 +57,13 @@ import {
 
 const Home = () => {
   const logoupdate = [
-    partnerLogo1,
     partnerLogo2,
     partnerLogo3,
-    partnerLogo4,
     partnerLogo5,
-    partnerLogo6,
+    googlePartnerLogo,
   ];
+  // Only a few logos, so repeat them: each marquee group must be wider than the screen or a gap shows while it scrolls.
+  const marqueeLogos = [...logoupdate, ...logoupdate, ...logoupdate];
 
 
   const logos = [
@@ -78,6 +77,9 @@ const Home = () => {
     { img: logo8, name: "Tailwind CSS" },
     { img: logo9, name: "Wix" },
   ];
+
+  // "Your Goal Is Our Interest" section is hidden on the home page; flip to true to show it again.
+  const showGoalSection = false;
 
   const goals = [
     {
@@ -333,14 +335,14 @@ const Home = () => {
         <div className="logo-marquee-track">
           {/* First logo group */}
           <div className="logo-marquee-group max-xxl:gap-[30px]">
-            {logoupdate.map((logo, index) => (
+            {marqueeLogos.map((logo, index) => (
               <div
                 key={`logo-first-${index}`}
                 className="w-[254px] h-[108px] flex-shrink-0 max-md:w-[180px] max-md:h-[80px]"
               >
                 <img
                   src={logo}
-                  alt={`Client logo ${index + 1}`}
+                  alt={`Client logo ${(index % logoupdate.length) + 1}`}
                   className="w-full h-full object-contain transition-all duration-300 "
                 />
               </div>
@@ -352,7 +354,7 @@ const Home = () => {
             className="logo-marquee-group  max-xxl:gap-[30px]"
             aria-hidden="true"
           >
-            {logoupdate.map((logo, index) => (
+            {marqueeLogos.map((logo, index) => (
               <div
                 key={`logo-second-${index}`}
                 className="w-[254px] h-[108px] flex-shrink-0 max-md:w-[180px] max-md:h-[80px]"
@@ -576,35 +578,56 @@ const Home = () => {
             {/* PROJECT GRID */}
             <div className="grid grid-cols-1 grid-cols-[310px_minmax(0,1fr)_390px] gap-[40px] items-start max-xl:gap-[30px] max-xl:grid-cols-[250px_minmax(0,1fr)_300px] max-[992px]:grid-cols-1 max-[992px]:gap-[20px]">
               {/* LEFT CATEGORY TABS */}
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] flex flex-col gap-6 max-xl:gap-[15px] max-[992px]:flex-row max-[992px]10px max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:[touch-action:pan-xpan-y] max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-4 max-[992px]10px max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]5px max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]#217EB9 max-sm:p-[5px] max-md:rounded-[10px] max-sm:rounded-[5px]">
-                {projectCategories.map((category) => {
-                  const isActive = activeCategory === category.value;
+              {/* Left column: categories + project card. It stretches to the row height; the categories panel takes the spare space. */}
+              <div className="flex flex-col gap-[24px] self-stretch max-xl:gap-[20px] max-[992px]:contents">
+                <div className="flex flex-col gap-6 p-4 rounded-2xl bg-white/[0.04] border border-[#217EB9]/20 backdrop-blur-[16px] max-xl:gap-[15px] min-[993px]:flex-1 min-[993px]:justify-between max-[992px]:flex-row max-[992px]:gap-2 max-[992px]:p-0 max-[992px]:px-5 max-sm:px-[15px] max-[992px]:-mx-5 max-sm:-mx-[15px] max-[992px]:rounded-none max-[992px]:border-0 max-[992px]:bg-transparent max-[992px]:backdrop-blur-none max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-proximity max-[992px]:scroll-px-5 max-sm:scroll-px-[15px] max-[992px]:[scrollbar-width:none] max-[992px]:[&::-webkit-scrollbar]:hidden">
+                  {projectCategories.map((category) => {
+                    const isActive = activeCategory === category.value;
 
-                  return (
-                    <button
-                      type="button"
-                      key={category.value}
-                      onClick={(event) => {
-                        handleCategoryChange(category.value);
-                        if (window.innerWidth <= 992)
-                          event.currentTarget.scrollIntoView({
-                            behavior: "smooth",
-                            block: "nearest",
-                            inline: "center",
-                          });
-                      }}
-                      className={` w-full px-5 py-2 max-xl:px-4 text-left cursor-pointer rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all duration-300 max-xl:text-[18px] max-xl:leading-[26px] max-[992px]:w-auto max-[992px]:shrink-0 max-[992px]:snap-center max-[992px]:snap-always max-[992px]:whitespace-nowrap max-[992px]:border max-[992px]:text-center max-[992px]:text-[16px] max-[992px]:leading-[24px] max-[768px]:px-[12px] max-[768px]:py-[8px] max-[768px]:text-[14px] max-[768px]:leading-[20px] ${isActive ? "bg-[#217EB9]/50 border-[#217EB9]" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9]"} `}
-                    >
-                      {category.label}
-                    </button>
-                  );
-                })}
+                    return (
+                      <button
+                        type="button"
+                        key={category.value}
+                        onClick={(event) => {
+                          handleCategoryChange(category.value);
+                          if (window.innerWidth <= 992)
+                            event.currentTarget.scrollIntoView({
+                              behavior: "smooth",
+                              block: "nearest",
+                              inline: "center",
+                            });
+                        }}
+                        className={`w-full px-5 py-2 max-xl:px-4 text-left cursor-pointer rounded border-l-2 font-dm text-[20px] leading-[32px] text-white transition-all duration-300 max-xl:text-[18px] max-xl:leading-[26px] max-[992px]:w-auto max-[992px]:shrink-0 max-[992px]:snap-start max-[992px]:whitespace-nowrap max-[992px]:rounded-full max-[992px]:border max-[992px]:px-[18px] max-[992px]:py-[9px] max-[992px]:text-center max-[992px]:text-[15px] max-[992px]:leading-[22px] ${isActive ? "bg-[#217EB9]/50 border-[#217EB9] max-[992px]:border-transparent max-[992px]:bg-gradient-to-r max-[992px]:from-[#047AF9] max-[992px]:to-[#00C3D3] max-[992px]:font-medium" : "border-transparent hover:bg-[#217EB9]/50 hover:border-[#217EB9] max-[992px]:border-white/15 max-[992px]:bg-white/[0.06]"}`}
+                      >
+                        {category.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* "Have a project in mind?" card under the categories (3-column desktop layout only) */}
+                <div className="relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-[#217EB9]/20 max-xl:gap-2 bg-gradient-to-br from-[#047AF9]/30 via-[#047AF9]/10 to-[#00C3D3]/20 p-[30px] backdrop-blur-[16px] max-xxl:p-6 max-xl:p-5 max-[992px]:hidden">
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-[60px] -top-[60px] h-[200px] w-[200px] rounded-full bg-[#00C3D3] opacity-25 blur-[70px]" />
+                  <h3 className="relative font-instrument font-semibold text-[28px] leading-[36px] text-white max-xxl:text-[24px] max-xxl:leading-[31px] max-xl:text-[20px] max-xl:leading-[26px]">
+                    Have a project in mind?
+                  </h3>
+                  <p className="relative font-dm text-[18px] leading-[28px] text-white/70 max-xxl:text-[16px] max-xxl:leading-[25px] max-xl:hidden">
+                    Let&apos;s build something that drives real results for your business.
+                  </p>
+                  <Link
+                    to="/contact-us"
+                    className="group/start relative mt-1 inline-flex w-fit items-center gap-2 font-instrument font-medium text-[18px] text-white max-xl:text-[16px]"
+                  >
+                    Start Your Project
+                    <ArrowRight className="h-[20px] w-[20px] transition-transform duration-300 group-hover/start:translate-x-1 max-xl:h-[18px] max-xl:w-[18px]" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
 
               {/* MAIN PROJECT CARD */}
               <article
                 key={activeProject.id}
-                className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px] max-sm:rounded-[10px]"
+                className="overflow-hidden bg-white/[0.04] border border-[#217EB9]/20 rounded-2xl backdrop-blur-[16px] max-sm:rounded-[10px] min-[993px]:flex min-[993px]:flex-col min-[993px]:self-stretch"
               >
                 {/* IMAGE */}
                 <div className="relative overflow-hidden bg-black">
@@ -616,14 +639,14 @@ const Home = () => {
 
                   <Link
                     to={`${import.meta.env.BASE_URL}${activeProject.link.replace(/^\//, '')}`}
-                    className="absolute right-[40px] bottom-[40px] max-xl:right-[20px] max-xl:bottom-[20px] max-sm:right-[15px] max-sm:bottom-[15px]  w-[118px] h-[118px] max-xl:w-[90px] max-xl:h-[90px] max-lg:w-[70px] max-lg:h-[70px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300 max-xl:text-[22px] max-lg:text-[18px]"
+                    className="absolute right-[40px] bottom-[40px] max-xl:right-[20px] max-xl:bottom-[20px] max-sm:hidden  w-[118px] h-[118px] max-xl:w-[90px] max-xl:h-[90px] max-lg:w-[70px] max-lg:h-[70px] flex items-center justify-center rounded-full border border-white bg-[#217EB9] text-white font-instrument font-medium text-[32px] hover:bg-black transition-all duration-300 max-xl:text-[22px] max-lg:text-[18px]"
                   >
                     View
                   </Link>
                 </div>
 
                 {/* CONTENT */}
-                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 p-[32px_30px_24px] max-xl:p-[20px] max-lg:gap-[15px] items-center max-sm:p-[15px]">
+                <div className="flex flex-wrap lg:flex-nowrap justify-between gap-6 min-[993px]:flex-1 p-[32px_30px_24px] max-xl:p-[20px] max-lg:gap-[15px] items-center max-sm:p-[15px]">
                   <div className="max-w-[380px] flex flex-col gap-2 max-md:max-w-full">
                     <h2 className="font-instrument font-semibold text-[32px] leading-[45px] text-white max-xl:text-[26px] max-xl:leading-[34px] max-lg:text-[22px] max-lg:leading-[30px] max-sm:text-[20px] max-sm:leading-[28px]">
                       {activeProject.title}
@@ -634,7 +657,7 @@ const Home = () => {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4 max-xl:gap-[5px]">
+                  <div className="flex flex-wrap justify-start lg:justify-end items-center gap-4 max-xl:gap-[5px] max-sm:gap-2">
                     {activeProject.tags.map((tag) => (
                       <span
                         key={tag}
@@ -644,12 +667,26 @@ const Home = () => {
                       </span>
                     ))}
                   </div>
+
+                  {/* Phones: a clear full-width button instead of the "View" circle on the image */}
+                  <Link
+                    to={`${import.meta.env.BASE_URL}${activeProject.link.replace(/^\//, '')}`}
+                    className="hidden max-sm:flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] py-3 font-instrument font-medium text-[16px] text-white transition-colors duration-300 active:bg-[#217EB9]"
+                  >
+                    View Case Study
+                    <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </Link>
                 </div>
               </article>
 
-              {/* RIGHT PROJECT TABS */}
-              <div className="flex flex-col gap-4">
-                <div className="contents max-[992px]:grid max-[992px]:grid-flow-col max-[992px]:auto-cols-[46%] max-[992px]:items-stretch max-[992px]:gap-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:[touch-action:pan-x_pan-y] max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:scroll-px-0 max-[992px]:pb-[14px] max-[992px]:pr-[0] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-[768px]:auto-cols-[100%] max-[768px]:gap-[15px] max-[768px]:pr-[00px] max-[768px]:pb-[0] ">
+              {/* RIGHT PROJECT TABS: stretches to the row height so its bottom lines up with the main card */}
+              <div className="flex flex-col gap-4 min-[993px]:self-stretch">
+                {/* Phones: tells people the row below can be swiped */}
+                <p className="hidden max-sm:flex items-center justify-between font-dm text-[14px] text-white/60">
+                  <span className="font-instrument font-semibold uppercase tracking-[0.12em] text-[12px] text-white/70">More projects</span>
+                  {filteredProjects.length > 1 && (<span className="inline-flex items-center gap-1">Swipe <ArrowRight className="h-[14px] w-[14px]" aria-hidden="true" /></span>)}
+                </p>
+                <div className="contents max-[992px]:grid max-[992px]:grid-flow-col max-[992px]:auto-cols-[46%] max-[992px]:items-stretch max-[992px]:gap-[20px] max-[992px]:overflow-x-auto max-[992px]:overflow-y-hidden max-[992px]:overscroll-x-contain max-[992px]:[touch-action:pan-x_pan-y] max-[992px]:scroll-smooth max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:pb-[14px] max-[992px]:-mx-5 max-[992px]:px-5 max-[992px]:scroll-px-5 max-sm:-mx-[15px] max-sm:px-[15px] max-sm:scroll-px-[15px] max-[992px]:[scrollbar-width:thin] max-[992px]:[scrollbar-color:#217EB9_rgba(255,255,255,0.14)] max-[992px]:[&::-webkit-scrollbar]:h-[5px] max-[992px]:[&::-webkit-scrollbar-track]:rounded-full max-[992px]:[&::-webkit-scrollbar-track]:bg-white/10 max-[992px]:[&::-webkit-scrollbar-thumb]:rounded-full max-[992px]:[&::-webkit-scrollbar-thumb]:bg-[#217EB9] max-sm:auto-cols-[60%] max-xs:auto-cols-[64%] max-[768px]:gap-[15px] max-[768px]:pb-[0] ">
                   {filteredProjects.slice(0, 4).map((project) => {
                     const isActive = activeProject.id === project.id;
 
@@ -680,6 +717,10 @@ const Home = () => {
                   text-left
                   max-xl:grid-cols-[100px_1fr]
                   max-lg:grid-cols-[80px_1fr]
+                  max-sm:grid-cols-1
+                  max-sm:items-start
+                  max-sm:gap-3
+                  max-sm:p-2.5
                   max-[992px]:box-border
                   max-[992px]:w-full
                   max-[992px]:h-full
@@ -688,6 +729,7 @@ const Home = () => {
                   max-[992px]:snap-start
                   max-[992px]:snap-always
                   cursor-pointer
+                  min-[993px]:flex-1
                   ${isActive
                             ? "border-[#217EB9] bg-[#217EB9]/20"
                             : "border-white/10 hover:border-[#217EB9]"
@@ -697,10 +739,10 @@ const Home = () => {
                         <img
                           src={project.img}
                           alt={project.title}
-                          className="w-[151px] h-[117px] shrink-0 object-cover rounded max-xl:w-[100px] max-xl:h-[80px] max-lg:w-[80px] max-lg:h-[60px]"
+                          className="w-[151px] h-[117px] shrink-0 object-cover rounded max-xl:w-[100px] max-xl:h-[80px] max-lg:w-[80px] max-lg:h-[60px] max-sm:w-full max-sm:h-auto max-sm:aspect-[16/10] max-sm:rounded-md"
                         />
 
-                        <span className="min-w-0 flex flex-col gap-2 max-lg:gap-[2px]">
+                        <span className="min-w-0 flex flex-col gap-2 max-lg:gap-[2px] max-sm:px-1 max-sm:pb-1">
                           <span className="break-words font-instrument font-semibold text-[24px] leading-[29px] text-white  max-xl:text-[22px] max-lg:text-[20px] max-lg:leading-[28px] max-sm:text-[18px] max-sm:leading-[26px]">
                             {project.title}
                           </span>
@@ -722,7 +764,7 @@ const Home = () => {
 
                 <Link
                   to="/case-studies"
-                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] max-lg:py-2 max-sm:text-[16px] max-lg:mt-0 max-[992px]:max-w-full max-[992px]:self-start max-[992px]:whitespace-nowrap"
+                  className="w-fit mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-[#047AF9] to-[#00C3D3] text-white font-instrument font-medium text-[18px] max-lg:py-2 max-sm:text-[16px] max-lg:mt-0 max-[992px]:max-w-full max-[992px]:self-start max-[992px]:whitespace-nowrap max-sm:w-full max-sm:self-stretch max-sm:text-center max-sm:py-3"
                 >
                   View All Projects
                 </Link>
@@ -738,6 +780,8 @@ const Home = () => {
       {/******** latest ai  End here ************/}
 
       {/******** our_goal-section start here  ************/}
+      {/* Hidden from the home page for now (takes too much space). Set showGoalSection to true to bring it back. */}
+      {showGoalSection && (
       <section
         className=" relative bg-cover bg-center bg-no-repeat py-[120px] before:content-[''] before:absolute before:inset-0 before:w-full before:h-full before:backdrop-blur-[12px] before:bg-[rgba(17,17,17,0.4)] max-xl:py-[100px] max-lg:py-[90px] max-md:py-[70px] max-sm:py-[50px]"
         style={{ backgroundImage: `url(${goalBg})` }}
@@ -793,6 +837,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/******** Our_goal-section end here ************/}
 

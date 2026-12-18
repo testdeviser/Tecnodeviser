@@ -25,7 +25,7 @@
 html {
   scroll-behavior: smooth;
 }
-body { font-family: var(--font-instrument); }
+body { font-family: var(--font-instrument); background-color: #F4F8FC; /* soft cool off-white page background */ }
 p,footer a{ font-family: var(--font-dm); }
 footer a{ transition:all 0.3s ease; }
 .logo-marquee { width: 100%; }

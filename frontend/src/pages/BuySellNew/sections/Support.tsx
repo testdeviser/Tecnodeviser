@@ -18,7 +18,7 @@ const Support = () => (
                 <span className="sup-ic"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></svg></span>
                 <h3>Setup &amp; integration guides</h3>
                 <p>Step-by-step guides, tutorials and API references to simplify development and day-to-day management.</p>
-                <a className="lead-link" href="/products/faq">View documentation <span>→</span></a>
+                <a className="lead-link" href="/products/support">View documentation <span>→</span></a>
               </article>
               <article className="sup glass" data-sup>
                 <span className="sup-ic"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" /></svg></span>
