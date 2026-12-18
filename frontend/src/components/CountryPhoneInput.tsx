@@ -2,6 +2,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ChangeEventHandler } from "react";
 import { countries } from "../data/phoneCountries";
 
+// Flag emoji from a two-letter country code (regional indicator letters).
+// Systems without flag emoji (e.g. Windows) show the two letters instead.
+const flagOf = (code: string) =>
+  /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map((letter) => 0x1f1a5 + letter.charCodeAt(0))) : "";
+
 export default function CountryPhoneInput({ countryCode, onCountryChange, phoneValue, onPhoneChange, invalid = false, showLabel = true, label = "Phone number", name = "phone", placeholder = "Phone No.", required = true, defaultValue }: {
   countryCode: string;
   onCountryChange: (code: string) => void;
@@ -60,7 +65,7 @@ export default function CountryPhoneInput({ countryCode, onCountryChange, phoneV
           aria-label={`Country calling code: ${country.name} ${country.dialCode}`}
           onClick={() => { setQuery(""); setOpen(!open); }}
           className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-l-lg border-r border-[#BFD9EB] px-3 py-3 text-sm text-[#217EB9] focus-visible:outline-2 focus-visible:outline-[#217EB9]">
-          <span>{country.code}</span><span>{country.dialCode}</span><span aria-hidden="true">▾</span>
+          <span aria-hidden="true" className="text-base leading-none">{flagOf(country.code)}</span><span>{country.dialCode}</span><span aria-hidden="true">▾</span>
         </button>
         <input id={`${id}-phone`} name={name} type="tel" inputMode="numeric" autoComplete="tel-national" required={required}
           value={phoneValue} defaultValue={defaultValue} onChange={(event) => {
@@ -93,7 +98,7 @@ export default function CountryPhoneInput({ countryCode, onCountryChange, phoneV
             {matches.map((item) => <li key={item.code}>
               <button type="button" aria-pressed={item.code === countryCode} onClick={() => select(item.code)}
                 className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded px-3 py-2 text-left text-sm hover:bg-[#E6F5FF] focus:bg-[#E6F5FF] ${item.code === countryCode ? "bg-[#E6F5FF] text-[#217EB9]" : "text-[#111]"}`}>
-                <span>{item.name} ({item.code})</span><span className="shrink-0">{item.dialCode}</span>
+                <span className="flex min-w-0 items-center gap-2.5"><span aria-hidden="true" className="text-base leading-none">{flagOf(item.code)}</span><span className="truncate">{item.name}</span></span><span className="shrink-0 text-[#5b6280]">{item.dialCode}</span>
               </button>
             </li>)}
             {!matches.length && <li role="status" className="px-3 py-3 text-sm text-gray-600">No matching countries.</li>}

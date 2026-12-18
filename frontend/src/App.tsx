@@ -11,10 +11,12 @@ import ProductDetail from "./pages/ProductDetail";
 import ProductComparison from "./pages/ProductComparison";
 import BuySellNew from "./pages/BuySellNew/BuySellNew";
 import StoreFaq from "./pages/StoreFaq";
+import StoreInstallation from "./pages/StoreInstallation";
 // import CheckoutAuth from "./pages/CheckoutAuth"; // Restore to re-enable the separate checkout page.
 import CheckoutRedirect from "./pages/CheckoutRedirect";
 import BuySell from "./pages/BuySell";
 import Contact from "./pages/Contact";
+import StoreContact from "./pages/StoreContact";
 import CustomerDashboard from "./pages/CustomerDashboard";
 import CustomerLogin from "./pages/CustomerLogin";
 import ResetPassword from "./pages/ResetPassword";
@@ -68,8 +70,10 @@ function App() {
 
         {/* Products Page */}
         <Route path="/products" element={<Products />} />
-        <Route path="/products/contact" element={<Contact store />} />
-        <Route path="/products/faq" element={<StoreFaq />} />
+        <Route path="/products/contact" element={<StoreContact />} />
+        <Route path="/products/support" element={<StoreFaq />} />
+        <Route path="/products/faq" element={<Navigate to="/products/support" replace />} />
+        <Route path="/products/installation" element={<StoreInstallation />} />
         {/* BuySell has its own page (pages/BuySellNew); the preview URL now points to it */}
         <Route path="/products/buysell" element={<BuySellNew />} />
         <Route path="/products/buysell-new" element={<Navigate to="/products/buysell" replace />} />

@@ -504,10 +504,11 @@ const handleInterestChange = (value: string) => {
   `;
 
   const form = (
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} noValidate className="flex h-full flex-col">
               <div
                 className="
                   flex
+                  flex-1
                   flex-col
                   gap-5
                 "
@@ -708,15 +709,15 @@ const handleInterestChange = (value: string) => {
                   </div>
                 </div>
 
-                {/* MESSAGE */}
+                {/* MESSAGE: grows to fill spare height so the card lines up with the left column */}
 
-                <div>
+                <div className="flex flex-1 flex-col">
                   <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Write a Message"
-                    className={`${inputCls("message")} h-[120px] resize-none`}
+                    className={`${inputCls("message")} h-[120px] min-h-[120px] flex-1 resize-none`}
                   />
 
                   {errors.message && (
@@ -786,7 +787,7 @@ const handleInterestChange = (value: string) => {
         <div
           className="
             flex
-            items-center
+            items-stretch
             justify-between
             gap-[52px]
             max-xl:gap-[30px]
@@ -862,6 +863,8 @@ const handleInterestChange = (value: string) => {
 
           <div
             className="
+              flex
+              flex-col
               w-[calc(100%_-_774px)]
               rounded-2xl
               bg-white

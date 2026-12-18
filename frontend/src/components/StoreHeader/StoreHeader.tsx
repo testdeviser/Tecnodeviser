@@ -26,7 +26,7 @@ type StoreMenuItem = {
 };
 
 // Section pages under /products that are not product slugs
-const storeSectionPaths = [storeLinks.pricing, storeLinks.faq, storeLinks.contact];
+const storeSectionPaths = [storeLinks.pricing, storeLinks.support, storeLinks.installation, storeLinks.contact];
 
 const storeMenuItems: StoreMenuItem[] = [
   {
@@ -40,9 +40,14 @@ const storeMenuItems: StoreMenuItem[] = [
   },
 
   {
-    label: "FAQ",
-    to: storeLinks.faq,
-    isActive: (pathname) => pathname.startsWith(storeLinks.faq),
+    label: "Installation",
+    to: storeLinks.installation,
+    isActive: (pathname) => pathname.startsWith(storeLinks.installation),
+  },
+  {
+    label: "Support",
+    to: storeLinks.support,
+    isActive: (pathname) => pathname.startsWith(storeLinks.support),
   },
   {
     label: "Contact Us",

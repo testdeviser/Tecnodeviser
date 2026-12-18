@@ -2,7 +2,8 @@
 export const storeLinks = {
   products: "/products",
   pricing: "/products/pricing",
-  faq: "/products/faq",
+  support: "/products/support", // Support center (FAQ + help); /products/faq redirects here
+  installation: "/products/installation",
   contact: "/products/contact",
   login: "/login",
   account: "/account/dashboard",
