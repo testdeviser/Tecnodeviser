@@ -127,3 +127,35 @@
 .bsp.ast .ax-menu .ax-brand { font-size: 2cqw; }
 .bsp.ast .ax-pay { position: relative; width: 230px; margin: 0 auto; }
 .bsp.ast .ax-pay .sp { position: relative; width: 100%; }
+
+/* ---------- Header and footer in this page's colours. Only here: the shared header and footer files are unchanged ---------- */
+.bsp.ast .bsp-nav { --nav-grad: linear-gradient(100deg, #c2185b, #c24e12); }
+.bsp.ast .bsp-nav > .wrap { background: linear-gradient(100deg, rgba(255, 238, 243, .82), rgba(255, 248, 238, .86) 50%, rgba(255, 236, 211, .84)); border-color: rgba(194, 24, 91, .14); }
+.bsp.ast .bsp-nav .nav-pill a:hover { color: #a3134c; background: rgba(194, 24, 91, .08); }
+.bsp.ast .bsp-nav .nav-pill a.active { color: #fff; background: var(--nav-grad); box-shadow: 0 8px 16px -8px rgba(194, 24, 91, .7); }
+.bsp.ast .bsp-nav .nav-main:hover { color: #a3134c; }
+.bsp.ast .bsp-nav .nav-cart { color: #a3134c; border-color: rgba(194, 24, 91, .14); background: rgba(255, 255, 255, .75); }
+.bsp.ast .bsp-nav .nav-login, .bsp.ast .bsp-nav .nav-menu .btn { background: var(--nav-grad); box-shadow: 0 14px 26px -12px rgba(194, 24, 91, .8), inset 0 1px 0 rgba(255, 255, 255, .22); }
+.bsp.ast .bsp-nav .nav-burger { border-color: rgba(194, 24, 91, .14); }
+.bsp.ast .bsp-nav .nav-burger span { background: #a3134c; }
+.bsp.ast .bsp-nav .nav-menu > a:not(.btn):hover { color: #a3134c; background: rgba(194, 24, 91, .08); }
+
+/* the signed-in "My Account" button and its menu */
+.bsp.ast .bsp-nav .store-account-trigger, .bsp.ast .bsp-nav .store-account-trigger:is(:hover, [aria-expanded="true"]) { background: var(--nav-grad); }
+.bsp.ast .bsp-nav .store-account-panel { border-color: #f3dfe0; color: #2b0f1e; }
+.bsp.ast .bsp-nav .store-account-heading { border-color: #f8eaea; background: linear-gradient(120deg, #fff0f4, #fffaf3); }
+.bsp.ast .bsp-nav .store-account-heading-avatar { border-color: #f6cfdc; color: #a3134c; background: linear-gradient(135deg, #fde3ec, #ffeed6); }
+.bsp.ast .bsp-nav .store-account-greeting { color: #2b0f1e; }
+.bsp.ast .bsp-nav .store-account-email { color: #866876; }
+.bsp.ast .bsp-nav .store-account-option:not(.store-account-signout) { color: #5c3f4c; }
+.bsp.ast .bsp-nav .store-account-option:not(.store-account-signout):hover { color: #a3134c; background: #fff0f4; }
+.bsp.ast .bsp-nav .store-account-option:not(.store-account-signout) .store-account-option-icon { border-color: #f8dbe4; color: #c2185b; background: #fff0f4; }
+.bsp.ast .bsp-nav .store-account-signout-row { border-color: #f8eaea; }
+
+/* the footer picture stays, without its blue, under a deep wine to saffron tint */
+.bsp.ast ~ footer { background-color: #2b0f1e; }
+.bsp.ast ~ footer > div:first-child { background: radial-gradient(60% 90% at 100% 0%, rgba(217, 96, 26, .38), transparent 70%), radial-gradient(55% 90% at 0% 100%, rgba(194, 24, 91, .36), transparent 70%), rgba(43, 15, 30, .88); -webkit-backdrop-filter: blur(12px) grayscale(1); backdrop-filter: blur(12px) grayscale(1); }
+.bsp.ast ~ footer img[alt="footer"] { filter: brightness(0) invert(.72) sepia(1) saturate(4) hue-rotate(-22deg); opacity: .3; }
+.bsp.ast ~ footer ul a.rounded-full { background: linear-gradient(135deg, #c2185b, #d9601a); }
+.bsp.ast ~ footer ul a.rounded-full:hover { background: linear-gradient(135deg, #a3134c, #b94d10); }
+.bsp.ast ~ footer a:not(.rounded-full):hover { color: #ffc27a; }
