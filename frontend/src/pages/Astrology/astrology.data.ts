@@ -8,10 +8,29 @@ import type { IconName } from "./icons.tsx";
  */
 export const LIVE_SITE = "https://astrology.tdcatalog.com/";
 
-export const parts = [
-  { who: "Customers", title: "Mobile app", points: ["Horoscope and Panchang", "Free Kundli and matching", "Chat, audio and video calls"], link: "" },
-  { who: "You, the owner", title: "Admin panel", points: ["Approve astrologers", "Manage horoscopes, puja and shop", "Follow sessions and payouts"], link: "" },
-  { who: "Everyone", title: "Customer website", points: ["Find astrologers by topic and price", "Book pujas and order reports", "Shop, blog and videos"], link: LIVE_SITE },
+// The QR codes in public/astrology hold the same addresses as `url`; make new ones if an address changes.
+// The mobile app has no store link yet, so its code opens the live website on the phone.
+// `login` is shown to every visitor: only ever put a demo account here.
+export const parts: Array<{
+  who: string; title: string; link: string; linkLabel?: string; live?: boolean;
+  scan: { url: string; image: string; title: string; text: string };
+  login?: Array<{ label: string; value: string }>; note?: string;
+}> = [
+  {
+    who: "Customers", title: "Mobile app", link: "",
+    scan: { url: LIVE_SITE, image: "/astrology/qr-astrology-web.svg", title: "Try it on your phone", text: "Opens the live website" },
+    note: "Want to see the app itself? Ask our team for a demo.",
+  },
+  {
+    who: "You, the owner", title: "Admin panel", link: `${LIVE_SITE}admin/login`, linkLabel: "Open Admin Demo",
+    scan: { url: `${LIVE_SITE}admin/login`, image: "/astrology/qr-astrology-admin.svg", title: "Admin panel", text: "Scan to open on your phone" },
+    login: [{ label: "Email", value: "superadmin@gmail.com" }, { label: "Password", value: "123456789" }],
+  },
+  {
+    who: "Everyone", title: "Customer website", link: LIVE_SITE, linkLabel: "Open Live Website", live: true,
+    scan: { url: LIVE_SITE, image: "/astrology/qr-astrology-web.svg", title: "Website", text: "Scan to open on your phone" },
+    note: "No login needed to browse.",
+  },
 ];
 
 // ring and angle place each chip on the three rings so that no two touch

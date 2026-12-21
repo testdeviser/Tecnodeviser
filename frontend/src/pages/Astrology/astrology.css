@@ -95,9 +95,6 @@
 .bsp.ast .v-web .search-card .result { margin-top: 0; }
 .bsp.ast .ax-face { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #ffe3c2, #fbd3e2); color: #880e4f; font-size: 15px; font-weight: 700; }
 .bsp.ast .approve .row .ax-face { font-size: 15px; color: #880e4f; }
-.bsp.ast .ax-list { display: grid; gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 14.500px; color: var(--ink-2); }
-.bsp.ast .ax-list li { display: flex; align-items: center; gap: 10px; }
-.bsp.ast .ax-list svg { width: 16px; height: 16px; flex: none; color: #16a36a; }
 .bsp.ast .ax-chip-ic { background: linear-gradient(135deg, #e07a1f, #c2185b); }
 .bsp.ast .chip .ax-chip-ic .ic { width: 19px; height: 19px; }
 .bsp.ast .ax-rev-phone { position: relative; width: 250px; margin: 0 auto; box-shadow: 0 34px 50px -20px rgba(110, 30, 60, .4); }
@@ -111,9 +108,9 @@
   .bsp.ast .ax-stage { aspect-ratio: 760 / 640; }
 }
 
-/* the product's round zodiac mark, simplified */
+/* the product's own logo (from astrology.tdcatalog.com) */
 .bsp.ast .ax-brand { display: flex; align-items: center; gap: .35em; white-space: nowrap; }
-.bsp.ast .ax-brand i { flex: none; width: 1.250em; height: 1.250em; border-radius: 50%; background: radial-gradient(circle, #f6c945 0 22%, #2f5fb3 24% 44%, #1d1a2c 46% 50%, transparent 51%), repeating-conic-gradient(#1d1a2c 0 8deg, #f6c945 8deg 30deg); box-shadow: 0 0 0 .07em #1d1a2c; }
+.bsp.ast .ax-brand img { flex: none; width: 1.9em; height: 1.9em; margin: -.3em 0; object-fit: contain; }
 .bsp.ast .ax-web-nav .ax-brand, .bsp.ast .ax-menu .ax-brand { letter-spacing: -.02em; }
 
 /* the "You" label sits above its pointer, clear of the Astrologer label beside it */

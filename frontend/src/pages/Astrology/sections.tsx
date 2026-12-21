@@ -120,13 +120,26 @@ export const Parts = () => (
             <header className="dc-head">
               <span className="dc-num">{index + 1}</span>
               <div><small>{part.who}</small><h3>{part.title}</h3></div>
-              {part.link && <span className="live"><i></i>Live</span>}
+              {part.live && <span className="live"><i></i>Live</span>}
             </header>
             {PART_VISUALS[index]}
             <div className="dc-access">
-              <ul className="ax-list">{part.points.map((point) => <li key={point}><Done />{point}</li>)}</ul>
+              <div className="scan-row">
+                <a className="scan" href={part.scan.url} target="_blank" rel="noopener noreferrer">
+                  <span className="scan-code"><img src={part.scan.image} alt={`QR code: ${part.scan.title}`} /><i className="c1"></i><i className="c2"></i><i className="c3"></i><i className="c4"></i><span className="beam"></span></span>
+                  <b>{part.scan.title}</b><small>{part.scan.text}</small>
+                </a>
+              </div>
+              {part.login && (
+                <div className="cred">
+                  {part.login.map(({ label, value }) => (
+                    <div key={label} className="cred-row"><div><label>{label}</label><code>{value}</code></div><button type="button" className="copy" data-copy={value} aria-label={`Copy ${label.toLowerCase()}`}>Copy</button></div>
+                  ))}
+                </div>
+              )}
+              {part.note && <p className="small dc-note">{part.note}</p>}
               {part.link ? (
-                <a className="btn btn-dark" href={part.link} target="_blank" rel="noopener noreferrer">Open Live Website <span className="dot">→</span></a>
+                <a className="btn btn-dark" href={part.link} target="_blank" rel="noopener noreferrer">{part.linkLabel} <span className="dot">→</span></a>
               ) : (
                 <Link className="btn btn-dark" to="/products/contact">Request a Demo <span className="dot">→</span></Link>
               )}
