@@ -25,7 +25,7 @@ export const Phone = ({ className = "", label, children }: { className?: string;
 
 const SERVICES: Array<[icon: IconName, label: string]> = [["kundli", "Kundli"], ["sun", "Horoscope"], ["puja", "Puja"], ["cart", "Shop"]];
 
-const Brand = () => <b className="ax-brand"><i />TD Astrology</b>;
+const Brand = () => <b className="ax-brand"><img src="/astrology/td-astrology-logo.webp" alt="" width="160" height="160" />TD Astrology</b>;
 const ASTROLOGERS = [
   { initials: "MJ", name: "Meera J.", skill: "Vedic, Kundli", rate: "₹15/min", state: "Approved" },
   { initials: "RS", name: "Rajan S.", skill: "Career", rate: "₹12/min", state: "Approved" },
