@@ -1,3 +1,4 @@
+import "./storeStyles";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, ChevronRight, Info, Lightbulb, Search, X } from "lucide-react";

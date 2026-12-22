@@ -1,3 +1,4 @@
+import "../storeStyles";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import StoreFooter from "../../components/StoreFooter/StoreFooter.tsx";

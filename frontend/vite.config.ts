@@ -61,6 +61,7 @@ export default defineConfig({
       transformMixedEsModules: true,
     },
     outDir: "dist",
+    manifest: true, // read by scripts/prerender.mjs
   },
 
   server: {

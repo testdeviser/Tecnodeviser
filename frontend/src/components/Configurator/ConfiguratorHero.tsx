@@ -1,4 +1,4 @@
-import { Suspense, lazy, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -16,7 +16,7 @@ import {
 import Chair2D from "./Chair2D";
 import { useInView } from "./useInView";
 import { TrustStrip } from "./TrustBadges";
-import { useIsClient, usePrefersReducedMotion } from "./motion";
+import { usePrefersReducedMotion } from "./motion";
 import {
   DEMO_PATH,
   BASE_CHAIR_PRICE,
@@ -29,7 +29,8 @@ import {
 } from "./configurator.data";
 import type { AssemblyStepId, ChairConfig, MaterialId } from "./configurator.data";
 
-// three.js is only downloaded in the browser, after the page has rendered.
+// three.js is a large download, so it waits until the page is ready and the chair is on screen;
+// until then the 2D chair is shown in its place.
 const ChairScene = lazy(() => import("./ChairScene"));
 
 const ACCENT = "#D9631E";
@@ -105,14 +106,36 @@ function PartIcon({ part, config, className = "" }: { part: AssemblyStepId; conf
   );
 }
 
+/** True once the page has finished loading and the browser has a quiet moment. */
+function usePageIdle() {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    let request = 0;
+    const done = () => setIdle(true);
+    const wait = () => {
+      if ("requestIdleCallback" in window) request = window.requestIdleCallback(done, { timeout: 2000 });
+      else timer = globalThis.setTimeout(done, 300) as unknown as number; // Safari
+    };
+    if (document.readyState === "complete") wait();
+    else window.addEventListener("load", wait, { once: true });
+    return () => {
+      window.removeEventListener("load", wait);
+      if (request) window.cancelIdleCallback(request);
+      clearTimeout(timer);
+    };
+  }, []);
+  return idle;
+}
+
 export default function ConfiguratorHero() {
   const [config, setConfig] = useState<ChairConfig>(defaultChairConfig);
   const [mode, setMode] = useState<"2d" | "3d">("3d");
-  const mounted = useIsClient();
+  const pageIdle = usePageIdle();
   const animate = !usePrefersReducedMotion();
   const viewportRef = useRef<HTMLDivElement>(null);
   // Pause the 3D render loop while the banner is scrolled out of view.
-  const { inView } = useInView(viewportRef, "0px");
+  const { inView, seen } = useInView(viewportRef, "0px");
 
   const update = (patch: Partial<ChairConfig>) => setConfig((current) => ({ ...current, ...patch }));
   const price = chairPrice(config);
@@ -309,7 +332,7 @@ export default function ConfiguratorHero() {
             )}
 
             <div className="absolute inset-x-0 bottom-[56px] top-[64px] lg:-inset-x-[40px] lg:bottom-[60px] lg:top-[110px]">
-              {mode === "3d" && mounted ? (
+              {mode === "3d" && pageIdle && seen ? (
                 <Suspense fallback={<Chair2D config={config} className="h-full w-full animate-pulse opacity-60" />}>
                   <ChairScene config={config} assemblyRun={0} animate={animate} active={inView} />
                 </Suspense>

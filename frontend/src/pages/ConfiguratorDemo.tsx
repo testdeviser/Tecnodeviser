@@ -1,3 +1,4 @@
+import "./storeStyles";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import ConfiguratorHeader from "../components/Configurator/ConfiguratorHeader";

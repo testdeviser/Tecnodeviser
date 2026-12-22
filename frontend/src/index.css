@@ -1,11 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap');
-@import url("https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap');
-
-
-
+/* Site fonts are linked in index.html, so they no longer hold up the page. */
 @import "tailwindcss";
 @theme {
   --breakpoint-*: initial;
@@ -16,9 +9,22 @@
   --breakpoint-sm: 768px;
   --breakpoint-xs: 481px;
 }
+/* Stand-ins shown until the site fonts arrive: Arial resized to take up the same space, so nothing jumps. */
+@font-face { font-family: "Golos Text Fallback"; font-weight: 100 500; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 107.2%; ascent-override: 91.4%; descent-override: 20.5%; line-gap-override: 0%; }
+@font-face { font-family: "Golos Text Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"); size-adjust: 101.3%; ascent-override: 96.7%; descent-override: 21.7%; line-gap-override: 0%; }
+@font-face { font-family: "DM Sans Fallback"; font-weight: 100 500; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 104.3%; ascent-override: 94.9%; descent-override: 29.7%; line-gap-override: 0%; }
+@font-face { font-family: "DM Sans Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"); size-adjust: 102.4%; ascent-override: 96.7%; descent-override: 30.3%; line-gap-override: 0%; }
+@font-face { font-family: "Instrument Sans Fallback"; font-weight: 100 500; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 102.0%; ascent-override: 95.1%; descent-override: 24.5%; line-gap-override: 0%; }
+@font-face { font-family: "Instrument Sans Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"); size-adjust: 98.7%; ascent-override: 98.3%; descent-override: 25.3%; line-gap-override: 0%; }
+@layer utilities {
+  .font-\[\'Golos_Text\'\] { font-family: "Golos Text", "Golos Text Fallback", sans-serif; }
+  .font-\[\'DM_Sans\'\] { font-family: "DM Sans", "DM Sans Fallback", sans-serif; }
+  .font-\[\'Instrument_Sans\'\] { font-family: "Instrument Sans", "Instrument Sans Fallback", sans-serif; }
+  .font-\[\'Clash_Display\'\] { font-family: "Clash Display", sans-serif; }
+}
 :root {
-    --font-dm: "DM Sans", sans-serif;
-    --font-instrument: "Instrument Sans", sans-serif;
+    --font-dm: "DM Sans", "DM Sans Fallback", sans-serif;
+    --font-instrument: "Instrument Sans", "Instrument Sans Fallback", sans-serif;
     
 }
 

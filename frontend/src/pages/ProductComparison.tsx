@@ -1,3 +1,4 @@
+import "./storeStyles";
 import { formatPrice, usePricingCurrency } from "../context/PricingCurrencyContext";
 import {
   type CSSProperties,

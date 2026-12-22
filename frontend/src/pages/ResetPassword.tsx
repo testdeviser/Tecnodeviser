@@ -1,3 +1,4 @@
+import "./storeStyles";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { resetCustomerPassword } from "../api/auth";

@@ -1,4 +1,5 @@
 
+import "./storeStyles";
 import ConfiguratorHeader from "../components/Configurator/ConfiguratorHeader";
 import ConfiguratorHero from "../components/Configurator/ConfiguratorHero";
 import PlatformsSection from "../components/Configurator/PlatformsSection";
@@ -7,6 +8,7 @@ import SolutionsGrid from "../components/Configurator/SolutionsGrid";
 import HowItWorks from "../components/Configurator/HowItWorks";
 import PricingSection from "../components/Configurator/PricingSection";
 import CompareFeatures from "../components/Configurator/CompareFeatures";
+import BenefitsSection from "../components/Configurator/BenefitsSection";
 import IndustriesSection from "../components/Configurator/IndustriesSection";
 import TestimonialsSection from "../components/Configurator/TestimonialsSection";
 import FaqSection from "../components/Configurator/FaqSection";
@@ -29,6 +31,7 @@ export default function ProductConfigurator() {
         <SolutionsGrid />
         <PricingSection />
         <CompareFeatures />
+        <BenefitsSection />
         <HowItWorks />
         <IndustriesSection />
         {SHOW_TESTIMONIALS && <TestimonialsSection />}

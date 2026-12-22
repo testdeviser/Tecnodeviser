@@ -3,7 +3,7 @@
    Here it does not stick or paint a page background: it scrolls away and the configurator header
    below sticks instead. */
 .bsp.spc-store-bar { position: relative; z-index: 60; background: transparent; overflow: visible; }
-.bsp.spc-store-bar .nav { position: relative; top: 0; padding: 28px 0 8px; }
+.bsp.spc-store-bar .nav { position: relative; top: 0; padding: 12px 0 8px; /* 12px above the bar, as on the other store pages */ }
 
 /* The bar spans the same width as the configurator header's content below it:
    that header is max 1680px wide with side padding 16 / 20 (481+) / 32 (768+) / 48 (1201+) / 70px (1721+). */
@@ -16,5 +16,5 @@
 .bsp.spc-store-bar .nav-menu { width: calc(min(1680px, 100%) - 2 * var(--spc-side)); max-width: none; }
 
 @media (max-width: 900px) {
-  .bsp.spc-store-bar .nav { top: 0; padding-top: 20px; }
+  .bsp.spc-store-bar .nav { top: 0; padding-top: 10px; }
 }
