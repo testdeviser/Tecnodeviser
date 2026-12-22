@@ -101,8 +101,9 @@ function CellValue({ value }: { value: Cell }) {
   return <span className="text-[13.5px] leading-[1.4] text-[#3A4253] sm:text-[14.5px]">{value}</span>;
 }
 
-/** Plan button in the table header: Free opens WordPress.org, paid plans go to contact. */
-function PlanButton({ plan }: { plan: Plan }) {
+/** Plan button in the table header: Free opens WordPress.org, paid plans go to checkout with that
+ *  plan chosen (the same link as the Pricing cards). Contact is the fallback until the plan has loaded. */
+function PlanButton({ plan, apiPlan }: { plan: Plan; apiPlan?: SubscriptionPlan }) {
   const free = !plan.pro;
   const className = `group mx-auto mt-[12px] inline-flex w-full max-w-[160px] items-center justify-center gap-[6px] whitespace-nowrap rounded-[11px] px-[10px] py-[9px] text-[13.5px] font-semibold normal-case tracking-normal no-underline transition-all duration-300 hover:-translate-y-0.5 ${
     plan.popular
@@ -135,7 +136,11 @@ function PlanButton({ plan }: { plan: Plan }) {
       {content}
     </a>
   ) : (
-    <Link to="/contact-us" aria-label={`${plan.cta}: ${plan.badge} ${plan.name} plan`} className={className}>
+    <Link
+      to={apiPlan ? `/checkout?project=${apiPlan.project.id}&plan=${apiPlan.id}` : "/contact-us"}
+      aria-label={`${plan.cta}: ${plan.badge} ${plan.name} plan`}
+      className={className}
+    >
       {content}
     </Link>
   );
@@ -150,17 +155,19 @@ export default function CompareFeatures() {
     getConfiguratorPlans(controller.signal).then(setApiPlans).catch(() => {});
     return () => controller.abort();
   }, []);
+  const apiPlanFor = (plan: Plan) => apiPlans.find((item) => item.plan_name.toLowerCase() === (plan.badge ?? "Free").toLowerCase());
   const displayedPrice = (plan: Plan) => {
-    const selected = apiPlans.find((item) => item.plan_name.toLowerCase() === (plan.badge ?? "Free").toLowerCase());
+    const selected = apiPlanFor(plan);
     if (!selected) return currency ? "Contact for price" : "Price unavailable";
     const value = currency === "USD" ? (selected.plan_price_usd ?? (Number(selected.plan_price) === 0 ? "0" : null)) : selected.plan_price;
     return formatPrice(value, currency);
   };
+  // Hidden on phones (below 768px); shown from tablets up.
   return (
     <section
       id="compare"
       aria-labelledby="compare-title"
-      className="relative bg-[#F6EEE6] font-['Golos_Text'] text-[#0B1220]"
+      className="relative hidden sm:block bg-[#F6EEE6] font-['Golos_Text'] text-[#0B1220]"
     >
       <div className="mx-auto w-full max-w-[1680px] px-[16px] xs:px-[20px] sm:px-[32px] lg:px-[48px] xxl:px-[70px] pb-[56px] sm:pb-[72px] lg:pb-[88px] pt-[50px]">
         <div className="mx-auto max-w-[1460px]">
@@ -253,7 +260,7 @@ export default function CompareFeatures() {
                             <span className="text-[14px] font-semibold leading-[1.35] text-[#0B1220] lg:text-[16px]">{displayedPrice(plan)}</span>
                           )}
                         </span>
-                        <PlanButton plan={plan} />
+                        <PlanButton plan={plan} apiPlan={apiPlanFor(plan)} />
                       </div>
                     </th>
                   ))}

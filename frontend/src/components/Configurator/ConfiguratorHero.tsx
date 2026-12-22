@@ -14,9 +14,11 @@ import {
   Zap,
 } from "lucide-react";
 import Chair2D from "./Chair2D";
+import { checkGraphicsCard } from "./graphicsCard";
 import { useInView } from "./useInView";
 import { TrustStrip } from "./TrustBadges";
 import { usePrefersReducedMotion } from "./motion";
+import chairStill from "../../assets/images/configurator-chair-3d.webp";
 import {
   DEMO_PATH,
   BASE_CHAIR_PRICE,
@@ -106,13 +108,17 @@ function PartIcon({ part, config, className = "" }: { part: AssemblyStepId; conf
   );
 }
 
-/** True once the page has finished loading and the browser has a quiet moment. */
+/** Set once the page has finished loading, the browser has a quiet moment and the graphics card is checked. */
 function usePageIdle() {
-  const [idle, setIdle] = useState(false);
+  const [idle, setIdle] = useState<false | { graphicsCard: boolean }>(false);
   useEffect(() => {
     let timer = 0;
     let request = 0;
-    const done = () => setIdle(true);
+    let left = false;
+    const done = () =>
+      void checkGraphicsCard().then((graphicsCard) => {
+        if (!left) setIdle({ graphicsCard });
+      });
     const wait = () => {
       if ("requestIdleCallback" in window) request = window.requestIdleCallback(done, { timeout: 2000 });
       else timer = globalThis.setTimeout(done, 300) as unknown as number; // Safari
@@ -120,6 +126,7 @@ function usePageIdle() {
     if (document.readyState === "complete") wait();
     else window.addEventListener("load", wait, { once: true });
     return () => {
+      left = true;
       window.removeEventListener("load", wait);
       if (request) window.cancelIdleCallback(request);
       clearTimeout(timer);
@@ -137,7 +144,26 @@ export default function ConfiguratorHero() {
   // Pause the 3D render loop while the banner is scrolled out of view.
   const { inView, seen } = useInView(viewportRef, "0px");
 
-  const update = (patch: Partial<ChairConfig>) => setConfig((current) => ({ ...current, ...patch }));
+  // Without a graphics card the turning chair would slow the whole page down, so those visitors
+  // get a still picture of it; the live 3D starts as soon as they touch the chair or an option.
+  const [wants3D, setWants3D] = useState(false);
+  const live3D = seen && (wants3D || (pageIdle && pageIdle.graphicsCard));
+  const showStill = pageIdle && !pageIdle.graphicsCard && config === defaultChairConfig;
+  const still = (
+    <img
+      src={chairStill}
+      alt="3D lounge chair"
+      width={960}
+      height={960}
+      draggable={false}
+      className="absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 cursor-grab"
+    />
+  );
+
+  const update = (patch: Partial<ChairConfig>) => {
+    setWants3D(true);
+    setConfig((current) => ({ ...current, ...patch }));
+  };
   const price = chairPrice(config);
 
   const componentRows = [
@@ -184,11 +210,11 @@ export default function ConfiguratorHero() {
         <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_45%,rgba(255,255,255,0.45)_55%,transparent_66%)]" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1680px] flex-col items-stretch gap-6 px-[16px] py-[36px] xs:px-[20px] sm:px-[32px] sm:py-[48px] lg:min-h-[max(820px,calc(100vh-80px))] lg:flex-row lg:items-center lg:px-[48px] lg:py-[60px] xxl:px-[70px] [@media_(min-width:1201px)_and_(max-height:800px)]:py-[24px]">
+      <div className="mx-auto flex w-full max-w-[1680px] flex-col items-stretch gap-6 px-[16px] py-[24px] xs:px-[20px] sm:px-[32px] sm:py-[32px] lg:min-h-[max(760px,calc(100vh-169px))] lg:flex-row lg:items-center lg:px-[48px] lg:py-[32px] xxl:px-[70px] [@media_(min-width:1201px)_and_(max-height:800px)]:py-[16px]">
         {/* ===== Left: copy ===== */}
         <div className="relative z-10 w-full shrink-0 lg:w-[42%]">
-          {/* Product name pill + highlighted "Lightweight Plugin" badge (wraps under it on narrow screens). */}
-          <div className="flex flex-wrap items-center gap-[10px]">
+          {/* Product name pill + highlighted "Lightweight Plugin" badge. Both are hidden on phones (below 768px). */}
+          <div className="hidden flex-wrap items-center gap-[10px] sm:flex">
           {/* Product name pill. Phones: name only, sized to stay on one line; "2D & 3D" joins from sm up. */}
           <p className="m-0 inline-flex max-w-full items-center gap-[8px] rounded-full bg-[#FCE6D6] px-[12px] py-[7px] text-[12.5px] font-semibold text-[#7A2F0B] xs:px-[16px] xs:py-[8px] xs:text-[14px] sm:gap-[10px] sm:px-[20px] sm:py-[10px] sm:text-[16px] xl:text-[17px]">
             <Box className="h-[18px] w-[18px] shrink-0 text-[#D9631E] sm:h-5 sm:w-5" strokeWidth={1.8} aria-hidden="true" />
@@ -209,7 +235,7 @@ export default function ConfiguratorHero() {
           </p>
           </div>
 
-          <h1 id="configurator-hero-title" className="m-0 mt-[24px] sm:mt-[34px] [@media_(min-width:1201px)_and_(max-height:800px)]:mt-[20px]">
+          <h1 id="configurator-hero-title" className="m-0 sm:mt-[24px] [@media_(min-width:1201px)_and_(max-height:800px)]:mt-[18px]">
             <span className="block text-[clamp(30px,7.6vw,52px)] font-bold lg:text-[clamp(40px,3.45vw,56px)] [@media_(min-width:1201px)_and_(max-height:800px)]:text-[clamp(38px,3.05vw,50px)] leading-[1.08] max-[1199px]:leading-[1.26] tracking-[-0.035em] text-[#0B1220]">
               Don&rsquo;t Just Display Products. Let Customers
               <br className="hidden xs:inline" />{" "}
@@ -232,40 +258,40 @@ export default function ConfiguratorHero() {
                 </svg>
               </span>
             </span>
-            <span className="mt-[32px] block text-[18px] sm:mt-[44px] [@media_(min-width:1201px)_and_(max-height:800px)]:mt-[30px] sm:text-[clamp(20px,1.45vw,25px)] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]">
+            <span className="mt-[28px] block text-[18px] sm:mt-[36px] [@media_(min-width:1201px)_and_(max-height:800px)]:mt-[28px] sm:text-[clamp(20px,1.45vw,25px)] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]">
               Custom 2D &amp; 3D Product Configurator Development
             </span>
           </h1>
 
-          <p className="mb-0 mt-[14px] max-w-[620px] font-['Golos_Text'] text-[16px] sm:mt-[16px] sm:text-[clamp(17px,1.15vw,20px)] leading-[1.6] text-[#3A4253]">
+          <p className="mb-0 mt-[10px] max-w-[620px] font-['Golos_Text'] text-[16px] sm:mt-[12px] sm:text-[clamp(17px,1.15vw,20px)] leading-[1.6] text-[#3A4253]">
             Give your customers an interactive, real-time way to personalize products in 2D &amp; 3D &mdash; from
             colors and materials to components and configurations.
           </p>
 
-          <div className="mt-[28px] flex flex-wrap items-center gap-[12px] sm:mt-[40px] [@media_(min-width:1201px)_and_(max-height:800px)]:mt-[24px] sm:gap-[16px]">
+          <div className="mt-[20px] flex flex-wrap items-center gap-[12px] max-[480px]:flex-nowrap max-[480px]:gap-[10px] sm:mt-[28px] [@media_(min-width:1201px)_and_(max-height:800px)]:mt-[20px] sm:gap-[16px]">
             <a
               href="#pricing"
-              className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[28px] py-[14px] text-[17px] font-semibold text-white sm:px-[34px] sm:py-[17px] sm:text-[19px] no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)] max-[767px]:py-[12px] max-[767px]:text-[16px]"
+              className="group inline-flex items-center gap-3 rounded-[12px] bg-[linear-gradient(180deg,#E8752F,#C2510F)] px-[28px] py-[14px] text-[17px] font-semibold text-white sm:px-[34px] sm:py-[17px] sm:text-[19px] no-underline shadow-[0_14px_30px_rgba(217,99,30,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(217,99,30,0.42)] max-[767px]:py-[12px] min-[481px]:max-[767px]:text-[16px] max-[480px]:min-w-0 max-[480px]:flex-1 max-[480px]:justify-center max-[480px]:gap-[6px] max-[480px]:whitespace-nowrap max-[480px]:px-[6px] max-[480px]:text-[15px] max-[359px]:text-[14px]"
             >
-              <Sparkles className="h-[19px] w-[19px]" aria-hidden="true" />
+              <Sparkles className="h-[19px] w-[19px] shrink-0 max-[480px]:h-[16px] max-[480px]:w-[16px]" aria-hidden="true" />
               See Our Plans
-              <ArrowDown className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+              <ArrowDown className="h-[18px] w-[18px] shrink-0 max-[480px]:h-[16px] max-[480px]:w-[16px] max-[359px]:hidden transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
             <Link
               to={DEMO_PATH}
-              className="group inline-flex items-center gap-3 rounded-[12px] border border-[#0B1220]/15 bg-white px-[26px] py-[13px] text-[17px] font-semibold text-[#0B1220] no-underline shadow-[0_8px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9631E]/50 hover:text-[#C2510F] hover:shadow-[0_14px_28px_rgba(15,23,42,0.10)] sm:px-[32px] sm:py-[16px] sm:text-[19px] max-[767px]:py-[11px] max-[767px]:text-[16px]"
+              className="group inline-flex items-center gap-3 rounded-[12px] border border-[#0B1220]/15 bg-white px-[26px] py-[13px] text-[17px] font-semibold text-[#0B1220] no-underline shadow-[0_8px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9631E]/50 hover:text-[#C2510F] hover:shadow-[0_14px_28px_rgba(15,23,42,0.10)] sm:px-[32px] sm:py-[16px] sm:text-[19px] max-[767px]:py-[11px] min-[481px]:max-[767px]:text-[16px] max-[480px]:min-w-0 max-[480px]:flex-1 max-[480px]:justify-center max-[480px]:gap-[6px] max-[480px]:whitespace-nowrap max-[480px]:px-[6px] max-[480px]:text-[15px] max-[359px]:text-[14px]"
             >
-              <MousePointerClick className="h-[19px] w-[19px] text-[#D9631E]" aria-hidden="true" />
+              <MousePointerClick className="h-[19px] w-[19px] shrink-0 max-[480px]:h-[16px] max-[480px]:w-[16px] text-[#D9631E]" aria-hidden="true" />
               See Our Demo
             </Link>
           </div>
 
           {/* Trust badges, below the button */}
-          <div className="mt-[24px] sm:mt-[28px]">
+          <div className="mt-[18px] sm:mt-[22px]">
             <TrustStrip />
           </div>
 
-          <ul className="m-0 mt-[32px] hidden list-none items-stretch p-0 sm:mt-[44px] sm:flex sm:max-w-[680px]">
+          <ul className="m-0 mt-[24px] hidden list-none items-stretch p-0 sm:mt-[28px] sm:flex sm:max-w-[680px]">
             {highlights.map(({ icon: Icon, label }, index) => (
               <li
                 key={label.join(" ")}
@@ -285,9 +311,9 @@ export default function ConfiguratorHero() {
         </div>
 
         {/* ===== Right: configurator stage ===== */}
-        <div className="relative mt-[12px] flex w-full flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-4 lg:mt-0 lg:h-[760px] lg:w-auto lg:flex-1">
+        <div className="relative mt-[12px] flex w-full flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-4 lg:mt-0 lg:h-[710px] lg:w-auto lg:flex-1">
           {/* Product viewport */}
-          <div ref={viewportRef} className="relative h-[400px] w-full min-w-0 xs:h-[460px] sm:h-[540px] sm:w-auto sm:flex-1 lg:h-full">
+          <div ref={viewportRef} className="relative h-[380px] w-full min-w-0 xs:h-[440px] sm:h-[520px] sm:w-auto sm:flex-1 lg:h-full">
             <div
               role="group"
               aria-label="Preview mode"
@@ -297,7 +323,10 @@ export default function ConfiguratorHero() {
                 <button
                   key={option}
                   type="button"
-                  onClick={() => setMode(option)}
+                  onClick={() => {
+                    setWants3D(true);
+                    setMode(option);
+                  }}
                   aria-pressed={mode === option}
                   className={`cursor-pointer rounded-full border-0 px-[22px] py-[6px] text-[16px] font-semibold transition-colors lg:px-[26px] lg:py-[8px] lg:text-[19px] duration-300 ${
                     mode === option ? "bg-[#C4561A] text-white shadow-[0_6px_14px_rgba(196,86,26,0.35)]" : "bg-transparent text-[#0B1220] hover:bg-[#0B1220]/5"
@@ -331,11 +360,16 @@ export default function ConfiguratorHero() {
             </div>
             )}
 
-            <div className="absolute inset-x-0 bottom-[56px] top-[64px] lg:-inset-x-[40px] lg:bottom-[60px] lg:top-[110px]">
-              {mode === "3d" && pageIdle && seen ? (
-                <Suspense fallback={<Chair2D config={config} className="h-full w-full animate-pulse opacity-60" />}>
+            <div
+              className="absolute inset-x-0 bottom-[56px] top-[64px] lg:-inset-x-[40px] lg:bottom-[60px] lg:top-[110px]"
+              onPointerDown={() => setWants3D(true)}
+            >
+              {mode === "3d" && live3D ? (
+                <Suspense fallback={showStill ? still : <Chair2D config={config} className="h-full w-full animate-pulse opacity-60" />}>
                   <ChairScene config={config} assemblyRun={0} animate={animate} active={inView} />
                 </Suspense>
+              ) : mode === "3d" && showStill ? (
+                still
               ) : (
                 <Chair2D config={config} className="h-full w-full p-[6%]" />
               )}

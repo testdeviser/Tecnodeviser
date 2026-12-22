@@ -83,8 +83,18 @@ export async function getProjectPlans(
   return payload.data;
 }
 
+let configuratorPlansRequest: Promise<SubscriptionPlan[]> | null = null;
+
+/** The pricing cards and the compare table load at the same time, so they share one request. */
 export async function getConfiguratorPlans(signal?: AbortSignal): Promise<SubscriptionPlan[]> {
-  const project = (await getProjects(signal)).find((item) => item.key_prefix === "DPCON");
-  if (!project) throw new Error("Configurator product not found.");
-  return getProjectPlans(project.id, signal);
+  configuratorPlansRequest ??= (async () => {
+    const project = (await getProjects()).find((item) => item.key_prefix === "DPCON");
+    if (!project) throw new Error("Configurator product not found.");
+    return getProjectPlans(project.id);
+  })().finally(() => {
+    configuratorPlansRequest = null;
+  });
+  const plans = await configuratorPlansRequest;
+  signal?.throwIfAborted();
+  return plans;
 }

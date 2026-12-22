@@ -79,6 +79,9 @@ const fixedPages: Record<string, [string, string]> = {
   '/shopify': ['Shopify Store Design, Migration & Optimization', 'Build, migrate, and optimize your Shopify store with Techno Deviser development and integration services.'],
   '/products/smart-product-configurator': ['Smart Product Configurator: 2D & 3D Customization', 'Smart Product Configurator lets customers personalise products in 2D & 3D with real-time previews, live pricing and WooCommerce checkout. Start free on WordPress.'],
   '/products/smart-product-configurator/demo': ['Smart Product Configurator Live Demo', 'Try the Smart Product Configurator live: customise a 3D lounge chair by colour, material, shell and legs with real-time pricing on WooCommerce.'],
+  '/products/smart-product-configurator/terms-and-conditions': ['Terms & Conditions: Smart Product Configurator', 'Terms for buying and using the Smart Product Configurator plugin: licences, website limits, renewals, updates and support.'],
+  '/products/smart-product-configurator/refund-policy': ['Refund Policy: Smart Product Configurator', 'How the 30-day money-back guarantee works on Smart Product Configurator Pro, Pro Plus and Pro Max plans.'],
+  '/products/smart-product-configurator/privacy-policy': ['Privacy Policy: Smart Product Configurator', 'How the Smart Product Configurator plugin and its website handle personal information, and the choices you have.'],
   [DOCS_PATH]: ['Smart Product Configurator Pro Documentation', 'User guide for Smart Product Configurator Pro: install the plugin, build 2D and 3D product configurators, and connect them to WooCommerce, quote forms and page builders.'],
   ...Object.fromEntries(
     docPages.map((page) => [docPath(page.slug), [`${page.title} | Smart Product Configurator Docs`, `${page.summary} Smart Product Configurator Pro user guide.`]]),
