@@ -1,7 +1,7 @@
 /* My Account (/account/dashboard) in the Products page's look: same shell, fonts, glass cards and buttons.
    Loaded after CustomerDashboard.css, which keeps the base layout. Presentation only. */
 .bsac .customer-dashboard { --account-blue: var(--brand-2); --account-ink: var(--ink); --account-muted: #646b89; --account-border: var(--line);
-  padding: 32px 0 80px; font-family: var(--body); color: var(--ink); background: none; }
+  padding: 72px 0 80px; font-family: var(--body); color: var(--ink); background: none; }
 .bsac .customer-dashboard :is(p, span, a, button, input, select, label, th, td, strong, small) { font-family: var(--body); }
 .bsac .customer-dashboard .account-shell { width: min(1320px, calc(100% - 96px)); max-width: none; }
 .bsac .customer-dashboard :is(a, button, select, input):focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
@@ -167,7 +167,7 @@
   .bsac .customer-dashboard :is(.account-documentation, .account-store-link) { padding: 0 10px; }
 }
 @media (max-width: 640px) {
-  .bsac .customer-dashboard { padding: 24px 0 56px; }
+  .bsac .customer-dashboard { padding: 46px 0 56px; }
   .bsac .customer-dashboard .account-shell { width: calc(100% - 32px); }
   .bsac .customer-dashboard .dashboard-header { gap: 10px; margin: 20px 0 24px; }
   .bsac .customer-dashboard .dashboard-header .lead { font-size: 14.5px; line-height: 1.55; }
