@@ -1,3 +1,4 @@
+import "./storeStyles";
 import { formatPrice, usePricingCurrency } from "../context/PricingCurrencyContext";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";

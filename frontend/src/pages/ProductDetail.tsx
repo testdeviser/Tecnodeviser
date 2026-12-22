@@ -1,3 +1,4 @@
+import "./storeStyles";
 import { formatPrice, usePricingCurrency, type PricingCurrency } from "../context/PricingCurrencyContext";
 import {
   useEffect,

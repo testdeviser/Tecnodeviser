@@ -1,8 +1,8 @@
 import { useId } from "react";
 import "./brand-logo.css";
-import deviserLogo from "../../assets/images/deviser-logo.png";
+import deviserLogo from "../../assets/images/deviser-logo-512.webp";
 
-// BrandLogo shows the final logo image (assets/images/deviser-logo.png); on the dark footer it sits on a white chip.
+// BrandLogo shows the final logo image (deviser-logo-512.webp, a small copy of deviser-logo.png); on the dark footer it sits on a white chip.
 // SpcMark below is the earlier animated mark, kept but no longer used by BrandLogo.
 // Earlier: Deviser Smart Product Configurator logo (version A): the "360 view" mark beside the name.
 // The mark is a cube (one product, three finishes) with an orange arrow turning around it.

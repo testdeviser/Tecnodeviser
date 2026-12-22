@@ -1,3 +1,4 @@
+import "./storeStyles";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Code2, Plus, Search } from "lucide-react";

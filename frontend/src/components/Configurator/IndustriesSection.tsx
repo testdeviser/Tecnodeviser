@@ -285,7 +285,7 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
   const use3D = has3D && view === "3d" && show3D;
   const current = industry.swatches.find((s) => s.variant === variant) ?? industry.swatches[0];
   const total = industry.basePrice + current.price;
-  // Every colour render is stacked in the same spot and preloaded; picking a colour only
+  // Every colour render is stacked in the same spot and loaded together; picking a colour only
   // cross-fades opacity, so the product never moves or reloads.
   const poster = (
     <>
@@ -294,6 +294,8 @@ function OpenPanel({ industry, index, variant, onVariant, view, onView, show3D, 
         return (
           <img
             key={swatch.variant}
+            loading="lazy"
+            decoding="async"
             src={photo(industry, swatch.variant)}
             alt={on ? `${industry.name}, ${swatch.label}` : ""}
             aria-hidden={!on}

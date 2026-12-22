@@ -1,4 +1,5 @@
 
+import "./storeStyles";
 import ConfiguratorHeader from "../components/Configurator/ConfiguratorHeader";
 import ConfiguratorHero from "../components/Configurator/ConfiguratorHero";
 import PlatformsSection from "../components/Configurator/PlatformsSection";

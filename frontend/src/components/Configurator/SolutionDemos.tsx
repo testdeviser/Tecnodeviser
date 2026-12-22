@@ -3,11 +3,11 @@ import type { CSSProperties } from "react";
 import { ImageIcon, ShoppingCart, Smile, Star } from "lucide-react";
 import { useIsClient, usePrefersReducedMotion } from "./motion";
 import { useInView } from "./useInView";
-import shoeMidnight from "../../assets/images/industries/shoe-midnight.webp";
-import shoeBeach from "../../assets/images/industries/shoe-beach.webp";
-import shoeStreet from "../../assets/images/industries/shoe-street.webp";
-import chairPoster from "../../assets/images/solutions/sheen-chair-mango.webp";
-import cupRender from "../../assets/images/solutions/teacup-blank.webp";
+import shoeMidnight from "../../assets/images/solutions/shoe-midnight-640.webp";
+import shoeBeach from "../../assets/images/solutions/shoe-beach-640.webp";
+import shoeStreet from "../../assets/images/solutions/shoe-street-640.webp";
+import chairPoster from "../../assets/images/solutions/sheen-chair-mango-640.webp";
+import cupRender from "../../assets/images/solutions/teacup-blank-640.webp";
 import Chair2D from "./Chair2D";
 import { defaultChairConfig } from "./configurator.data";
 

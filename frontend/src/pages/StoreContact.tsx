@@ -1,3 +1,4 @@
+import "./storeStyles";
 import { useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Clock, Mail, MapPin, Phone, Wrench } from "lucide-react";
