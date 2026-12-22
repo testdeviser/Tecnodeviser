@@ -40,6 +40,7 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
   const sectionHref = useSectionHref();
   const { pathname } = useLocation();
   const storeHeaderRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     const key = "products-new-look-fonts";
@@ -63,20 +64,25 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  // Close the mobile menu on Escape or when the screen grows to desktop.
+  // Close the mobile menu on Escape, a tap on the page behind it, or when the screen grows to desktop.
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
     };
     const desktop = window.matchMedia("(min-width: 1201px)");
     const onChange = () => {
       if (desktop.matches) setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
     desktop.addEventListener("change", onChange);
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
       desktop.removeEventListener("change", onChange);
     };
   }, [menuOpen]);
@@ -89,6 +95,7 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
       <BuySellHeader />
     </div>
     <header
+      ref={headerRef}
       className={`sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
         scrolled || menuOpen
           ? "border-[#0F172A]/[0.06] bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl"
@@ -150,15 +157,17 @@ export default function ConfiguratorHeader({ bordered = false }: { bordered?: bo
         </div>
       </div>
 
-      {/* Mobile / tablet menu */}
+      {/* Mobile / tablet menu: opens over the page, so the content below never moves */}
       <div
         id="configurator-mobile-menu"
         aria-hidden={!menuOpen}
-        className={`grid bg-white transition-[grid-template-rows,opacity] duration-300 lg:hidden ${
+        className={`absolute inset-x-0 top-full grid bg-white shadow-[0_24px_40px_-12px_rgba(15,23,42,0.22)] transition-[grid-template-rows,opacity] duration-300 lg:hidden ${
           menuOpen ? "grid-rows-[1fr] border-t border-[#0F172A]/[0.06] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
         }`}
       >
-        <div className="max-h-[calc(100dvh-69px)] overflow-y-auto overflow-x-hidden sm:max-h-[calc(100dvh-81px)]">
+        <div className={`overflow-y-auto overflow-x-hidden overscroll-contain ${
+            scrolled ? "max-h-[calc(100dvh-69px)] sm:max-h-[calc(100dvh-81px)]" : "max-h-[calc(100dvh-152px)] sm:max-h-[calc(100dvh-164px)]"
+          }`}>
           <nav aria-label="Configurator page sections (menu)" className="px-[16px] pb-[20px] pt-[8px] xs:px-[20px] sm:px-[32px]">
             <ul className="m-0 flex list-none flex-col p-0">
               {navLinks.map((link) => (

@@ -146,7 +146,9 @@ export default function CustomerDashboard() {
       if (!active) return;
 
       if (!session) {
-        navigate("/login", { replace: true });
+        // Come back to the same tab after signing in.
+        const returnTo = `/account/dashboard${window.location.search}`;
+        navigate(`/login?returnTo=${encodeURIComponent(returnTo)}`, { replace: true });
         return;
       }
 

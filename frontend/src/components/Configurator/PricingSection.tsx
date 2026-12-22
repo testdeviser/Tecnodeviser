@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, Crown, Sparkles } from "lucide-react";
 import { FREE_PLAN_HREF } from "./configurator.data";
 import CustomQuoteModal from "./CustomQuoteModal";
+import { REFUND_PATH } from "./policies/policyPaths";
 
 // Section — Pricing.
 // Three Pro plans (1, up to 3, up to 10 websites) grouped under one "Pro" label | Custom.
@@ -339,14 +340,14 @@ function GuaranteeCard() {
         </h3>
         <p className="m-0 mt-[8px] text-[14px] leading-[1.55] text-[#F4EED8]/80">
           Try any paid plan risk-free. Request a refund within 30 days of purchase, subject to our{" "}
-          <Link to="/refund-policy" className="text-[#E6B94A] underline underline-offset-[3px] hover:text-[#F7D77E]">
+          <Link to={REFUND_PATH} className="text-[#E6B94A] underline underline-offset-[3px] hover:text-[#F7D77E]">
             refund policy
           </Link>
           .
         </p>
       </div>
       <Link
-        to="/refund-policy"
+        to={REFUND_PATH}
         className="group relative inline-flex md:mr-[8px] items-center gap-[8px] whitespace-nowrap rounded-[14px] border-[1.5px] border-[#E6B94A]/60 px-[22px] py-[13px] text-[15px] font-semibold text-[#FFF8E6] no-underline transition-all duration-300 hover:border-[#E6B94A] hover:bg-[#E6B94A]/10"
       >
         Read Refund Policy

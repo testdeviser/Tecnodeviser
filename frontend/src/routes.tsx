@@ -44,6 +44,9 @@ const Technologies = lazyPage("src/pages/Technologies.tsx", () => import("./page
 const Shopify = lazyPage("src/pages/Shopify.tsx", () => import("./pages/Shopify"));
 const ProductConfigurator = lazyPage("src/pages/ProductConfigurator.tsx", () => import("./pages/ProductConfigurator"));
 const ConfiguratorDemo = lazyPage("src/pages/ConfiguratorDemo.tsx", () => import("./pages/ConfiguratorDemo"));
+const ConfiguratorTerms = lazyPage("src/pages/ConfiguratorTerms.tsx", () => import("./pages/ConfiguratorTerms"));
+const ConfiguratorRefund = lazyPage("src/pages/ConfiguratorRefund.tsx", () => import("./pages/ConfiguratorRefund"));
+const ConfiguratorPrivacy = lazyPage("src/pages/ConfiguratorPrivacy.tsx", () => import("./pages/ConfiguratorPrivacy"));
 const ConfiguratorDocs = lazyPage("src/pages/ConfiguratorDocs.tsx", () => import("./pages/ConfiguratorDocs"));
 const Cart = lazyPage("src/pages/Cart.tsx", () => import("./pages/Cart"));
 
@@ -105,6 +108,9 @@ export const routes = (
       <Route path="/shopify" element={<Shopify />} />
       <Route path="/products/smart-product-configurator" element={<ProductConfigurator />} />
       <Route path="/products/smart-product-configurator/demo" element={<ConfiguratorDemo />} />
+      <Route path="/products/smart-product-configurator/terms-and-conditions" element={<ConfiguratorTerms />} />
+      <Route path="/products/smart-product-configurator/refund-policy" element={<ConfiguratorRefund />} />
+      <Route path="/products/smart-product-configurator/privacy-policy" element={<ConfiguratorPrivacy />} />
       <Route path="/products/smart-product-configurator/docs" element={<ConfiguratorDocs />} />
       <Route path="/products/smart-product-configurator/docs/:slug" element={<ConfiguratorDocs />} />
       <Route path="/smart-product-configurator" element={<Navigate to="/products/smart-product-configurator" replace />} />

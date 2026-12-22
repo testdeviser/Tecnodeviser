@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronDown, LifeBuoy, Lock } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { GuaranteeSeal } from "./TrustBadges";
 import { useSectionHref } from "./useSectionHref";
+import { policyLinks, REFUND_PATH } from "./policies/policyPaths";
 
 // Footer for the configurator landing page (desktop).
 // Trust strip (refund guarantee, secure payment, developer support), then brand block,
@@ -21,20 +22,15 @@ const quickLinks = [
 ];
 
 const accountLinks = [
-  { label: "My Account", href: "#" },
-  { label: "Downloads", href: "#" },
+  { label: "My Account", href: "/account/dashboard?tab=profile" },
+  // Purchased plugins are downloaded from the My Purchases tab.
+  { label: "Downloads", href: "/account/dashboard?tab=purchases" },
 ];
 
 const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/technodeviser/" },
   { label: "Instagram", href: "https://www.instagram.com/technodeviser/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/technodeviser/" },
-];
-
-const legalLinks = [
-  { label: "Terms & Conditions", to: "/terms-and-conditions" },
-  { label: "Refund Policy", to: "/refund-policy" },
-  { label: "Privacy Policy", to: "/privacy-policy" },
 ];
 
 // TODO confirm: the payment methods actually accepted at checkout.
@@ -190,7 +186,7 @@ export default function ConfiguratorFooter() {
               <h2 className="m-0 text-[18px] font-semibold">30-Day Money-back guarantee</h2>
               <p className="m-0 mt-[4px] text-[15px] leading-[1.5] text-white/65">
                 Not the right fit? Get your money back within 30 days.{" "}
-                <Link to="/refund-policy" className="font-semibold text-white underline-offset-2 hover:text-[#F08A4B] hover:underline">
+                <Link to={REFUND_PATH} className="font-semibold text-white underline-offset-2 hover:text-[#F08A4B] hover:underline">
                   Refund policy
                 </Link>
               </p>
@@ -267,7 +263,9 @@ export default function ConfiguratorFooter() {
           <FooterColumn title="Account" label="Account">
               {accountLinks.map((link) => (
                 <li key={link.label}>
-                  <ExternalLink {...link} />
+                  <Link to={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
           </FooterColumn>
@@ -285,7 +283,7 @@ export default function ConfiguratorFooter() {
         <div className="mt-[32px] flex flex-col items-start justify-between gap-[16px] border-white/10 sm:mt-[64px] sm:border-t sm:pt-[28px] md:flex-row md:items-center md:gap-[24px]">
           <p className="m-0 text-[15px] text-white/90 sm:text-[17px]">Copyright &copy; {YEAR} Deviser Smart Product Configurator. All Rights Reserved.</p>
           <ul className="m-0 flex list-none flex-wrap items-center gap-x-[24px] gap-y-[8px] p-0 md:gap-[28px]">
-            {legalLinks.map((link) => (
+            {policyLinks.map((link) => (
               <li key={link.to}>
                 <Link to={link.to} className="text-[15px] text-white/90 no-underline transition-colors sm:text-[17px] duration-300 hover:text-[#F08A4B]">
                   {link.label}
