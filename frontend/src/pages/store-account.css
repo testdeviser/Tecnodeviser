@@ -1,0 +1,189 @@
+/* My Account (/account/dashboard) in the Products page's look: same shell, fonts, glass cards and buttons.
+   Loaded after CustomerDashboard.css, which keeps the base layout. Presentation only. */
+.bsac .customer-dashboard { --account-blue: var(--brand-2); --account-ink: var(--ink); --account-muted: #646b89; --account-border: var(--line);
+  padding: 32px 0 80px; font-family: var(--body); color: var(--ink); background: none; }
+.bsac .customer-dashboard :is(p, span, a, button, input, select, label, th, td, strong, small) { font-family: var(--body); }
+.bsac .customer-dashboard .account-shell { width: min(1320px, calc(100% - 96px)); max-width: none; }
+.bsac .customer-dashboard :is(a, button, select, input):focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+
+/* ---------- Heading ---------- */
+.bsac .customer-dashboard .account-breadcrumb { justify-content: center; font-size: 13.5px; }
+.bsac .customer-dashboard .account-breadcrumb a { color: var(--account-muted); }
+.bsac .customer-dashboard .account-breadcrumb a:hover { color: var(--brand-2); }
+.bsac .customer-dashboard .dashboard-header { flex-direction: column; align-items: center; gap: 14px; margin: 26px 0 32px; text-align: center; }
+.bsac .customer-dashboard .dashboard-header .h1 { margin: 0; font-family: var(--display); font-weight: 300; font-size: clamp(36px, 5vw, 64px); line-height: 1.06; letter-spacing: -.035em; }
+.bsac .customer-dashboard .dashboard-header .h1 .grad-text { font-family: inherit; color: transparent; }
+.bsac .customer-dashboard .dashboard-header .lead { max-width: 620px; margin: 0; text-wrap: balance; font-size: 16px; color: var(--ink-2); }
+
+/* ---------- Glass cards ---------- */
+.bsac .customer-dashboard :is(.account-welcome, .purchase-section, .profile-section, .account-settings) { border: 1px solid rgba(255, 255, 255, .95); border-radius: 26px;
+  background: rgba(255, 255, 255, .72); box-shadow: 0 24px 50px -30px rgba(40, 52, 120, .4), 0 2px 6px rgba(40, 52, 120, .04);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.bsac .customer-dashboard :is(.purchase-section, .profile-section) { padding: 28px; }
+
+/* customer summary */
+.bsac .customer-dashboard .account-welcome { padding: 22px 28px; }
+.bsac .customer-dashboard .user-avatar { width: 64px; height: 64px; border: 0; border-radius: 18px; font: 600 26px/1 var(--display); color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 12px 24px -12px rgba(74, 108, 247, .8); }
+.bsac .customer-dashboard .account-welcome-label { font-size: 13.5px; }
+.bsac .customer-dashboard .account-user-details h2 { font: 600 24px/1.25 var(--display); letter-spacing: -.02em; }
+.bsac .customer-dashboard .account-user-details p { font-size: 14px; color: var(--ink-2); }
+.bsac .customer-dashboard .account-stat { padding: 4px 28px; border-color: var(--line); }
+.bsac .customer-dashboard .account-stat:last-child { padding-right: 0; }
+.bsac .customer-dashboard .account-stat > svg { box-sizing: content-box; padding: 10px; border-radius: 12px; color: var(--brand-2); background: rgba(74, 108, 247, .1); }
+.bsac .customer-dashboard .account-stat strong { font: 500 28px/1.1 var(--display); letter-spacing: -.03em; }
+.bsac .customer-dashboard .account-stat span { margin-top: 2px; font-size: 13px; }
+
+/* ---------- Tabs ---------- */
+.bsac .customer-dashboard .account-navigation { flex-wrap: wrap; gap: 14px 20px; margin: 24px 0; border: 0; }
+.bsac .customer-dashboard .account-tabs { gap: 4px; padding: 5px; border: 1px solid rgba(255, 255, 255, .95); border-radius: 16px; background: rgba(255, 255, 255, .55);
+  box-shadow: 0 14px 30px -24px rgba(40, 52, 120, .45); }
+.bsac .customer-dashboard .sidebar-nav-btn { min-height: 44px; padding: 0 18px; border-radius: 12px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); }
+.bsac .customer-dashboard .sidebar-nav-btn::after { content: none; }
+.bsac .customer-dashboard .sidebar-nav-btn:hover { color: var(--ink); background: rgba(255, 255, 255, .7); }
+.bsac .customer-dashboard .sidebar-nav-btn.active { font-weight: 600; color: var(--ink); background: #fff; box-shadow: 0 6px 14px -8px rgba(40, 52, 120, .45); }
+.bsac .customer-dashboard .sidebar-nav-btn.active .nav-icon { color: var(--brand-2); }
+.bsac .customer-dashboard .account-tab-count { min-width: 24px; padding: 2px 7px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--brand-2); background: rgba(74, 108, 247, .12); }
+.bsac .customer-dashboard .account-nav-actions { gap: 10px; margin-left: auto; }
+
+/* ---------- Buttons: dark for the main action, white for the rest ---------- */
+.bsac .customer-dashboard :is(.download-product-btn, .browse-button, .profile-save-button, .settings-signout-button) { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 18px; border: 0; border-radius: 12px; font: 600 14px/1 var(--body); color: #fff; white-space: nowrap;
+  background: linear-gradient(180deg, #2a2f45, #0f1530); box-shadow: 0 14px 26px -12px rgba(15, 21, 48, .75), inset 0 1px 0 rgba(255, 255, 255, .18); transition: filter .2s; }
+.bsac .customer-dashboard :is(.download-product-btn, .browse-button, .profile-save-button, .settings-signout-button):hover { background: linear-gradient(180deg, #2a2f45, #0f1530); filter: brightness(1.18); }
+.bsac .customer-dashboard :is(.account-documentation, .account-store-link, .refresh-button, .download-pdf-btn, .inline-copy-btn) { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font: 600 14px/1 var(--body); color: var(--ink); white-space: nowrap;
+  background: #fff; box-shadow: 0 10px 22px -16px rgba(40, 52, 120, .45); }
+.bsac .customer-dashboard :is(.account-documentation, .account-store-link, .refresh-button, .download-pdf-btn, .inline-copy-btn):hover { color: var(--ink); background: #fff; border-color: rgba(74, 108, 247, .45); }
+.bsac .customer-dashboard :is(.account-documentation, .account-store-link, .refresh-button, .download-pdf-btn) svg { flex: none; color: var(--brand-2); }
+.bsac .customer-dashboard .download-product-btn { height: 40px; padding: 0 14px; font-size: 13px; }
+.bsac .customer-dashboard .download-pdf-btn { height: 40px; padding: 0 14px; font-size: 13px; }
+.bsac .customer-dashboard .inline-copy-btn { height: 34px; padding: 0 12px; border-radius: 10px; font-size: 13px; box-shadow: none; }
+
+/* ---------- Section heading, search and filter ---------- */
+.bsac .customer-dashboard :is(.section-header h2, .profile-section h2, .settings-header h2) { margin: 0 0 6px; font: 600 24px/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.bsac .customer-dashboard :is(.section-header p, .profile-description) { font-size: 14.5px; color: var(--ink-2); }
+.bsac .customer-dashboard .purchase-toolbar { gap: 12px; margin: 22px 0 18px; }
+.bsac .customer-dashboard .purchase-search { height: 46px; padding-left: 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--account-muted); background: #fff; }
+.bsac .customer-dashboard .purchase-search:focus-within { border-color: var(--brand-2); box-shadow: 0 0 0 4px rgba(74, 108, 247, .15); }
+.bsac .customer-dashboard .purchase-search input { height: 100%; padding: 0 14px 0 0; font-size: 14.5px; outline: none; text-overflow: ellipsis; }
+.bsac .customer-dashboard .purchase-search input::placeholder { color: var(--account-muted); }
+.bsac .customer-dashboard .bsl-select select { height: 46px; padding: 0 44px 0 16px; border: 1px solid var(--line); border-radius: 12px; font: 600 14px/1 var(--body); color: var(--ink); background: #fff; }
+
+/* ---------- Table ---------- */
+.bsac .customer-dashboard .purchase-table-wrapper { border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.bsac .customer-dashboard .purchase-table { min-width: 980px; }
+.bsac .customer-dashboard .purchase-table th { padding: 15px 14px; font-size: 13px; font-weight: 600; color: var(--account-muted); background: #f5f7fd; }
+.bsac .customer-dashboard .purchase-table td { padding: 18px 14px; border-color: var(--line); font-size: 14px; color: var(--ink-2); }
+.bsac .customer-dashboard .purchase-table :is(th, td):first-child { padding-left: 20px; }
+.bsac .customer-dashboard .purchase-table :is(th, td):last-child { padding-right: 20px; }
+.bsac .customer-dashboard .purchase-table td:first-child strong { font: 600 16px/1.35 var(--display); letter-spacing: -.01em; color: var(--ink); }
+.bsac .customer-dashboard .plan-badge { margin-top: 7px; padding: 4px 10px; border-radius: 999px; font: 500 12px/1.4 var(--body); color: var(--brand-2); background: rgba(74, 108, 247, .1); }
+.bsac .customer-dashboard .license-list { display: grid; gap: 12px; }
+.bsac .customer-dashboard .license-list .table-license-box + * { margin-top: 6px; }
+.bsac .customer-dashboard .license-code { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 12.5px; line-height: 1.4; color: var(--ink); background: #f5f7fd; }
+.bsac .customer-dashboard .purchase-table .order-id { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.bsac .customer-dashboard .payment-id { font-family: inherit; font-size: 12px; color: var(--account-muted); }
+.bsac .customer-dashboard .purchase-table .purchase-date { white-space: nowrap; }
+.bsac .customer-dashboard .purchase-table .amount-cell { font: 600 15px/1.4 var(--display); color: var(--ink); }
+.bsac .customer-dashboard .status-badge { padding: 5px 11px; font-size: 12.5px; font-weight: 600; }
+.bsac .customer-dashboard .status-badge.paid { color: #1f7a4d; background: rgba(31, 157, 85, .1); }
+.bsac .customer-dashboard :is(.no-license-hint, .action-disabled) { display: inline-block; font-size: 12.5px; }
+
+/* messages */
+.bsac .customer-dashboard .dashboard-empty { padding: 48px 20px 40px; font-size: 14.5px; color: var(--ink-2); }
+.bsac .customer-dashboard .empty-icon { border: 0; color: var(--brand-2); background: rgba(74, 108, 247, .1); }
+.bsac .customer-dashboard .dashboard-empty h3 { font: 600 21px/1.3 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.bsac .customer-dashboard :is(.dashboard-notice, .dashboard-error) { border-radius: 14px; font-size: 14px; }
+
+/* ---------- Profile form ---------- */
+.bsac .customer-dashboard .profile-grid { gap: 20px 24px; margin-top: 24px; }
+.bsac .customer-dashboard .profile-grid > div { padding: 0; border: 0; border-radius: 0; background: none; }
+.bsac .customer-dashboard .profile-grid label { margin-bottom: 8px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.bsac .customer-dashboard .profile-phone-field label { margin-bottom: 2px; }
+.bsac .customer-dashboard .profile-grid > div > input { height: 48px; padding: 0 16px; border: 1px solid rgba(15, 21, 48, .12); border-radius: 12px; font-size: 15px; background: #fff; }
+.bsac .customer-dashboard .profile-grid > div > input:read-only { color: var(--account-muted); background: rgba(15, 21, 48, .04); }
+.bsac .customer-dashboard .profile-grid > div > input:focus { border-color: var(--brand-2); outline: none; box-shadow: 0 0 0 4px rgba(74, 108, 247, .15); }
+/* the shared phone field: country button and number in one box */
+.bsac .customer-dashboard .profile-phone-field .rounded-lg.flex { height: 48px; border-color: rgba(15, 21, 48, .12); border-radius: 12px; }
+.bsac .customer-dashboard .profile-phone-field .rounded-lg.flex:focus-within { border-color: var(--brand-2); box-shadow: 0 0 0 4px rgba(74, 108, 247, .15); }
+.bsac .customer-dashboard .profile-phone-field .rounded-lg.flex > button { padding-block: 0; border-color: var(--line); border-radius: 11px 0 0 11px; color: var(--ink); }
+.bsac .customer-dashboard .profile-phone-field input[type="tel"] { padding: 0 16px; border-radius: 0 11px 11px 0; font-size: 15px; outline: none; }
+.bsac .customer-dashboard .profile-password-note { margin: 28px 0 16px; padding-top: 24px; border-top: 1px solid var(--line); font: 600 17px/1.4 var(--display); color: var(--ink); }
+.bsac .customer-dashboard .profile-password-note span { font: 400 13.5px/1.5 var(--body); }
+.bsac .customer-dashboard .profile-password-grid { margin-top: 0; }
+.bsac .customer-dashboard .profile-save-button { height: 48px; padding: 0 24px; }
+.bsac .customer-dashboard .profile-feedback { font-size: 14px; }
+
+/* settings (same page, opened from the menu) */
+.bsac .customer-dashboard .settings-header { border-color: var(--line); background: none; }
+.bsac .customer-dashboard .settings-header h2 { margin: 0; }
+.bsac .customer-dashboard .settings-card { border-radius: 18px; background: #fff; }
+
+/* loading placeholders follow the centred heading */
+.bsac .customer-dashboard .account-skeleton-breadcrumb { margin-inline: auto; }
+.bsac .customer-dashboard .account-skeleton-heading { flex-direction: column; margin: 26px 0 32px; }
+.bsac .customer-dashboard .account-skeleton-heading .account-skeleton-line { margin-inline: auto; }
+.bsac .customer-dashboard .account-skeleton-button { display: none; }
+.bsac .customer-dashboard .account-skeleton-avatar { width: 64px; height: 64px; border-radius: 18px; }
+
+/* ---------- Tablet and phone: each order becomes a card, so nothing is cut off ---------- */
+@media (max-width: 1100px) {
+  .bsac .customer-dashboard .account-shell { width: calc(100% - 40px); }
+  .bsac .customer-dashboard .purchase-table .order-id { white-space: normal; }
+  .bsac .customer-dashboard .purchase-table-wrapper { overflow: visible; border: 0; border-radius: 0; background: none; }
+  .bsac .customer-dashboard .purchase-table, .bsac .customer-dashboard .transaction-section .purchase-table { display: block; min-width: 0; }
+  .bsac .customer-dashboard .purchase-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bsac .customer-dashboard .purchase-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .bsac .customer-dashboard .purchase-table tr { display: flex; flex-direction: column; min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  .bsac .customer-dashboard .purchase-table td, .bsac .customer-dashboard .purchase-table :is(td:first-child, td:last-child) { display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    min-width: 0; padding: 9px 0; border: 0; text-align: right; }
+  .bsac .customer-dashboard .purchase-table td[data-label]::before { content: attr(data-label); flex: none; font: 500 13px/1.5 var(--body); color: var(--account-muted); }
+  .bsac .customer-dashboard .purchase-table td:first-child { display: block; margin-bottom: 8px; padding: 0 0 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  .bsac .customer-dashboard .purchase-table td:first-child strong { font-size: 18px; }
+  .bsac .customer-dashboard .purchase-table td.license-cell { display: block; text-align: left; }
+  .bsac .customer-dashboard .purchase-table td.license-cell::before { display: block; margin-bottom: 8px; }
+  .bsac .customer-dashboard .license-cell .license-code { flex: 1; min-width: 0; max-width: none; }
+  .bsac .customer-dashboard .purchase-table td.action-cell { display: block; margin-top: auto; padding: 12px 0 0; }
+  .bsac .customer-dashboard .action-cell :is(.download-product-btn, .download-pdf-btn) { width: 100%; height: 46px; font-size: 14px; }
+  .bsac .customer-dashboard .action-cell > .action-disabled { display: none; }
+}
+@media (max-width: 900px) {
+  .bsac .customer-dashboard .account-tabs { width: 100%; }
+  .bsac .customer-dashboard .sidebar-nav-btn { flex: 1; }
+  .bsac .customer-dashboard .account-nav-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; margin: 0; padding: 0; border: 0; }
+}
+@media (max-width: 767px) {
+  .bsac .customer-dashboard .purchase-table tbody { grid-template-columns: minmax(0, 1fr); }
+  .bsac .customer-dashboard .account-welcome { gap: 18px; padding: 20px; }
+  .bsac .customer-dashboard .account-overview { padding-top: 18px; border-color: var(--line); }
+  .bsac .customer-dashboard .account-stat { gap: 10px; width: auto; flex: 1; padding: 0 0 0 14px; }
+  .bsac .customer-dashboard .account-stat span { white-space: nowrap; }
+  .bsac .customer-dashboard .account-stat:first-child { padding-left: 0; }
+  .bsac .customer-dashboard .account-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; overflow: visible; }
+  .bsac .customer-dashboard .sidebar-nav-btn { position: relative; flex-direction: column; justify-content: center; gap: 6px; min-height: 64px; padding: 8px 4px; font-size: 13px; line-height: 1.25; text-align: center; white-space: normal; }
+  .bsac .customer-dashboard .account-tabs .nav-icon { display: block; width: 19px; height: 19px; }
+  .bsac .customer-dashboard .account-tab-count { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; padding: 0 5px; font-size: 11px; line-height: 18px; color: #fff; background: var(--brand-2); }
+  .bsac .customer-dashboard :is(.account-documentation, .account-store-link) { padding: 0 10px; }
+}
+@media (max-width: 640px) {
+  .bsac .customer-dashboard { padding: 24px 0 56px; }
+  .bsac .customer-dashboard .account-shell { width: calc(100% - 32px); }
+  .bsac .customer-dashboard .dashboard-header { gap: 10px; margin: 20px 0 24px; }
+  .bsac .customer-dashboard .dashboard-header .lead { font-size: 14.5px; line-height: 1.55; }
+  .bsac .customer-dashboard :is(.account-welcome, .purchase-section, .profile-section, .account-settings) { border-radius: 22px; }
+  .bsac .customer-dashboard :is(.purchase-section, .profile-section) { padding: 20px 16px; }
+  .bsac .customer-dashboard .user-avatar { width: 56px; height: 56px; border-radius: 16px; font-size: 23px; }
+  .bsac .customer-dashboard .account-user-details h2 { font-size: 21px; }
+  .bsac .customer-dashboard .section-header { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .bsac .customer-dashboard :is(.section-header h2, .profile-section h2) { font-size: 22px; }
+  .bsac .customer-dashboard .refresh-button { width: 100%; }
+  .bsac .customer-dashboard .purchase-toolbar { flex-direction: column; }
+  .bsac .customer-dashboard .purchase-search { flex: none; }
+  .bsac .customer-dashboard .bsl-select select { width: 100%; }
+  .bsac .customer-dashboard .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  /* 16px stops iPhones zooming in when a field is tapped */
+  .bsac .customer-dashboard :is(.purchase-search input, .profile-grid > div > input, .profile-phone-field input[type="tel"]) { font-size: 16px; }
+  .bsac .customer-dashboard .profile-password-note span { display: block; margin-top: 4px; }
+  .bsac .customer-dashboard .profile-save-button { width: 100%; }
+}

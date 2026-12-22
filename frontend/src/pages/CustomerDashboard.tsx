@@ -1,8 +1,9 @@
 import "./storeStyles";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowUpRight,
+  ChevronDown,
   ChevronRight,
   FileDown,
   KeyRound,
@@ -32,14 +33,35 @@ import { getProjectPlans } from "../api/plans";
 import { usePricingCurrency } from "../context/PricingCurrencyContext";
 import { loadRazorpayCheckout } from "../utils/razorpay";
 import type { RazorpayPaymentResponse } from "../api/payments";
-import StoreHeader from "../components/StoreHeader/StoreHeader";
+import BuySellHeader from "./BuySellNew/components/BuySellHeader";
 import StoreFooter from "../components/StoreFooter/StoreFooter";
 import CountryPhoneInput from "../components/CountryPhoneInput";
 import { countries, internationalPhone } from "../data/phoneCountries";
 import { copyToClipboard } from "../utils/clipboard";
 import "./CustomerDashboard.css";
+import "./store-account.css";
 
 const DOCUMENTATION_PDF_PATH = "/documentation/techno-deviser-documentation.pdf";
+
+/** The Products page's shell: glass header, soft background and store fonts. */
+function AccountPage({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <div className="bsc bsl bsac">
+        <div className="bsc-bg" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="bsp bsp-contents">
+          <BuySellHeader />
+        </div>
+        {children}
+      </div>
+      <StoreFooter />
+    </>
+  );
+}
 
 function ProfilePhoneField({ number }: { number: string | null }) {
   const phone = (number ?? "").replace(/[^\d+]/g, "");
@@ -378,8 +400,7 @@ export default function CustomerDashboard() {
 
   if (!customer) {
     return (
-      <>
-        <StoreHeader />
+      <AccountPage>
         <main className="customer-dashboard" role="status" aria-label="Loading your customer account" aria-busy="true">
           <div className="account-shell account-skeleton" aria-hidden="true">
             <div className="account-skeleton-line account-skeleton-breadcrumb" />
@@ -395,14 +416,12 @@ export default function CustomerDashboard() {
             <div className="account-skeleton-content"><div className="account-skeleton-line account-skeleton-name" /><div className="account-skeleton-line account-skeleton-description" /><div className="account-skeleton-row" /><div className="account-skeleton-row" /></div>
           </div>
         </main>
-        <StoreFooter />
-      </>
+      </AccountPage>
     );
   }
 
   return (
-    <>
-      <StoreHeader />
+    <AccountPage>
       <main className="customer-dashboard">
         <div className="account-shell">
           <nav className="account-breadcrumb" aria-label="Breadcrumb">
@@ -412,14 +431,9 @@ export default function CustomerDashboard() {
           </nav>
 
           <header className="dashboard-header">
-            <div>
-              <span className="dashboard-eyebrow">YOUR PERSONAL SPACE</span>
-              <h1>My Account<span>.</span></h1>
-              <p>Your products, licenses, and account details. All in one place.</p>
-            </div>
-            <Link to="/products" className="account-store-link">
-              Explore Products <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
+            <span className="bsl-kicker">Your personal space</span>
+            <h1 className="h1">My <span className="grad-text">Account</span></h1>
+            <p className="lead">Your products, licenses, and account details. All in one place.</p>
           </header>
 
           <section className="account-welcome" aria-label="Account overview">
@@ -481,6 +495,9 @@ export default function CustomerDashboard() {
                 <FileDown className="nav-icon" aria-hidden="true" />
                 <span>Documentation</span>
               </a>
+              <Link to="/products" className="account-store-link">
+                Explore Products <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
             </div>
           </div>
           <div className="dashboard-main">
@@ -533,16 +550,19 @@ export default function CustomerDashboard() {
                     />
                   </label>
 
-                  <select
-                    aria-label="Filter purchases by status"
-                    value={filter}
-                    onChange={(event) => setFilter(event.target.value)}
-                  >
-                    <option value="all">{activeTab === "transactions" ? "All Orders" : "All Purchases"}</option>
-                    {activeTab === "purchases" && <option value="licensed">With Active License</option>}
-                    <option value="paid">Completed</option>
-                    {activeTab === "transactions" && <option value="pending">Pending</option>}
-                  </select>
+                  <span className="bsl-select">
+                    <select
+                      aria-label="Filter purchases by status"
+                      value={filter}
+                      onChange={(event) => setFilter(event.target.value)}
+                    >
+                      <option value="all">{activeTab === "transactions" ? "All Orders" : "All Purchases"}</option>
+                      {activeTab === "purchases" && <option value="licensed">With Active License</option>}
+                      <option value="paid">Completed</option>
+                      {activeTab === "transactions" && <option value="pending">Pending</option>}
+                    </select>
+                    <ChevronDown aria-hidden="true" />
+                  </span>
                 </div>
 
                 {loading ? (
@@ -558,75 +578,79 @@ export default function CustomerDashboard() {
                   </div>
                 ) : (
                   <div className="purchase-table-wrapper">
-                    <table className="purchase-table">
-                      <thead>
-                        <tr>
-                          <th>Product &amp; Plan</th>
-                          {activeTab === "purchases" && <th>Purchase Code / License</th>}
-                          <th>Order ID</th>
-                          <th>Date</th>
-                          <th>Qty</th>
-                          <th>Amount</th>
-                          <th>Status</th>
-                          {activeTab === "transactions" && <th>Invoice</th>}
-                          {activeTab === "purchases" && <th>Actions</th>}
+                    <table className="purchase-table" role="table">
+                      <thead role="rowgroup">
+                        <tr role="row">
+                          <th role="columnheader">Product &amp; Plan</th>
+                          {activeTab === "purchases" && <th role="columnheader">Purchase Code / License</th>}
+                          <th role="columnheader">Order ID</th>
+                          <th role="columnheader">Date</th>
+                          <th role="columnheader">Qty</th>
+                          <th role="columnheader">Amount</th>
+                          <th role="columnheader">Status</th>
+                          {activeTab === "transactions" && <th role="columnheader">Invoice</th>}
+                          {activeTab === "purchases" && <th role="columnheader">Actions</th>}
                         </tr>
                       </thead>
 
-                      <tbody>
+                      <tbody role="rowgroup">
                         {displayedPurchases.map((purchase) => (
-                          <tr key={purchase.id}>
-                            <td>
+                          <tr key={purchase.id} role="row">
+                            <td role="cell">
                               <strong>{purchase.product_name}</strong>
                               {purchase.plan_name && (
                                 <div className="plan-badge">{purchase.plan_name}</div>
                               )}
                             </td>
 
-                            {activeTab === "purchases" && <td>
+                            {activeTab === "purchases" && <td role="cell" data-label="Purchase Code / License" className="license-cell">
                               {(purchase.licenses?.length ? purchase.licenses : purchase.license ? [purchase.license] : []).length ? (
-                                (purchase.licenses?.length ? purchase.licenses : purchase.license ? [purchase.license] : []).map((license) => (
+                                <div className="license-list">
+                                {(purchase.licenses?.length ? purchase.licenses : purchase.license ? [purchase.license] : []).map((license) => (
                                   <div key={license.id}>
                                   <div className="table-license-box">
                                     <code className="license-code">{license.key}</code>
                                     <button type="button" className="inline-copy-btn" onClick={() => handleCopyCode(license.id, license.key)} title="Copy Purchase Code">
-                                      {copiedId === license.id ? "? Copied" : "Copy"}
+                                      {copiedId === license.id ? "✓ Copied" : "Copy"}
                                     </button>
                                   </div>
                                   {license.renewal && (license.renewal.activated ? (
                                     <button type="button" className="inline-copy-btn" disabled={renewingId !== null || !currency || !verified} onClick={() => void handleRenew(license)}>
-                                      {renewingId === license.id ? "Preparing renewal?" : "Renew plan"}
+                                      {renewingId === license.id ? "Preparing renewal…" : "Renew plan"}
                                     </button>
                                   ) : <span className="no-license-hint">Activate a website before renewing.</span>)}
                                   </div>
-                                ))
+                                ))}
+                                </div>
                               ) : (
                                 <span className="no-license-hint">{isPending(purchase.status) ? "Pending payment" : "No license issued"}</span>
                               )}
                             </td>}
 
-                            <td className="order-id">
-                              <div>{purchase.order_id}</div>
-                              {purchase.payment_id && (
-                                <small className="payment-id">{purchase.payment_id}</small>
-                              )}
+                            <td role="cell" data-label="Order ID" className="order-id">
+                              <div>
+                                <div>{purchase.order_id}</div>
+                                {purchase.payment_id && (
+                                  <small className="payment-id">{purchase.payment_id}</small>
+                                )}
+                              </div>
                             </td>
 
-                            <td>{formatDate(purchase.paid_at || purchase.created_at)}</td>
+                            <td role="cell" data-label="Date" className="purchase-date">{formatDate(purchase.paid_at || purchase.created_at)}</td>
 
-                            <td>{purchase.quantity ?? 1}</td>
+                            <td role="cell" data-label="Qty">{purchase.quantity ?? 1}</td>
 
-                            <td className="amount-cell">
+                            <td role="cell" data-label="Amount" className="amount-cell">
                               {formatPrice(purchase.amount, purchase.currency)}
                             </td>
 
-                            <td>
+                            <td role="cell" data-label="Status">
                               <span className={`status-badge ${getStatusType(purchase.status)}`}>
                                 {purchase.status || "Unknown"}
                               </span>
                             </td>
 
-                            {activeTab === "transactions" && <td>
+                            {activeTab === "transactions" && <td role="cell" className="action-cell">
                               {isPaid(purchase.status) && purchase.invoice ? (
                                 <button
                                   type="button"
@@ -641,7 +665,7 @@ export default function CustomerDashboard() {
                               ) : <span className="action-disabled">—</span>}
                             </td>}
 
-                            {activeTab === "purchases" && <td>
+                            {activeTab === "purchases" && <td role="cell" className="action-cell">
                               {purchase.license || purchase.download?.available ? (
                                 <div className="download-actions">
                                   {purchase.download?.available && (
@@ -652,7 +676,8 @@ export default function CustomerDashboard() {
                                       disabled={downloadingProductId === purchase.id}
                                       title={`Download ${purchase.download.filename}`}
                                     >
-                                      {downloadingProductId === purchase.id ? "Downloading…" : "⬇ Download Product"}
+                                      <FileDown size={15} aria-hidden="true" />
+                                      {downloadingProductId === purchase.id ? "Downloading…" : "Download Product"}
                                     </button>
                                   )}
                                   {/* PDF certificate button temporarily disabled.
@@ -788,7 +813,6 @@ export default function CustomerDashboard() {
           </div> */}
         </div>
       </main>
-      <StoreFooter />
-    </>
+    </AccountPage>
   );
 }

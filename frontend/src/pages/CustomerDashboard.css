@@ -1,13 +1,4 @@
 /* Account presentation only. Authentication and purchase behavior stay in the page component. */
-body:has(.customer-dashboard) {
-  background: #f7fafc;
-}
-body:has(.customer-dashboard)::before {
-  content: none;
-}
-.store-header:has(+ .customer-dashboard) {
-  background: #f7fafc;
-}
 .customer-dashboard {
   --account-blue: #087dbb;
   --account-ink: #162c3e;
