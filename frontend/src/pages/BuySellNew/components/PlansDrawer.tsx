@@ -103,7 +103,7 @@ const PlansDrawer = ({ purchase, open, onClose, comparePath, label = "TDBuySell 
                     <span className="pd-name">{plan.name}</span>
                     <span className="pd-price">{planPrice(plan)}</span>
                   </div>
-                  {/* only what the plan adds; the compare page lists every feature of every plan */}
+                  {/* only what the plan adds; the comparison link lists what every plan includes */}
                   {base && <span className="pd-base">Everything in {base}, plus</span>}
                   {features.map((feature) => {
                     const platform = PLATFORMS.find(([name]) => name === feature);

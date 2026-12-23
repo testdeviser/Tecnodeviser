@@ -14,7 +14,7 @@ import {
 } from "../api/plans.ts";
 import {
   getProject,
-  getComparePath,
+  COMPARE_PATH,
   getProjectPath,
   getProjectSlug,
   type Project,
@@ -189,7 +189,7 @@ const buildApprovedMarkup = (
     .replaceAll('src="images/', 'src="/product-detail/images/')
     .replaceAll(
       'href="compare.html"',
-      `href="${getComparePath(getProjectSlug(product))}"`,
+      `href="${COMPARE_PATH}"`,
     )
     .replaceAll("BuySell", () => productName)
     .replace("Classified Marketplace Solution", category)
@@ -528,7 +528,7 @@ const ProductDetail = () => {
     queryAll<HTMLAnchorElement>(".compare-link").forEach((link) => {
       listen(link, "click", (event) => {
         event.preventDefault();
-        navigate(getComparePath(getProjectSlug(product)));
+        navigate(COMPARE_PATH);
       });
     });
     queryAll<HTMLAnchorElement>(

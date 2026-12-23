@@ -5,7 +5,7 @@ import StoreFooter from "../../components/StoreFooter/StoreFooter.tsx";
 import { CurrencySelector } from "../../context/PricingCurrencyContext";
 import { useProductPurchase } from "../../hooks/useProductPurchase.ts";
 import { initBuySellAnimations } from "../BuySellNew/animations.ts";
-import { getComparePath } from "../../api/projects.ts";
+import { COMPARE_PATH } from "../../api/projects.ts";
 import BuySellHeader from "../BuySellNew/components/BuySellHeader.tsx";
 import CountUpPrice from "../BuySellNew/components/CountUpPrice.tsx";
 import PlansDrawer from "../BuySellNew/components/PlansDrawer.tsx";
@@ -95,7 +95,7 @@ const AstrologyPage = () => {
         createPortal(
           <div className="bsp bsp-overlay ast">
             <PlansSide plans={purchase.plans} drawerOpen={drawerOpen} onOpen={openDrawer} label={PLANS_LABEL} />
-            <PlansDrawer purchase={purchase} open={drawerOpen} onClose={closeDrawer} comparePath={getComparePath(PRODUCT_SLUG)} label={PLANS_LABEL} />
+            <PlansDrawer purchase={purchase} open={drawerOpen} onClose={closeDrawer} comparePath={COMPARE_PATH} label={PLANS_LABEL} />
           </div>,
           document.body,
         )}

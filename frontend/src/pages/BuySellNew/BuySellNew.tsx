@@ -9,7 +9,7 @@ import {
   type MouseEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { getComparePath } from "../../api/projects.ts";
+import { COMPARE_PATH } from "../../api/projects.ts";
 import BuySellHeader from "./components/BuySellHeader.tsx";
 import StoreFooter from "../../components/StoreFooter/StoreFooter.tsx";
 import { CurrencySelector } from "../../context/PricingCurrencyContext";
@@ -53,7 +53,6 @@ const useIsClient = () =>
     () => true,
     () => false,
   );
-const COMPARE_PATH = getComparePath(PRODUCT_SLUG);
 
 const BuySellNew = () => {
   const purchase = useProductPurchase(PRODUCT_SLUG);

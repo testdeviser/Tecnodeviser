@@ -38,10 +38,10 @@ export const getProjectSlug = (project: Project) =>
 export const getProjectPath = (project: Project) =>
   `/products/${encodeURIComponent(getProjectSlug(project))}`;
 
-/** One compare page for every product; the link says which product is chosen. */
-export const getComparePath = (slug: string) => `/products/compare?product=${encodeURIComponent(slug)}`;
+/** Every product has the same packages; they are compared in one section of the installation page. */
+export const COMPARE_PATH = "/products/installation#compare";
 
-// The Configurator compares its plans on its own page, so it isn't a choice on the shared one
+// The Configurator compares its plans on its own page, so it has its own link
 export const CONFIGURATOR_SLUG = "deviser-product-configurator";
 export const CONFIGURATOR_COMPARE_PATH = "/products/smart-product-configurator#compare";
 
