@@ -1,6 +1,5 @@
-/* The compare page (/products/compare, one page for every product) in the new look.
-   ProductComparison uses the shared stylesheet (/product-detail/css/styles.css) for the layout and the
-   phone and tablet sizes; these rules change the look: fonts, colours, glass, spacing. */
+/* The shared shell (.bsc) of the store pages in the new look: colours, fonts, background, glass header.
+   It began as the compare page's styles; that page is now a section of /products/installation. */
 
 .bsc {
   --ink: #0f1530;

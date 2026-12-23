@@ -17,7 +17,6 @@ const Services = lazyPage("src/pages/Services.tsx", () => import("./pages/Servic
 const SingleService = lazyPage("src/pages/SingleService.tsx", () => import("./pages/SingleService"));
 const Products = lazyPage("src/pages/Products.tsx", () => import("./pages/Products"));
 const ProductDetail = lazyPage("src/pages/ProductDetail.tsx", () => import("./pages/ProductDetail"));
-const ProductComparison = lazyPage("src/pages/ProductComparison.tsx", () => import("./pages/ProductComparison"));
 const AstrologyPage = lazyPage("src/pages/Astrology/AstrologyPage.tsx", () => import("./pages/Astrology/AstrologyPage"));
 const TDNewsPage = lazyPage("src/pages/TDNews/TDNewsPage.tsx", () => import("./pages/TDNews/TDNewsPage"));
 const BuySellNew = lazyPage("src/pages/BuySellNew/BuySellNew.tsx", () => import("./pages/BuySellNew/BuySellNew"));
@@ -80,7 +79,7 @@ export const routes = (
       <Route path="/products/astrology" element={<AstrologyPage />} />
       <Route path="/products/tdnews" element={<TDNewsPage />} />
       <Route path="/products/td-news" element={<Navigate to="/products/tdnews" replace />} />
-      <Route path="/products/compare" element={<ProductComparison />} />
+      <Route path="/products/compare" element={<CompareRedirect />} />
       <Route path="/products/:slug/compare" element={<CompareRedirect />} />
       <Route path="/products/:slug" element={<ProductDetail />} />
       {/* Separate checkout temporarily disabled; source files are retained.

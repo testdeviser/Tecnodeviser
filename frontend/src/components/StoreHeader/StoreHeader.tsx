@@ -32,7 +32,7 @@ const storeMenuItems: StoreMenuItem[] = [
   {
     label: "Products",
     to: storeLinks.products,
-    // Products list, product detail and compare pages
+    // Products list and product detail pages
     isActive: (pathname) =>
       (pathname === storeLinks.products ||
         pathname.startsWith(`${storeLinks.products}/`)) &&

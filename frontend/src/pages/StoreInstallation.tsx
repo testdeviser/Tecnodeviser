@@ -1,6 +1,6 @@
 import "./storeStyles";
-import { useLayoutEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
   AppWindow,
   ArrowRight,
@@ -203,6 +203,12 @@ const installFaqs = allFaqGroups.find((group) => group.id === "installation-supp
 
 const StoreInstallation = () => {
   const [openFaq, setOpenFaq] = useState(0);
+  const { hash } = useLocation();
+
+  // "See full comparison" links here with #compare. ScrollToTop may run before this page has downloaded, so go there once it shows.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+  }, [hash]);
 
   useLayoutEffect(() => {
     const key = "products-new-look-fonts";
