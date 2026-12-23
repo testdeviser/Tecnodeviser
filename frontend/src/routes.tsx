@@ -19,6 +19,7 @@ const Products = lazyPage("src/pages/Products.tsx", () => import("./pages/Produc
 const ProductDetail = lazyPage("src/pages/ProductDetail.tsx", () => import("./pages/ProductDetail"));
 const ProductComparison = lazyPage("src/pages/ProductComparison.tsx", () => import("./pages/ProductComparison"));
 const AstrologyPage = lazyPage("src/pages/Astrology/AstrologyPage.tsx", () => import("./pages/Astrology/AstrologyPage"));
+const TDNewsPage = lazyPage("src/pages/TDNews/TDNewsPage.tsx", () => import("./pages/TDNews/TDNewsPage"));
 const BuySellNew = lazyPage("src/pages/BuySellNew/BuySellNew.tsx", () => import("./pages/BuySellNew/BuySellNew"));
 const StoreFaq = lazyPage("src/pages/StoreFaq.tsx", () => import("./pages/StoreFaq"));
 const StoreInstallation = lazyPage("src/pages/StoreInstallation.tsx", () => import("./pages/StoreInstallation"));
@@ -77,6 +78,8 @@ export const routes = (
       <Route path="/products/buysell" element={<BuySellNew />} />
       <Route path="/products/buysell-new" element={<Navigate to="/products/buysell" replace />} />
       <Route path="/products/astrology" element={<AstrologyPage />} />
+      <Route path="/products/tdnews" element={<TDNewsPage />} />
+      <Route path="/products/td-news" element={<Navigate to="/products/tdnews" replace />} />
       <Route path="/products/compare" element={<ProductComparison />} />
       <Route path="/products/:slug/compare" element={<CompareRedirect />} />
       <Route path="/products/:slug" element={<ProductDetail />} />

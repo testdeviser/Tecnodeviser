@@ -1,0 +1,102 @@
+/* /products/tdnews: only what the BuySell styles don't have, mainly how the screens are placed.
+   The sample admin window is sized in cqw of the window (.tn-win). */
+
+/* the app pictures fill the phone below its status bar, which takes the screen's own colour */
+.bsp.tdn .sp .sp-fit { height: 100%; aspect-ratio: auto; }
+.bsp.tdn .sp .sp-fit > img { object-fit: cover; object-position: top; }
+.bsp.tdn .sp.tn-videos .sp-scr { background: #eee; }
+.bsp.tdn .tn-logo { width: 14cqw; height: auto; margin: 0 1cqw 1.600cqw; border-radius: 0; }
+.bsp.tdn .tn-face .ic, .bsp.tdn .chip .tn-face .ic { width: 22px; height: 22px; color: inherit; }
+.bsp.tdn .tn-read { position: relative; width: 230px; margin: 0 auto; }
+.bsp.tdn .tn-read .sp { position: relative; width: 100%; }
+
+/* the hero card while there are no plans yet */
+.bsp.tdn .tn-ask p { margin: 10px 0 16px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.bsp.tdn .tn-ask-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* windows: admin panel and website */
+.bsp.tdn .tn-win { container-type: inline-size; }
+.bsp.tdn .tn-admin { display: grid; grid-template-columns: 21cqw 1fr; min-height: 51cqw; background: #f6f8fc; color: var(--ink); font-size: 1.700cqw; line-height: 1.35; }
+.bsp.tdn .tn-win .ic { width: 2.200cqw; height: 2.200cqw; flex: none; }
+.bsp.tdn .tn-menu { display: flex; flex-direction: column; gap: .7cqw; padding: 2.200cqw 1.400cqw; background: #fff; border-right: 1px solid #dce4f3; }
+.bsp.tdn .tn-menu span { display: flex; align-items: center; gap: 1cqw; padding: .95cqw 1cqw; border-radius: 1cqw; color: var(--ink-2); white-space: nowrap; }
+.bsp.tdn .tn-menu .on { background: #e9eef8; color: #072a7d; font-weight: 600; }
+.bsp.tdn .tn-page { padding: 2.600cqw; min-width: 0; }
+.bsp.tdn .tn-page-top { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; margin-bottom: 1.800cqw; }
+.bsp.tdn .tn-page-top b { display: block; font-size: 2.700cqw; font-weight: 700; letter-spacing: -.02em; }
+.bsp.tdn .tn-page-top small { display: block; font-size: 1.600cqw; color: var(--ink-2); }
+.bsp.tdn .tn-page-top em { flex: none; padding: 1.100cqw 1.800cqw; border-radius: 1cqw; background: #072a7d; color: #fff; font-style: normal; font-weight: 600; }
+.bsp.tdn .tn-row { display: grid; grid-template-columns: 2.100fr 1fr 1fr .9fr; align-items: center; padding: 1.150cqw 1.600cqw; background: #fff; border-bottom: 1px solid #e2e9f6; }
+.bsp.tdn .tn-row > span { display: flex; align-items: center; gap: 1.200cqw; white-space: nowrap; }
+.bsp.tdn .tn-row:last-child { border-radius: 0 0 1.400cqw 1.400cqw; border-bottom: 0; }
+.bsp.tdn .tn-row-head { border-radius: 1.400cqw 1.400cqw 0 0; font-weight: 600; color: var(--ink-2); }
+.bsp.tdn .tn-row em { padding: .5cqw 1.300cqw; border-radius: 99px; background: #def5e8; color: #14693a; font-style: normal; font-size: 1.500cqw; font-weight: 600; }
+.bsp.tdn .tn-row em.wait { background: #fde8e7; color: #b71c1c; }
+
+/* where the screens sit */
+.bsp.tdn .tn-stage { position: relative; aspect-ratio: 760 / 600; border-radius: 20px; background: linear-gradient(150deg, #eff3fa, #e5ebf8 55%, #d5dff3); }
+.bsp.tdn .tn-s-admin { left: 19%; top: 5%; width: 62%; }
+.bsp.tdn .tn-s-web { left: 25%; bottom: 5%; width: 50%; }
+.bsp.tdn .tn-s-left { left: 2.500%; top: 30%; width: 22%; rotate: -4deg; }
+.bsp.tdn .tn-s-right { right: 2.500%; top: 30%; width: 22%; rotate: 4deg; }
+.bsp.tdn .v-web .tn-dc-web { left: 18px; top: 18px; width: 420px; }
+.bsp.tdn .v-web .search-card .result { margin-top: 0; }
+.bsp.tdn .tn-face { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #d0dbf1, #dae3f4); color: #052161; font-size: 15px; font-weight: 700; }
+.bsp.tdn .approve .row .tn-face { font-size: 15px; color: #052161; }
+.bsp.tdn .tn-chip-ic { background: linear-gradient(135deg, #1968e6, #02277d); }
+.bsp.tdn .chip .tn-chip-ic .ic { width: 19px; height: 19px; }
+.bsp.tdn .tn-rev-phone { position: relative; width: 250px; margin: 0 auto; box-shadow: 0 34px 50px -20px rgba(5, 30, 90, .4); }
+.bsp.tdn .admin-stage .tn-chip-b { right: 20px; top: 380px; width: auto; z-index: 4; }
+.bsp.tdn .tn-chip-b::after { display: none; }
+
+@media (max-width: 1100px) {
+  .bsp.tdn .admin-stage .tn-chip-b { position: relative !important; right: auto; top: auto; }
+}
+@media (max-width: 600px) {
+  .bsp.tdn .tn-stage { aspect-ratio: 760 / 640; }
+}
+
+/* the "You" label sits above its pointer, clear of the Editor label beside it */
+.bsp.tdn .cur-owner { flex-direction: column-reverse; margin-top: -34px; }
+
+/* softer background, and this page's colours where the BuySell design uses blue pictures or tints */
+.bsp.tdn .bg .b1 { --c: rgba(76, 127, 246, .22); }
+.bsp.tdn .cta-final { background: radial-gradient(520px 300px at 8% 100%, rgba(115, 163, 240, .5), transparent 75%), radial-gradient(520px 300px at 94% 0%, rgba(76, 127, 246, .3), transparent 75%), #f6f8fc; }
+.bsp.tdn .g-use .feat-ic, .bsp.tdn .c-use > i { background: #e7effd; color: #1861d6; }
+.bsp.tdn .v-web .search-card { background: rgba(255, 255, 255, .95); }
+
+/* ---------- Header and footer in this page's colours. Only here: the shared header and footer files are unchanged ---------- */
+.bsp.tdn .bsp-nav { --nav-grad: linear-gradient(100deg, #02277d, #0b46c4); }
+.bsp.tdn .bsp-nav > .wrap { background: linear-gradient(100deg, rgba(242, 245, 251, .82), rgba(242, 245, 251, .86) 50%, rgba(221, 229, 245, .84)); border-color: rgba(2, 39, 125, .14); }
+.bsp.tdn .bsp-nav .nav-pill a:not(.active):hover { color: #062876; background: rgba(2, 39, 125, .08); }
+.bsp.tdn .bsp-nav .nav-main:hover { color: #062876; }
+.bsp.tdn .bsp-nav .nav-cart { color: #062876; border-color: rgba(2, 39, 125, .14); background: rgba(255, 255, 255, .75); }
+.bsp.tdn .bsp-nav .nav-login, .bsp.tdn .bsp-nav .nav-menu .btn { background: var(--nav-grad); box-shadow: 0 14px 26px -12px rgba(2, 39, 125, .8), inset 0 1px 0 rgba(255, 255, 255, .22); }
+.bsp.tdn .bsp-nav .nav-burger { border-color: rgba(2, 39, 125, .14); }
+.bsp.tdn .bsp-nav .nav-burger span { background: #062876; }
+.bsp.tdn .bsp-nav .nav-menu > a:not(.btn):hover { color: #062876; background: rgba(2, 39, 125, .08); }
+
+/* the signed-in "My Account" button and its menu */
+.bsp.tdn .bsp-nav .store-account-trigger, .bsp.tdn .bsp-nav .store-account-trigger:is(:hover, [aria-expanded="true"]) { background: var(--nav-grad); }
+.bsp.tdn .bsp-nav .store-account-panel { border-color: #dfe6f3; color: #0d182d; }
+.bsp.tdn .bsp-nav .store-account-heading { border-color: #eaeff8; background: linear-gradient(120deg, #f3f6fc, #f6f8fc); }
+.bsp.tdn .bsp-nav .store-account-heading-avatar { border-color: #d3ddf2; color: #062876; background: linear-gradient(135deg, #e8edf8, #dfe7f6); }
+.bsp.tdn .bsp-nav .store-account-greeting { color: #0d182d; }
+.bsp.tdn .bsp-nav .store-account-email { color: #667188; }
+.bsp.tdn .bsp-nav .store-account-option:not(.store-account-signout) { color: #3d485e; }
+.bsp.tdn .bsp-nav .store-account-option:not(.store-account-signout):hover { color: #062876; background: #f3f6fc; }
+.bsp.tdn .bsp-nav .store-account-option:not(.store-account-signout) .store-account-option-icon { border-color: #dee6f5; color: #02277d; background: #f3f6fc; }
+.bsp.tdn .bsp-nav .store-account-signout-row { border-color: #eaeff8; }
+
+/* the footer picture stays, without its blue, under a navy tint */
+.bsp.tdn ~ footer { background-color: #0d182d; }
+.bsp.tdn ~ footer > div:first-child { background: radial-gradient(60% 90% at 100% 0%, rgba(50, 120, 232, .38), transparent 70%), radial-gradient(55% 90% at 0% 100%, rgba(2, 39, 125, .36), transparent 70%), rgba(13, 24, 45, .88); -webkit-backdrop-filter: blur(12px) grayscale(1); backdrop-filter: blur(12px) grayscale(1); }
+.bsp.tdn ~ footer img[alt="footer"] { filter: brightness(0) invert(.72) sepia(1) saturate(3) hue-rotate(185deg); opacity: .3; }
+.bsp.tdn ~ footer ul a.rounded-full { background: linear-gradient(135deg, #02277d, #3278e8); }
+.bsp.tdn ~ footer ul a.rounded-full:hover { background: linear-gradient(135deg, #062876, #175dce); }
+.bsp.tdn ~ footer a:not(.rounded-full):hover { color: #87b0f2; }
+
+/* no plans yet, so no plan box on the right: the sections use the full width */
+@media (min-width: 1101px) {
+  .bsp.tdn.tn-noplans main > section:not(.pf) > .wrap { --side: var(--left); }
+}
