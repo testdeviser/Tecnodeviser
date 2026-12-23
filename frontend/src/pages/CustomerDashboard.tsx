@@ -642,6 +642,7 @@ export default function CustomerDashboard() {
 
                             <td role="cell" data-label="Amount" className="amount-cell">
                               {formatPrice(purchase.amount, purchase.currency)}
+                              {purchase.amount_is_allocated && <span title="Share of the order total, allocated proportionally across products"> (allocated)</span>}
                             </td>
 
                             <td role="cell" data-label="Status">

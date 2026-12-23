@@ -169,6 +169,7 @@ export interface CustomerPurchase {
     filename: string;
   } | null;
   amount: number;
+  amount_is_allocated?: boolean;
   currency: string;
   status: string;
   created_at: string | null;
