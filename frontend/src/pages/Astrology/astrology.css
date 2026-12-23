@@ -128,8 +128,7 @@
 /* ---------- Header and footer in this page's colours. Only here: the shared header and footer files are unchanged ---------- */
 .bsp.ast .bsp-nav { --nav-grad: linear-gradient(100deg, #c2185b, #c24e12); }
 .bsp.ast .bsp-nav > .wrap { background: linear-gradient(100deg, rgba(255, 238, 243, .82), rgba(255, 248, 238, .86) 50%, rgba(255, 236, 211, .84)); border-color: rgba(194, 24, 91, .14); }
-.bsp.ast .bsp-nav .nav-pill a:hover { color: #a3134c; background: rgba(194, 24, 91, .08); }
-.bsp.ast .bsp-nav .nav-pill a.active { color: #fff; background: var(--nav-grad); box-shadow: 0 8px 16px -8px rgba(194, 24, 91, .7); }
+.bsp.ast .bsp-nav .nav-pill a:not(.active):hover { color: #a3134c; background: rgba(194, 24, 91, .08); }
 .bsp.ast .bsp-nav .nav-main:hover { color: #a3134c; }
 .bsp.ast .bsp-nav .nav-cart { color: #a3134c; border-color: rgba(194, 24, 91, .14); background: rgba(255, 255, 255, .75); }
 .bsp.ast .bsp-nav .nav-login, .bsp.ast .bsp-nav .nav-menu .btn { background: var(--nav-grad); box-shadow: 0 14px 26px -12px rgba(194, 24, 91, .8), inset 0 1px 0 rgba(255, 255, 255, .22); }

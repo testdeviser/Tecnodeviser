@@ -9,6 +9,8 @@ import "./products-page.css";
 import "./BuySellNew/buysell-responsive.css";
 import "./Astrology/astrology-theme.css";
 import "./Astrology/astrology.css";
+import "./TDNews/tdnews-theme.css";
+import "./TDNews/tdnews.css";
 import "./store-faq.css";
 import "../components/SupportRequestForm/support-request-form.css";
 import "./store-installation.css";
