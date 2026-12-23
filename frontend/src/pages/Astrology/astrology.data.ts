@@ -24,12 +24,12 @@ export const parts: Array<{
   {
     who: "You, the owner", title: "Admin panel", link: `${LIVE_SITE}admin/login`, linkLabel: "Open Admin Demo",
     scan: { url: `${LIVE_SITE}admin/login`, image: "/astrology/qr-astrology-admin.svg", title: "Admin panel", text: "Scan to open on your phone" },
-    login: [{ label: "Email", value: "superadmin@gmail.com" }, { label: "Password", value: "123456789" }],
+    login: [{ label: "Email", value: "demoadmin@astrology.com" }, { label: "Password", value: "123456" }],
   },
   {
     who: "Everyone", title: "Customer website", link: LIVE_SITE, linkLabel: "Open Live Website", live: true,
     scan: { url: LIVE_SITE, image: "/astrology/qr-astrology-web.svg", title: "Website", text: "Scan to open on your phone" },
-    note: "No login needed to browse.",
+    login: [{ label: "Mobile Number", value: "9494949494" }, { label: "OTP", value: "111111" }],
   },
 ];
 
