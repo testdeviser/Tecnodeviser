@@ -624,7 +624,8 @@ export default function Cart() {
 
                           <div className="ck-plan-list" role="radiogroup" aria-label={`Plans for ${item.project.name}`}>
                             {plans
-                              .filter((plan) => plan.project.id === item.project.id)
+                              .filter((plan) => plan.project.id === item.project.id &&
+                                !(plan.project.item_id === "91000001" && plan.plan_name.trim().toLowerCase() === "free"))
                               .sort((first, second) => (Number(first.plan_price) || 0) - (Number(second.plan_price) || 0))
                               .map((plan) => {
                                 const selected = item.selected_options.plan_id === plan.id;
