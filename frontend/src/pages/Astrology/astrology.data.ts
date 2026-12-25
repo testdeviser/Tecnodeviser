@@ -111,5 +111,4 @@ export const faqs = [
   { q: "Which languages does it support?", a: "The website offers English, Hindi, Gujarati, Marathi and Turkish." },
   { q: "Can I add my own astrologers?", a: "Yes. Astrologers register on your website and have their own login." },
   { q: "Will the platform carry my brand?", a: "Yes. It is set up with your name and logo, so customers see your business." },
-  { q: "How long does a plan last?", a: "Each plan's licence is for 365 days. Contact our team if you need a different period." },
 ];
