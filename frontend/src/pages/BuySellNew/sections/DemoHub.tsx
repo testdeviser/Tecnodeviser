@@ -33,7 +33,7 @@ const DemoHub = () => (
                     </a>
                   </div>
                   <div className="cred">
-                    <div className="cred-row"><div><label>Phone</label><code>+91 8432100000</code></div><button className="copy" data-copy="+91 8432100000">Copy</button></div>
+                    <div className="cred-row"><div><label>Phone</label><code>+91 8432100000</code></div><button className="copy" data-copy="8432100000">Copy</button></div>
                     <div className="cred-row"><div><label>OTP</label><code>123456</code></div><button className="copy" data-copy="123456">Copy</button></div>
                   </div>
                   <div className="dc-stores">

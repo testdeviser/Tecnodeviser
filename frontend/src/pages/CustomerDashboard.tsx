@@ -375,7 +375,7 @@ export default function CustomerDashboard() {
     }
   };
 
-  const totalPurchases = purchases.length;
+  const totalPurchases = purchases.filter((purchase) => isPaid(purchase.status)).length;
   const activeLicenses = purchases.filter((p) => isActiveLicense(p.license));
 
   const filteredPurchases = purchases.filter((purchase) => {
@@ -467,7 +467,7 @@ export default function CustomerDashboard() {
                 aria-current={activeTab === "purchases" ? "page" : undefined}
               >
                 <ShoppingBag className="nav-icon" aria-hidden="true" />
-                <span>My Purchases</span><span className="account-tab-count">{purchases.filter((purchase) => isPaid(purchase.status)).length}</span>
+                <span>My Purchases</span><span className="account-tab-count">{totalPurchases}</span>
               </Link>
               <Link
                 to="?tab=transactions"
