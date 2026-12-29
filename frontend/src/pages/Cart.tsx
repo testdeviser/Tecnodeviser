@@ -43,6 +43,23 @@ import "./BuySellNew/buysell-compare.css";
 import "./products-page.css";
 import "./checkout-page.css";
 
+const PAYMENT_CONFIRMATION_KEY = "td-payment-confirmation";
+
+function readPaymentConfirmation(): ProductPurchaseVerification | null {
+  try {
+    const session = getCustomerSession();
+    const saved = JSON.parse(sessionStorage.getItem(PAYMENT_CONFIRMATION_KEY) || "null") as {
+      customerId?: number;
+      result?: ProductPurchaseVerification;
+    } | null;
+    return session && saved?.customerId === session.user.id && saved.result?.status === "paid"
+      ? saved.result
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 const NEW_LOOK_FONTS =
   "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap";
 
@@ -184,7 +201,9 @@ export default function Cart() {
   const navigate = useNavigate();
   const location = useLocation();
   const isSuccessPage = location.pathname.replace(/\/+$/, "") === "/payment-success";
-  const successResult = isSuccessPage ? (location.state as { paymentResult?: ProductPurchaseVerification } | null)?.paymentResult ?? null : null;
+  const successResult = isSuccessPage
+    ? (location.state as { paymentResult?: ProductPurchaseVerification } | null)?.paymentResult ?? readPaymentConfirmation()
+    : null;
   const [searchParams] = useSearchParams();
   const entryProject = Number(searchParams.get("project"));
   const entryPlan = Number(searchParams.get("plan"));
@@ -251,7 +270,7 @@ export default function Cart() {
   useEffect(() => {
     document.title = isSuccessPage ? "Payment Success | Techno Deviser" : "Checkout | Techno Deviser";
     if (!getCustomerSession()) {
-      const returnTo = `/checkout${searchParams.size ? `?${searchParams.toString()}` : ""}`;
+      const returnTo = isSuccessPage ? "/payment-success" : `/checkout${searchParams.size ? `?${searchParams.toString()}` : ""}`;
       navigate(`/login?returnTo=${encodeURIComponent(returnTo)}`, { replace: true });
     }
   }, [navigate, searchParams, isSuccessPage]);
@@ -275,9 +294,15 @@ export default function Cart() {
   useEffect(() => {
     if (!getCustomerSession()) return;
     if (paymentResult && !isSuccessPage) {
+      try {
+        sessionStorage.setItem(PAYMENT_CONFIRMATION_KEY, JSON.stringify({
+          customerId: getCustomerSession()?.user.id,
+          result: paymentResult,
+        }));
+      } catch {
+        // Navigation state still carries the result when browser storage is unavailable.
+      }
       navigate("/payment-success", { replace: true, state: { paymentResult } });
-    } else if (isSuccessPage && !paymentResult) {
-      navigate("/checkout", { replace: true });
     }
   }, [isSuccessPage, navigate, paymentResult]);
 
@@ -429,12 +454,12 @@ export default function Cart() {
       <main className="ck-main">
         <section className="bsl-hero">
           <div className="bsl-wrap">
-            <span className="bsl-kicker">{paymentResult || paymentPending ? "Your order" : "Checkout"}</span>
+            <span className="bsl-kicker">{paymentResult || paymentPending || isSuccessPage ? "Your order" : "Checkout"}</span>
             <h1 className="h1">
-              {paymentResult ? <>Payment <span className="grad-text">Complete!</span></> : paymentPending ? <>Payment confirmation <span className="grad-text">pending</span></> : <>Complete your <span className="grad-text">order</span></>}
+              {paymentResult ? <>Payment <span className="grad-text">Complete!</span></> : isSuccessPage ? <>Payment <span className="grad-text">status</span></> : paymentPending ? <>Payment confirmation <span className="grad-text">pending</span></> : <>Complete your <span className="grad-text">order</span></>}
             </h1>
             <p className="lead">
-              {paymentResult ? "Thank you for your purchase." : paymentPending ? "Check your order status before making another payment." : "Review your order and pay securely to complete your purchase."}
+              {paymentResult ? "Thank you for your purchase." : isSuccessPage ? "Check your dashboard for your payment and purchase details." : paymentPending ? "Check your order status before making another payment." : "Review your order and pay securely to complete your purchase."}
             </p>
           </div>
         </section>
@@ -452,15 +477,17 @@ export default function Cart() {
           {paymentError && <p className="ck-alert is-error" role="alert">{paymentError}</p>}
           {paymentMessage && <p className="ck-alert" role="status">{paymentMessage}</p>}
 
-          {paymentResult || paymentPending ? (
+          {paymentResult || paymentPending || isSuccessPage ? (
             <section className="ck-card ck-done" aria-labelledby="payment-confirmation-title">
-              <h2 id="payment-confirmation-title" className="ck-h2">{paymentResult ? "Your payment has been received" : "Your payment is being confirmed"}</h2>
+              <h2 id="payment-confirmation-title" className="ck-h2">{paymentResult ? "Your payment has been received" : isSuccessPage ? "Payment details are unavailable on this page" : "Your payment is being confirmed"}</h2>
               <p className="ck-text">
                 {paymentResult?.ok
                   ? `Your purchase codes and invoice PDF have been sent to ${getCustomerSession()?.user.email ?? "your email address"}.`
                   : paymentResult
                     ? "Your payment is complete. Your licenses are still being prepared. You can check their status in your dashboard."
-                    : "We could not finish verifying the payment yet. Please check Transaction History or contact support before paying again."}
+                    : isSuccessPage
+                      ? "Please check your dashboard for your payment status and purchase details."
+                      : "We could not finish verifying the payment yet. Please check Transaction History or contact support before paying again."}
               </p>
               {issuedLicenses.map((license) => (
                 <div key={license.key} className="ck-license">
@@ -764,7 +791,7 @@ export default function Cart() {
           )}
         </div>
 
-        {items.length > 0 && !paymentResult && !paymentPending && !isPreparingCart && (
+        {items.length > 0 && !paymentResult && !paymentPending && !isSuccessPage && !isPreparingCart && (
           <section
             className="ck-bar"
             aria-label="Mobile checkout"
