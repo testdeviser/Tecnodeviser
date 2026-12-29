@@ -207,7 +207,6 @@ export default function Cart() {
   } = useCart();
   const { startPayment, isPaying, paymentMessage, paymentError, paymentPending, paymentResult } = useCartPayment(refresh, successResult);
   const isCartLocked = isPaying || paymentPending || Boolean(paymentResult);
-  const [countdown, setCountdown] = useState(10);
   const [copiedCode, setCopiedCode] = useState("");
   const [pendingItemId, setPendingItemId] = useState<number | null>(null);
   const [operationError, setOperationError] = useState("");
@@ -282,15 +281,6 @@ export default function Cart() {
     }
   }, [isSuccessPage, navigate, paymentResult]);
 
-  useEffect(() => {
-    if (!paymentResult) return;
-    const timer = window.setInterval(() => setCountdown((current) => Math.max(0, current - 1)), 1000);
-    return () => window.clearInterval(timer);
-  }, [paymentResult]);
-
-  useEffect(() => {
-    if (paymentResult && countdown === 0) navigate("/account/dashboard", { replace: true });
-  }, [paymentResult, countdown, navigate]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -483,7 +473,6 @@ export default function Cart() {
                   </div>
                 </div>
               ))}
-              {paymentResult && <p className="ck-text" role="status">Redirecting to your dashboard in {countdown} {countdown === 1 ? "second" : "seconds"}…</p>}
               <Link to="/account/dashboard" className="bsl-btn">Go to Dashboard</Link>
             </section>
           ) : isPreparingCart || (isLoading && items.length === 0) ? (
