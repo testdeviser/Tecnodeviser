@@ -8,13 +8,13 @@ import {
 } from "../api/payments.ts";
 import { loadRazorpayCheckout } from "../utils/razorpay.ts";
 
-export const useCartPayment = (refreshCart: () => Promise<void>) => {
+export const useCartPayment = (refreshCart: () => Promise<void>, initialResult: ProductPurchaseVerification | null = null) => {
   const locked = useRef(false);
   const [isPaying, setIsPaying] = useState(false);
   const [paymentMessage, setPaymentMessage] = useState("");
   const [paymentError, setPaymentError] = useState("");
   const [paymentPending, setPaymentPending] = useState(false);
-  const [paymentResult, setPaymentResult] = useState<ProductPurchaseVerification | null>(null);
+  const [paymentResult, setPaymentResult] = useState<ProductPurchaseVerification | null>(initialResult);
 
   const startPayment = async (expectedTotal: number, currency: "INR" | "USD") => {
     if (locked.current) return;

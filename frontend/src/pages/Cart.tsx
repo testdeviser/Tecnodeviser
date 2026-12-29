@@ -9,7 +9,7 @@ import {
   type ChangeEvent,
   type KeyboardEvent,
 } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -34,6 +34,7 @@ import { useCart } from "../context/CartContext.tsx";
 import { getDisplayErrorMessage, isHiddenNetworkErrorMessage } from "../utils/errors.ts";
 import { addCartItem, getCart, getCartSummary, type CartItem, type CartSummary } from "../api/cart.ts";
 import { useCartPayment } from "../hooks/useCartPayment.ts";
+import type { ProductPurchaseVerification } from "../api/payments.ts";
 import { copyToClipboard } from "../utils/clipboard.ts";
 import BuySellHeader from "./BuySellNew/components/BuySellHeader.tsx";
 import "./BuySellNew/buysell-page.css";
@@ -181,6 +182,9 @@ export default function Cart() {
 
   const { currency, verified } = usePricingCurrency();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isSuccessPage = location.pathname.replace(/\/+$/, "") === "/payment-success";
+  const successResult = isSuccessPage ? (location.state as { paymentResult?: ProductPurchaseVerification } | null)?.paymentResult ?? null : null;
   const [searchParams] = useSearchParams();
   const entryProject = Number(searchParams.get("project"));
   const entryPlan = Number(searchParams.get("plan"));
@@ -201,7 +205,7 @@ export default function Cart() {
     removeCoupon,
     refresh,
   } = useCart();
-  const { startPayment, isPaying, paymentMessage, paymentError, paymentPending, paymentResult } = useCartPayment(refresh);
+  const { startPayment, isPaying, paymentMessage, paymentError, paymentPending, paymentResult } = useCartPayment(refresh, successResult);
   const isCartLocked = isPaying || paymentPending || Boolean(paymentResult);
   const [countdown, setCountdown] = useState(10);
   const [copiedCode, setCopiedCode] = useState("");
@@ -246,12 +250,12 @@ export default function Cart() {
   const payableMoney = (value: number) => formatPrice(value, currency);
 
   useEffect(() => {
-    document.title = "Checkout | Techno Deviser";
+    document.title = isSuccessPage ? "Payment Success | Techno Deviser" : "Checkout | Techno Deviser";
     if (!getCustomerSession()) {
       const returnTo = `/checkout${searchParams.size ? `?${searchParams.toString()}` : ""}`;
       navigate(`/login?returnTo=${encodeURIComponent(returnTo)}`, { replace: true });
     }
-  }, [navigate, searchParams]);
+  }, [navigate, searchParams, isSuccessPage]);
 
   useEffect(() => {
     if (!entryKey || !getCustomerSession() || entryRequest.current === entryKey) return;
@@ -268,6 +272,15 @@ export default function Cart() {
         setEntryError(getDisplayErrorMessage(error, "Unable to add the selected plan to your order."));
       });
   }, [entryKey, entryProject, entryPlan, refresh, navigate]);
+
+  useEffect(() => {
+    if (!getCustomerSession()) return;
+    if (paymentResult && !isSuccessPage) {
+      navigate("/payment-success", { replace: true, state: { paymentResult } });
+    } else if (isSuccessPage && !paymentResult) {
+      navigate("/checkout", { replace: true });
+    }
+  }, [isSuccessPage, navigate, paymentResult]);
 
   useEffect(() => {
     if (!paymentResult) return;

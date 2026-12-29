@@ -87,6 +87,7 @@ export const routes = (
       */}
       <Route path="/checkout/auth" element={<CheckoutRedirect />} />
       <Route path="/checkout" element={<Cart />} />
+      <Route path="/payment-success" element={<Cart />} />
       <Route path="/cart" element={<CheckoutRedirect />} />
       <Route path="/buysell" element={<BuySell />} />
       <Route path="/contact-us" element={<Contact />} />
