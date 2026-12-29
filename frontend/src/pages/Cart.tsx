@@ -461,6 +461,7 @@ export default function Cart() {
             <p className="lead">
               {paymentResult || isSuccessPage ? "Thank you for your purchase." : paymentPending ? "Check your order status before making another payment." : "Review your order and pay securely to complete your purchase."}
             </p>
+            {(paymentResult || isSuccessPage) && <Link to="/account/dashboard" className="bsl-btn ck-dashboard-link">Go to Dashboard</Link>}
           </div>
         </section>
 
@@ -500,7 +501,7 @@ export default function Cart() {
                   </div>
                 </div>
               ))}
-              <Link to="/account/dashboard" className="bsl-btn">Go to Dashboard</Link>
+              {paymentPending && !paymentResult && !isSuccessPage && <Link to="/account/dashboard" className="bsl-btn">Go to Dashboard</Link>}
             </section>
           ) : isPreparingCart || (isLoading && items.length === 0) ? (
             <div
