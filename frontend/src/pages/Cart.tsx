@@ -456,10 +456,10 @@ export default function Cart() {
           <div className="bsl-wrap">
             <span className="bsl-kicker">{paymentResult || paymentPending || isSuccessPage ? "Your order" : "Checkout"}</span>
             <h1 className="h1">
-              {paymentResult ? <>Payment <span className="grad-text">Complete!</span></> : isSuccessPage ? <>Payment <span className="grad-text">status</span></> : paymentPending ? <>Payment confirmation <span className="grad-text">pending</span></> : <>Complete your <span className="grad-text">order</span></>}
+              {paymentResult || isSuccessPage ? <>Payment <span className="grad-text">Complete!</span></> : paymentPending ? <>Payment confirmation <span className="grad-text">pending</span></> : <>Complete your <span className="grad-text">order</span></>}
             </h1>
             <p className="lead">
-              {paymentResult ? "Thank you for your purchase." : isSuccessPage ? "Check your dashboard for your payment and purchase details." : paymentPending ? "Check your order status before making another payment." : "Review your order and pay securely to complete your purchase."}
+              {paymentResult || isSuccessPage ? "Thank you for your purchase." : paymentPending ? "Check your order status before making another payment." : "Review your order and pay securely to complete your purchase."}
             </p>
           </div>
         </section>
@@ -479,14 +479,14 @@ export default function Cart() {
 
           {paymentResult || paymentPending || isSuccessPage ? (
             <section className="ck-card ck-done" aria-labelledby="payment-confirmation-title">
-              <h2 id="payment-confirmation-title" className="ck-h2">{paymentResult ? "Your payment has been received" : isSuccessPage ? "Payment details are unavailable on this page" : "Your payment is being confirmed"}</h2>
+              <h2 id="payment-confirmation-title" className="ck-h2">{paymentResult || isSuccessPage ? "Your payment has been received" : "Your payment is being confirmed"}</h2>
               <p className="ck-text">
                 {paymentResult?.ok
                   ? `Your purchase codes and invoice PDF have been sent to ${getCustomerSession()?.user.email ?? "your email address"}.`
                   : paymentResult
                     ? "Your payment is complete. Your licenses are still being prepared. You can check their status in your dashboard."
                     : isSuccessPage
-                      ? "Please check your dashboard for your payment status and purchase details."
+                      ? `Your purchase codes and invoice PDF have been sent to ${getCustomerSession()?.user.email ?? "your email address"}.`
                       : "We could not finish verifying the payment yet. Please check Transaction History or contact support before paying again."}
               </p>
               {issuedLicenses.map((license) => (
