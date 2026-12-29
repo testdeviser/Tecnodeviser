@@ -39,6 +39,7 @@
 .ck .ck-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 64px 24px; text-align: center; }
 .ck .ck-empty .bsl-btn { margin-top: 16px; }
 .ck .ck-empty-icon { display: grid; place-items: center; width: 84px; height: 84px; margin-bottom: 10px; border-radius: 26px; color: var(--brand-2); background: linear-gradient(135deg, rgba(74, 108, 247, .12), rgba(123, 108, 246, .22)); }
+.ck .ck-dashboard-link { margin-top: 24px; }
 .ck .ck-done { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 760px; margin: 0 auto; padding: 32px; }
 .ck .ck-license { width: 100%; padding: 16px 18px; border-radius: 16px; background: rgba(74, 108, 247, .07); border: 1px solid rgba(74, 108, 247, .18); }
 .ck .ck-license-name { margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--ink); }
