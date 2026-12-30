@@ -32,7 +32,7 @@ const Faq = () => (
               </details>
               <details className="faq glass" data-faq>
                 <summary><span>What tech stack is used?</span><i aria-hidden="true">+</i></summary>
-                <p>It uses modern technologies such as React Native, Laravel, Node.js and MySQL for performance and scalability.</p>
+                <p>It uses Flutter for the mobile app, Next.js for the website, and Laravel with MySQL for the admin panel.</p>
               </details>
               <details className="faq glass" data-faq>
                 <summary><span>What support do I get after launch?</span><i aria-hidden="true">+</i></summary>
